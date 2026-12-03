@@ -48,11 +48,11 @@
     "eyebrow": "Günlük ayrıntılar",
     "title": "Büyük anlar küçük ayrıntılardan oluşur.",
     "ble": { "title": "Bluetooth tansiyon aleti", "body": "Uyumlu cihazdan ölçüm gelir, uygulama kaydeder. Eşleştirme bir kez yapılır.", "tag": "Plus" },
-    "ai": { "title": "Yapay zekâ özetleri", "body": "Randevu kaydı ve belgeler, okunması kolay özetlere dönüşür. İçerik çalışan özellik için yapay zekâ sağlayıcımıza (Groq, ABD) gider; belgede ad okuma ve ilaç etkileşimi kontrolü gibi bazıları kendiliğinden çalışır.", "tag": "Groq (ABD) ile" },
+    "ai": { "title": "Yapay zekâ özetleri", "body": "Randevu kaydı ve belgeler, okunması kolay özetlere dönüşür. İçerik çalışan özellik için yapay zekâ sağlayıcımıza (Groq, ABD) gider; belgede ad okuma ve ilaç etkileşimi kontrolü gibi bazıları, yapay zekâ rızasını verdiyseniz kendiliğinden çalışır.", "tag": "Groq (ABD) ile" },
     "cycle": { "title": "Döngü takibi", "body": "Kayıt, tahmini adet ve hatırlatma. Tahminler her yerde tahmin olarak işaretlenir. İsterseniz yalnız bu cihazda tutulur.", "tag": "Gizli mod" },
     "card": { "title": "Acil kart ve kilit ekranı", "body": "Kilitli telefondan görülebilen acil tıbbi kart: kan grubu, ilaçlar, acil kişiler. Kartı yalnız siz açarsınız.", "tag": "Siri ve Android hızlı ayar" },
     "baby": { "title": "Bebek grubu", "body": "Aşı ve kontrol takvimi resmî kaynaktan aktarılır, büyüme ölçümleri WHO çizgileriyle birlikte görünür.", "tag": "Takvim hatırlatmaları" },
-    "preg": { "title": "Gebelik takibi", "body": "Hafta hafta bilgi, kontrol takvimi, kasılma ve hareket sayacı, kilo ve hastane çantası. Bilgilendirme amaçlıdır; tıbbi tavsiye değildir.", "tag": "Açık rıza ile" },
+    "preg": { "title": "Gebelik takibi", "body": "Hafta hafta bilgi, kontrol takvimi, kasılma ve hareket sayacı, kilo ve hastane çantası. Kontrol takvimi ülkenize göre gösterilir. Bilgilendirme amaçlıdır; tıbbi tavsiye değildir, doktorunuza danışın.", "tag": "Açık rıza ile" },
     "lang": { "title": "Altı dil", "body": "Türkçe, English, Deutsch, Français, Español ve Italiano. Bakım ekibindeki herkes kendi dilinde kullanır.", "tag": "6 dil" }
   },
   "take": {"eyebrow": "Dene", "title": "Bir kaydırışla işaretle. Halka kapanır.", "lead": "İlacı aldığınızda tek hareket yeter. Halka dolar, bakım ekibi görür; kimseye mesaj yazmanız gerekmez.", "medName": "Sabah ilacı", "medMeta": "08:00 · 1 tablet", "ringLabel": "Bugünkü dozlar", "swipe": "Almak için kaydır", "swipeAria": "Almak için kaydırın. Klavyede Enter veya Boşluk tuşuyla da işaretlenir.", "done": "Alındı", "told": "Bakım ekibi bilgilendirildi.", "reset": "Yeniden dene", "note": "Bu bir demodur; örnek verilerle çalışır.", "bpLabel": "Tansiyon", "bpNote": "Kaydırdıkça çizilen son 7 ölçüm", "bpUnit": "mmHg"},
@@ -99,7 +99,7 @@
     "eu": { "title": "Veriler AB'de saklanır", "body": "Ana veritabanı İrlanda'dadır (Supabase). Yapay zekâ ve acil mesaj hizmetleri gibi alt işleyiciler politikada tek tek listelenir." },
     "ads": { "title": "Reklam yok", "body": "Uygulamada reklam gösterilmez ve veriniz reklam amacıyla kullanılmaz." },
     "track": { "title": "İzleme yok", "body": "Uygulamalar arası izleme yapılmaz; analitik ya da çökme raporlama SDK'sı yoktur." },
-    "consent": { "title": "Sağlık verisi açık rızayla", "body": "Döngü, bebek, gebelik ve yapay zekâ gibi hassas özellikler ayrı, geri alınabilir bir rızaya bağlıdır. Hesabınızı uygulamadan silebilirsiniz." }
+    "consent": { "title": "Sağlık verisi açık rızayla", "body": "Uygulama, Politika ve Koşullar onayından ayrı bir sağlık verisi rızası ister. Yapay zekâ ile işleme ayrı bir rızadır; döngü, bebek ve gebelik de kendi rızalarına bağlıdır. Hesabınızı uygulamadan silebilirsiniz." }
   },
   "pricing": {
     "eyebrow": "Planlar",

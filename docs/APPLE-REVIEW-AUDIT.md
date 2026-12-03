@@ -220,3 +220,6 @@ Biçim: Ağırlık · Kural · Kanıt · Sorumlu · Düzeltme. "Sorumlu" = site 
 ## D. Öncelik sırası (gönderimden önce)
 
 1. K1 siteyi canlıya al.  2. K2+K3 yapay zekâ rıza ekranı ve Groq metinleri.  3. Ö1 ayrı sağlık rızası.  4. Ö2-Ö5, Ö7 site metinlerini doğru haline getir (bu dosyadaki TR/EN metinleri).  5. Ö6 izin metinleri ve gereksiz rehber izni.  6. ASC App Privacy + yaş + EULA.  7. Ö8 token iptali main'e girince site güncellemesi.  8. Ö11/Ö12/Ö13 kullanıcı kararları.
+
+## Durum notu 2026-12-04
+K2, K3 (kullanıcı beyanıyla Groq sıfır veri saklama), Ö1, Ö6, Ö11 ve Ö13 **uygulama dallarında giderildi; birleştirme/yayın bekliyor** (migration'lar ve yeni build gerekli). Site metinleri (TR/EN) bu son hâle göre güncellendi: ayrı yapay zekâ rızası, ayrı tam ekran sağlık verisi açık rızası, davetle üye ekleme, sistem kişi seçicisi, gebelik takvimi ülkeye göre. Ayrıntı ve kalan kontroller: `docs/LEGAL-OPEN-ITEMS.md` (Güncelleme 2026-12-04, ikinci bölüm). Ö10 (ASC App Privacy anketi) ve Ö12 (eczane bağlantılarında komisyon kullanılmıyor, site komisyon iddiası içermiyor) için kullanıcı kararları geçerli.

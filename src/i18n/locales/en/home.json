@@ -48,11 +48,11 @@
     "eyebrow": "Everyday details",
     "title": "Big moments are made of small details.",
     "ble": { "title": "Bluetooth blood pressure monitor", "body": "The reading arrives from a compatible device and the app logs it. Pair once.", "tag": "Plus" },
-    "ai": { "title": "AI summaries", "body": "Appointment recordings and documents become easy-to-read summaries. The content goes to our AI provider (Groq, USA) for the feature that runs; some, such as name reading on documents and medication interaction checks, run on their own.", "tag": "Via Groq (USA)" },
+    "ai": { "title": "AI summaries", "body": "Appointment recordings and documents become easy-to-read summaries. The content goes to our AI provider (Groq, USA) for the feature that runs; some, such as name reading on documents and medication interaction checks, run on their own if you have given AI consent.", "tag": "Via Groq (USA)" },
     "cycle": { "title": "Cycle tracking", "body": "Logging, estimated periods and reminders. Predictions are always labelled as estimates. Keep the data on this device only, if you prefer.", "tag": "Discreet mode" },
     "card": { "title": "Emergency card and lock screen", "body": "A medical emergency card visible from a locked phone: blood type, medication, emergency contacts. Only you turn it on.", "tag": "Siri and Android quick settings" },
     "baby": { "title": "Baby group", "body": "Vaccination and checkup schedules come from official sources, and growth measurements show with WHO curves.", "tag": "Schedule reminders" },
-    "preg": { "title": "Pregnancy tracking", "body": "Week-by-week information, a checkup schedule, contraction and kick counters, weight and a hospital bag list. For information only; not medical advice.", "tag": "With your consent" },
+    "preg": { "title": "Pregnancy tracking", "body": "Week-by-week information, a checkup schedule, contraction and kick counters, weight and a hospital bag list. The checkup schedule depends on your country. For information only; not medical advice, consult your doctor.", "tag": "With your consent" },
     "lang": { "title": "Six languages", "body": "Türkçe, English, Deutsch, Français, Español and Italiano. Everyone on the team uses their own language.", "tag": "6 languages" }
   },
   "take": {"eyebrow": "Try it", "title": "One swipe to mark it. The ring closes.", "lead": "When the medicine is taken, one gesture is enough. The ring fills and the care team sees it; no one has to send a message.", "medName": "Morning medicine", "medMeta": "8:00 AM · 1 tablet", "ringLabel": "Today's doses", "swipe": "Swipe to take", "swipeAria": "Swipe to take. You can also mark it with the Enter or Space key.", "done": "Taken", "told": "The care team has been notified.", "reset": "Try again", "note": "This is a demo and runs on sample data.", "bpLabel": "Blood pressure", "bpNote": "Last 7 readings, drawn as you scroll", "bpUnit": "mmHg"},
@@ -99,7 +99,7 @@
     "eu": { "title": "Data stored in the EU", "body": "The main database is in Ireland (Supabase). Sub-processors such as AI and emergency messaging services are listed one by one in the policy." },
     "ads": { "title": "No ads", "body": "The app shows no ads and your data is not used for advertising." },
     "track": { "title": "No tracking", "body": "There is no cross-app tracking, and no analytics or crash-reporting SDK." },
-    "consent": { "title": "Health data by explicit consent", "body": "Sensitive features such as cycle, baby, pregnancy and AI use a separate consent you can withdraw. You can delete your account from the app." }
+    "consent": { "title": "Health data by explicit consent", "body": "The app asks for a health-data consent separate from accepting the Policy and Terms. AI processing is a separate consent; cycle, baby and pregnancy have their own too. You can delete your account from the app." }
   },
   "pricing": {
     "eyebrow": "Plans",

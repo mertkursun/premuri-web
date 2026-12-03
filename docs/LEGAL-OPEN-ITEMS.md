@@ -79,3 +79,15 @@ Gebelik modülü yayındadır ve sitede normal bir özellik olarak anlatılır: 
 - "Ücretsiz planda sınırlı sayıda SOS SMS": kota rakamı yazılmadı, kullanıcı doğrulamalı (§C-7).
 - Hareketsizlik izlemesinin varsayılan durumu ve kimin açtığı; metin "açıksa" der.
 - Retention: "Cihazınızdaki yerel veriler çıkışta temizlenir" ve `family-storage` önbelleğinin çıkışta temizlendiği doğrulanmadı (§C-9).
+
+## Güncelleme 2026-12-04 (uygulama dallarındaki düzeltmelere göre site metni)
+Uygulama dallarında şu maddeler giderildi; **birleştirme ve yayın bekliyor** (migration'lar ve yeni build gerekli). Site metni bu son hâle göre yazıldı, bu yüzden uygulama yayına çıkmadan site canlıya alınmamalı.
+- **K2:** tek, ayrı, geri alınabilir "Yapay zekâ ile işleme" rızası (Profil › Yasal ve Gizlilik › Rızalar); rıza yoksa Groq'a veri gitmez, sunucu da zorunlu kılar; kendiliğinden çalışan akışlar rıza yoksa atlanır. Site: `privacy › ai`, `kvkk › purposes/basis`, `home › details.ai`, `support › faq`.
+- **K3:** Groq'un veriyi saklamadığı ve eğitimde kullanmadığı **kullanıcı beyanıyla** (Groq hesabında sıfır veri saklama, ZDR) sitede yazıldı: `privacy › providers` (Groq satırı), `privacy › ai`, `kvkk › transfer`. Sözleşmeden/yazılı ZDR-DPA kaydı repoda yok; avukat/kayıt için belge saklanmalı.
+- **Ö1:** ayrı tam ekran "Sağlık verilerimin işlenmesine açık rıza" (hesap açan herkes ve mevcut kullanıcılar ilk açılışta; kabulsüz kullanılamaz; tarih ve sürüm sunucuda). Site: `privacy › health`, `kvkk › basis`, `terms › service`; veri tablosuna ve KVKK kategori/amaçlarına "rıza kaydı (tür, sürüm, tarih)" eklendi. Not: sitedeki veri tablosu "App Store Connect beyanıyla birebir" der; yeni satır için ASC App Privacy anketi kontrol edilmeli (Ö10).
+- **Ö6:** iOS'ta Rehber izni kaldırıldı, sistem kişi seçicisi kullanılıyor (Android'de seçilen kişi için sistem izni istenebilir). Site: `privacy › data` Kişiler satırı.
+- **Ö11:** gebelik modülü mağaza sürümünde açık, hekim onayı gerekmiyor; Türkiye kullanıcısı TR takvimini, GB/DE kendi takvimini, diğerleri genel takvimi görür. Site: `privacy › pregnancy`, `home › preg`.
+- **Ö13:** üye ekleme artık davetle (14 gün, reddet/iptal, yalnız uygulama içi bildirim, hesapsız için 6 karakterlik kod). Site: yeni `privacy › groups` bölümü, `terms › groups`, `support › faq`.
+- Eczane bağlantılarında (Amazon/DocMorris) komisyon kullanılmıyor; sitede komisyon iddiası yok (yalnız GoMarketMe influencer programı).
+
+Birleştirme sonrası kontrol: migration'lar uygulandı mı, yeni build mağazada mı, rıza ekranı metni site ile uyumlu mu (özellikle "Groq saklamaz/eğitmez" cümlesi ve rıza geri alma yolu).
