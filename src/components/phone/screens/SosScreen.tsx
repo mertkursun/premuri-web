@@ -1,76 +1,93 @@
-import { Check, MapPin, MessageSquare, Phone, Smartphone } from "lucide-react";
+import { CircleCheck, CircleHelp, Mail, MessageSquareText, Phone, BellRing, Siren, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "motion/react";
-import { Avatar, StatusBar } from "../app/kit";
+import { AppShell, StackHeader } from "../app/kit";
 import "./screens.css";
 
-const HOLD_MS = 3000;
-const SENT_MS = 3200;
-const CHANNELS = [
-  { key: "push", Icon: Smartphone },
-  { key: "location", Icon: MapPin },
-  { key: "sms", Icon: MessageSquare },
-  { key: "call", Icon: Phone },
-] as const;
+const HOLD_S = 3;
+const SENT_AT_MS = 3300;
+const DIAMETER = 204;
+const STROKE = 8;
+const OUTER = DIAMETER + (STROKE + 10) * 2;
+const RADIUS = (OUTER - STROKE) / 2;
+const CIRC = 2 * Math.PI * RADIUS;
 
-/** Emergency screen on its dark ground: hold for 3 seconds, then the channels light up. Loops while live. */
-export default function SosScreen({ live = true }: { live?: boolean }) {
+function ReachTile({ icon: Icon, value, label }: { icon: LucideIcon; value: number; label: string }) {
+  return (
+    <div className="s-reach__tile">
+      <Icon />
+      <span className="app__num" style={{ fontSize: "calc(var(--u) * 22)" }}>{value}</span>
+      <span className="app__caption">{label}</span>
+    </div>
+  );
+}
+
+function Sent() {
   const { t } = useTranslation("screens");
+  return (
+    <>
+      <CircleCheck className="s-sosicon" style={{ color: "var(--a-success)" }} />
+      <h2 className="s-sosdisplay">{t("sos.sentTitle")}</h2>
+      <p className="s-sosbody">{t("sos.sentBody")}</p>
+      <div className="a-card s-reach">
+        <ReachTile icon={BellRing} value={3} label={t("sos.push")} />
+        <ReachTile icon={MessageSquareText} value={1} label={t("sos.sms")} />
+        <ReachTile icon={Mail} value={0} label={t("sos.email")} />
+      </div>
+      <div className="a-btn a-btn--ghost"><Phone />{t("sos.callServices")}</div>
+      <div className="a-btn a-btn--glow">{t("sos.done")}</div>
+      <span className="s-link s-link--c">{t("sos.viewContacts")}</span>
+    </>
+  );
+}
+
+function Hold({ secondsLeft, isLive }: { secondsLeft: number; isLive: boolean }) {
+  const { t } = useTranslation("screens");
+  return (
+    <>
+      <h2 className="s-sosdisplay">{t("sos.title")}</h2>
+      <div className="s-hold" style={{ width: `calc(var(--u) * ${OUTER})`, height: `calc(var(--u) * ${OUTER})` }}>
+        <svg viewBox={`0 0 ${OUTER} ${OUTER}`} aria-hidden="true">
+          <circle cx={OUTER / 2} cy={OUTER / 2} r={RADIUS} className="s-hold__track" strokeWidth={STROKE} />
+          <circle cx={OUTER / 2} cy={OUTER / 2} r={RADIUS} className={isLive ? "s-hold__fill is-live" : "s-hold__fill"} strokeWidth={STROKE} strokeDasharray={CIRC} strokeDashoffset={isLive ? undefined : CIRC} style={{ ["--circ" as string]: CIRC, animationDuration: `${HOLD_S}s` }} />
+        </svg>
+        <div className="s-hold__disc">
+          <Siren />
+          <span className="app__heading">{t("sos.hold")}</span>
+        </div>
+      </div>
+      <div className="s-sosstatus">
+        <span className="app__heading">{isLive ? t("sos.countdown", { n: secondsLeft }) : t("sos.holdHint")}</span>
+        <p className="s-sosbody">{t("sos.subtitle")}</p>
+      </div>
+      <div className="a-btn a-btn--ghost"><Phone />{t("sos.callServices")}</div>
+    </>
+  );
+}
+
+/** Emergency alert: hold the red disc for 3 seconds, then the receipt of who was notified. */
+export default function SosScreen({ live = true }: { live?: boolean }) {
   const isReduced = useReducedMotion();
-  const [loopPhase, setPhase] = useState<"hold" | "sent">("hold");
-  const phase = isReduced ? "sent" : loopPhase;
+  const [isSent, setIsSent] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(HOLD_S);
 
   useEffect(() => {
-    if (isReduced || !live) return undefined;
-    let timer = 0;
-    const toSent = () => { setPhase("sent"); timer = window.setTimeout(toHold, SENT_MS); };
-    const toHold = () => { setPhase("hold"); timer = window.setTimeout(toSent, HOLD_MS + 400); };
-    timer = window.setTimeout(toSent, HOLD_MS + 400);
+    if (!live || isReduced) return undefined;
+    const sent = window.setTimeout(() => setIsSent(true), SENT_AT_MS);
+    const tick = window.setInterval(() => setSecondsLeft((n) => Math.max(1, n - 1)), 1000);
     return () => {
-      window.clearTimeout(timer);
-      setPhase("hold");
+      window.clearTimeout(sent);
+      window.clearInterval(tick);
+      setIsSent(false);
+      setSecondsLeft(HOLD_S);
     };
   }, [live, isReduced]);
 
-  const isSent = phase === "sent";
   return (
-    <div className="app s-sos">
-      <StatusBar />
-      <div className="app__body">
-        <div className="app__title s-sos__title">{t("sos.title")}</div>
-        <div className="s-hold">
-          <svg viewBox="0 0 100 100" className="s-hold__ring" aria-hidden="true">
-            <circle cx="50" cy="50" r="46" className="s-hold__track" />
-            <circle key={phase} cx="50" cy="50" r="46" pathLength={1} className={phase === "hold" && live ? "s-hold__fill is-live" : isSent ? "s-hold__fill s-hold__fill--full" : "s-hold__fill"} />
-          </svg>
-          <span className="s-hold__btn">{isSent ? <Check size={46} strokeWidth={3} /> : "SOS"}</span>
-        </div>
-        <div className="s-sos__cap">{isSent ? t("sos.sent") : t("sos.hold")}</div>
-        <ul className="s-channels">
-          {CHANNELS.map(({ key, Icon }, i) => (
-            <li key={key} className={isSent ? "s-channel is-on" : "s-channel"} style={{ transitionDelay: isSent ? `${i * 160}ms` : "0ms" }}>
-              <Icon size={16} /> <span>{t(`sos.${key}`)}</span> <Check size={14} className="s-channel__tick" />
-            </li>
-          ))}
-        </ul>
-        <div className="s-people">
-          <Avatar name="Ayşe" slot={0} /><Avatar name="Mehmet" slot={1} />
-          <span className="app__sub s-people__text">{t("sos.people")}</span>
-        </div>
-        <div className="s-contacts">
-          {(["ayse", "mehmet"] as const).map((key, i) => (
-            <div key={key} className="s-contact">
-              <Avatar name={t(`sos.contacts.${key}.name`)} slot={i} />
-              <div>
-                <div className="app__strong">{t(`sos.contacts.${key}.name`)}</div>
-                <div className="app__sub">{t(`sos.contacts.${key}.rel`)}</div>
-              </div>
-              <Phone size={16} className="s-contact__call" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <AppShell space="dark">
+      <StackHeader trailing={CircleHelp} />
+      <div className="s-sos">{isSent || isReduced ? <Sent /> : <Hold secondsLeft={secondsLeft} isLive={live} />}</div>
+    </AppShell>
   );
 }

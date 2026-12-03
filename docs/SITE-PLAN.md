@@ -7,7 +7,7 @@ Uygulamanın logosu bir halka: üç yay (bakım ekibi) ve ortada bir nokta (bak�
 1. **Nav**: logo, TR/EN, App Store rozeti ("Yakında" ya da bağlantı). Sabit, bulanık zemin.
 2. **Hero**: gündüz gökyüzü, yaylar çizilerek açılan halka, telefon halkanın içinde. Başlık: "Bakım bir kişinin değil, bir halkanın işi."
 3. **Bir günün halkası** (sabitlenmiş, ~420vh): 4 an, her an için telefon ekranı geçişi, sayaçla akan saat, gün defteri. Gökyüzü gündüzden geceye kayar.
-4. **Ayrıntılar**: her karoda kendi minik hareketi olan 7 yüzey (Bluetooth tansiyon, yapay zekâ özeti, döngü takibi, acil kart/kilit ekranı, bebek grubu, gebelik takibi ("hazırlık aşamasında", tarih vaadi yok), 6 dil).
+4. **Ayrıntılar**: her karoda kendi minik hareketi olan 7 yüzey (Bluetooth tansiyon, yapay zekâ özeti, döngü takibi, acil kart/kilit ekranı, bebek grubu, gebelik takibi ("açık rıza ile" etiketi), 6 dil).
 5. **Acil durum** (etkileşimli demo): 3 saniye basılı tut → halka dolar → bildirim kanalları sırayla yanar. Düşme algılama ve acil kart notları.
 6. **Galeri** (8 ekran): masaüstünde dikey kaydırma yatay şeride dönüşür (ölçülen mesafe), 900px altında scroll-snap.
 7. **Güven**: AB'de saklama, reklam yok, izleme yok (App Privacy ile birebir).
@@ -39,6 +39,6 @@ Hukuki ve destek sayfaları: `/privacy`, `/terms`, `/kvkk`, `/support`, `/delete
 Üç aile, Google Fonts `<link>`; Türkçe karakterler (ğ ş ı İ ö ü ç) latin-ext ile gelir.
 
 ## Kapsam sınırları
-- Gebelik tanıtılır ama kesin tarih/"yayında" iması yoktur (yayın derlemesinde kapalı, hekim onayı bekliyor; bkz. `LEGAL-OPEN-ITEMS.md` C). Tıbbi iddia, "tedavi/teşhis" dili yok; örnek değerler "örnek görünüm" etiketli.
+- Gebelik normal bir özellik olarak anlatılır (bkz. `LEGAL-OPEN-ITEMS.md` C). Tıbbi iddia, "tedavi/teşhis" dili yok; telefon ekranları örnek verilidir ("Ekranlar örnek verilerle gösterilmiştir." dipnotu galeri altında).
 - Düşme algılama uygulama açıkken (ön planda) çalışır ve her düşümü yakalamayı garanti etmez; site bunu söyler.
 - Fiyat yazılmaz; deneme yalnız "uygunsa, Apple karar verir" biçiminde.

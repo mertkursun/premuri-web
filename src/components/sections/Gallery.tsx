@@ -51,6 +51,7 @@ export default function Gallery() {
     };
   }, [isPinned]);
 
+  const note = <p className="gal__note">{t("gallery.note")}</p>;
   const heading = (
     <div className="gal__intro">
       <p className="eyebrow">{t("gallery.eyebrow")}</p>
@@ -66,6 +67,7 @@ export default function Gallery() {
         <div className="gal__scroller" tabIndex={0} role="group" aria-label={t("gallery.scrollLabel")}>
           <Items />
         </div>
+        <div className="wrap">{note}</div>
       </section>
     );
   }
@@ -77,6 +79,7 @@ export default function Gallery() {
           <Items />
           <span className="gal__end" aria-hidden="true" />
         </motion.div>
+        {note}
       </div>
     </section>
   );

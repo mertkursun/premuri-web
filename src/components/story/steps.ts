@@ -8,7 +8,7 @@ export interface StoryStep {
 }
 
 export const STEPS: readonly StoryStep[] = [
-  { id: "dose", hour: 8, screen: "home" },
+  { id: "dose", hour: 8, screen: "homeCare" },
   { id: "measure", hour: 13, screen: "vitals" },
   { id: "visit", hour: 19, screen: "visit" },
   { id: "night", hour: 23.67, screen: "sos" },

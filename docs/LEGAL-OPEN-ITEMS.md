@@ -27,10 +27,10 @@ Durum: **TASLAK, hukuki tavsiye değildir.** Metinler `src/i18n/locales/{tr,en}/
 10. Çocuklar: COPPA yorumu (uygulama çocuklara yönelik değil, veriyi ebeveyn girer) teyit edilmeli.
 
 ## C. Gebelik modülü
-Gebelik modülü sitede tanıtılıyor (özellik kutusu "Hazırlık aşamasında" ve galeride "Gebelik (hazırlıkta)" ekranı) **ama App Store yayın derlemesinde kapalıdır ve hekim onayı yoktur**. Sitede kesin tarih ya da "yayında" iması yok. Yayın derlemesi açılmadan önce:
-- Hekim onayı ve `lib/pregnancy/reviewStatus.ts` defterinin `approved` olması,
-- Aksi hâlde sitedeki gebelik kutusu, galeri ekranı ve "Gebelik takibi" gizlilik bölümü gözden geçirilip kaldırılmalı ya da uyarlanmalı (App Review 2.3.1: gizli/yayında olmayan özellik tanıtımı sorusu çıkmasın diye ekran görüntüsü/açıklama ile tutarlılık).
-Gizlilik sayfasında gebelik bölümü bugünkü gerçeği anlatır ("bu sürümde sunulmaz; sunulduğunda ayrı rıza ve politika güncellemesi").
+Gebelik modülü yayındadır ve sitede normal bir özellik olarak anlatılır: özellik kutusu, galeri ekranı, ana sayfadaki "Açık rıza ile" etiketi. Sitede tıbbi iddia yoktur; "bilgilendirme amaçlıdır, tıbbi tavsiye değildir" dili korunur. Gizlilik sayfasındaki "Gebelik takibi" bölümü etkin özelliği anlatır (ayrı açık rıza, işlenen veri türleri, paylaşımın varsayılan kapalı olması). Hukuki incelemede kontrol edilecekler:
+- Gebelik açık rıza metninin (KVKK m.6, GDPR m.9(2)(a)) uygulamadaki ifadeyle birebir uyumu ve sürüm/yenileme akışı.
+- Gizlilik sayfasındaki veri tablosu ve App Store Connect "App Privacy" beyanının gebelik verilerini (kilo, kasılma, hareket, belirti, fotoğraf, not) kapsadığı; kapsamıyorsa `docs/STORE-PRIVACY-KIT.md` §1.3 ile birlikte güncelleme.
+- Hesap silmede gebelik kayıtlarının ve fotoğrafların silindiği (`delete-user-data` kapsamı).
 
 ## D. Mağaza ve site eşleşmesi
 - App Store Connect "App Privacy" `docs/STORE-PRIVACY-KIT.md` §1.3 ile birebir; sitedeki veri tablosu aynı satırları kullanır. GoMarketMe için §1.5 kararı değişirse tablo ve beyan birlikte güncellenmeli.

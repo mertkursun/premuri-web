@@ -1,48 +1,180 @@
 {
-  "tabs": { "home": "Ana Sayfa", "meds": "İlaçlar", "visits": "Randevular", "tasks": "Görevler", "profile": "Profil" },
+  "tabs": {
+    "home": "Ana Sayfa",
+    "meds": "İlaçlar",
+    "calendar": "Takvim",
+    "vitals": "Ölçümler",
+    "more": "Diğer"
+  },
   "home": {
-    "group": "Nur Hanım", "caption": "Bakım grubu", "done": "tamamlandı", "ringToday": "Bugün · 3 Ara",
-    "nextDose": "Sıradaki ilaç", "med": "Metformin 500 mg", "medDetail": "1 tablet · yemekle",
-    "swipe": "Vermek için kaydır", "given": "Verildi · Ayşe", "appt": "Kardiyoloji kontrolü", "apptWho": "Dr. Kaya", "task": "Kan tahlili sonuçlarını al", "taskWho": "Görev · Mehmet"
+    "user": "Ayşe Yılmaz",
+    "greeting": "Günaydın",
+    "patient": "Nur Hanım",
+    "group": "Bakım Grubu",
+    "today": "Bugün · 3 Aralık Perşembe",
+    "admin": "Yönetici",
+    "personal": "Kişisel",
+    "completed": "tamamlandı",
+    "nextUp": "Sıradaki",
+    "allDone": "Bugünlük hepsi tamam",
+    "now": "Şimdi",
+    "help": "Yardım Çağır",
+    "okay": "İyiyim",
+    "nextDose": "Sıradaki ilaç",
+    "yourNext": "Sıradaki ilacın",
+    "med": "Metformin 500 mg",
+    "late": "500 mg · 15 dk gecikti",
+    "swipeGive": "Vermek için kaydır",
+    "swipeTake": "Almak için kaydır",
+    "calendar": "Bakım Takvimi",
+    "calendarCaption": "İlaç, randevu ve ölçümlerin akışı",
+    "myCard": "Acil Kartım",
+    "medCard": "Acil Tıbbi Kart",
+    "cardCaption": "İlaçlar, alerjiler ve aranacak kişiler",
+    "contacts": "Acil Kişiler"
   },
   "meds": {
-    "title": "İlaçlar", "lockTitle": "Metformin verildi", "lockBody": "Ayşe · 08:02 · tekrar vermeye kilitli", "add": "İlaç ekle",
-    "items": {
-      "metformin": { "name": "Metformin 500 mg", "when": "1 tablet · 08:00, 20:00", "stock": "24 gün yeter" },
-      "amlodipine": { "name": "Amlodipin 5 mg", "when": "1 tablet · 08:00", "stock": "6 gün kaldı" },
-      "vitamind": { "name": "D vitamini", "when": "3 damla · 13:00", "stock": "40 gün yeter" },
-      "aspirin": { "name": "Aspirin 100 mg", "when": "1 tablet · 20:00", "stock": "Stok bitiyor" }
-    }
+    "title": "İlaçlar",
+    "active": "Aktif",
+    "archived": "Arşivlendi",
+    "deleted": "Silinenler",
+    "m1": "Metformin 500 mg",
+    "m1when": "500 mg · 08:00",
+    "m1last": "Son dozu 2 dk önce aldın",
+    "locked": "Kilitli 28:00",
+    "m1stock": "24 kaldı ~12 gün",
+    "m2": "Amlodipin 5 mg",
+    "m2when": "5 mg · 8 saatte bir",
+    "m2stock": "Stok azalıyor · 20 kaldı ~6 gün",
+    "swipe": "Almak için kaydır"
   },
   "vitals": {
-    "title": "Ölçümler", "bp": "Tansiyon", "by": "13:08 · Mehmet", "device": "Cihazdan", "trend": "Son 7 ölçüm",
-    "pulse": "Nabız", "bpm": "atım/dk", "weight": "Kilo"
+    "title": "Ölçümler",
+    "bpWhen": "Tansiyon · bu sabah 08:14",
+    "average": "7 günlük ortalama",
+    "pulse": "Nabız",
+    "sugar": "Kan Şekeri",
+    "oxygen": "Oksijen Sat.",
+    "weight": "Kilo",
+    "temp": "Ateş",
+    "steps": "Adım",
+    "noData": "Veri yok",
+    "today": "Bugün",
+    "sync": "Apple Health'ten Aktar"
   },
   "visit": {
-    "title": "Randevu", "recorded": "Kardiyoloji kontrolü", "when": "Bugün · Ses kaydı", "ai": "Yapay zekâ özeti",
-    "p1": "İlaçlar aynı şekilde sürecek.", "p2": "Tansiyon değerlerinin düzenli not edilmesi istendi.", "p3": "Sonraki kontrol 3 ay sonra.",
-    "note": "Özet bilgilendirme amaçlıdır.", "suggested": "Önerilen adım", "task": "Görev: Tansiyon günlüğü tut", "add": "Ekle", "skip": "Geç"
+    "pageTitle": "Randevu Detayı",
+    "title": "Kardiyoloji kontrolü",
+    "when": "Perşembe 3 Aralık · 16:30",
+    "place": "Şehir Hastanesi · Dr. Kaya",
+    "audio": "Ses kaydı · Ayşe kaydetti",
+    "summaryTitle": "Görüşme özeti",
+    "ai": "Yapay zekâ",
+    "p1": "İlaçlar aynı şekilde sürecek.",
+    "p2": "Tansiyon değerlerinin düzenli not edilmesi istendi.",
+    "p3": "Sonraki kontrol 3 ay sonra.",
+    "note": "Özet hata içerebilir; kararları doktorunla doğrula.",
+    "suggested": "Önerilen adımlar",
+    "aiBadge": "Yapay zekâ önerisi",
+    "hint": "Siz onaylamadan hiçbir şey eklenmez.",
+    "kind": "Görev",
+    "task": "Tansiyon günlüğü tut",
+    "skip": "Geç",
+    "add": "Ekle"
   },
   "sos": {
-    "title": "Acil durum", "hold": "3 saniye basılı tut", "sent": "Gönderildi",
-    "push": "Bildirim", "location": "Konum", "sms": "SMS", "call": "Arama", "contacts": { "ayse": { "name": "Ayşe", "rel": "Kızı" }, "mehmet": { "name": "Mehmet", "rel": "Oğlu" } }, "people": "Ayşe ve Mehmet bilgilendirildi"
+    "title": "Acil Durum Uyarısı",
+    "hold": "Göndermek İçin Basılı Tut",
+    "countdown": "{{n}} sn sonra uyarı gidecek",
+    "holdHint": "Basılı tut. Parmağını çekersen iptal olur.",
+    "subtitle": "Bakım ekibinize ve acil durum kişilerinize uyarı göndermek için butona 3 saniye basılı tutun.",
+    "callServices": "Acil Servisi Ara (112)",
+    "sentTitle": "Uyarı Gönderildi",
+    "sentBody": "Acil durum kişileriniz ve bakım ekibiniz bilgilendirildi.",
+    "push": "kişiye bildirim",
+    "sms": "SMS",
+    "email": "e-posta",
+    "done": "Tamam",
+    "viewContacts": "Acil Durum Kişilerini Gör"
   },
   "cycle": {
-    "title": "Döngü", "discreet": "Gizli mod", "until": "Adetine 9 gün", "range": "Tahmini · 12–16 Ara",
-    "month": "Aralık 2026", "predicted": "Tahmini adet", "today": "Bugün", "note": "Tahminler yaklaşıktır; kesin değildir.",
-    "w1": "Pt", "w2": "Sa", "w3": "Ça", "w4": "Pe", "w5": "Cu", "w6": "Ct", "w7": "Pa"
+    "title": "Döngü",
+    "unit": "gün",
+    "until": "Adetine 9 gün",
+    "range": "Tahmini · 12–16 Ara",
+    "estimated": "tahmini",
+    "mode": "Sadece takip",
+    "started": "Adetim başladı",
+    "logToday": "Bugünü kaydet",
+    "month": "Aralık 2026",
+    "note": "Tahminler yaklaşıktır. Doğum kontrol için kullanılamaz.",
+    "w1": "Pzt",
+    "w2": "Sal",
+    "w3": "Çar",
+    "w4": "Per",
+    "w5": "Cum",
+    "w6": "Cmt",
+    "w7": "Paz",
+    "legend": {
+      "period": "Adet (kayıtlı)",
+      "predicted": "Tahmini adet",
+      "fertile": "Tahmini doğurgan pencere",
+      "today": "Bugün",
+      "ovulation": "Tahmini yumurtlama",
+      "logged": "Kayıt var"
+    }
   },
   "team": {
-    "title": "Bakım grubu", "duty": "Bugünkü nöbet", "dutyWho": "Ayşe · 08:00–20:00", "invite": "Davet kodu", "share": "Paylaş",
-    "ayse": { "role": "Yönetici", "status": "Müsait" },
-    "mehmet": { "role": "Bakıcı", "status": "Meşgul" },
-    "zeynep": { "role": "Görüntüleyici", "status": "Uzakta" }
+    "title": "Bakım Grubu",
+    "duty": "Nöbet çizelgesi",
+    "dutySub": "Hangi gün kim nöbetçi",
+    "burnout": "Tükenmişlik Skorları",
+    "ayse": {
+      "name": "Ayşe Yılmaz",
+      "email": "ayse@example.com",
+      "role": "Yönetici",
+      "status": "Müsait"
+    },
+    "mehmet": {
+      "name": "Mehmet Yılmaz",
+      "email": "mehmet@example.com",
+      "role": "Bakıcı",
+      "status": "Meşgul"
+    },
+    "zeynep": {
+      "name": "Zeynep Kaya",
+      "email": "zeynep@example.com",
+      "role": "Gözlemci",
+      "status": "Görev Dışı"
+    }
   },
   "preg": {
-    "title": "Gebelik", "unit": "hafta", "headline": "24 hafta 3 gün", "trimester": "2. trimester", "edd": "TDT 25 Mar 2027",
-    "estimated": "tahmini", "cardTitle": "Bebeğin bu hafta", "size": "mısır koçanı büyüklüğünde",
+    "title": "Gebelik",
+    "unit": "hafta",
+    "headline": "24 hafta 3 gün",
+    "trimester": "2. trimester · Doğuma 109 gün",
+    "edd": "TDT 21 Mar 2027",
+    "estimated": "tahmini",
+    "cardTitle": "Bebeğin bu hafta",
+    "allWeeks": "Tüm haftalar",
+    "week": "24 hafta",
+    "size": "mısır koçanı büyüklüğünde",
     "measure": "Yaklaşık 30 cm · 670 g",
-    "disclaimer": "Bilgi amaçlıdır; tıbbi tavsiye değildir.",
-    "tools": { "contractions": "Kasılma zamanlayıcısı", "kicks": "Hareket sayacı", "bag": "Hastane çantası", "scans": "Ultrason albümü" }
+    "text": "Bebeğin işitmesi gelişiyor; sese tepki verebilir. Yüz hatları belirginleşiyor ve cildi hâlâ ince.",
+    "checkups": "Sıradaki kontroller",
+    "allCheckups": "Tüm takvim",
+    "c1": "2. izlem",
+    "c1weeks": "14–27. hafta",
+    "now": "Şimdi",
+    "c2": "3. izlem",
+    "c2weeks": "28–31. hafta",
+    "c2state": "4 hafta içinde",
+    "tools": "Araçlar",
+    "tool": {
+      "contractions": "Kasılma zamanlayıcısı",
+      "kicks": "Hareket sayacı",
+      "danger": "Tehlike işaretleri",
+      "report": "Durum raporu"
+    }
   }
 }

@@ -1,19 +1,21 @@
-import { BatteryFull, CalendarDays, CheckSquare, Home, Pill, User, Wifi, Signal } from "lucide-react";
+import {
+  ArrowLeftRight, BatteryFull, Bell, CalendarDays, ChevronLeft, CircleHelp, HeartPulse, House, Menu, Pill, Plus, Signal, Wifi,
+  type LucideIcon,
+} from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { PERSON } from "./palette";
 import "./app.css";
 
-export type AppTab = "home" | "meds" | "visits" | "tasks" | "profile";
+export type AppTab = "home" | "meds" | "calendar" | "vitals" | "more";
 
-const TAB_ICONS = { home: Home, meds: Pill, visits: CalendarDays, tasks: CheckSquare, profile: User } as const;
-const TAB_ORDER: readonly AppTab[] = ["home", "meds", "visits", "tasks", "profile"];
-
+const TAB_ICONS: Record<AppTab, LucideIcon> = { home: House, meds: Pill, calendar: CalendarDays, vitals: HeartPulse, more: Menu };
+const TAB_ORDER: readonly AppTab[] = ["home", "meds", "calendar", "vitals", "more"];
 
 export function StatusBar() {
   return (
     <div className="app__status">
-      <span className="num">9:41</span>
+      <span className="app__num" style={{ fontSize: "calc(var(--u) * 15)" }}>9:41</span>
       <span className="app__status-icons">
         <Signal size={14} strokeWidth={2.4} />
         <Wifi size={14} strokeWidth={2.4} />
@@ -42,35 +44,72 @@ export function TabBar({ active }: { active: AppTab }) {
 }
 
 interface AppShellProps {
-  tab: AppTab;
+  /** Active tab; omit for a stack screen (no tab bar). */
+  tab?: AppTab;
+  space?: "personal" | "care" | "dark";
   children: ReactNode;
   style?: CSSProperties;
-  hasTabBar?: boolean;
 }
 
-export function AppShell({ tab, children, style, hasTabBar = true }: AppShellProps) {
+export function AppShell({ tab, space = "personal", children, style }: AppShellProps) {
   return (
-    <div className="app" style={style}>
+    <div className={space === "personal" ? "app" : `app app--${space}`} style={style}>
       <StatusBar />
       <div className="app__body">{children}</div>
-      {hasTabBar ? <TabBar active={tab} /> : null}
+      {tab ? <TabBar active={tab} /> : null}
     </div>
   );
 }
 
-export function Avatar({ name, slot }: { name: string; slot: number }) {
+export function HelpButton() {
+  return <span className="a-circle a-circle--help"><CircleHelp /></span>;
+}
+
+export function RoundButton({ icon: Icon, primary = false }: { icon: LucideIcon; primary?: boolean }) {
+  return <span className={primary ? "a-circle a-circle--primary" : "a-circle"}><Icon /></span>;
+}
+
+/** Tab screen header: left-aligned title, help mark and one round action ("+" or switch account). */
+export function TabHeader({ title, action = "add" }: { title: string; action?: "add" | "switch" }) {
   return (
-    <span className="a-avatar" style={{ background: PERSON[slot % PERSON.length] }}>
+    <div className="a-head">
+      <h1 className="a-head__title">{title}</h1>
+      <HelpButton />
+      <RoundButton icon={action === "add" ? Plus : ArrowLeftRight} primary={action === "add"} />
+    </div>
+  );
+}
+
+/** Stack screen header: round back button, centred title, optional trailing round button. */
+export function StackHeader({ title, trailing }: { title?: string; trailing?: LucideIcon | readonly LucideIcon[] }) {
+  const buttons = trailing === undefined ? [] : Array.isArray(trailing) ? trailing : [trailing];
+  return (
+    <div className="a-head a-head--stack">
+      <RoundButton icon={ChevronLeft} />
+      <h1 className="a-head__title">{title}</h1>
+      {buttons.length > 0 ? buttons.map((icon, i) => <RoundButton key={i} icon={icon} />) : <span style={{ width: "calc(var(--u) * 46)" }} />}
+    </div>
+  );
+}
+
+export function BellButton({ count }: { count?: number }) {
+  return (
+    <span className="a-circle">
+      <Bell />
+      {count ? <span className="a-badge">{count}</span> : null}
+    </span>
+  );
+}
+
+export function Avatar({ name, slot, large = false }: { name: string; slot: number; large?: boolean }) {
+  return (
+    <span className={large ? "a-avatar a-avatar--lg" : "a-avatar"} style={{ background: PERSON[slot % PERSON.length] }}>
       {name.slice(0, 1)}
     </span>
   );
 }
 
-export function Chip({ tone, children }: { tone: "ok" | "warn" | "danger" | "soft"; children: ReactNode }) {
-  return <span className={`a-chip a-chip--${tone}`}>{children}</span>;
-}
-
-/** Brand ring mark (three arcs + dot), used as the app header logo. */
+/** Brand ring mark (three arcs + dot), used as the site logo. */
 export function Mark({ size }: { size: number }) {
   return (
     <svg viewBox="0 0 48 48" width={size} height={size} fill="none" strokeWidth="6" strokeLinecap="round" aria-hidden="true">

@@ -52,7 +52,7 @@
     "cycle": { "title": "Döngü takibi", "body": "Kayıt, tahmini adet ve hatırlatma. Tahminler her yerde tahmin olarak işaretlenir. İsterseniz yalnız bu cihazda tutulur.", "tag": "Gizli mod" },
     "card": { "title": "Acil kart ve kilit ekranı", "body": "Kilitli telefondan görülebilen acil tıbbi kart: kan grubu, ilaçlar, acil kişiler. Kartı yalnız siz açarsınız.", "tag": "Siri ve Android hızlı ayar" },
     "baby": { "title": "Bebek grubu", "body": "Aşı ve kontrol takvimi resmî kaynaktan aktarılır, büyüme ölçümleri WHO çizgileriyle birlikte görünür.", "tag": "Takvim hatırlatmaları" },
-    "preg": { "title": "Gebelik takibi", "body": "Hafta hafta bilgi, kontrol takvimi ve kasılma/hareket sayacı. Bilgilendirme amaçlıdır; hazırlık aşamasındadır.", "tag": "Hazırlık aşamasında" },
+    "preg": { "title": "Gebelik takibi", "body": "Hafta hafta bilgi, kontrol takvimi, kasılma ve hareket sayacı, kilo ve hastane çantası. Bilgilendirme amaçlıdır; tıbbi tavsiye değildir.", "tag": "Açık rıza ile" },
     "lang": { "title": "Altı dil", "body": "Türkçe, English, Deutsch, Français, Español ve Italiano. Bakım ekibindeki herkes kendi dilinde kullanır.", "tag": "6 dil" }
   },
   "sos": {
@@ -77,17 +77,18 @@
   "gallery": {
     "eyebrow": "Uygulamadan",
     "title": "Her ekran, bir halka parçası.",
-    "lead": "Aşağıdaki ekranlar uygulamanın gerçek tasarımıyla çizilmiştir; veriler kurgusaldır.",
+    "lead": "Aşağıdaki ekranlar uygulamanın ekranlarına göre yeniden çizilmiştir.",
+    "note": "Ekranlar örnek verilerle gösterilmiştir.",
     "scrollLabel": "Uygulama ekranları, yatay kaydırın",
     "items": {
       "home": { "title": "Ana sayfa", "body": "Günün halkası ve sıradaki ilaç." },
       "meds": { "title": "İlaçlar", "body": "Stok durumu ve 30 dakikalık doz kilidi." },
       "vitals": { "title": "Ölçümler", "body": "Cihazdan gelen tansiyon ve eğilim." },
       "visit": { "title": "Randevu", "body": "Ses kaydından özet ve önerilen adımlar." },
-      "sos": { "title": "Acil durum", "body": "3 saniye basılı tutma ve kanallar." },
+      "sos": { "title": "Acil durum", "body": "3 saniye basılı tutma ve ulaşılan kişi sayısı." },
       "cycle": { "title": "Döngü", "body": "Tahmini adet ve ay görünümü." },
-      "team": { "title": "Bakım grubu", "body": "Roller, nöbet ve davet kodu." },
-      "pregnancy": { "title": "Gebelik (hazırlıkta)", "body": "Hafta, haftalık bilgi ve araçlar." }
+      "team": { "title": "Bakım grubu", "body": "Üyeler, roller ve nöbet çizelgesi." },
+      "pregnancy": { "title": "Gebelik", "body": "Hafta, haftalık gelişim kartı, kontroller ve araçlar." }
     }
   },
   "trust": {
@@ -97,7 +98,7 @@
     "eu": { "title": "Veriler AB'de saklanır", "body": "Ana veritabanı İrlanda'dadır (Supabase). Yapay zekâ ve acil mesaj hizmetleri gibi alt işleyiciler politikada tek tek listelenir." },
     "ads": { "title": "Reklam yok", "body": "Uygulamada reklam gösterilmez ve veriniz reklam amacıyla kullanılmaz." },
     "track": { "title": "İzleme yok", "body": "Uygulamalar arası izleme yapılmaz; analitik ya da çökme raporlama SDK'sı yoktur." },
-    "consent": { "title": "Sağlık verisi açık rızayla", "body": "Döngü, bebek ve yapay zekâ gibi hassas özellikler ayrı, geri alınabilir bir rızaya bağlıdır. Hesabınızı uygulamadan silebilirsiniz." }
+    "consent": { "title": "Sağlık verisi açık rızayla", "body": "Döngü, bebek, gebelik ve yapay zekâ gibi hassas özellikler ayrı, geri alınabilir bir rızaya bağlıdır. Hesabınızı uygulamadan silebilirsiniz." }
   },
   "pricing": {
     "eyebrow": "Planlar",

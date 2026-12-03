@@ -1,58 +1,106 @@
-import { Footprints, Luggage, ScanLine, Timer } from "lucide-react";
+import { ChevronRight, CircleDot, FileText, Footprints, Settings, Stethoscope, Timer, TriangleAlert, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { AppShell, Chip } from "../app/kit";
 import { useTween } from "../../../hooks/useTween";
+import { AppShell, StackHeader } from "../app/kit";
+import { Chip, IconBox } from "../app/widgets";
 import "./screens.css";
 
-const TOOLS = [
-  { key: "contractions", Icon: Timer },
-  { key: "kicks", Icon: Footprints },
-  { key: "bag", Icon: Luggage },
-  { key: "scans", Icon: ScanLine },
-] as const;
-const WEEK = 24;
-const CIRC = 2 * Math.PI * 44;
+const SIZE = 125;
+const R = 54;
+const WEEKS = 24.4;
+const TOTAL_WEEKS = 40;
+const TOOLS: ReadonlyArray<{ key: string; icon: LucideIcon; pro?: boolean }> = [
+  { key: "contractions", icon: Timer },
+  { key: "kicks", icon: Footprints },
+  { key: "danger", icon: TriangleAlert },
+  { key: "report", icon: FileText, pro: true },
+];
 
-/** Pregnancy hub: forty-week ring, weekly development card, tools. Information only. */
+function Hero({ live }: { live: boolean }) {
+  const { t } = useTranslation("screens");
+  const share = useTween(WEEKS / TOTAL_WEEKS, live, 1.4) || (live ? 0 : WEEKS / TOTAL_WEEKS);
+  const angle = share * Math.PI * 2 - Math.PI / 2;
+  const tip = { x: SIZE / 2 + R * Math.cos(angle), y: SIZE / 2 + R * Math.sin(angle) };
+  const circ = 2 * Math.PI * R;
+  return (
+    <div className="a-panel a-panel--night s-preghero">
+      <div className="s-pring" style={{ width: `calc(var(--u) * ${SIZE})`, height: `calc(var(--u) * ${SIZE})` }}>
+        <svg viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+          <circle cx={SIZE / 2} cy={SIZE / 2} r={R} className="s-pring__track" />
+          <circle cx={SIZE / 2} cy={SIZE / 2} r={R} className="s-pring__fill" strokeDasharray={`${circ * share} ${circ}`} />
+          <circle cx={tip.x} cy={tip.y} r="6" className="s-pring__tip" fill="#14172b" stroke="#9db6ff" />
+        </svg>
+        <div className="s-pring__center">
+          <span className="s-bignum app__num">24</span>
+          <span className="app__caption">{t("preg.unit")}</span>
+        </div>
+      </div>
+      <div className="app__grow s-side">
+        <span className="app__num s-preghead">{t("preg.headline")}</span>
+        <span className="app__caption">{t("preg.trimester")}</span>
+        <span className="app__caption">{t("preg.edd")}</span>
+        <span><Chip tone="sunk">{t("preg.estimated")}</Chip></span>
+      </div>
+    </div>
+  );
+}
+
+function Checkup({ title, weeks, state }: { title: string; weeks: string; state: string }) {
+  return (
+    <div className="a-card app__row">
+      <IconBox icon={Stethoscope} />
+      <div className="app__grow s-side">
+        <span className="app__heading">{title}</span>
+        <span className="app__row" style={{ gap: "calc(var(--u) * 8)", flexWrap: "wrap" }}>
+          <span className="app__caption">{weeks}</span>
+          <Chip tone="soft" icon={CircleDot}>{state}</Chip>
+        </span>
+      </div>
+      <ChevronRight className="a-row__chev" />
+    </div>
+  );
+}
+
+/** Pregnancy hub: the week, this week's development card, next checkups and the tool grid. */
 export default function PregnancyScreen({ live = true }: { live?: boolean }) {
   const { t } = useTranslation("screens");
-  const progress = useTween(WEEK / 40, live, 1.4);
-  const week = Math.round(useTween(WEEK, live, 1.4));
   return (
-    <AppShell tab="profile">
-      <div className="app__title">{t("preg.title")}</div>
-      <div className="a-panel app__row s-pregpanel">
-        <div className="s-pring">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="44" className="s-pring__track" />
-            <circle cx="50" cy="50" r="44" className="s-pring__fill" strokeDasharray={CIRC} strokeDashoffset={CIRC * (1 - progress)} />
-          </svg>
-          <div className="s-pring__center">
-            <span className="s-bignum app__num">{week}</span>
-            <span className="s-ringcap">{t("preg.unit")}</span>
+    <AppShell>
+      <StackHeader title={t("preg.title")} trailing={Settings} />
+      <Hero live={live} />
+      <div className="a-card s-devcard">
+        <div className="app__row" style={{ justifyContent: "space-between" }}>
+          <span className="app__heading">{t("preg.cardTitle")}</span>
+          <span className="app__row s-link">{t("preg.allWeeks")}<ChevronRight /></span>
+        </div>
+        <div className="app__row" style={{ alignItems: "flex-start", gap: "calc(var(--u) * 14)" }}>
+          <span className="s-womb" aria-hidden="true"><span /></span>
+          <div className="app__grow s-side">
+            <span className="app__caption">{t("preg.week")}</span>
+            <span className="app__strong">{t("preg.size")}</span>
+            <span className="app__caption">{t("preg.measure")}</span>
           </div>
         </div>
-        <div className="app__grow">
-          <div className="s-pregtitle">{t("preg.headline")}</div>
-          <div className="s-ringcap">{t("preg.trimester")}</div>
-          <div className="s-ringcap">{t("preg.edd")}</div>
-          <Chip tone="soft">{t("preg.estimated")}</Chip>
-        </div>
+        <p className="app__caption s-clamp3">{t("preg.text")}</p>
       </div>
-      <div className="a-card">
-        <div className="app__sub">{t("preg.cardTitle")}</div>
-        <div className="app__strong">{t("preg.size")}</div>
-        <div className="app__sub">{t("preg.measure")}</div>
+      <div className="app__row" style={{ justifyContent: "space-between" }}>
+        <span className="app__heading">{t("preg.checkups")}</span>
+        <span className="s-link">{t("preg.allCheckups")}</span>
       </div>
+      <Checkup title={t("preg.c1")} weeks={t("preg.c1weeks")} state={t("preg.now")} />
+      <Checkup title={t("preg.c2")} weeks={t("preg.c2weeks")} state={t("preg.c2state")} />
+      <span className="app__heading">{t("preg.tools")}</span>
       <div className="s-tools">
-        {TOOLS.map(({ key, Icon }) => (
+        {TOOLS.map(({ key, icon, pro }) => (
           <div key={key} className="a-card s-tool">
-            <span className="a-iconbox"><Icon /></span>
-            <div className="app__strong">{t(`preg.tools.${key}`)}</div>
+            <div className="app__row" style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
+              <IconBox icon={icon} />
+              {pro ? <Chip tone="soft">Pro</Chip> : null}
+            </div>
+            <span className="app__strong">{t(`preg.tool.${key}`)}</span>
           </div>
         ))}
       </div>
-      <div className="app__sub">{t("preg.disclaimer")}</div>
     </AppShell>
   );
 }

@@ -1,61 +1,79 @@
-import { Bluetooth, HeartPulse, Scale } from "lucide-react";
+import { Droplet, Footprints, HeartPulse, RefreshCw, Scale, Thermometer, Wind, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { AppShell, Chip } from "../app/kit";
 import { useTween } from "../../../hooks/useTween";
+import { AppShell, TabHeader } from "../app/kit";
 import "./screens.css";
 
-const SERIES = [128, 124, 126, 121, 123, 119, 118];
-const W = 300;
-const H = 90;
+const POINTS = [128, 124, 131, 122, 126, 121, 118] as const;
+const W = 310;
+const H = 56;
+const PAD = 6;
 
-function toPath(values: readonly number[]): string {
-  const min = 110;
-  const max = 132;
-  return values
-    .map((v, i) => `${i === 0 ? "M" : "L"}${(i / (values.length - 1)) * W} ${H - ((v - min) / (max - min)) * H}`)
-    .join(" ");
+function pathFor(progress: number): string {
+  const min = Math.min(...POINTS);
+  const max = Math.max(...POINTS);
+  const coords = POINTS.map((v, i) => [PAD + (i / (POINTS.length - 1)) * (W - PAD * 2), PAD + ((max - v) / (max - min)) * (H - PAD * 2)] as const);
+  const visible = coords.slice(0, Math.max(2, Math.ceil(progress * coords.length)));
+  return visible.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
 }
 
-/** Blood pressure from a Bluetooth cuff: counting numbers and a trend line that draws itself. */
+interface Tile { icon: LucideIcon; tone: string; key: "pulse" | "sugar" | "oxygen" | "weight" | "temp" | "steps"; value?: string; unit?: string; when?: string }
+
+const TILES: readonly Tile[] = [
+  { icon: HeartPulse, tone: "#d2559b", key: "pulse", value: "72", unit: "bpm", when: "03.12.2026" },
+  { icon: Droplet, tone: "#8a5a00", key: "sugar" },
+  { icon: Wind, tone: "#3a5bd9", key: "oxygen", value: "97", unit: "%", when: "03.12.2026" },
+  { icon: Scale, tone: "#7a5cf0", key: "weight", value: "68.4", unit: "kg", when: "02.12.2026" },
+  { icon: Thermometer, tone: "#565b78", key: "temp" },
+  { icon: Footprints, tone: "#0f6e5c", key: "steps", value: "4.213", when: "t" },
+];
+
+/** Vitals tab: the blood-pressure hero with the 7-day line, a tile per vital, Apple Health sync. */
 export default function VitalsScreen({ live = true }: { live?: boolean }) {
   const { t } = useTranslation("screens");
-  const sys = Math.round(useTween(118, live, 1.3));
-  const dia = Math.round(useTween(76, live, 1.3));
-  const pulse = Math.round(useTween(72, live, 1.1));
+  const progress = useTween(1, live, 1.6) || (live ? 0 : 1);
   return (
-    <AppShell tab="home">
-      <div className="app__title">{t("vitals.title")}</div>
-      <div className="a-card">
-        <div className="app__row">
-          <span className="a-iconbox"><HeartPulse /></span>
-          <div className="app__grow">
-            <div className="app__strong">{t("vitals.bp")}</div>
-            <div className="app__sub">{t("vitals.by")}</div>
-          </div>
-          <Chip tone="soft"><Bluetooth size={11} strokeWidth={2.6} /> {t("vitals.device")}</Chip>
+    <AppShell tab="vitals">
+      <TabHeader title={t("vitals.title")} />
+      <div className="a-panel a-panel--night s-bp">
+        <span className="app__caption">{t("vitals.bpWhen")}</span>
+        <div className="app__row s-bp__row">
+          <span className="s-bp__value app__num">120/80</span>
+          <span className="app__caption">mmHg</span>
         </div>
-        <div className="s-bp app__num">
-          {sys}<span className="s-bp__slash">/</span>{dia}
-          <span className="s-bp__unit">mmHg</span>
-        </div>
-        <svg className="s-chart" viewBox={`-6 -6 ${W + 12} ${H + 12}`} aria-hidden="true">
-          <path d={toPath(SERIES)} className={live ? "s-chart__line is-live" : "s-chart__line"} pathLength={1} />
-          {SERIES.map((v, i) => (
-            <circle key={i} cx={(i / (SERIES.length - 1)) * W} cy={H - ((v - 110) / 22) * H} r="3.4" className="s-chart__dot" />
-          ))}
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="s-spark" aria-hidden="true">
+          <defs>
+            <linearGradient id="spark" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stopColor="#7fa2ff" /><stop offset="0.5" stopColor="#b7a8ff" /><stop offset="1" stopColor="#f1a7d6" />
+            </linearGradient>
+          </defs>
+          <path d={pathFor(progress)} stroke="url(#spark)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" fill="none" />
         </svg>
-        <div className="app__sub">{t("vitals.trend")}</div>
+        <div className="app__row" style={{ justifyContent: "space-between" }}>
+          <span className="app__caption">{t("vitals.average")}</span>
+          <span className="app__strong">124/82</span>
+        </div>
       </div>
-      <div className="a-card app__row">
-        <span className="a-iconbox"><HeartPulse /></span>
-        <div className="app__grow app__strong">{t("vitals.pulse")}</div>
-        <span className="app__num">{pulse} <span className="app__sub">{t("vitals.bpm")}</span></span>
+
+      <div className="s-tiles">
+        {TILES.map(({ icon: Icon, tone, key, value, unit, when }) => (
+          <div key={key} className="s-tile">
+            <span className="app__row" style={{ gap: "calc(var(--u) * 4)" }}>
+              <Icon style={{ color: tone, width: "calc(var(--u) * 16)", height: "calc(var(--u) * 16)" }} />
+              <span className="app__caption">{t(`vitals.${key}`)}</span>
+            </span>
+            {value ? (
+              <>
+                <span className="s-tile__value app__num">{value}{unit ? <small className="app__caption"> {unit}</small> : null}</span>
+                <span className="app__caption">{when === "t" ? t("vitals.today") : when}</span>
+              </>
+            ) : (
+              <span style={{ color: "var(--a-muted)" }}>{t("vitals.noData")}</span>
+            )}
+          </div>
+        ))}
       </div>
-      <div className="a-card app__row">
-        <span className="a-iconbox"><Scale /></span>
-        <div className="app__grow app__strong">{t("vitals.weight")}</div>
-        <span className="app__num">68,4 <span className="app__sub">kg</span></span>
-      </div>
+      <div className="a-btn a-btn--soft"><RefreshCw />{t("vitals.sync")}</div>
     </AppShell>
   );
 }

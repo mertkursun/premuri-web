@@ -12,12 +12,15 @@ interface DayRingProps {
   /** Lit arc end in hours (0-24), tweened by the caller. */
   litHours: number;
   beads: readonly RingBead[];
-  size: number;
+  /** Diameter in app points (the app draws 150). */
+  size?: number;
   children?: ReactNode;
 }
 
-const HALOS = ["#7fa2ff", "#b7a8ff", "#f1a7d6"] as const;
-const TRACK = "rgba(160,167,194,0.18)";
+const HALOS = ["#4f6beb", "#7a5cf0", "#d2559b"] as const;
+const TRACK = "rgba(20,23,43,0.26)";
+const BEAD_R = 8;
+const TIP_R = 6;
 
 const point = (c: number, r: number, hour: number) => {
   const a = (hour / 24) * Math.PI * 2 - Math.PI / 2;
@@ -27,21 +30,26 @@ const point = (c: number, r: number, hour: number) => {
 function arc(c: number, r: number, from: number, to: number): string {
   const a = point(c, r, from);
   const b = point(c, r, to);
-  const large = to - from > 12 ? 1 : 0;
-  return `M${a.x} ${a.y}A${r} ${r} 0 ${large} 1 ${b.x} ${b.y}`;
+  return `M${a.x} ${a.y}A${r} ${r} 0 ${to - from > 12 ? 1 : 0} 1 ${b.x} ${b.y}`;
 }
 
-/** The app's 24-hour care ring: midnight at the top, lit arc in the three halo colours, beads per care step. */
-export default function DayRing({ litHours, beads, size, children }: DayRingProps) {
+function beadStyle(bead: RingBead): { fill: string; stroke: string } {
+  if (bead.status === "late") return { fill: "#33290f", stroke: "#f2c14e" };
+  if (bead.status === "done") return { fill: PERSON[(bead.slot ?? 2) % 4], stroke: "#12102a" };
+  return { fill: "#ffffff", stroke: "#a0a7c2" };
+}
+
+/** The app's 24-hour care ring: midnight at the top, lit arc in three halo colours, one bead per care step. */
+export default function DayRing({ litHours, beads, size = 150, children }: DayRingProps) {
   const id = useId();
   const stroke = size * 0.05;
   const c = size / 2;
-  const r = c - 14;
+  const r = c - Math.max(stroke / 2, BEAD_R + 4);
   const lit = Math.max(0.05, Math.min(litHours, 23.99));
   const third = lit / 3;
   const tip = point(c, r, lit);
   return (
-    <div style={{ position: "relative", width: `calc(var(--u) * ${size})`, height: `calc(var(--u) * ${size})` }}>
+    <div style={{ position: "relative", flex: "none", width: `calc(var(--u) * ${size})`, height: `calc(var(--u) * ${size})` }}>
       <svg width="100%" height="100%" viewBox={`0 0 ${size} ${size}`} fill="none">
         <circle cx={c} cy={c} r={r} stroke={TRACK} strokeWidth={stroke} />
         {HALOS.map((color, i) => (
@@ -49,11 +57,16 @@ export default function DayRing({ litHours, beads, size, children }: DayRingProp
         ))}
         {beads.map((bead) => {
           const p = point(c, r, bead.hour);
-          const fill = bead.status === "done" ? PERSON[(bead.slot ?? 2) % 4] : bead.status === "late" ? "#33290f" : "#14172b";
-          const border = bead.status === "late" ? "#f2c14e" : bead.status === "done" ? "#14172b" : "#a0a7c2";
-          return <circle key={bead.hour} cx={p.x} cy={p.y} r={8} fill={fill} stroke={border} strokeWidth={2.5} />;
+          const { fill, stroke: border } = beadStyle(bead);
+          return (
+            <g key={bead.hour}>
+              {bead.status === "late" ? <circle cx={p.x} cy={p.y} r={BEAD_R + 4} fill="rgba(242,193,78,0.25)" /> : null}
+              <circle cx={p.x} cy={p.y} r={BEAD_R} fill={fill} stroke={border} strokeWidth={2.5} />
+            </g>
+          );
         })}
-        <circle cx={tip.x} cy={tip.y} r={6} fill="#fff" />
+        <circle cx={tip.x} cy={tip.y} r={TIP_R + 4} fill="rgba(255,255,255,0.22)" />
+        <circle cx={tip.x} cy={tip.y} r={TIP_R} fill="#fff" />
       </svg>
       <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", textAlign: "center" }}>{children}</div>
     </div>

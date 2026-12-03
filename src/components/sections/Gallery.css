@@ -16,3 +16,6 @@
 .gal--native .gal__intro { width: auto; max-width: 36em; margin-bottom: 36px; }
 .gal__scroller { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 24px; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
 .gal--native .gal__item { scroll-snap-align: center; width: min(72vw, 280px); }
+.gal__note { margin: 0; font-size: 0.8125rem; color: var(--on-night-soft); }
+.gal__sticky > .gal__note { position: absolute; inset-block-end: clamp(14px, 3svh, 28px); inset-inline-start: var(--gutter); }
+.gal--native .gal__note { padding-block-end: 8px; }

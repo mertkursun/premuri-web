@@ -1,20 +1,26 @@
-import { Bell, CheckSquare, ChevronRight, Pill, Stethoscope } from "lucide-react";
+import { ArrowLeftRight, BriefcaseMedical, CalendarDays, Shield, Siren, Smile, User, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useReducedMotion } from "motion/react";
 import DayRing, { type RingBead } from "../app/DayRing";
-import { AppShell, Avatar, Mark } from "../app/kit";
+import { AppShell, Avatar, BellButton, HelpButton, RoundButton } from "../app/kit";
+import { Bead, Chip, IconBox, SwipeRail } from "../app/widgets";
 import { useTween } from "../../../hooks/useTween";
 import "./screens.css";
 
 const GIVE_AT_MS = 1700;
+const NOW_HOURS = 8.25;
+const DOSE_HOUR = 8;
 
-/** Group dashboard: day ring, the next dose with the swipe rail, today's list. */
-export default function HomeScreen({ live = true }: { live?: boolean }) {
+type Space = "personal" | "care";
+
+/** Home dashboard: personal space (default) or the care group's view of the same screen. */
+export default function HomeScreen({ live = true, space = "personal" }: { live?: boolean; space?: Space }) {
   const { t } = useTranslation("screens");
   const isReduced = useReducedMotion();
+  const isCare = space === "care";
   const [isTimerDone, setIsTimerDone] = useState(false);
-  const lit = useTween(8.15, live, 1.4);
+  const lit = useTween(NOW_HOURS, live, 1.4);
   const isGiven = isReduced ? true : isTimerDone;
 
   useEffect(() => {
@@ -26,69 +32,88 @@ export default function HomeScreen({ live = true }: { live?: boolean }) {
     };
   }, [live, isReduced]);
 
-  const beads: RingBead[] = [
-    { hour: 7.5, status: "done", slot: 2 },
-    { hour: 8, status: isGiven ? "done" : "pending", slot: 0 },
-    { hour: 13, status: "pending" },
-    { hour: 16.5, status: "pending" },
-    { hour: 20, status: "pending" },
-  ];
+  const beads: RingBead[] = [{ hour: DOSE_HOUR, status: isGiven ? "done" : "late", slot: 0 }];
+  const med = t("home.med");
 
   return (
-    <AppShell tab="home">
-      <div className="app__row">
-        <Mark size={30} />
+    <AppShell tab="home" space={space}>
+      <div className="a-head">
+        <Avatar name={isCare ? "Nur" : "Ayşe"} slot={isCare ? 3 : 1} large />
         <div className="app__grow">
-          <div className="app__strong">{t("home.group")}</div>
-          <div className="app__sub">{t("home.caption")}</div>
+          <div className="a-head__name">{isCare ? t("home.patient") : t("home.user")}</div>
+          <div className="app__caption">{isCare ? t("home.group") : t("home.greeting")}</div>
         </div>
-        <span className="a-iconbox s-bell"><Bell /></span>
+        <HelpButton />
+        <BellButton count={isCare ? undefined : 3} />
+        <RoundButton icon={ArrowLeftRight} />
       </div>
 
       <div className="a-panel s-ringpanel">
-        <DayRing litHours={lit} beads={beads} size={196}>
-          <div>
-            <div className="s-bignum app__num">{isGiven ? "2" : "1"}/5</div>
-            <div className="s-ringcap">{t("home.done")}</div>
+        <div className="app__row" style={{ justifyContent: "space-between" }}>
+          <span className="app__caption">{t("home.today")}</span>
+          <Chip tone={isCare ? "admin" : "soft"} icon={isCare ? Shield : User}>{isCare ? t("home.admin") : t("home.personal")}</Chip>
+        </div>
+        <div className="app__row" style={{ gap: "calc(var(--u) * 16)" }}>
+          <DayRing litHours={lit} beads={beads} size={150}>
+            <div>
+              <div className="s-bignum app__num">{isGiven ? "1" : "0"}/1</div>
+              <div className="app__caption">{t("home.completed")}</div>
+            </div>
+          </DayRing>
+          <div className="app__grow s-side">
+            <span className="app__caption" style={{ fontSize: "calc(var(--u) * 17)" }}>{t("home.nextUp")}</span>
+            {isGiven ? (
+              <span className="app__strong">{t("home.allDone")}</span>
+            ) : (
+              <>
+                <span className="app__num">{t("home.now")}</span>
+                <span className="s-clamp app__caption" style={{ fontSize: "calc(var(--u) * 17)" }}>{med}</span>
+              </>
+            )}
           </div>
-        </DayRing>
-        <div className="s-ringcap">{t("home.ringToday")}</div>
+        </div>
+        {isCare ? (
+          <div className="a-avatars">
+            <Avatar name="Ayşe" slot={0} />
+            <Avatar name="Mehmet" slot={1} />
+            <Avatar name="Zeynep" slot={2} />
+          </div>
+        ) : null}
       </div>
 
-      <div className="a-card s-next">
+      <div className="a-btn a-btn--emergency"><Siren />{t("home.help")}</div>
+      {isCare ? null : <div className="a-btn a-btn--glow"><Smile />{t("home.okay")}</div>}
+
+      <div className={isGiven ? "a-card s-dose s-dose--gone" : "a-card s-dose"}>
         <div className="app__row">
-          <span className="a-iconbox"><Pill /></span>
-          <div className="app__grow">
-            <div className="app__sub">{t("home.nextDose")}</div>
-            <div className="app__strong">{t("home.med")}</div>
-            <div className="app__sub">{t("home.medDetail")}</div>
+          <Bead status="late" />
+          <div className="app__grow s-side">
+            <span className="app__caption">{isCare ? t("home.nextDose") : t("home.yourNext")}</span>
+            <span className="app__heading s-clamp">{med}</span>
+            <span className="app__caption" style={{ color: "var(--a-warning)" }}>{t("home.late")}</span>
           </div>
-          <span className="app__num s-time">08:00</span>
+          <span className="app__num">08:00</span>
         </div>
-        <div className={isGiven ? "s-rail s-rail--done" : "s-rail"}>
-          <span className="s-rail__label">{isGiven ? t("home.given") : t("home.swipe")}</span>
-          <span className="s-rail__thumb">{isGiven ? <Avatar name="Ayşe" slot={0} /> : <ChevronRight />}</span>
-        </div>
+        <SwipeRail label={isCare ? t("home.swipeGive") : t("home.swipeTake")} />
       </div>
 
-      <div className="a-card s-list">
-        <div className="app__row">
-          <span className="a-iconbox"><Stethoscope /></span>
-          <div className="app__grow">
-            <div className="app__strong">{t("home.appt")}</div>
-            <div className="app__sub">{t("home.apptWho")}</div>
-          </div>
-          <span className="app__num">16:30</span>
-        </div>
-        <div className="app__row s-list__row">
-          <span className="a-iconbox"><CheckSquare /></span>
-          <div className="app__grow">
-            <div className="app__strong">{t("home.task")}</div>
-            <div className="app__sub">{t("home.taskWho")}</div>
-          </div>
-          <span className="app__num">18:00</span>
-        </div>
+      <div className="s-carousel">
+        <ShortcutCard icon={CalendarDays} title={t("home.calendar")} caption={t("home.calendarCaption")} />
+        <ShortcutCard icon={BriefcaseMedical} title={isCare ? t("home.medCard") : t("home.myCard")} caption={t("home.cardCaption")} tone="danger" />
+        <ShortcutCard icon={Siren} title={t("home.contacts")} tone="danger" />
       </div>
     </AppShell>
+  );
+}
+
+function ShortcutCard({ icon, title, caption, tone }: { icon: LucideIcon; title: string; caption?: string; tone?: "danger" }) {
+  return (
+    <div className="a-card s-short">
+      <span className={tone === "danger" ? "s-tone-danger" : undefined}><IconBox icon={icon} /></span>
+      <div>
+        <div className="app__strong">{title}</div>
+        {caption ? <div className="app__caption">{caption}</div> : null}
+      </div>
+    </div>
   );
 }

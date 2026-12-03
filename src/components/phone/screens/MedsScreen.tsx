@@ -1,43 +1,45 @@
-import { Lock, Pill, Plus } from "lucide-react";
+import { Lock, Package, Pill } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { AppShell, Avatar, Chip } from "../app/kit";
+import { AppShell, TabHeader } from "../app/kit";
+import { Bead, Chip, Segmented, SwipeRail } from "../app/widgets";
 import "./screens.css";
 
-const MEDS = [
-  { key: "metformin", tone: "ok" },
-  { key: "amlodipine", tone: "warn" },
-  { key: "vitamind", tone: "ok" },
-  { key: "aspirin", tone: "danger" },
-] as const;
-
-/** Medication list with stock chips and the 30-minute dose lock. */
-export default function MedsScreen({ live = true }: { live?: boolean }) {
+/** Medications tab: a card per medicine with its state bead, stock chip and the swipe rail. */
+export default function MedsScreen() {
   const { t } = useTranslation("screens");
   return (
     <AppShell tab="meds">
-      <div className="app__title">{t("meds.title")}</div>
-      <div className="a-card s-lock">
+      <TabHeader title={t("meds.title")} />
+      <Segmented items={[t("meds.active"), t("meds.archived"), t("meds.deleted")]} active={0} />
+
+      <div className="a-card s-medcard">
         <div className="app__row">
-          <Avatar name="Ayşe" slot={0} />
-          <div className="app__grow">
-            <div className="app__strong">{t("meds.lockTitle")}</div>
-            <div className="app__sub">{t("meds.lockBody")}</div>
+          <span className="a-bead a-bead--done s-locked"><Lock /></span>
+          <div className="app__grow s-side">
+            <span className="app__heading">{t("meds.m1")}</span>
+            <span className="app__caption">{t("meds.m1when")}</span>
+            <span className="app__caption">{t("meds.m1last")}</span>
           </div>
-          <Chip tone="soft"><Lock size={11} strokeWidth={2.6} /> 28:00</Chip>
         </div>
-        <div className="s-track"><span className={live ? "s-track__fill is-live" : "s-track__fill"} /></div>
+        <div className="s-chips">
+          <Chip tone="sunk" icon={Lock}>{t("meds.locked")}</Chip>
+          <Chip tone="sunk">{t("meds.m1stock")}</Chip>
+        </div>
       </div>
-      {MEDS.map((med, i) => (
-        <div key={med.key} className="a-card s-medrow" style={{ ["--i" as string]: i }}>
-          <span className="a-iconbox"><Pill /></span>
-          <div className="app__grow">
-            <div className="app__strong">{t(`meds.items.${med.key}.name`)}</div>
-            <div className="app__sub">{t(`meds.items.${med.key}.when`)}</div>
+
+      <div className="a-card s-medcard">
+        <div className="app__row">
+          <Bead status="pending" icon={Pill} />
+          <div className="app__grow s-side">
+            <span className="app__heading">{t("meds.m2")}</span>
+            <span className="app__caption">{t("meds.m2when")}</span>
           </div>
-          <Chip tone={med.tone}>{t(`meds.items.${med.key}.stock`)}</Chip>
         </div>
-      ))}
-      <span className="s-fab"><Plus size={18} strokeWidth={2.6} /> {t("meds.add")}</span>
+        <div className="s-chips">
+          <Chip tone="warn" icon={Package}>{t("meds.m2stock")}</Chip>
+        </div>
+        <SwipeRail label={t("meds.swipe")} />
+      </div>
     </AppShell>
   );
 }

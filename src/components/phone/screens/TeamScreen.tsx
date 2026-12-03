@@ -1,39 +1,49 @@
-import { Share2 } from "lucide-react";
+import { CalendarClock, ChevronLeft, ChevronRight, Eye, Flame, HeartHandshake, Settings, ShieldCheck, UserRoundPlus, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { AppShell, Avatar, Chip } from "../app/kit";
+import { Avatar, AppShell, RoundButton } from "../app/kit";
+import { IconBox } from "../app/widgets";
 import "./screens.css";
 
-const MEMBERS = [
-  { key: "ayse", name: "Ayşe", tone: "ok" },
-  { key: "mehmet", name: "Mehmet", tone: "warn" },
-  { key: "zeynep", name: "Zeynep", tone: "soft" },
-] as const;
+interface Member { key: "ayse" | "mehmet" | "zeynep"; icon: LucideIcon; roleClass: string; dot: string }
+const MEMBERS: readonly Member[] = [
+  { key: "ayse", icon: ShieldCheck, roleClass: "s-role--admin", dot: "var(--a-success)" },
+  { key: "mehmet", icon: HeartHandshake, roleClass: "s-role--caregiver", dot: "var(--a-warning)" },
+  { key: "zeynep", icon: Eye, roleClass: "s-role--viewer", dot: "var(--a-muted)" },
+];
 
-/** Care group: members with roles, availability and the invite code. */
+/** Care group members: duty roster entry, one card per member with role and availability. */
 export default function TeamScreen({ live = true }: { live?: boolean }) {
   const { t } = useTranslation("screens");
   return (
-    <AppShell tab="profile">
-      <div className="app__title">{t("team.title")}</div>
-      {MEMBERS.map((m, i) => (
-        <div key={m.key} className={live ? "a-card app__row s-member is-live" : "a-card app__row s-member"} style={{ animationDelay: `${i * 120}ms` }}>
-          <Avatar name={m.name} slot={i} />
-          <div className="app__grow">
-            <div className="app__strong">{m.name}</div>
-            <div className="app__sub">{t(`team.${m.key}.role`)}</div>
+    <AppShell space="care">
+      <div className="a-head a-head--stack">
+        <RoundButton icon={ChevronLeft} />
+        <h1 className="a-head__title">{t("team.title")}</h1>
+        <RoundButton icon={Settings} />
+        <RoundButton icon={UserRoundPlus} primary />
+      </div>
+      <div className="a-card app__row">
+        <IconBox icon={CalendarClock} />
+        <div className="app__grow s-side">
+          <span className="app__strong">{t("team.duty")}</span>
+          <span className="app__caption">{t("team.dutySub")}</span>
+        </div>
+        <ChevronRight className="a-row__chev" />
+      </div>
+      {MEMBERS.map(({ key, icon: Icon, roleClass, dot }, i) => (
+        <div key={key} className={live ? "a-card app__row s-member is-live" : "a-card app__row s-member"} style={{ animationDelay: `${i * 120}ms`, alignItems: "flex-start" }}>
+          <Avatar name={t(`team.${key}.name`)} slot={i} large />
+          <div className="app__grow s-side">
+            <span className="app__heading">{t(`team.${key}.name`)}</span>
+            <span className="app__caption">{t(`team.${key}.email`)}</span>
+            <span className="s-badges">
+              <span className={`a-chip ${roleClass}`}><Icon />{t(`team.${key}.role`)}</span>
+              <span className="s-avail" style={{ color: dot }}><i style={{ background: dot }} />{t(`team.${key}.status`)}</span>
+            </span>
           </div>
-          <Chip tone={m.tone}>{t(`team.${m.key}.status`)}</Chip>
         </div>
       ))}
-      <div className="a-card s-duty">
-        <div className="app__sub">{t("team.duty")}</div>
-        <div className="app__strong">{t("team.dutyWho")}</div>
-      </div>
-      <div className="a-panel s-invite">
-        <div className="s-invite__label">{t("team.invite")}</div>
-        <div className="s-invite__code app__num">K7M2QX</div>
-        <span className="s-btn s-btn--light"><Share2 size={14} /> {t("team.share")}</span>
-      </div>
+      <div className="a-btn a-btn--ghost"><Flame />{t("team.burnout")}</div>
     </AppShell>
   );
 }

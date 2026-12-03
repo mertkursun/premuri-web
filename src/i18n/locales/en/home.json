@@ -52,7 +52,7 @@
     "cycle": { "title": "Cycle tracking", "body": "Logging, estimated periods and reminders. Predictions are always labelled as estimates. Keep the data on this device only, if you prefer.", "tag": "Discreet mode" },
     "card": { "title": "Emergency card and lock screen", "body": "A medical emergency card visible from a locked phone: blood type, medication, emergency contacts. Only you turn it on.", "tag": "Siri and Android quick settings" },
     "baby": { "title": "Baby group", "body": "Vaccination and checkup schedules come from official sources, and growth measurements show with WHO curves.", "tag": "Schedule reminders" },
-    "preg": { "title": "Pregnancy tracking", "body": "Week-by-week information, a checkup schedule and contraction and kick counters. Informational only; in preparation.", "tag": "In preparation" },
+    "preg": { "title": "Pregnancy tracking", "body": "Week-by-week information, a checkup schedule, contraction and kick counters, weight and a hospital bag list. For information only; not medical advice.", "tag": "With your consent" },
     "lang": { "title": "Six languages", "body": "Türkçe, English, Deutsch, Français, Español and Italiano. Everyone on the team uses their own language.", "tag": "6 languages" }
   },
   "sos": {
@@ -77,17 +77,18 @@
   "gallery": {
     "eyebrow": "From the app",
     "title": "Every screen, a piece of the ring.",
-    "lead": "The screens below are redrawn in the app's real design; the data is fictional.",
+    "lead": "The screens below are redrawn from the app's own screens.",
+    "note": "Screens are shown with sample data.",
     "scrollLabel": "App screens, scroll horizontally",
     "items": {
       "home": { "title": "Home", "body": "The day's ring and the next medication." },
       "meds": { "title": "Medication", "body": "Stock status and the 30-minute dose lock." },
       "vitals": { "title": "Measurements", "body": "Blood pressure from the device, and the trend." },
       "visit": { "title": "Appointment", "body": "A summary from the recording and suggested steps." },
-      "sos": { "title": "Emergency", "body": "The 3-second hold and the channels." },
+      "sos": { "title": "Emergency", "body": "The 3-second hold and how many people were reached." },
       "cycle": { "title": "Cycle", "body": "Estimated period and the month view." },
-      "team": { "title": "Care group", "body": "Roles, duty and invite code." },
-      "pregnancy": { "title": "Pregnancy (in preparation)", "body": "The week, weekly information and tools." }
+      "team": { "title": "Care group", "body": "Members, roles and the duty roster." },
+      "pregnancy": { "title": "Pregnancy", "body": "The week, weekly development card, checkups and tools." }
     }
   },
   "trust": {
@@ -97,7 +98,7 @@
     "eu": { "title": "Data stored in the EU", "body": "The main database is in Ireland (Supabase). Sub-processors such as AI and emergency messaging services are listed one by one in the policy." },
     "ads": { "title": "No ads", "body": "The app shows no ads and your data is not used for advertising." },
     "track": { "title": "No tracking", "body": "There is no cross-app tracking, and no analytics or crash-reporting SDK." },
-    "consent": { "title": "Health data by explicit consent", "body": "Sensitive features such as cycle, baby and AI use a separate consent you can withdraw. You can delete your account from the app." }
+    "consent": { "title": "Health data by explicit consent", "body": "Sensitive features such as cycle, baby, pregnancy and AI use a separate consent you can withdraw. You can delete your account from the app." }
   },
   "pricing": {
     "eyebrow": "Plans",
