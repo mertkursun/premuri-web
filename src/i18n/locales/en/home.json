@@ -24,7 +24,7 @@
       },
       "measure": {
         "title": "The midday reading logs itself.",
-        "body": "A compatible Bluetooth blood pressure monitor sends the reading straight to the app: no typing, no misreading. The team sees the values and can include them in a report for the doctor.",
+        "body": "Readings from a device that supports the standard Bluetooth blood-pressure profile are passed to the app: no typing needed. Premuri does not measure anything itself. The team sees the values and can include them in a report for the doctor.",
         "tag": "Plus plan",
         "logTime": "13:08",
         "log": "Mehmet took a blood pressure reading"
@@ -37,8 +37,8 @@
       },
       "night": {
         "title": "If something happens at night, the alert leaves in seconds.",
-        "body": "Hold SOS for 3 seconds, or let a fall be detected while the app is open and go unanswered: a notification, location and (with Plus) SMS and an automatic call reach the care team.",
-        "tag": "SMS and calls: Plus",
+        "body": "Hold SOS for 3 seconds, or let a fall be detected while the app is open and go unanswered: a notification and location reach the care team, and SMS (limited on Free) and, with Plus, an automatic call reach your emergency contacts.",
+        "tag": "Automatic calls: Plus",
         "logTime": "23:42",
         "log": "Emergency alert sent"
       }
@@ -48,7 +48,7 @@
     "eyebrow": "Everyday details",
     "title": "Big moments are made of small details.",
     "ble": { "title": "Bluetooth blood pressure monitor", "body": "The reading arrives from a compatible device and the app logs it. Pair once.", "tag": "Plus" },
-    "ai": { "title": "AI summaries", "body": "Appointment recordings and documents become easy-to-read summaries. Data goes to the provider only when you start it.", "tag": "With your consent" },
+    "ai": { "title": "AI summaries", "body": "Appointment recordings and documents become easy-to-read summaries. The content goes to our AI provider (Groq, USA) for the feature that runs; some, such as name reading on documents and medication interaction checks, run on their own.", "tag": "Via Groq (USA)" },
     "cycle": { "title": "Cycle tracking", "body": "Logging, estimated periods and reminders. Predictions are always labelled as estimates. Keep the data on this device only, if you prefer.", "tag": "Discreet mode" },
     "card": { "title": "Emergency card and lock screen", "body": "A medical emergency card visible from a locked phone: blood type, medication, emergency contacts. Only you turn it on.", "tag": "Siri and Android quick settings" },
     "baby": { "title": "Baby group", "body": "Vaccination and checkup schedules come from official sources, and growth measurements show with WHO curves.", "tag": "Schedule reminders" },
@@ -59,7 +59,7 @@
   "sos": {
     "eyebrow": "Emergency",
     "title": "Hold for 3 seconds. The ring does the rest.",
-    "lead": "SOS is free on every plan: a notification, location and email go to the team. Plus adds SMS and automatic calls to emergency contacts.",
+    "lead": "SOS is free on every plan: a notification, location and email go to the team. On the Free plan a limited number of SMS can also go to emergency contacts; Plus adds automatic calls.",
     "fallLabel": "How fall detection works",
     "fall": {
       "impact": "The phone detects a hard impact",
@@ -67,13 +67,13 @@
       "ask": "If “Are you okay?” isn't answered in 30 seconds",
       "sos": "SOS goes to the care team"
     },
-    "fine": "Fall detection only works while the app is open and cannot promise to catch every fall. Premuri does not replace emergency services; in a serious situation call your local emergency number.",
+    "fine": "Fall detection only works while the app is open and cannot promise to catch every fall. Premuri does not replace emergency services; in a serious situation call your local emergency number (112 in Türkiye and the EU, 911 in the US).",
     "btnAria": "SOS demo button. Press and hold; after 3 seconds a sample alert is sent.",
     "hold": "Keep holding, seconds left:",
     "sent": "Sent. The care team has been notified.",
     "reset": "Try again",
     "demoNote": "This is a demo; nothing is sent.",
-    "channels": { "push": "Notification", "location": "Location", "sms": "SMS (Plus)", "call": "Call (Plus)" }
+    "channels": { "push": "Notification", "location": "Location", "sms": "SMS", "call": "Call (Plus)" }
   },
   "gallery": {
     "eyebrow": "From the app",
@@ -108,12 +108,12 @@
     "free": {
       "name": "Free",
       "for": "For yourself or a small team.",
-      "items": ["Personal space and a care group", "Medication, task, appointment and measurement tracking", "SOS: notification, location and email to the team", "3 AI summaries per month", "Create one baby group"]
+      "items": ["Personal space; join anyone's care group for free", "Medication, task, appointment and measurement tracking", "SOS: notification, location and email to the team; a limited number of SMS", "3 AI summaries per month", "Create one baby group"]
     },
     "plus": {
       "name": "Plus",
       "for": "For safety at full strength.",
-      "items": ["Everything in Free", "SMS and automatic calls for SOS", "Bluetooth blood pressure monitor", "Home screen widget and 30 AI summaries per month", "Detailed cycle history and partner sharing", "Extra caregiver add-on"]
+      "items": ["Everything in Free", "Automatic calls and SMS for SOS", "Bluetooth blood pressure monitor", "Home screen widget and 30 AI summaries per month", "Detailed cycle history and partner sharing", "Extra caregiver add-on"]
     },
     "pro": {
       "name": "Pro",

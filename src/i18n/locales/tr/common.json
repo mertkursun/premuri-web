@@ -14,7 +14,7 @@
     "kvkk": "KVKK Aydınlatma Metni",
     "support": "Destek ve İletişim",
     "deleteAccount": "Hesap Silme",
-    "disclaimer": "Premuri bir tıbbi cihaz değildir ve tanı, tedavi ya da acil tıbbi yardımın yerini tutmaz. Acil durumda yerel acil servisi arayın (Türkiye'de 112)."
+    "disclaimer": "Premuri bir tıbbi cihaz değildir ve tanı, tedavi ya da acil tıbbi yardımın yerini tutmaz. Acil durumda yerel acil servisi arayın (Türkiye ve AB'de 112, ABD'de 911)."
   },
   "notFound": { "title": "Bu sayfa halkada yok", "body": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.", "back": "Ana sayfaya dön" },
   "updated": "Son güncelleme",

@@ -23,7 +23,7 @@ Durum: **TASLAK, hukuki tavsiye değildir.** Metinler `src/i18n/locales/{tr,en}/
 6. ABD alt bölümü: FTC Health Breach Notification Rule, Washington My Health My Data Act, CCPA/CPRA kapsamı ve ayrı "Consumer Health Data Privacy Policy" gerekip gerekmediği. Sitede ayrı ABD sayfası yok.
 7. Veri ihlali bildirim prosedürü (KVKK 72 saat, GDPR Art. 33 72 saat); sayfada yalnız genel taahhüt var.
 8. Kullanım Koşulları'nda Apple 3.1.2 metni (24 saat iptal, deneme süresinin kullanılmayan kısmı) Apple'ın standart ifadesine göre yazıldı; Apple EULA bağlantısı kullanıldı, özel EULA yüklenirse App Store Connect'te güncellenmeli.
-9. Hesap silme sayfasında "Apple belirteci iptal edilir" ifadesi, sunucuda `APPLE_*` secret'ları tanımlıysa doğrudur (kodda yoksa log ile atlanıyor). Secret'lar kurulana kadar cümle kaldırılmalı.
+9. Hesap silme sayfasındaki Apple yeniden yetkilendirme/erişim kaldırma cümlesi güncellendi (kullanıcı kararı); `fix/apple-token-revocation` dalı main'e girip secret'lar ve gerçek cihaz testiyle doğrulanmadan yayına çıkmamalı (APPLE-REVIEW-AUDIT Ö8, §C-1).
 10. Çocuklar: COPPA yorumu (uygulama çocuklara yönelik değil, veriyi ebeveyn girer) teyit edilmeli.
 
 ## C. Gebelik modülü
@@ -50,3 +50,32 @@ Gebelik modülü yayındadır ve sitede normal bir özellik olarak anlatılır: 
 - Groq: kullanıcı "saklatmıyoruz" dedi; sözleşmede (ZDR/DPA) doğrulama kaydı yok. Metinde "saklamaz" cümlesi yok.
 - Apple belirteci iptali: `delete-user-data` içinde UYGULANMIYOR (yalnız log). Siteden "iptal edilir" cümlesi kaldırıldı. Uygulama tarafında 5.1.1(v) için yapılmalı.
 - Adres: kullanıcı kararıyla tüm sayfalardan kaldırıldı; başvuru yalnızca e-postayla. VERBİS: ana faaliyet sağlık verisi işleme ise muafiyet dışında kalınabilir; avukatla teyit edilmeli.
+
+## Güncelleme 2026-12-04 (Apple review denetimi, `docs/APPLE-REVIEW-AUDIT.md` bölüm B)
+
+### Site metninde giderilenler (TR + EN)
+- **Ö1 (kısmen):** "kullanmanızla verdiğiniz açık rıza" ifadesi kaldırıldı. Metin gerçek mekanizmayı anlatır: kayıtta Gizlilik Politikası ve Koşullar onayı; döngü, gebelik, bebek, kilit ekranı kartı ve partner paylaşımı için ayrı açık rıza (`privacy › health`, `kvkk › basis`, `terms › service`).
+- **Ö2:** `privacy › ai` yeniden yazıldı (tüm Groq akışları, kendiliğinden çalışanlar: belgede ad okuma, ilaç etkileşimi, Pro günlük özet; "yalnız siz başlattığınızda" kaldırıldı). Groq tablo satırı, `home › details.ai`, KVKK amaçları buna göre güncellendi. "Groq saklamaz/eğitmez" cümlesi YOK.
+- **Ö3:** ilaç adı arama (RxNav + openFDA, İspanyolcada AEMPS/CIMA, hesap kimliği gitmez, IP görülebilir).
+- **Ö4:** İyiyim/hareketsizlik yükseltmesi, ücretsiz planda sınırlı SOS SMS, SOS'a gebelik satırı ve bebek adı/yaşı (`privacy › sos`, Twilio satırı, `support › faq`, `home › sos`, fiyat listesi, KVKK amaçları).
+- **Ö5:** takvim eşitleme, Apple Sağlık'a yazma, ultrason/karın/bebek fotoğrafları, hassas bilgi satırı (gebelik), KVKK kategorileri, hesap silmede Sağlık kayıtlarının kalması.
+- **Ö7:** Ücretsiz plan ilk madde ("Kişisel alan; başkasının bakım grubuna ücretsiz katılım").
+- **Ö8 (yalnız menü adı):** silme adımlarında "Diğer" sekmesi. Apple belirteci cümlesine dokunulmadı.
+- **Ö9 (kısmen):** RevenueCat satın alma kaydının ayrıca tutulabileceği "Neler kalır" listesine eklendi (silme API'si kodda çağrılmıyor).
+- **Ö10 (metin kısmı):** reklam/analitik/çökme SDK'sı yok, yalnız RevenueCat ve GoMarketMe cümlesi.
+- **Ö14 (kısmen):** KVKK kategori/amaç listeleri güncellendi. Adres ve VERBİS metne dokunulmadı (kullanıcı kararı: adres yok, yalnız e-posta; VERBİS avukatla teyit edildi).
+- **Ö15 (ara metin):** GoMarketMe teknik bilgi cümlesi "cihaz modeli ve sistem sürümü" içerecek şekilde genişletildi; yazılı teyit hâlâ beklenir.
+- **Ö17:** güvenli depolama cümlesi daraltıldı; `family-storage` önbelleği anlatıldı.
+- **M1, M2, M8, M9:** acil numara (112/911), saklama süreleri (cihaz kaydı, geç doz, acil teslim, gebelik uyarıları), Bluetooth tansiyon ifadesi ve "yanlış okumak yok" kaldırıldı, İyiyim/hareketsizlik "garanti değildir".
+
+### Uygulama / ASC / kullanıcı kararı bekleyenler (sitede yapılmadı)
+- **K1** premuri.app yayını (DNS + Render); **K2** çekirdek yapay zekâ akışları için rıza ekranı; **K3** uygulamadaki "saklamaz/eğitmez" cümleleri (6 dil) ya da Groq ZDR/DPA yazılı teyidi.
+- **Ö1 rıza ekranı kısmı:** uygulama ayrı sağlık verisi rızası alırsa `privacy › health`, `kvkk › basis`, `terms › service` ve Ö2 metni yeniden güncellenmeli. K2 rıza ekranı gelirse `privacy › ai` ve `home › details.ai`'ye "yapay zekâ rızasını verdikten sonra çalışır" cümlesi eklenmeli (şu an uygulamada böyle bir ekran olmadığı için yazılmadı).
+- **Ö6** izin metinleri ve gereksiz rehber izni; **Ö10** ASC App Privacy anketi (site "birebir uyumlu" der; anket kit §1.3'e göre doldurulmadan yayınlama); **Ö11** gebelik içeriği hekim onayı; **Ö12** eczane komisyon bağlantıları; **Ö13** üye ekleme onayı (sitede "davet" ifadesi duruyor); **Ö16** EULA/deneme/20 eklenti ürünü (ASC).
+- **Ö8** Apple belirteci: dal main'e girince doğrulama.
+- **M3–M7:** M4 (barındırma sağlayıcıları, domain kararından sonra), M5 (18 yaş), M6 (yanıt süresi) kullanıcı kararı; M7 ek eylem gerekmiyor.
+
+### Sitede yazılı ama doğrulanmamış (kontrol edin)
+- "Ücretsiz planda sınırlı sayıda SOS SMS": kota rakamı yazılmadı, kullanıcı doğrulamalı (§C-7).
+- Hareketsizlik izlemesinin varsayılan durumu ve kimin açtığı; metin "açıksa" der.
+- Retention: "Cihazınızdaki yerel veriler çıkışta temizlenir" ve `family-storage` önbelleğinin çıkışta temizlendiği doğrulanmadı (§C-9).

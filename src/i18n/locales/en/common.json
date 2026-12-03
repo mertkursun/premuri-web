@@ -14,7 +14,7 @@
     "kvkk": "KVKK Notice (Türkiye)",
     "support": "Support and contact",
     "deleteAccount": "Delete account",
-    "disclaimer": "Premuri is not a medical device and does not replace diagnosis, treatment or emergency medical help. In an emergency, call your local emergency number."
+    "disclaimer": "Premuri is not a medical device and does not replace diagnosis, treatment or emergency medical help. In an emergency, call your local emergency number (112 in Türkiye and the EU, 911 in the US)."
   },
   "notFound": { "title": "This page isn't on the ring", "body": "The page you're looking for may have moved or never existed.", "back": "Back to home" },
   "updated": "Last updated",
