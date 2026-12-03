@@ -49,4 +49,4 @@ Gebelik modülü yayındadır ve sitede normal bir özellik olarak anlatılır: 
 - Sorumluluk maddesindeki "hukuki inceleme bekliyor" notu kullanıcı beyanıyla (inceleme yapıldı) kaldırıldı.
 - Groq: kullanıcı "saklatmıyoruz" dedi; sözleşmede (ZDR/DPA) doğrulama kaydı yok. Metinde "saklamaz" cümlesi yok.
 - Apple belirteci iptali: `delete-user-data` içinde UYGULANMIYOR (yalnız log). Siteden "iptal edilir" cümlesi kaldırıldı. Uygulama tarafında 5.1.1(v) için yapılmalı.
-- AÇIK: adres (`legal.ts` `address`). VERBİS: ana faaliyet sağlık verisi işleme ise muafiyet kapsamı dışında kalınabilir; avukatla teyit edilmeli.
+- Adres: kullanıcı kararıyla tüm sayfalardan kaldırıldı; başvuru yalnızca e-postayla. VERBİS: ana faaliyet sağlık verisi işleme ise muafiyet dışında kalınabilir; avukatla teyit edilmeli.

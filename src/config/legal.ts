@@ -5,7 +5,6 @@
  */
 export const LEGAL = {
   company: "Mustafa Mert Kurşun",
-  address: "[ŞİRKET ADRESİ]",
   email: "support@premuri.app",
 } as const;
 
