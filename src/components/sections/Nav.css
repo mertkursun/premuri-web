@@ -20,10 +20,3 @@
   transition: background 0.15s, color 0.15s;
 }
 .nav__langbtn[aria-pressed="true"] { background: #fff; color: var(--ink); }
-.nav__store .store { padding-block: 5px; }
-.nav__store .store__big { font-size: 1rem; }
-.nav__store--icon { display: none; }
-@media (max-width: 640px) {
-  .nav__store--full { display: none; }
-  .nav__store--icon { display: block; }
-}

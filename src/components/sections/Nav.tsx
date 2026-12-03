@@ -7,7 +7,6 @@ import { LANGS, type Lang } from "../../i18n";
 import { Link } from "../../router/Link";
 import { usePath } from "../../router/history";
 import Logo from "../ui/Logo";
-import StoreBadge from "../ui/StoreBadge";
 import "./Nav.css";
 
 const SCROLLED_AFTER = 24;
@@ -51,8 +50,6 @@ export default function Nav() {
               </button>
             ))}
           </div>
-          <span className="nav__store nav__store--full"><StoreBadge tone="light" /></span>
-          <span className="nav__store nav__store--icon"><StoreBadge tone="light" isCompact /></span>
         </div>
         {isHome && !isReduced ? <motion.span className="nav__progress" style={{ scaleX: scrollYProgress }} aria-hidden="true" /> : null}
       </div>
