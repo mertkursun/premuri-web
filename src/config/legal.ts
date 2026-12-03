@@ -4,15 +4,9 @@
  * (see vite.config.ts) and the pages highlight them. Open items: docs/LEGAL-OPEN-ITEMS.md.
  */
 export const LEGAL = {
-  company: "[ŞİRKET UNVANI]",
+  company: "Mustafa Mert Kurşun",
   address: "[ŞİRKET ADRESİ]",
-  mersis: "[MERSİS NO]",
-  verbis: "[VERBİS KAYIT DURUMU]",
-  kep: "[KEP ADRESİ]",
-  email: "[İLETİŞİM E-POSTASI]",
-  governingLaw: "[YETKİLİ MAHKEME / UYGULANACAK HUKUK]",
-  transferMechanism: "[YURT DIŞI AKTARIM MEKANİZMASI]",
-  affiliateRetention: "[GOMARKETME SAKLAMA SÜRESİ]",
+  email: "support@premuri.app",
 } as const;
 
 export type LegalKey = keyof typeof LEGAL;
