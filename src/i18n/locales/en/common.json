@@ -1,0 +1,22 @@
+{
+  "nav": { "home": "Premuri home", "language": "Language", "skip": "Skip to content" },
+  "store": {
+    "download": "Download on the",
+    "soon": "Coming soon to",
+    "aria": "Download Premuri on the App Store",
+    "soonAria": "Premuri is coming soon to the App Store"
+  },
+  "footer": {
+    "label": "Footer links",
+    "tagline": "Caring for someone you love, in one ring for the whole team.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "kvkk": "KVKK Notice (Türkiye)",
+    "support": "Support and contact",
+    "deleteAccount": "Delete account",
+    "disclaimer": "Premuri is not a medical device and does not replace diagnosis, treatment or emergency medical help. In an emergency, call your local emergency number."
+  },
+  "notFound": { "title": "This page isn't on the ring", "body": "The page you're looking for may have moved or never existed.", "back": "Back to home" },
+  "updated": "Last updated",
+  "toc": "On this page"
+}

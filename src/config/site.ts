@@ -1,0 +1,24 @@
+/** Single place for site-wide constants. */
+
+/** Empty until the app is live on the App Store; then the badge becomes a real link. */
+export const APP_STORE_URL = "";
+
+export const SITE_URL = "https://premuri.app";
+
+export const APPLE_EULA_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+
+export const APPLE_SUBSCRIPTIONS_URL = "https://apps.apple.com/account/subscriptions";
+
+/** Date shown on every legal page. */
+export const LEGAL_UPDATED = "2026-12-03";
+
+export const ROUTES = {
+  home: "/",
+  privacy: "/privacy",
+  terms: "/terms",
+  kvkk: "/kvkk",
+  support: "/support",
+  deleteAccount: "/delete-account",
+} as const;
+
+export type RouteKey = keyof typeof ROUTES;

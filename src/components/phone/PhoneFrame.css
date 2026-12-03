@@ -1,0 +1,42 @@
+/* The outer box is the size container; radius and padding live on the inner body so cqw resolves against it. */
+.phone {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1179 / 2556;
+  position: relative;
+}
+
+.phone__body {
+  width: 100%;
+  height: 100%;
+  border-radius: 15cqw;
+  padding: 2.4cqw;
+  background: linear-gradient(145deg, #2a2d44, #0b0d1a 60%);
+  box-shadow:
+    0 0 0 0.35cqw rgba(255, 255, 255, 0.14) inset,
+    0 5cqw 12cqw rgba(8, 11, 26, 0.45),
+    0 1.5cqw 3cqw rgba(8, 11, 26, 0.3);
+}
+
+.phone__screen {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12.8cqw;
+  overflow: hidden;
+  background: #000;
+  isolation: isolate;
+}
+
+.phone__island {
+  position: absolute;
+  inset-block-start: 3.2cqw;
+  inset-inline-start: 50%;
+  width: 30cqw;
+  height: 8.6cqw;
+  translate: -50% 0;
+  border-radius: 999px;
+  background: #000;
+  z-index: 5;
+}

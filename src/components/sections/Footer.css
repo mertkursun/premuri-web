@@ -1,0 +1,8 @@
+.foot { background: var(--sky-night); color: var(--on-night); padding-block: 64px 36px; }
+.foot__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; }
+.foot__brand p { margin-top: 12px; color: var(--on-night-soft); max-width: 24em; font-size: 0.9375rem; }
+.foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.foot nav a { display: inline-block; padding: 8px 0; text-decoration: none; color: var(--on-night); }
+.foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.foot__small { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.8125rem; color: var(--on-night-soft); }
+.foot__small p:first-child { max-width: 52em; }

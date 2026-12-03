@@ -1,0 +1,102 @@
+/* App UI kit: a faithful, static re-draw of the Premuri app (design v4 tokens, Inter).
+   Sizes are in --u (1 app point = 100cqw / 390) so the screen scales with the frame. */
+.app {
+  --u: calc(100cqw / 390);
+  --a-bg: #f2f0fa;
+  --a-surface: #fff;
+  --a-sunk: #e9e5f6;
+  --a-text: #14172b;
+  --a-muted: #565b78;
+  --a-border: #deddee;
+  --a-primary: #5a44d4;
+  --a-primary-soft: #e6e0ff;
+  --a-success: #0f6e5c;
+  --a-success-soft: #ddf3ec;
+  --a-warning: #8a5a00;
+  --a-warning-soft: #fbefd2;
+  --a-danger: #b0213f;
+  --a-danger-soft: #fbe0e6;
+  --a-panel: #14172b;
+  --a-shadow: rgba(60, 40, 140, 0.1);
+  position: relative;
+  height: 100%;
+  background: var(--a-bg);
+  color: var(--a-text);
+  font-family: var(--font-body);
+  font-size: calc(var(--u) * 15);
+  line-height: 1.35;
+  overflow: hidden;
+  text-align: start;
+}
+.app * { box-sizing: border-box; }
+.app svg { display: inline-block; }
+
+.app__status {
+  display: flex; align-items: center; justify-content: space-between;
+  height: calc(var(--u) * 54); padding: calc(var(--u) * 14) calc(var(--u) * 30) 0;
+  font-weight: 600; font-size: calc(var(--u) * 15);
+}
+.app__status-icons { display: flex; gap: calc(var(--u) * 5); align-items: center; }
+
+.app__body {
+  padding: 0 calc(var(--u) * 20);
+  display: flex; flex-direction: column; gap: calc(var(--u) * 14);
+  height: calc(100% - var(--u) * 54);
+  overflow: hidden;
+  padding-bottom: calc(var(--u) * 110);
+}
+.app__title { font-size: calc(var(--u) * 28); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.app__sub { color: var(--a-muted); font-size: calc(var(--u) * 14); }
+.app__row { display: flex; align-items: center; gap: calc(var(--u) * 12); }
+.app__grow { flex: 1; min-width: 0; }
+.app__strong { font-weight: 600; }
+.app__num { font-variant-numeric: tabular-nums; font-weight: 600; letter-spacing: -0.02em; }
+
+.a-card {
+  background: var(--a-surface); border-radius: calc(var(--u) * 24);
+  padding: calc(var(--u) * 16); box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 18) var(--a-shadow);
+}
+.a-panel {
+  position: relative; overflow: hidden; border-radius: calc(var(--u) * 32); padding: calc(var(--u) * 20);
+  background:
+    radial-gradient(75% 56% at 100% 0%, rgba(122, 92, 240, 0.34), transparent),
+    radial-gradient(54% 42% at 0% 100%, rgba(79, 107, 235, 0.24), transparent),
+    var(--a-panel);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #eef0fa;
+}
+.a-iconbox {
+  width: calc(var(--u) * 44); height: calc(var(--u) * 44); border-radius: calc(var(--u) * 14);
+  background: var(--a-primary-soft); color: var(--a-primary);
+  display: grid; place-items: center; flex: none;
+}
+.a-iconbox svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.a-chip {
+  display: inline-flex; align-items: center; gap: calc(var(--u) * 4);
+  padding: calc(var(--u) * 3) calc(var(--u) * 10); border-radius: 999px;
+  font-size: calc(var(--u) * 12); font-weight: 600; white-space: nowrap;
+}
+.a-chip--ok { background: var(--a-success-soft); color: var(--a-success); }
+.a-chip--warn { background: var(--a-warning-soft); color: var(--a-warning); }
+.a-chip--danger { background: var(--a-danger-soft); color: var(--a-danger); }
+.a-chip--soft { background: var(--a-primary-soft); color: var(--a-primary); }
+.a-avatar {
+  width: calc(var(--u) * 32); height: calc(var(--u) * 32); border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700; font-size: calc(var(--u) * 13);
+  color: #12102a; flex: none; border: calc(var(--u) * 2) solid var(--a-surface);
+}
+.a-avatars { display: flex; }
+.a-avatars .a-avatar + .a-avatar { margin-inline-start: calc(var(--u) * -8); }
+
+.a-tabbar {
+  position: absolute; inset-inline: calc(var(--u) * 16); inset-block-end: calc(var(--u) * 26);
+  height: calc(var(--u) * 68); border-radius: calc(var(--u) * 34); padding: calc(var(--u) * 6);
+  background: #fff; display: flex; gap: calc(var(--u) * 2);
+  box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 28) rgba(40, 30, 110, 0.2);
+}
+.a-tab { flex: 1; display: grid; place-items: center; color: var(--a-muted); border-radius: calc(var(--u) * 28); }
+.a-tab svg { width: calc(var(--u) * 24); height: calc(var(--u) * 24); }
+.a-tab--on {
+  flex: 2.3; background: #b7a8ff; color: #12102a; display: flex; align-items: center;
+  justify-content: center; gap: calc(var(--u) * 6); font-weight: 600; font-size: calc(var(--u) * 14);
+}

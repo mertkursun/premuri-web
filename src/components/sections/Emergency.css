@@ -1,0 +1,36 @@
+.sos { background: linear-gradient(#080b1a, #0c0716 40%, #080b1a); color: var(--on-night); padding-block: 120px; position: relative; overflow: clip; }
+.sos::before { content: ""; position: absolute; inset: 0; background: radial-gradient(40% 50% at 75% 50%, rgba(255, 77, 99, 0.16), transparent 70%); pointer-events: none; }
+.sos__inner { position: relative; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; }
+.sos__eyebrow { color: var(--alert); }
+.sos__title { font-size: clamp(2rem, 4.4vw, 3.5rem); margin: 14px 0 20px; }
+.sos__lead { color: var(--on-night-soft); font-size: 1.125rem; max-width: 34em; }
+.sos__fall { list-style: none; padding: 0; margin: 36px 0 20px; display: grid; gap: 12px; max-width: 30em; }
+.sos__fall li { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); }
+.sos__n { width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 77, 99, 0.2); color: #ff9aa8; display: grid; place-items: center; font-weight: 700; font-size: 0.875rem; flex: none; }
+.sos__fine { font-size: 0.875rem; color: var(--on-night-soft); max-width: 36em; }
+.sos__demo { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.sos__btn { position: relative; width: min(300px, 72vw); aspect-ratio: 1; border: 0; padding: 0; background: none; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; border-radius: 50%; }
+.sos__ring { position: absolute; inset: 0; rotate: -90deg; overflow: visible; }
+.sos__track, .sos__fill { fill: none; stroke-width: 3; }
+.sos__track { stroke: rgba(255, 255, 255, 0.12); }
+.sos__fill { stroke: var(--alert); stroke-linecap: round; }
+.is-sent .sos__fill { stroke: #5ed3b4; }
+.sos__face {
+  position: absolute; inset: 7%; border-radius: 50%; background: #c81e3a; color: #fff; display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 3.5rem; letter-spacing: 0.04em;
+  box-shadow: 0 0 80px rgba(255, 77, 99, 0.45); transition: transform 0.15s var(--ease-out), background 0.3s;
+}
+.sos__btn:active .sos__face { transform: scale(0.96); }
+.is-sent .sos__face { background: #0f6e5c; box-shadow: 0 0 80px rgba(94, 211, 180, 0.35); }
+.sos__status { font-size: 1.0625rem; font-weight: 600; min-height: 1.6em; }
+.sos__channels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: min(380px, 100%); }
+.sos__channels li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #151c36; color: var(--on-night-soft); font-weight: 500; font-size: 0.9375rem; transition: background 0.4s, color 0.4s; }
+.sos__channels li.is-on { background: #12302c; color: #5ed3b4; }
+.sos__tick { margin-inline-start: auto; opacity: 0; transition: opacity 0.4s; }
+.is-on .sos__tick { opacity: 1; }
+.sos__demo-note, .sos__reset { font-size: 0.8125rem; color: var(--on-night-soft); }
+.sos__reset { background: none; border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px; padding: 8px 18px; color: #fff; min-height: 40px; }
+@media (max-width: 900px) {
+  .sos { padding-block: 80px; }
+  .sos__inner { grid-template-columns: 1fr; gap: 48px; }
+}

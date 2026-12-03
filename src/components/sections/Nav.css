@@ -1,0 +1,24 @@
+.nav { position: fixed; inset-inline: 0; inset-block-start: 0; z-index: 50; padding: 10px var(--gutter) 0; pointer-events: none; }
+.nav__bar {
+  pointer-events: auto; max-width: 960px; margin-inline: auto; height: 52px; padding: 0 8px 0 18px;
+  display: flex; align-items: center; justify-content: space-between; border-radius: 999px;
+  background: rgba(10, 13, 32, 0.88); color: var(--on-night);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 12px 30px rgba(8, 11, 26, 0.25);
+}
+.nav__logo { text-decoration: none; color: inherit; }
+.nav__right { display: flex; align-items: center; gap: 10px; }
+.nav__lang { display: flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
+.nav__langbtn {
+  border: 0; background: none; padding: 6px 12px; min-height: 32px; border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 600; color: var(--on-night-soft);
+  transition: background 0.15s, color 0.15s;
+}
+.nav__langbtn[aria-pressed="true"] { background: #fff; color: var(--ink); }
+.nav__store .store { padding-block: 5px; }
+.nav__store .store__big { font-size: 1rem; }
+.nav__store--icon { display: none; }
+@media (max-width: 640px) {
+  .nav__store--full { display: none; }
+  .nav__store--icon { display: block; }
+}

@@ -1,0 +1,22 @@
+{
+  "nav": { "home": "Premuri ana sayfa", "language": "Dil", "skip": "İçeriğe geç" },
+  "store": {
+    "download": "İndir",
+    "soon": "Yakında",
+    "aria": "Premuri'yi App Store'dan indir",
+    "soonAria": "Premuri yakında App Store'da"
+  },
+  "footer": {
+    "label": "Alt bilgi bağlantıları",
+    "tagline": "Sevdiğiniz kişinin bakımı, ekibin tamamı için tek halkada.",
+    "privacy": "Gizlilik Politikası",
+    "terms": "Kullanım Koşulları",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "support": "Destek ve İletişim",
+    "deleteAccount": "Hesap Silme",
+    "disclaimer": "Premuri bir tıbbi cihaz değildir ve tanı, tedavi ya da acil tıbbi yardımın yerini tutmaz. Acil durumda yerel acil servisi arayın (Türkiye'de 112)."
+  },
+  "notFound": { "title": "Bu sayfa halkada yok", "body": "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.", "back": "Ana sayfaya dön" },
+  "updated": "Son güncelleme",
+  "toc": "Bu sayfadaki başlıklar"
+}

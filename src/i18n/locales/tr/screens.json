@@ -1,0 +1,48 @@
+{
+  "tabs": { "home": "Ana Sayfa", "meds": "İlaçlar", "visits": "Randevular", "tasks": "Görevler", "profile": "Profil" },
+  "home": {
+    "group": "Nur Hanım", "caption": "Bakım grubu", "done": "tamamlandı", "ringToday": "Bugün · 3 Ara",
+    "nextDose": "Sıradaki ilaç", "med": "Metformin 500 mg", "medDetail": "1 tablet · yemekle",
+    "swipe": "Vermek için kaydır", "given": "Verildi · Ayşe", "appt": "Kardiyoloji kontrolü", "apptWho": "Dr. Kaya", "task": "Kan tahlili sonuçlarını al", "taskWho": "Görev · Mehmet"
+  },
+  "meds": {
+    "title": "İlaçlar", "lockTitle": "Metformin verildi", "lockBody": "Ayşe · 08:02 · tekrar vermeye kilitli", "add": "İlaç ekle",
+    "items": {
+      "metformin": { "name": "Metformin 500 mg", "when": "1 tablet · 08:00, 20:00", "stock": "24 gün yeter" },
+      "amlodipine": { "name": "Amlodipin 5 mg", "when": "1 tablet · 08:00", "stock": "6 gün kaldı" },
+      "vitamind": { "name": "D vitamini", "when": "3 damla · 13:00", "stock": "40 gün yeter" },
+      "aspirin": { "name": "Aspirin 100 mg", "when": "1 tablet · 20:00", "stock": "Stok bitiyor" }
+    }
+  },
+  "vitals": {
+    "title": "Ölçümler", "bp": "Tansiyon", "by": "13:08 · Mehmet", "device": "Cihazdan", "trend": "Son 7 ölçüm",
+    "pulse": "Nabız", "bpm": "atım/dk", "weight": "Kilo"
+  },
+  "visit": {
+    "title": "Randevu", "recorded": "Kardiyoloji kontrolü", "when": "Bugün · Ses kaydı", "ai": "Yapay zekâ özeti",
+    "p1": "İlaçlar aynı şekilde sürecek.", "p2": "Tansiyon değerlerinin düzenli not edilmesi istendi.", "p3": "Sonraki kontrol 3 ay sonra.",
+    "note": "Özet bilgilendirme amaçlıdır.", "suggested": "Önerilen adım", "task": "Görev: Tansiyon günlüğü tut", "add": "Ekle", "skip": "Geç"
+  },
+  "sos": {
+    "title": "Acil durum", "hold": "3 saniye basılı tut", "sent": "Gönderildi",
+    "push": "Bildirim", "location": "Konum", "sms": "SMS", "call": "Arama", "contacts": { "ayse": { "name": "Ayşe", "rel": "Kızı" }, "mehmet": { "name": "Mehmet", "rel": "Oğlu" } }, "people": "Ayşe ve Mehmet bilgilendirildi"
+  },
+  "cycle": {
+    "title": "Döngü", "discreet": "Gizli mod", "until": "Adetine 9 gün", "range": "Tahmini · 12–16 Ara",
+    "month": "Aralık 2026", "predicted": "Tahmini adet", "today": "Bugün", "note": "Tahminler yaklaşıktır; kesin değildir.",
+    "w1": "Pt", "w2": "Sa", "w3": "Ça", "w4": "Pe", "w5": "Cu", "w6": "Ct", "w7": "Pa"
+  },
+  "team": {
+    "title": "Bakım grubu", "duty": "Bugünkü nöbet", "dutyWho": "Ayşe · 08:00–20:00", "invite": "Davet kodu", "share": "Paylaş",
+    "ayse": { "role": "Yönetici", "status": "Müsait" },
+    "mehmet": { "role": "Bakıcı", "status": "Meşgul" },
+    "zeynep": { "role": "Görüntüleyici", "status": "Uzakta" }
+  },
+  "preg": {
+    "title": "Gebelik", "unit": "hafta", "headline": "24 hafta 3 gün", "trimester": "2. trimester", "edd": "TDT 25 Mar 2027",
+    "estimated": "tahmini", "cardTitle": "Bebeğin bu hafta", "size": "mısır koçanı büyüklüğünde",
+    "measure": "Yaklaşık 30 cm · 670 g",
+    "disclaimer": "Bilgi amaçlıdır; tıbbi tavsiye değildir.",
+    "tools": { "contractions": "Kasılma zamanlayıcısı", "kicks": "Hareket sayacı", "bag": "Hastane çantası", "scans": "Ultrason albümü" }
+  }
+}

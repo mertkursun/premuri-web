@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke-width="6" stroke-linecap="round" role="img" aria-label="Premuri">
+  <!-- A · Halka: üç yay = bakım ekibi, merkez nokta = bakılan kişi. Açık zemin için. -->
+  <path d="M29.13 9.9A15 15 0 0 1 35.49 33.64" stroke="#4F6BEB"/>
+  <path d="M26.6 38.77A15 15 0 0 1 9.9 29.13" stroke="#7A5CF0"/>
+  <path d="M9.9 18.87A15 15 0 0 1 18.87 9.9" stroke="#D2559B"/>
+  <circle cx="24" cy="24" r="5" fill="#14172B"/>
+</svg>

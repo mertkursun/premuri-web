@@ -1,0 +1,34 @@
+:root {
+  /* Sky: the page runs from day to night and back to dawn. */
+  --sky-day: #eef1ff;
+  --sky-dusk: #2a2152;
+  --sky-night: #080b1a;
+  --ink: #12152b;
+  --ink-soft: #4a506e;
+  --on-night: #eef0fa;
+  --on-night-soft: #a9b0cc;
+
+  /* Brand arcs (from the logo) and the two functional lights. */
+  --halo-1: #4f6bec;
+  --halo-2: #7a5cf0;
+  --halo-3: #d2559b;
+  --lamp: #ffc46b;
+  --alert: #ff4d63;
+
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-num: "Instrument Serif", "Times New Roman", serif;
+
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --gutter: clamp(20px, 5vw, 64px);
+  --max: 1200px;
+  --nav-h: 64px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+
+  /* Glass panel used over the moving sky: fixed colours so text contrast never depends on scroll. */
+  --glass: rgba(10, 13, 32, 0.9);
+  --glass-edge: rgba(255, 255, 255, 0.12);
+}

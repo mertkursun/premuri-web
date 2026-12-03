@@ -1,0 +1,30 @@
+.legal { background: var(--sky-day); color: var(--ink); padding-block: calc(var(--nav-h) + 56px) 96px; }
+.legal__head h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); margin: 12px 0 14px; }
+.legal__head .eyebrow { color: var(--halo-2); }
+.legal__updated { color: var(--ink-soft); font-size: 0.9375rem; }
+.legal__intro { margin-top: 20px; max-width: 46em; font-size: 1.125rem; color: var(--ink-soft); }
+.legal__layout { margin-top: 56px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
+.legal__toc { position: sticky; inset-block-start: calc(var(--nav-h) + 24px); font-size: 0.875rem; max-height: calc(100svh - var(--nav-h) - 48px); overflow-y: auto; }
+.legal__toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
+.legal__toc li { counter-increment: toc; }
+.legal__toc a { display: block; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: var(--ink-soft); }
+.legal__toc a::before { content: counter(toc) ". "; font-variant-numeric: tabular-nums; }
+.legal__toc a:hover { background: rgba(90, 68, 212, 0.08); color: var(--ink); }
+.legal__body { max-width: 760px; }
+.legal__section { padding-block: 8px 28px; scroll-margin-top: calc(var(--nav-h) + 20px); }
+.legal__section h2 { font-size: 1.5rem; margin-bottom: 14px; }
+.legal__section p { margin-bottom: 14px; max-width: 68ch; }
+.legal__section ul { margin: 0 0 14px; padding-inline-start: 1.2em; list-style: disc; display: grid; gap: 8px; max-width: 68ch; }
+.legal__section a { color: var(--halo-2); text-underline-offset: 3px; }
+.legal__placeholder { background: #ffe9a8; color: #5a3b00; padding: 1px 6px; border-radius: 6px; font-weight: 600; }
+.legal__tablewrap { overflow-x: auto; margin: 6px 0 18px; border-radius: 16px; border: 1px solid #d5d8ef; background: #fff; }
+.legal__tablewrap table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 0.875rem; }
+.legal__tablewrap th, .legal__tablewrap td { text-align: start; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #e6e8f6; }
+.legal__tablewrap thead th { background: #e6e0ff; font-weight: 600; }
+.legal__tablewrap tbody th { font-weight: 600; }
+.legal__tablewrap tr:last-child > * { border-bottom: 0; }
+@media (max-width: 900px) {
+  .legal__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .legal__toc { position: static; max-height: none; background: #fff; border-radius: 16px; padding: 12px; }
+}
+.legal--loading { min-height: 100svh; }

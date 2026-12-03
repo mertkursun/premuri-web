@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Premuri · Bakım ekibiniz için ortak halka",
+    "description": "Premuri, yakınınızın ilaçlarını, ölçümlerini, randevularını ve acil durum bildirimlerini bakım ekibiyle birlikte takip etmenizi sağlar. Yakında App Store'da."
+  },
+  "hero": {
+    "eyebrow": "Bakım grubu uygulaması",
+    "title": "Bakım bir kişinin değil, bir halkanın işi.",
+    "lead": "İlaçlar, ölçümler, randevular ve acil durum bildirimleri: sevdiğiniz kişinin günü tek halkada, bakım ekibindeki herkesin gözü önünde.",
+    "note": "Premuri henüz App Store'da yayında değil.",
+    "phoneLabel": "Premuri ana sayfası: günün bakım halkası, sıradaki ilaç ve bugünkü randevu"
+  },
+  "story": {
+    "eyebrow": "Bir günün halkası",
+    "title": "Aynı gün, dört an.",
+    "logLabel": "Günün kayıtları",
+    "sample": "Örnek görünüm: ad ve değerler kurgusaldır.",
+    "steps": {
+      "dose": {
+        "title": "Sabah dozu verildi, herkes gördü.",
+        "body": "Dozu veren kişi kaydeder; bakım ekibinin ana sayfasında halka dolar. Aynı kişinin dozu yanlışlıkla iki kez vermesini önleyen 30 dakikalık kilit de devreye girer.",
+        "logTime": "08:02",
+        "log": "Ayşe, Metformin dozunu verdi"
+      },
+      "measure": {
+        "title": "Öğle ölçümü kendiliğinden kaydedilir.",
+        "body": "Uyumlu Bluetooth tansiyon aleti ölçümü doğrudan uygulamaya aktarır; elle yazmak, yanlış okumak yok. Değerleri ekip birlikte görür, doktora giderken rapora alır.",
+        "tag": "Plus planı",
+        "logTime": "13:08",
+        "log": "Mehmet tansiyon ölçtü"
+      },
+      "visit": {
+        "title": "Randevudan çıkan notlar, görev olarak geri döner.",
+        "body": "Randevuyu kaydedin; yapay zekâ konuşmayı özetler ve olası görevleri önerir. Siz onaylamadan hiçbir şey eklenmez. Özet bilgilendirme amaçlıdır, tıbbi tavsiye değildir.",
+        "logTime": "19:30",
+        "log": "Randevu özeti hazır"
+      },
+      "night": {
+        "title": "Gece bir şey olursa, haber saniyeler içinde yola çıkar.",
+        "body": "SOS'a 3 saniye basılı tutun ya da uygulama açıkken düşme algılansın ve yanıt gelmesin: bildirim, konum ve (Plus ile) SMS ile otomatik arama bakım ekibine gider.",
+        "tag": "SMS ve arama: Plus",
+        "logTime": "23:42",
+        "log": "Acil durum bildirimi gönderildi"
+      }
+    }
+  },
+  "details": {
+    "eyebrow": "Günlük ayrıntılar",
+    "title": "Büyük anlar küçük ayrıntılardan oluşur.",
+    "ble": { "title": "Bluetooth tansiyon aleti", "body": "Uyumlu cihazdan ölçüm gelir, uygulama kaydeder. Eşleştirme bir kez yapılır.", "tag": "Plus" },
+    "ai": { "title": "Yapay zekâ özetleri", "body": "Randevu kaydı ve belgeler, okunması kolay özetlere dönüşür. Sağlayıcıya yalnız siz başlattığınızda gider.", "tag": "Açık rıza ile" },
+    "cycle": { "title": "Döngü takibi", "body": "Kayıt, tahmini adet ve hatırlatma. Tahminler her yerde tahmin olarak işaretlenir. İsterseniz yalnız bu cihazda tutulur.", "tag": "Gizli mod" },
+    "card": { "title": "Acil kart ve kilit ekranı", "body": "Kilitli telefondan görülebilen acil tıbbi kart: kan grubu, ilaçlar, acil kişiler. Kartı yalnız siz açarsınız.", "tag": "Siri ve Android hızlı ayar" },
+    "baby": { "title": "Bebek grubu", "body": "Aşı ve kontrol takvimi resmî kaynaktan aktarılır, büyüme ölçümleri WHO çizgileriyle birlikte görünür.", "tag": "Takvim hatırlatmaları" },
+    "preg": { "title": "Gebelik takibi", "body": "Hafta hafta bilgi, kontrol takvimi ve kasılma/hareket sayacı. Bilgilendirme amaçlıdır; hazırlık aşamasındadır.", "tag": "Hazırlık aşamasında" },
+    "lang": { "title": "Altı dil", "body": "Türkçe, English, Deutsch, Français, Español ve Italiano. Bakım ekibindeki herkes kendi dilinde kullanır.", "tag": "6 dil" }
+  },
+  "sos": {
+    "eyebrow": "Acil durum",
+    "title": "3 saniye basılı tut. Gerisini halka halleder.",
+    "lead": "SOS her planda ücretsizdir: ekibe bildirim, konum ve e-posta gider. Plus ile acil kişilere SMS ve otomatik arama da eklenir.",
+    "fallLabel": "Düşme algılama nasıl çalışır",
+    "fall": {
+      "impact": "Telefon sert bir çarpma algılar",
+      "still": "Ardından hareketsizlik sürer",
+      "ask": "“İyi misiniz?” sorusuna 30 saniye yanıt verilmezse",
+      "sos": "SOS bakım ekibine gönderilir"
+    },
+    "fine": "Düşme algılama yalnızca uygulama açıkken çalışır ve her düşmeyi yakalamayı garanti etmez. Premuri acil servisin yerini tutmaz; ciddi durumda doğrudan 112'yi arayın.",
+    "btnAria": "SOS demo düğmesi. Basılı tutun, 3 saniye sonra örnek bildirim gönderilir.",
+    "hold": "Basılı tutun, kalan saniye:",
+    "sent": "Gönderildi. Bakım ekibi bilgilendirildi.",
+    "reset": "Yeniden dene",
+    "demoNote": "Bu bir demodur; hiçbir şey gönderilmez.",
+    "channels": { "push": "Bildirim", "location": "Konum", "sms": "SMS (Plus)", "call": "Arama (Plus)" }
+  },
+  "gallery": {
+    "eyebrow": "Uygulamadan",
+    "title": "Her ekran, bir halka parçası.",
+    "lead": "Aşağıdaki ekranlar uygulamanın gerçek tasarımıyla çizilmiştir; veriler kurgusaldır.",
+    "scrollLabel": "Uygulama ekranları, yatay kaydırın",
+    "items": {
+      "home": { "title": "Ana sayfa", "body": "Günün halkası ve sıradaki ilaç." },
+      "meds": { "title": "İlaçlar", "body": "Stok durumu ve 30 dakikalık doz kilidi." },
+      "vitals": { "title": "Ölçümler", "body": "Cihazdan gelen tansiyon ve eğilim." },
+      "visit": { "title": "Randevu", "body": "Ses kaydından özet ve önerilen adımlar." },
+      "sos": { "title": "Acil durum", "body": "3 saniye basılı tutma ve kanallar." },
+      "cycle": { "title": "Döngü", "body": "Tahmini adet ve ay görünümü." },
+      "team": { "title": "Bakım grubu", "body": "Roller, nöbet ve davet kodu." },
+      "pregnancy": { "title": "Gebelik (hazırlıkta)", "body": "Hafta, haftalık bilgi ve araçlar." }
+    }
+  },
+  "trust": {
+    "eyebrow": "Verileriniz",
+    "title": "Sağlık verisi hassastır. Bunu tasarımın başına koyduk.",
+    "link": "Gizlilik Politikası'nın tamamı",
+    "eu": { "title": "Veriler AB'de saklanır", "body": "Ana veritabanı İrlanda'dadır (Supabase). Yapay zekâ ve acil mesaj hizmetleri gibi alt işleyiciler politikada tek tek listelenir." },
+    "ads": { "title": "Reklam yok", "body": "Uygulamada reklam gösterilmez ve veriniz reklam amacıyla kullanılmaz." },
+    "track": { "title": "İzleme yok", "body": "Uygulamalar arası izleme yapılmaz; analitik ya da çökme raporlama SDK'sı yoktur." },
+    "consent": { "title": "Sağlık verisi açık rızayla", "body": "Döngü, bebek ve yapay zekâ gibi hassas özellikler ayrı, geri alınabilir bir rızaya bağlıdır. Hesabınızı uygulamadan silebilirsiniz." }
+  },
+  "pricing": {
+    "eyebrow": "Planlar",
+    "title": "Önce ücretsiz başlayın, ihtiyaç büyüdükçe genişletin.",
+    "lead": "Fiyatlar App Store'da gösterilir. Başkasının grubuna katılmak her planda ücretsizdir.",
+    "free": {
+      "name": "Ücretsiz",
+      "for": "Kendiniz ya da küçük bir ekip için.",
+      "items": ["Kişisel alan ve bakım grubu", "İlaç, görev, randevu ve ölçüm takibi", "SOS: ekibe bildirim, konum ve e-posta", "Ayda 3 yapay zekâ özeti", "Bir bebek grubu kurma"]
+    },
+    "plus": {
+      "name": "Plus",
+      "for": "Güvenliğin tam devrede olması için.",
+      "items": ["Ücretsiz plandaki her şey", "SOS için SMS ve otomatik arama", "Bluetooth tansiyon aleti", "Ana ekran widget'ı ve ayda 30 yapay zekâ özeti", "Döngüde ayrıntılı geçmiş ve partner paylaşımı", "Ek bakıcı eklentisi"]
+    },
+    "pro": {
+      "name": "Pro",
+      "for": "Birden çok grup ve geniş ekip için.",
+      "items": ["Plus'taki her şey", "Sınırsız yapay zekâ özeti", "Doktora götürülecek durum raporu (PDF)", "Yetişkin bakım grubu, 2 grup ve 4 bakıcı", "Ek grup eklentisi", "Döngü için yapay zekâ özeti"]
+    },
+    "fine": "Abonelikler Apple Kimliğiniz üzerinden otomatik yenilenir; istediğiniz an App Store ayarlarından iptal edilir. Pro aylık planda, uygunsa ve Apple izin veriyorsa ücretsiz deneme sunulabilir. Ayrıntılar için Kullanım Koşulları'na bakın."
+  }
+}

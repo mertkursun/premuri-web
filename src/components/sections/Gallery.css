@@ -1,0 +1,18 @@
+.gal { position: relative; background: var(--sky-night); color: var(--on-night); }
+.gal__sticky { position: sticky; inset-block-start: 0; height: 100svh; overflow: clip; display: flex; align-items: center; }
+.gal__track { display: flex; align-items: center; gap: clamp(32px, 5vw, 72px); padding-inline: var(--gutter); will-change: transform; }
+.gal__intro { flex: none; width: min(440px, 34vw); }
+.gal__intro .eyebrow { color: var(--lamp); }
+.gal__intro h2 { font-size: clamp(2rem, 3.6vw, 3.25rem); margin: 14px 0 18px; }
+.gal__intro p:last-child { color: var(--on-night-soft); }
+.gal__item { --ph: min(72svh, 700px); flex: none; margin: 0; display: flex; flex-direction: column; gap: 18px; width: calc(var(--ph) * 1179 / 2556); }
+.gal__phone { width: 100%; }
+.gal__item figcaption { display: flex; flex-direction: column; gap: 2px; max-width: 280px; }
+.gal__item figcaption strong { color: #fff; font-family: var(--font-display); font-size: 1.125rem; }
+.gal__item figcaption span { font-size: 0.875rem; color: var(--on-night-soft); }
+.gal__end { flex: none; width: 1px; }
+
+.gal--native { padding-block: 80px; }
+.gal--native .gal__intro { width: auto; max-width: 36em; margin-bottom: 36px; }
+.gal__scroller { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px var(--gutter) 24px; scroll-padding-inline: var(--gutter); overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.gal--native .gal__item { scroll-snap-align: center; width: min(72vw, 280px); }

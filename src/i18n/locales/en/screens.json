@@ -1,0 +1,48 @@
+{
+  "tabs": { "home": "Home", "meds": "Medication", "visits": "Visits", "tasks": "Tasks", "profile": "Profile" },
+  "home": {
+    "group": "Nur", "caption": "Care group", "done": "done", "ringToday": "Today · 3 Dec",
+    "nextDose": "Next medication", "med": "Metformin 500 mg", "medDetail": "1 tablet · with food",
+    "swipe": "Swipe to give", "given": "Given · Ayşe", "appt": "Cardiology checkup", "apptWho": "Dr. Kaya", "task": "Pick up blood test results", "taskWho": "Task · Mehmet"
+  },
+  "meds": {
+    "title": "Medication", "lockTitle": "Metformin given", "lockBody": "Ayşe · 08:02 · locked from repeating", "add": "Add medication",
+    "items": {
+      "metformin": { "name": "Metformin 500 mg", "when": "1 tablet · 08:00, 20:00", "stock": "24 days left" },
+      "amlodipine": { "name": "Amlodipine 5 mg", "when": "1 tablet · 08:00", "stock": "6 days left" },
+      "vitamind": { "name": "Vitamin D", "when": "3 drops · 13:00", "stock": "40 days left" },
+      "aspirin": { "name": "Aspirin 100 mg", "when": "1 tablet · 20:00", "stock": "Running out" }
+    }
+  },
+  "vitals": {
+    "title": "Measurements", "bp": "Blood pressure", "by": "13:08 · Mehmet", "device": "From device", "trend": "Last 7 readings",
+    "pulse": "Pulse", "bpm": "bpm", "weight": "Weight"
+  },
+  "visit": {
+    "title": "Appointment", "recorded": "Cardiology checkup", "when": "Today · Recording", "ai": "AI summary",
+    "p1": "Medication continues the same.", "p2": "Asked to note blood pressure readings regularly.", "p3": "Next checkup in 3 months.",
+    "note": "Summary is informational.", "suggested": "Suggested step", "task": "Task: Keep a blood pressure log", "add": "Add", "skip": "Skip"
+  },
+  "sos": {
+    "title": "Emergency", "hold": "Hold for 3 seconds", "sent": "Sent",
+    "push": "Notification", "location": "Location", "sms": "SMS", "call": "Call", "contacts": { "ayse": { "name": "Ayşe", "rel": "Daughter" }, "mehmet": { "name": "Mehmet", "rel": "Son" } }, "people": "Ayşe and Mehmet notified"
+  },
+  "cycle": {
+    "title": "Cycle", "discreet": "Discreet", "until": "9 days to your period", "range": "Estimated · 12–16 Dec",
+    "month": "December 2026", "predicted": "Estimated period", "today": "Today", "note": "Predictions are approximate, not exact.",
+    "w1": "Mo", "w2": "Tu", "w3": "We", "w4": "Th", "w5": "Fr", "w6": "Sa", "w7": "Su"
+  },
+  "team": {
+    "title": "Care group", "duty": "On duty today", "dutyWho": "Ayşe · 08:00–20:00", "invite": "Invite code", "share": "Share",
+    "ayse": { "role": "Admin", "status": "Available" },
+    "mehmet": { "role": "Caregiver", "status": "Busy" },
+    "zeynep": { "role": "Viewer", "status": "Away" }
+  },
+  "preg": {
+    "title": "Pregnancy", "unit": "weeks", "headline": "24 weeks 3 days", "trimester": "2nd trimester", "edd": "Due date 25 Mar 2027",
+    "estimated": "estimated", "cardTitle": "Your baby this week", "size": "the size of a corn cob",
+    "measure": "About 30 cm · 670 g",
+    "disclaimer": "For information only; not medical advice.",
+    "tools": { "contractions": "Contraction timer", "kicks": "Kick counter", "bag": "Hospital bag", "scans": "Ultrasound album" }
+  }
+}
