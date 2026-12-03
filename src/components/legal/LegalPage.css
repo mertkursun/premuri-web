@@ -4,10 +4,10 @@
 .legal__updated { color: var(--ink-soft); font-size: 0.9375rem; }
 .legal__intro { margin-top: 20px; max-width: 46em; font-size: 1.125rem; color: var(--ink-soft); }
 .legal__layout { margin-top: 56px; display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
-.legal__toc { position: sticky; inset-block-start: calc(var(--nav-h) + 24px); font-size: 0.875rem; max-height: calc(100svh - var(--nav-h) - 48px); overflow-y: auto; }
+.legal__toc { position: sticky; inset-block-start: calc(var(--nav-h) + 24px); font-size: 0.875rem; max-height: calc(100svh - var(--nav-h) - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #b9bde0 transparent; padding-block-end: 8px; }
 .legal__toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: toc; }
 .legal__toc li { counter-increment: toc; }
-.legal__toc a { display: block; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: var(--ink-soft); }
+.legal__toc a { display: block; padding: 4px 12px; line-height: 1.35; border-radius: 10px; text-decoration: none; color: var(--ink-soft); }
 .legal__toc a::before { content: counter(toc) ". "; font-variant-numeric: tabular-nums; }
 .legal__toc a:hover { background: rgba(90, 68, 212, 0.08); color: var(--ink); }
 .legal__body { max-width: 760px; }
