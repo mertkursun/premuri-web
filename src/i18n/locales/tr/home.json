@@ -55,6 +55,7 @@
     "preg": { "title": "Gebelik takibi", "body": "Hafta hafta bilgi, kontrol takvimi, kasılma ve hareket sayacı, kilo ve hastane çantası. Bilgilendirme amaçlıdır; tıbbi tavsiye değildir.", "tag": "Açık rıza ile" },
     "lang": { "title": "Altı dil", "body": "Türkçe, English, Deutsch, Français, Español ve Italiano. Bakım ekibindeki herkes kendi dilinde kullanır.", "tag": "6 dil" }
   },
+  "take": {"eyebrow": "Dene", "title": "Bir kaydırışla işaretle. Halka kapanır.", "lead": "İlacı aldığınızda tek hareket yeter. Halka dolar, bakım ekibi görür; kimseye mesaj yazmanız gerekmez.", "medName": "Sabah ilacı", "medMeta": "08:00 · 1 tablet", "ringLabel": "Bugünkü dozlar", "swipe": "Almak için kaydır", "swipeAria": "Almak için kaydırın. Klavyede Enter veya Boşluk tuşuyla da işaretlenir.", "done": "Alındı", "told": "Bakım ekibi bilgilendirildi.", "reset": "Yeniden dene", "note": "Bu bir demodur; örnek verilerle çalışır.", "bpLabel": "Tansiyon", "bpNote": "Kaydırdıkça çizilen son 7 ölçüm", "bpUnit": "mmHg"},
   "sos": {
     "eyebrow": "Acil durum",
     "title": "3 saniye basılı tut. Gerisini halka halleder.",

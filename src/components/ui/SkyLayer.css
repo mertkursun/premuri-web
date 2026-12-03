@@ -1,0 +1,24 @@
+.skylayer { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.skylayer__clouds, .skylayer__stars { position: absolute; inset: 0; }
+.cloud { position: absolute; width: 46vw; height: 18vh; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0)); filter: blur(14px); will-change: transform; }
+.cloud--a { inset-block-start: 14%; inset-inline-start: -6vw; }
+.cloud--b { inset-block-start: 58%; inset-inline-start: 38vw; width: 56vw; opacity: 0.7; }
+.cloud--c { inset-block-start: 30%; inset-inline-start: 64vw; width: 38vw; opacity: 0.8; }
+.stars { position: absolute; inset: -200px 0; background-repeat: repeat; will-change: transform; }
+.stars--far {
+  background-size: 360px 300px;
+  background-image:
+    radial-gradient(1px 1px at 40px 60px, #fff, transparent), radial-gradient(1px 1px at 170px 220px, #fff, transparent),
+    radial-gradient(1px 1px at 300px 110px, #cfd6ff, transparent), radial-gradient(1px 1px at 250px 270px, #fff, transparent),
+    radial-gradient(1px 1px at 110px 150px, #cfd6ff, transparent);
+  opacity: 0.7;
+}
+.stars--near {
+  background-size: 520px 440px;
+  background-image:
+    radial-gradient(2px 2px at 80px 90px, #fff, transparent), radial-gradient(2.4px 2.4px at 380px 330px, #ffe2b0, transparent),
+    radial-gradient(2px 2px at 260px 180px, #fff, transparent), radial-gradient(1.6px 1.6px at 460px 60px, #fff, transparent);
+  animation: twinkle 5s ease-in-out infinite;
+}
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .stars--near { animation: none; } }

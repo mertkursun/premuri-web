@@ -6,6 +6,13 @@ const ARCS = [
   { d: "M9.9 18.87A15 15 0 0 1 18.87 9.9", color: "var(--halo-3)" },
 ] as const;
 
+/** Eight dose beads on the ring: they light up one after another, then a slow pulse keeps travelling. */
+const BEAD_COUNT = 8;
+const BEADS = Array.from({ length: BEAD_COUNT }, (_, i) => {
+  const a = (i / BEAD_COUNT) * Math.PI * 2 - Math.PI / 2;
+  return { x: 24 + 15 * Math.cos(a), y: 24 + 15 * Math.sin(a) };
+});
+
 interface BrandRingProps {
   className?: string;
   /** Seconds before the first arc starts drawing (hero load orchestration). */
@@ -35,6 +42,17 @@ export default function BrandRing({ className, delay = 0, dotColor = "var(--ink)
         style={{ transformOrigin: "24px 24px" }}
         transition={{ type: "spring", duration: 0.6, bounce: 0, delay: delay + 1.5 }}
       />
+      {BEADS.map((b, i) => (
+        <motion.circle
+          key={i}
+          cx={b.x} cy={b.y} r="0.55" fill="var(--lamp)" stroke="var(--ink)" strokeWidth="0.18"
+          className="bead"
+          style={{ transformOrigin: `${b.x}px ${b.y}px`, animationDelay: `${delay + 3.2 + i * 0.5}s` }}
+          initial={isReduced ? false : { scale: 0, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", duration: 0.5, bounce: 0, delay: delay + 1.9 + i * 0.16 }}
+        />
+      ))}
     </svg>
   );
 }

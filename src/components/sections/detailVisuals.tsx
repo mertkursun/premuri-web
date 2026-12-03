@@ -1,11 +1,12 @@
 import { Bluetooth, Lock, Siren } from "lucide-react";
+import CountUp from "../ui/CountUp";
 
 export function BleVisual() {
   return (
     <div className="v-ble">
       <span className="v-ble__ping" /><span className="v-ble__ping v-ble__ping--2" />
       <span className="v-ble__core"><Bluetooth size={26} /></span>
-      <span className="v-ble__read serif-num">118/76</span>
+      <span className="v-ble__read serif-num"><CountUp to={118} />/<CountUp to={76} /></span>
     </div>
   );
 }

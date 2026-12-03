@@ -1,0 +1,2 @@
+.split__mask { display: inline-block; overflow: clip; vertical-align: top; padding-block: 0.06em 0.16em; margin-block: -0.06em -0.16em; }
+.split__word { display: inline-block; transform-origin: 0 100%; will-change: transform; }

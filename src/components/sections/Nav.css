@@ -5,7 +5,12 @@
   background: rgba(10, 13, 32, 0.88); color: var(--on-night);
   -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset, 0 12px 30px rgba(8, 11, 26, 0.25);
+  position: relative;
+  transition: max-width 0.5s var(--ease-out), background-color 0.3s, box-shadow 0.3s;
 }
+.nav__bar.is-scrolled { max-width: 860px; background: rgba(8, 11, 26, 0.96); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16) inset, 0 18px 40px rgba(8, 11, 26, 0.45); }
+.nav__progress { position: absolute; inset-inline: 26px; inset-block-end: 0; height: 2px; border-radius: 2px; transform-origin: left; background: linear-gradient(90deg, var(--halo-1), var(--halo-2), var(--halo-3)); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.32s; animation-timing-function: var(--ease-out); }
 .nav__logo { text-decoration: none; color: inherit; }
 .nav__right { display: flex; align-items: center; gap: 10px; }
 .nav__lang { display: flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }

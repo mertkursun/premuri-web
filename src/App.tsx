@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import Footer from "./components/sections/Footer";
 import Nav from "./components/sections/Nav";
 import { ROUTES } from "./config/site";
+import { usePointerFx } from "./hooks/usePointerFx";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -16,6 +17,7 @@ export default function App() {
   const { t } = useTranslation();
   const path = usePath();
   useSmoothScroll();
+  usePointerFx();
   useScrollReset(path);
   return (
     <>

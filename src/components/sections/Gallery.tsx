@@ -1,6 +1,7 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useGalleryDepth } from "../../hooks/useGalleryDepth";
 import { useIsDesktop } from "../../hooks/useMedia";
 import AppPhone from "../phone/AppPhone";
 import type { ScreenKey } from "../phone/registry";
@@ -36,6 +37,7 @@ export default function Gallery() {
   const [distance, setDistance] = useState(0);
   const { scrollYProgress } = useScroll({ target: outer, offset: ["start start", "end end"] });
   const x = useTransform(scrollYProgress, [0, 1], [0, -distance]);
+  useGalleryDepth(track, x, isPinned);
 
   useEffect(() => {
     const node = track.current;

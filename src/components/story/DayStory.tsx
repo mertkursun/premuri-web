@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import PhoneFrame from "../phone/PhoneFrame";
 import { SCREENS } from "../phone/registry";
+import SkyLayer from "../ui/SkyLayer";
 import Dial from "./Dial";
 import StoryStatic from "./StoryStatic";
 import { STEPS, formatHour, stepFor } from "./steps";
@@ -38,6 +39,7 @@ export default function DayStory() {
     <section ref={ref} className="story" id="story" aria-labelledby="story-title">
       <div className="story__sticky">
         <motion.div className="story__sky" style={{ backgroundColor: sky }} />
+        <SkyLayer progress={scrollYProgress} />
         <h2 id="story-title" className="visually-hidden">{t("story.title")}</h2>
         <div className="story__stage">
           <div className="story__center">

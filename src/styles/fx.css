@@ -1,0 +1,15 @@
+/* Pointer-driven polish. Variables are written by usePointerFx on fine pointers only. */
+[data-spot] { position: relative; --mx: 50%; --my: 50%; }
+[data-spot]::before, [data-spot]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+[data-spot]::before {
+  padding: 1px; z-index: 2;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(183, 168, 255, 0.95), rgba(210, 85, 155, 0.4) 45%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+[data-spot]::after { background: radial-gradient(340px circle at var(--mx) var(--my), rgba(122, 92, 240, 0.16), transparent 70%); }
+.plan[data-spot]::after { background: radial-gradient(340px circle at var(--mx) var(--my), rgba(122, 92, 240, 0.1), transparent 70%); }
+@media (hover: hover) and (pointer: fine) {
+  [data-spot]:hover::before, [data-spot]:hover::after { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { [data-spot]::before, [data-spot]::after { display: none; } }

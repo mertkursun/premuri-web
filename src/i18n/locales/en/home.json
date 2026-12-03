@@ -55,6 +55,7 @@
     "preg": { "title": "Pregnancy tracking", "body": "Week-by-week information, a checkup schedule, contraction and kick counters, weight and a hospital bag list. For information only; not medical advice.", "tag": "With your consent" },
     "lang": { "title": "Six languages", "body": "Türkçe, English, Deutsch, Français, Español and Italiano. Everyone on the team uses their own language.", "tag": "6 languages" }
   },
+  "take": {"eyebrow": "Try it", "title": "One swipe to mark it. The ring closes.", "lead": "When the medicine is taken, one gesture is enough. The ring fills and the care team sees it; no one has to send a message.", "medName": "Morning medicine", "medMeta": "8:00 AM · 1 tablet", "ringLabel": "Today's doses", "swipe": "Swipe to take", "swipeAria": "Swipe to take. You can also mark it with the Enter or Space key.", "done": "Taken", "told": "The care team has been notified.", "reset": "Try again", "note": "This is a demo and runs on sample data.", "bpLabel": "Blood pressure", "bpNote": "Last 7 readings, drawn as you scroll", "bpUnit": "mmHg"},
   "sos": {
     "eyebrow": "Emergency",
     "title": "Hold for 3 seconds. The ring does the rest.",

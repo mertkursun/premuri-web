@@ -1,6 +1,7 @@
 import { Ban, EyeOff, Globe, ShieldCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ROUTES } from "../../config/site";
+import SplitText from "../ui/SplitText";
 import { Link } from "../../router/Link";
 import "./Trust.css";
 
@@ -19,7 +20,7 @@ export default function Trust() {
       <div className="wrap trust__inner">
         <div>
           <p className="eyebrow trust__eyebrow">{t("trust.eyebrow")}</p>
-          <h2 id="trust-title" className="trust__title">{t("trust.title")}</h2>
+          <SplitText id="trust-title" className="trust__title" text={t("trust.title")} />
           <Link to={ROUTES.privacy} className="trust__link">{t("trust.link")}</Link>
         </div>
         <ul className="trust__list">

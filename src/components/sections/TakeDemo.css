@@ -1,0 +1,44 @@
+.take { background: linear-gradient(#080b1a, #0b1030 50%, #080b1a); color: var(--on-night); padding-block: 120px; position: relative; overflow: clip; }
+.take__inner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
+.take__eyebrow { color: var(--lamp); }
+.take__title { font-size: clamp(2rem, 4.4vw, 3.5rem); margin: 14px 0 20px; }
+.take__lead { color: var(--on-night-soft); font-size: 1.125rem; max-width: 32em; }
+.take__note { margin-top: 20px; font-size: 0.8125rem; color: var(--on-night-soft); }
+.take__cards { display: grid; gap: 16px; }
+.take__card { border-radius: 28px; padding: 22px 24px 20px; background: #10152e; border: 1px solid rgba(255, 255, 255, 0.08); display: grid; gap: 18px; }
+.take__head { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+.take__who strong { display: block; color: #fff; font-family: var(--font-display); font-size: 1.125rem; }
+.take__who span { color: var(--on-night-soft); font-size: 0.875rem; }
+.take__pill { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(122, 92, 240, 0.22); color: #b7a8ff; }
+.take__pill--bp { background: rgba(241, 167, 214, 0.18); color: #f1a7d6; }
+.take__ring { position: relative; width: 84px; height: 84px; display: grid; place-items: center; }
+.take__ring svg { position: absolute; inset: 0; rotate: -90deg; }
+.take__rtrack, .take__rfill { fill: none; stroke-width: 8; }
+.take__rtrack { stroke: rgba(255, 255, 255, 0.12); }
+.take__rfill { stroke: #b7a8ff; stroke-linecap: round; }
+.is-taken .take__rfill { stroke: #5ed3b4; }
+.take__rnum { font-size: 1.5rem; color: #fff; }
+.take__spark { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; pointer-events: none; }
+.take__track { position: relative; height: 64px; border-radius: 999px; background: #0a0d20; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset; overflow: hidden; }
+.take__fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: linear-gradient(90deg, rgba(79, 107, 235, 0.55), rgba(122, 92, 240, 0.7)); }
+.is-taken .take__fill { background: linear-gradient(90deg, #12302c, #0f6e5c); }
+.take__label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 6px; padding-inline-start: 40px; font-weight: 600; color: #fff; pointer-events: none; }
+.take__label--done { opacity: 0; transition: opacity 0.3s 0.2s; }
+.is-taken .take__label--done { opacity: 1; }
+.take__label:not(.take__label--done) { transition: opacity 0.2s; }
+.is-taken .take__label:not(.take__label--done) { opacity: 0 !important; }
+.take__handle { position: absolute; inset-block-start: 4px; inset-inline-start: 4px; width: 56px; height: 56px; border-radius: 50%; border: 0; display: grid; place-items: center; background: #fff; color: var(--ink); touch-action: pan-y; cursor: grab; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4); }
+.take__handle:active { cursor: grabbing; }
+.take__handle:disabled { cursor: default; background: #5ed3b4; }
+.take__seen { display: flex; align-items: center; gap: 12px; min-height: 36px; font-size: 0.9375rem; color: #5ed3b4; }
+.take__dots { display: flex; gap: 6px; }
+.take__dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, 0.14); transition: background 0.4s, transform 0.4s var(--ease-out); }
+.is-taken .take__dot:nth-child(1) { background: #4f6bec; transform: scale(1.25); }
+.is-taken .take__dot:nth-child(2) { background: #7a5cf0; transform: scale(1.25); }
+.is-taken .take__dot:nth-child(3) { background: #d2559b; transform: scale(1.25); }
+.take__reset { margin-inline-start: auto; min-height: 40px; padding: 8px 18px; border-radius: 999px; background: none; border: 1px solid rgba(255, 255, 255, 0.25); color: #fff; font-size: 0.8125rem; transition: translate 0.3s var(--ease-out); }
+.take__read { margin: 0; font-size: 2rem; color: #fff; line-height: 1; }
+.take__read small { font-family: var(--font-body); font-style: normal; font-size: 0.75rem; color: var(--on-night-soft); }
+.take__spark-line { width: 100%; height: auto; overflow: visible; }
+@media (max-width: 900px) { .take { padding-block: 80px; } .take__inner { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 520px) { .take__bp .take__head { grid-template-columns: auto 1fr; } .take__bp .take__read { grid-column: 1 / -1; } }

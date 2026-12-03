@@ -15,3 +15,4 @@
 .price__fine { margin-top: 28px; color: var(--ink-soft); font-size: 0.9375rem; max-width: 46em; }
 .price__cta { margin-top: 28px; }
 @media (max-width: 900px) { .price { padding-block: 180px 80px; } .price__grid { grid-template-columns: 1fr; } }
+.price__magnet { display: inline-block; transition: translate 0.3s var(--ease-out); }
