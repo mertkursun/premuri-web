@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /card/
+Disallow: /ack/
 
 Sitemap: https://premuri.app/sitemap.xml

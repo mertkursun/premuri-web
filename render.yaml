@@ -31,7 +31,26 @@ services:
         value: max-age=31536000; includeSubDomains
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://usodennqvqbxtjrtwocb.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      # Private token pages (/card, /ack): the token lives in the URL fragment; never cache or index.
+      - path: /card/*
+        name: Cache-Control
+        value: no-store
+      - path: /card/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /card/*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /ack/*
+        name: Cache-Control
+        value: no-store
+      - path: /ack/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /ack/*
+        name: Referrer-Policy
+        value: no-referrer
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=31536000, immutable

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Premuri · Emergency card</title>
+    <link rel="stylesheet" href="/card/card.css" />
+  </head>
+  <body>
+    <header class="brand">
+      <span class="brand-name">Premuri</span>
+      <span class="brand-tag" id="title">Emergency medical card</span>
+    </header>
+    <main id="app" aria-live="polite" aria-busy="true">
+      <p class="status" id="status">…</p>
+    </main>
+    <noscript><p class="status">JavaScript is required to show this card.</p></noscript>
+    <script src="/config.js"></script>
+    <script src="/card/card.js"></script>
+  </body>
+</html>

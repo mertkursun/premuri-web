@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://*.supabase.co; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Premuri</title>
+    <link rel="stylesheet" href="/card/card.css" />
+  </head>
+  <body>
+    <header class="brand">
+      <span class="brand-name">Premuri</span>
+      <span class="brand-tag" id="title"></span>
+    </header>
+    <main id="app" aria-live="polite">
+      <p class="status" id="intro"></p>
+      <div class="actions">
+        <button type="button" class="call" id="ack-button"></button>
+      </div>
+      <p class="meta" id="result" role="status"></p>
+    </main>
+    <noscript><p class="status">JavaScript is required to confirm.</p></noscript>
+    <script src="/config.js"></script>
+    <script src="/ack/ack.js"></script>
+  </body>
+</html>
