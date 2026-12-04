@@ -10,7 +10,8 @@ services:
     # Custom domain: add premuri.app (and www.premuri.app) in the Render dashboard.
     routes:
       # Invite pages (app links): /join/<CODE> and /c/<CODE> serve their static page.
-      # Must stay above the SPA fallback. Existing files (join.js, join.css) are never rewritten.
+      # Must stay above the SPA fallback. Scripts, styles and fonts live in /join-assets/ so the
+      # no-store headers below only reach the HTML pages.
       - type: rewrite
         source: /join/*
         destination: /join/index.html
@@ -59,7 +60,8 @@ services:
       - path: /ack/*
         name: Referrer-Policy
         value: no-referrer
-      # Invite pages: the code lives in the path; never cache, index or leak it as Referer.
+      # Invite pages (HTML only; assets are under /join-assets/): the code lives in the path;
+      # never cache, index or leak it as Referer.
       - path: /join/*
         name: Cache-Control
         value: no-store
@@ -78,6 +80,10 @@ services:
       - path: /c/*
         name: Referrer-Policy
         value: no-referrer
+      # Invite page assets (join.css, join.js, join-view.js, fonts): no code inside, normal caching.
+      - path: /join-assets/*
+        name: Cache-Control
+        value: public, max-age=86400
       # App-link association files (iOS universal links, Android app links).
       - path: /.well-known/apple-app-site-association
         name: Content-Type
