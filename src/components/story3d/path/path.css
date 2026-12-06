@@ -1,0 +1,5 @@
+/* Pregnancy story (the forty stones on the live map): only what differs from the shared story styles. */
+.s3d--path { --s3d-care: var(--area-pregnancy); }
+.pathmap__stone.is-lit { fill: var(--area-pregnancy); stroke: var(--lamp); stroke-width: 0.1; }
+.pathmap__stone[data-checkup="true"] { stroke: var(--area-pregnancy); stroke-width: 0.1; }
+.s3d--static.s3d--path .s3d__stop .pathmap { border-radius: var(--radius-card); max-height: 70svh; }

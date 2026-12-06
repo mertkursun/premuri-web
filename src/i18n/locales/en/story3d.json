@@ -1,0 +1,135 @@
+{
+  "intro": {
+    "kicker": "Three homes, one day",
+    "title": "You live cities apart. Mum’s care lives in one place.",
+    "lead": "Mum is in her house by the coast, your brother in the hill town, you in the city. Scroll to see how the day goes.",
+    "hint": "Scroll"
+  },
+  "legend": {
+    "thread": "The glowing thread: Mum’s care"
+  },
+  "features": "Features used in this moment",
+  "stops": {
+    "dose": {
+      "kicker": "Morning · 08:30",
+      "title": "Mum took her medication. You already know.",
+      "body": "The reminder rang on time and she logged the dose herself. You saw it in the care feed from miles away; so did your brother.",
+      "features": [
+        "Dose reminders",
+        "Care feed"
+      ],
+      "phone": "Sample screen: today’s entries in the care feed"
+    },
+    "vitals": {
+      "kicker": "Morning · 09:15",
+      "title": "She took her blood pressure. You both saw it.",
+      "body": "The reading was saved and landed in the care feed. Premuri does not interpret values; it shows them and draws the trend.",
+      "features": [
+        "Measurements",
+        "Bluetooth blood pressure cuff"
+      ],
+      "phone": "Sample screen: vitals and the last seven blood pressure readings"
+    },
+    "visit": {
+      "kicker": "Afternoon · 14:00",
+      "title": "You recorded the visit. Premuri wrote the summary.",
+      "body": "Mum came to the city for a check-up; you went in with her and recorded the visit. Premuri wrote the visit summary from the recording, and your brother, who could not come, read it on his own phone. The summary may contain errors; confirm decisions with your doctor.",
+      "features": [
+        "Appointment recording",
+        "Visit summary",
+        "Suggested steps"
+      ],
+      "phone": "Sample screen: the recording and the visit summary in appointment details"
+    },
+    "pharmacy": {
+      "kicker": "Afternoon · 15:20",
+      "title": "A photo of the box was enough.",
+      "body": "You stopped at the pharmacy on the way out. You photographed the new box; name and dose filled in. Before saving, Premuri flagged a possible interaction, so you asked the pharmacist.",
+      "features": [
+        "Add medication from a photo",
+        "Drug interaction check"
+      ],
+      "phone": "Sample screen: adding a medication from a photo, with the interaction warning"
+    },
+    "duty": {
+      "kicker": "Evening · 19:00",
+      "title": "Tonight your brother is on duty.",
+      "body": "Mum is back home. On the duty roster tonight is your brother’s turn, and he sees it on his own phone. Everyone knows who is looking in tonight; nobody has to ask.",
+      "features": [
+        "Duty roster"
+      ],
+      "phone": "Sample screen: the weekly duty roster"
+    },
+    "night": {
+      "kicker": "Night · 22:30",
+      "title": "No “I’m okay” tonight. You both heard.",
+      "body": "When Mum’s daily “I’m okay” had not arrived by the deadline, Premuri alerted the group: your phone rang, and so did your brother’s. He called her; she had dozed off. Had nobody reached her, her emergency contacts were next.",
+      "features": [
+        "Daily “I’m okay” check-in",
+        "Missed check-in alerts"
+      ],
+      "phone": "Sample screen: missed check-in alert settings"
+    },
+    "closing": {
+      "kicker": "End of the day",
+      "title": "Three homes, one care.",
+      "body": "Mum’s medication, her readings, her appointment and her night: in front of the same family, however long the road between you.",
+      "features": [],
+      "phone": "Sample screen: care group home"
+    }
+  },
+  "chips": {
+    "place": {
+      "gran": "Mum’s house",
+      "sibling": "Your brother’s",
+      "you": "Your home",
+      "pharmacy": "Pharmacy",
+      "hospital": "Hospital"
+    },
+    "phone": "Your phone",
+    "phoneSibling": "Your brother’s phone",
+    "taken": "Dose logged",
+    "bp": "Blood pressure saved",
+    "recording": "Recording the visit",
+    "summary": "Visit summary ready",
+    "added": "Box read",
+    "interaction": "Possible interaction",
+    "dutySibling": "Your brother is on duty",
+    "missed": "No “I’m okay” yet",
+    "called": "Your brother is calling",
+    "fine": "All is well"
+  },
+  "note": "Premuri is not on the App Store yet.",
+  "sample": "The story is fictional; screens are redrawn with sample data. Some features depend on the plan.",
+  "handoff": {
+    "eyebrow": "Common to all",
+    "title": "Whichever area you open, these come with it.",
+    "lead": "The same tools run underneath all five areas."
+  },
+  "more": {
+    "widget": {
+      "title": "Widget and Siri",
+      "body": "The next medication on your home screen; “I’m okay” and “I took my medication” as Siri shortcuts."
+    },
+    "health": {
+      "title": "Apple Health",
+      "body": "The measurements you allow are read from Apple Health; you start the connection yourself."
+    },
+    "documents": {
+      "title": "Documents and summaries",
+      "body": "Upload test results and prescriptions; with your AI consent you get a summary that is easy to read. Summaries can contain errors."
+    },
+    "card": {
+      "title": "Emergency medical card",
+      "body": "Blood type, medications and who to call on one card; shown by QR code or from the locked phone."
+    },
+    "langs": {
+      "title": "Six languages",
+      "body": "Türkçe, English, Deutsch, Français, Español and Italiano. Everyone uses their own."
+    },
+    "report": {
+      "title": "Status report (PDF)",
+      "body": "The last 30 days of medication, doses and measurements in one PDF; share it on the way to an appointment."
+    }
+  }
+}

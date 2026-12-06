@@ -1,0 +1,113 @@
+{
+  "intro": {
+    "kicker": "Bebek odası",
+    "title": "Bir bebek odası: önce bir gece, sonra bir yıl.",
+    "lead": "Dönencedeki her figür bir an. Gece beslenmesinden aşı kartına, ilk tartıdan büyüme eğrisine odanın nasıl değiştiğini görmek için kaydır.",
+    "hint": "Kaydır"
+  },
+  "legend": {
+    "thread": "Öne gelen figür: içinde olduğun an"
+  },
+  "features": "Bu anda kullanılan özellikler",
+  "aiTag": "Yapay zekâ",
+  "note": "Premuri henüz App Store'da yayında değil. Bilgilendirme amaçlıdır; tanı ya da tedavi önermez, çocuk doktorunun yerini tutmaz.",
+  "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Bazı özellikler plana bağlıdır.",
+  "stops": {
+    "feed": {
+      "kicker": "03:10",
+      "title": "Kucağın dolu; söylemen yeter.",
+      "body": "“Sol göğüs, on dakika emdi” dersin; yapay zekâ cümleyi günlük satırına çevirir, sen bakıp kaydedersin. Grubun yapay zekâ izniyle çalışır; ses kaydı da yazıya dökülen metin de saklanmaz.",
+      "features": [
+        "Sesle kayıt",
+        "Günlük bakım"
+      ],
+      "phone": "Örnek ekran: sesle kayıt"
+    },
+    "sleep": {
+      "kicker": "03:40",
+      "title": "Bezi değişti, uykusu başladı.",
+      "body": "Bezi günlüğe işlersin, uykuyu başlatırsın. Uyku sen bitirene kadar sürer; ne zamandır uyuduğu ekranda durur.",
+      "features": [
+        "Bez",
+        "Uyku"
+      ],
+      "phone": "Örnek ekran: günlük bakım, uyku sürüyor"
+    },
+    "handover": {
+      "kicker": "07:30",
+      "title": "Sabah devralan, geceyi sormadan görür.",
+      "body": "Diğer ebeveyn telefonunu açar: gece emzirmesi, bez ve uykunun kaçta başladığı, kimin kaydettiğiyle birlikte günlükte. Kimse kimseyi uyandırmaz.",
+      "features": [
+        "Ortak günlük"
+      ],
+      "phone": "Örnek ekran: günlük bakım, sabah"
+    },
+    "grandma": {
+      "kicker": "11:00",
+      "title": "Babaanne de aynı günlüğe yazar.",
+      "body": "Gruba davet ettiğin babaanne biberonu verir ve kaydeder. Öğle arasında telefona bakan herkes aynı günü görür.",
+      "features": [
+        "Bebek bakım grubu",
+        "Biberon"
+      ],
+      "phone": "Örnek ekran: günlük bakım, öğlen"
+    },
+    "fever": {
+      "kicker": "Başka bir gece",
+      "title": "Ateşi ölçersin; kayıt yerinde durur.",
+      "body": "Ölçtüğün değeri Büyüme’deki Ateş sekmesine eklersin; saatiyle ve kimin girdiğiyle günlükte de görünür. Hangi işaretlerde hemen yardım istenir, onu Premuri söylemez: resmî kaynağın listesini, “Kaynak” satırı ve “Kaynağı aç” bağlantısıyla gösterir. Uygulama eşik, doz ya da yorum eklemez; kararı çocuk doktorun verir.",
+      "features": [
+        "Ateş kaydı",
+        "Ateş ve tehlike işaretleri",
+        "Kaynağı aç"
+      ],
+      "phone": "Örnek ekran: ateş kaydı ve resmî kaynak listesi"
+    },
+    "vaccine": {
+      "kicker": "3. ay",
+      "title": "Aşı kartının fotoğrafı takvime dönüşür.",
+      "body": "Kartın ya da defterin fotoğrafını çekersin; yapay zekâ aşı adlarını, tarihleri ve kilo, boy ölçümlerini okur. Sen onaylamadan hiçbir şey kaydedilmez; grubun yapay zekâ izni gerekir. Sıradaki doz için hatırlatma, önerilen günden 7 gün ve 1 gün önce o gün nöbette olana ve yöneticilere gelir.",
+      "features": [
+        "Karttan veya defterden ekle",
+        "Aşı takvimi",
+        "Hatırlatma"
+      ],
+      "phone": "Örnek ekran: aşılar"
+    },
+    "growth": {
+      "kicker": "6. ay",
+      "title": "Tartı, eğrinin üstünde bir nokta olur.",
+      "body": "Kilo, boy ve baş çevresi ölçümleri WHO büyüme eğrilerinin üstünde görünür; karttan okunanlar da burada. Eğri bilgi içindir, yorumunu çocuk doktorun yapar.",
+      "features": [
+        "Büyüme",
+        "WHO büyüme eğrileri"
+      ],
+      "phone": "Örnek ekran: büyüme"
+    },
+    "closing": {
+      "kicker": "Bir yıl sonra",
+      "title": "Bir bebek, ona bakan herkes, tek günlük.",
+      "body": "Gece beslenmesi, sabah devri, babaannenin biberonu, aşı kartı ve ilk tartılar aynı yerde durur. Ona bakan herkes aynı günlüğe bakar.",
+      "features": [
+        "Bebek bakım grubu"
+      ],
+      "phone": "Örnek ekran: günlük bakım"
+    }
+  },
+  "chips": {
+    "feed": "03:10",
+    "sleep": "03:40",
+    "handover": "07:30",
+    "grandma": "11:00",
+    "fever": "Başka bir gece",
+    "signs": "Resmî kaynaklardan liste",
+    "vaccine": "3. ay",
+    "growth": "6. ay",
+    "reminder": "Sıradaki doza hatırlatma"
+  },
+  "outro": {
+    "eyebrow": "Hikâyenin sonu",
+    "title": "Geceler geçer, kayıt kalır.",
+    "lead": "Premuri yakında App Store'da. Bebek bakım grubunda seni bekleyenler:"
+  }
+}

@@ -1,0 +1,121 @@
+/* Home page hub: the region map behind (wide screens) or above (narrow screens) the headline and the five entries. Not pinned. */
+.hub {
+  /* Morning sky of the care story's opening (SKY_COLORS[0]): --sky-day warmed with the lamp colour. */
+  --hub-sky: color-mix(in srgb, var(--lamp) 18%, var(--sky-day));
+  --hub-sky-high: color-mix(in oklab, var(--halo-2) 30%, var(--sky-day));
+  --hub-sky-mid: color-mix(in oklab, var(--halo-3) 16%, var(--sky-day));
+  position: relative; isolation: isolate; overflow: clip; min-height: max(100svh, 720px); background: var(--hub-sky); color: var(--ink);
+}
+/* The stage is always one viewport, like the live map behind the page (WorldStage), so both frame the map alike. */
+.hub__stage { position: absolute; inset: 0 0 auto; height: 100lvh; z-index: -1; --hub-haze: 20%; --hub-haze-end: 32%; }
+.hub__flat { position: absolute; inset: 0; }
+/* With a live map behind the page (its sky is there from the first paint, the map fades in on it), this section only lays the words and the highlights over it. */
+.hub[data-world="true"] { background: transparent; }
+.hub[data-world="true"] .hub__dawn { display: none; }
+/* The map's sea deepens toward the next section over its last strip, and any part of the hub that is taller than the map is water too: no hard line where the map ends. */
+@media (min-width: 901px) {
+  .hub[data-world="true"]::after {
+    --hub-join: color-mix(in oklab, var(--map-sea) 58%, var(--sky-night)); --hub-join-run: 96px;
+    content: ""; position: absolute; inset: auto 0 0; z-index: -1; height: calc(100% - 100lvh + var(--hub-join-run)); pointer-events: none;
+    background: linear-gradient(transparent, var(--hub-join)) top / 100% var(--hub-join-run) no-repeat, linear-gradient(var(--hub-join), var(--hub-join)) 0 var(--hub-join-run) / 100% 100% no-repeat;
+  }
+}
+/* Narrow screens: the page covers the lower half of the map. */
+.hub__cover { display: none; }
+/* The flat map dissolves into the sky at the same line as the 3D map's haze. */
+.hub__flat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--hub-sky) var(--hub-haze), transparent var(--hub-haze-end)); }
+.hub__dawn { position: absolute; inset: 0 0 auto; height: var(--hub-haze); pointer-events: none; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); background: linear-gradient(180deg, var(--hub-sky-high), var(--hub-sky-mid) 45%, transparent); }
+.hub__overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hub__glow { fill: color-mix(in srgb, var(--area) 42%, transparent); stroke: var(--area); stroke-width: 0.16; }
+.hub__seen { fill: color-mix(in srgb, var(--lamp) 55%, transparent); }
+/* The house suggested next: on the hub at once, in a story's pull-out from the moment it points. */
+.hub__next { fill: color-mix(in srgb, var(--area) 46%, transparent); stroke: var(--area); stroke-width: 0.18; opacity: 0; transition: opacity 0.3s var(--ease-out); }
+.mapexit[data-pointing="true"] .hub__next, .hub .hub__next { opacity: 1; animation: hub-next 1.8s var(--ease-out) infinite; }
+@keyframes hub-next { 0%, 100% { fill-opacity: 1; } 50% { fill-opacity: 0.35; } }
+.hub__thread { fill: none; stroke: var(--area); stroke-width: 0.34; stroke-linecap: round; }
+.hub__marks { position: absolute; inset: 0; }
+.hub__label {
+  position: absolute; translate: -50% calc(-100% - 10px); padding: 5px 12px; border-radius: var(--radius-pill); white-space: nowrap; pointer-events: none;
+  background: var(--glass); color: #fff; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; opacity: 0; transition: opacity 0.15s var(--ease-out);
+}
+.hub__label::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: 7px; border-radius: 50%; background: color-mix(in oklab, var(--area) 60%, #fff); }
+.hub__label[data-on="true"] { opacity: 1; }
+/* A house is a pointer shortcut to its story (the list is the accessible path): an invisible round target on it. */
+.hub__house { position: absolute; width: 72px; height: 72px; translate: -50% -50%; border-radius: 50%; padding: 0; border: 0; background: none; cursor: pointer; }
+.hub[data-busy="true"] .hub__house { pointer-events: none; }
+
+.hub__inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2.6svh, 22px); padding-block: calc(var(--nav-h) + clamp(14px, 2.6svh, 24px)) 20px; pointer-events: none; transition: opacity 0.35s var(--ease-out); }
+.hub__inner > * { pointer-events: auto; }
+.hub__text { display: flex; flex-direction: column; gap: 10px; max-width: min(42vw, 34rem); }
+/* The English headline is longer: a wider column and a smaller size keep it on two lines, so the whole hub stays on the first screen. */
+:lang(en) .hub__text { max-width: min(46vw, 40rem); }
+:lang(en) .hub__title { font-size: clamp(2rem, min(3.3vw, 5.2svh), 2.75rem); text-wrap: balance; }
+.hub__kicker { color: color-mix(in oklab, var(--halo-2) 62%, var(--ink)); }
+.hub__title { font-size: clamp(2.125rem, min(4vw, 6.4svh), 3.375rem); line-height: 1.04; letter-spacing: -0.03em; }
+.hub__lead { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-soft); max-width: 28em; }
+.hub__list { display: grid; gap: 6px; width: min(100%, 27rem); }
+/* An entry is its area's home on the map, as a row: the roof's colour on its leading edge and in a house-shaped tile, on dark glass. */
+.hub__entry {
+  position: relative; overflow: clip; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 58px; padding: 6px 16px 6px 14px;
+  border-radius: 20px; width: 100%; font: inherit; text-align: start; cursor: pointer; color: #fff; border: 1px solid transparent;
+  background: linear-gradient(105deg, color-mix(in oklab, var(--area) 20%, var(--glass)) 0%, var(--glass) 58%);
+  box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 1px var(--glass-edge), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: box-shadow 0.2s var(--ease-out), translate 0.2s var(--ease-out);
+}
+/* The roof's colour on the leading edge; it widens when the row is pointed at. */
+.hub__entry::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--area); transition: width 0.2s var(--ease-out); }
+/* A wash of the area's colour that comes up under the words. */
+.hub__entry::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, color-mix(in oklab, var(--area) 34%, transparent), transparent 70%); opacity: 0; transition: opacity 0.2s var(--ease-out); pointer-events: none; }
+.hub__entry > * { position: relative; z-index: 1; }
+.hub__entry[data-on="true"], .hub__entry:focus-visible { translate: 0 -2px; box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 2px color-mix(in oklab, var(--area) 70%, #fff), 0 16px 34px color-mix(in srgb, var(--area) 30%, transparent); }
+.hub__entry[data-on="true"]::before, .hub__entry:focus-visible::before { width: 7px; }
+.hub__entry[data-on="true"]::after, .hub__entry:focus-visible::after, .hub__entry[data-next="true"]::after { opacity: 1; }
+.hub__entry:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* The tile is a small house: a gable cut into its top, in the roof's colour. */
+.hub__icon { display: grid; place-items: end center; width: 42px; height: 44px; padding-block-end: 9px; clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%); background: linear-gradient(color-mix(in oklab, var(--area) 88%, #fff), color-mix(in oklab, var(--area) 72%, var(--ink))); color: #fff; }
+.hub__words { display: grid; gap: 1px; min-width: 0; }
+.hub__words strong { font-size: 1rem; font-weight: 650; line-height: 1.25; }
+.hub__words span { font-size: 0.8125rem; line-height: 1.4; color: var(--on-night); }
+/* Offered next: lit, with no label on the row. Its edge is the lamp's colour and a soft light breathes around it. */
+.hub__entry[data-next="true"] { box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 2px color-mix(in oklab, var(--area) 70%, #fff), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent); animation: hub-offer 1.8s var(--ease-out) infinite; }
+.hub__entry[data-next="true"]::before { width: 7px; background: var(--lamp); }
+.hub__entry[data-next="true"] .hub__arrow { color: var(--lamp); }
+@keyframes hub-offer { 50% { box-shadow: inset 0 1px 0 var(--glass-edge), 0 0 0 2px color-mix(in oklab, var(--area) 70%, #fff), 0 0 0 9px color-mix(in srgb, var(--area) 26%, transparent), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent); } }
+/* First load: the five rows come in one after the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .hub[data-first="true"] .hub__list li { animation: hub-row 0.6s var(--ease-out) both; animation-delay: calc(0.35s + var(--hub-order, 0) * 70ms); }
+}
+@keyframes hub-row { from { opacity: 0; translate: -18px 0; } }
+/* Arriving from a story's pull-out: the map is already there, the words come in over it. */
+.hub[data-landed="true"] .hub__inner { animation: hub-arrive 0.6s var(--ease-out) both; }
+@keyframes hub-arrive { from { opacity: 0; } }
+.hub__check { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--lamp); color: var(--ink); }
+.hub__arrow { color: var(--on-night-soft); transition: translate 0.15s var(--ease-out), color 0.15s var(--ease-out); }
+.hub__entry[data-on="true"] .hub__arrow, .hub__entry:focus-visible .hub__arrow { translate: 5px 0; color: #fff; }
+/* While the camera flies to a house the words step back, so the map is what moves. */
+.hub[data-busy="true"] .hub__inner { opacity: 0; pointer-events: none; }
+.hub[data-busy="true"] .hub__inner > * { pointer-events: none; }
+/* Into the care story: everything of the hub steps back and the same map carries on. */
+.hub[data-entering="true"] .hub__inner, .hub[data-entering="true"] .hub__cover { opacity: 0; }
+
+/* Narrow screens: the map in the upper half of the first viewport, the words and five large rows from there down. */
+@media (max-width: 900px) {
+  .hub { min-height: 0; background: var(--hub-sky); }
+  .hub__cover { display: block; position: absolute; inset: 50svh 0 0; z-index: -1; background: var(--sky-day); transition: opacity 0.35s var(--ease-out); }
+  .hub__cover::before { content: ""; position: absolute; inset: -56px 0 auto; height: 56px; background: linear-gradient(180deg, transparent, var(--sky-day)); }
+  .hub__inner { padding-block: calc(50svh + 6px) 36px; gap: 18px; }
+  .hub__text { max-width: none; }
+  .hub__title { font-size: clamp(1.75rem, 7.6vw, 2.25rem); }
+  .hub__list { width: 100%; }
+  .hub__entry { min-height: 68px; padding-block: 9px; }
+  .hub__house { width: 56px; height: 56px; }
+  .hub[data-busy="true"] .hub__inner { opacity: 1; }
+  .hub[data-entering="true"] .hub__inner { opacity: 0; }
+  .hub[data-landed="true"] .hub__cover { animation: hub-arrive 0.6s var(--ease-out) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hub__flat, .hub__inner, .hub__cover, .hub__entry, .hub__arrow, .hub__label { transition: none; }
+  .hub__entry[data-next="true"], .hub[data-landed="true"] .hub__inner, .hub__next { animation: none; }
+  .hub__entry::before, .hub__entry::after { transition: none; }
+  .hub__entry[data-on="true"], .hub__entry:focus-visible { translate: none; }
+}

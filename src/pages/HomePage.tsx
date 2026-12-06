@@ -1,29 +1,44 @@
+import { memo } from "react";
 import { useTranslation } from "react-i18next";
-import DayStory from "../components/story/DayStory";
-import Details from "../components/sections/Details";
 import Emergency from "../components/sections/Emergency";
 import Gallery from "../components/sections/Gallery";
-import Hero from "../components/sections/Hero";
+import Hub from "../components/sections/Hub";
+import More from "../components/sections/More";
 import Pricing from "../components/sections/Pricing";
 import TakeDemo from "../components/sections/TakeDemo";
 import Trust from "../components/sections/Trust";
-import ScrollClock from "../components/ui/ScrollClock";
+import StoryView from "../components/stories/StoryView";
+import type { AreaId } from "../config/areas";
 import { usePageMeta } from "../hooks/usePageMeta";
 
-export default function HomePage() {
-  const { t } = useTranslation("home");
-  usePageMeta(t("meta.title"), t("meta.description"));
+/** Everything under the hub. Memoised: opening or closing a story re-renders the page shell, and none of this depends on it. */
+const HomeRest = memo(function HomeRest() {
   return (
     <>
-      <ScrollClock />
-      <Hero />
-      <DayStory />
-      <Details />
+      <More />
       <TakeDemo />
       <Emergency />
       <Gallery />
       <Trust />
       <Pricing />
+    </>
+  );
+});
+
+/**
+ * The one page. Normally: the map hub (five areas, each a home on the map and the way into its story), then what they share: tools,
+ * the two demos, screens, privacy, plans. While a story is open the page is that story; the address stays the same.
+ */
+export default function HomePage({ story }: { story: AreaId | null }) {
+  const { t } = useTranslation("home");
+  usePageMeta(t("meta.title"), t("meta.description"));
+  /* What follows the hub stays mounted while a story plays (skipped by the browser, see base.css), so coming back builds and lays out nothing. */
+  return (
+    <>
+      {story ? <StoryView area={story} /> : <Hub />}
+      <div className="homerest" data-off={story !== null}>
+        <HomeRest />
+      </div>
     </>
   );
 }

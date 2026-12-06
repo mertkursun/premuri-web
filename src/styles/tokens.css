@@ -15,6 +15,13 @@
   --lamp: #ffc46b;
   --alert: #ff4d63;
 
+  /* One colour per product area (home intro, area pages, menu). Care keeps the story's thread blue. */
+  --area-personal: #2fb8a2;
+  --area-care: var(--halo-1);
+  --area-baby: var(--halo-3);
+  --area-cycle: #ef7a5f;
+  --area-pregnancy: var(--halo-2);
+
   --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-num: "Instrument Serif", "Times New Roman", serif;
@@ -29,6 +36,19 @@
   --radius-pill: 999px;
 
   /* Glass panel used over the moving sky: fixed colours so text contrast never depends on scroll. */
+  /* A card on the night ground, and the hairline around it. */
+  --surface-night: #10152e;
+  --line-night: rgba(255, 255, 255, 0.08);
+  /* Scroll reveals (see docs/MOTION.md): one distance, one duration, one stagger for every section. */
+  --reveal-distance: 28px;
+  --reveal-duration: 0.7s;
+  --reveal-stagger: 70ms;
   --glass: rgba(10, 13, 32, 0.9);
   --glass-edge: rgba(255, 255, 255, 0.12);
 }
+
+[data-area="personal"] { --area: var(--area-personal); }
+[data-area="care"] { --area: var(--area-care); }
+[data-area="baby"] { --area: var(--area-baby); }
+[data-area="cycle"] { --area: var(--area-cycle); }
+[data-area="pregnancy"] { --area: var(--area-pregnancy); }

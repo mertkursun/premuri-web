@@ -8,7 +8,7 @@
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 [data-spot]::after { background: radial-gradient(340px circle at var(--mx) var(--my), rgba(122, 92, 240, 0.16), transparent 70%); }
-.plan[data-spot]::after { background: radial-gradient(340px circle at var(--mx) var(--my), rgba(122, 92, 240, 0.1), transparent 70%); }
+
 @media (hover: hover) and (pointer: fine) {
   [data-spot]:hover::before, [data-spot]:hover::after { opacity: 1; }
 }

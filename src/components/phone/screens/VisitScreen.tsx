@@ -1,71 +1,63 @@
-import { Check, CircleCheck, MapPin, Pencil, Play, Plus, Sparkles } from "lucide-react";
+import { CalendarDays, Check, ChevronRight, MapPin, Play, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { AppShell, StackHeader } from "../app/kit";
+import { AppShell, StackHeader, type Space } from "../app/kit";
 import { Chip, IconBox } from "../app/widgets";
 import "./screens.css";
+import "./story.css";
 
-const BARS = [8, 14, 22, 12, 28, 18, 30, 16, 24, 10, 20, 26, 12, 18, 8, 22, 14, 10];
-const POINTS = ["p1", "p2", "p3"] as const;
+/** Bar heights (0..1) of the recorded waveform; the first ones are drawn as already played. */
+const WAVE = [0.3, 0.55, 0.8, 0.45, 0.65, 1, 0.5, 0.35, 0.7, 0.9, 0.4, 0.6, 0.85, 0.3, 0.5, 0.75, 0.45, 0.25, 0.6, 0.4, 0.7, 0.35] as const;
+const PLAYED = 7;
+const BULLETS = ["b1", "b2", "b3"] as const;
 
-/** Appointment detail: visit recording, AI summary and the suggested next step (nothing is added without a tap). */
-export default function VisitScreen({ live = true }: { live?: boolean }) {
+/**
+ * Appointment detail in two states. Not `live`: the visit is being recorded (red dot, timer, "Stop").
+ * `live`: the saved recording with its waveform, then the summary written from it (the resting result).
+ */
+export default function VisitScreen({ live = false, space = "care" }: { live?: boolean; space?: Space }) {
   const { t } = useTranslation("screens");
   return (
-    <AppShell>
-      <StackHeader title={t("visit.pageTitle")} trailing={Pencil} />
-      <div className="s-side">
-        <h2 className="s-sosdisplay" style={{ textAlign: "start" }}>{t("visit.title")}</h2>
-        <span className="app__caption" style={{ fontSize: "calc(var(--u) * 17)" }}>{t("visit.when")}</span>
+    <AppShell space={space}>
+      <StackHeader title={t("visit.title")} />
+      <div className="a-card t-line">
+        <span className="app__row"><span className="app__grow app__heading">{t("visit.name")}</span><Chip tone="soft">{t("visit.category")}</Chip></span>
+        <span className="t-sub"><CalendarDays />{t("visit.when")}</span>
+        <span className="t-sub"><MapPin />{t("visit.where")}</span>
       </div>
-      <div className="a-card s-place app__row">
-        <MapPin />
-        <span className="app__strong">{t("visit.place")}</span>
-      </div>
-      <div className="a-panel a-panel--night s-rec">
-        <div className="app__row">
-          <span className="s-playbtn"><Play /></span>
-          <div className="s-wave">
-            {BARS.map((h, i) => (
-              <span key={i} className={live ? "s-wave__bar is-live" : "s-wave__bar"} style={{ height: `calc(var(--u) * ${h})`, animationDelay: `${i * 70}ms` }} />
-            ))}
+      <div className={live ? "a-panel a-panel--night t-rec is-live" : "a-panel a-panel--night t-rec"}>
+        <div className="t-rec__busy">
+          <span className="t-rec__dot" />
+          <span className="app__grow app__num">{t("visit.timer")}</span>
+          <span className="t-rec__stop"><Square />{t("visit.stop")}</span>
+        </div>
+        <div className="t-rec__saved">
+          <div className="app__row">
+            <span className="t-rec__play"><Play /></span>
+            <span className="t-wave app__grow">{WAVE.map((height, index) => <i key={index} className={index < PLAYED ? "is-played" : undefined} style={{ height: `${height * 100}%` }} />)}</span>
+            <span className="app__num">{t("visit.duration")}</span>
           </div>
-          <span className="app__num" style={{ fontSize: "calc(var(--u) * 17)" }}>12:41</span>
+          <span className="app__caption">{t("visit.audioBy")}</span>
         </div>
-        <span className="app__caption">{t("visit.audio")}</span>
       </div>
-      <div className="a-card s-ai">
-        <div className="app__row" style={{ justifyContent: "space-between" }}>
-          <span className="app__heading">{t("visit.summaryTitle")}</span>
-          <Chip tone="soft">{t("visit.ai")}</Chip>
-        </div>
-        <ul className="s-points">
-          {POINTS.map((p, i) => (
-            <li key={p} className={live ? "s-point is-live" : "s-point"} style={{ animationDelay: `${0.5 + i * 0.35}s` }}>
-              <Check />{t(`visit.${p}`)}
-            </li>
-          ))}
-        </ul>
-        <span className="app__caption">{t("visit.note")}</span>
-      </div>
-      <div className="s-suggest">
-        <div className="app__row">
-          <span className="app__heading app__grow">{t("visit.suggested")}</span>
-          <Chip tone="soft" icon={Sparkles}>{t("visit.aiBadge")}</Chip>
-        </div>
-        <span className="app__caption">{t("visit.hint")}</span>
-        <div className="s-tile s-sugg">
-          <div className="app__row" style={{ alignItems: "flex-start" }}>
-            <IconBox icon={CircleCheck} />
-            <div className="app__grow s-side">
-              <span className="app__caption">{t("visit.kind")}</span>
-              <span className="app__strong">{t("visit.task")}</span>
-            </div>
+      <div className={live ? "a-card t-sum is-live" : "a-card t-sum"}>
+        <span className="app__heading">{t("visit.summaryTitle")}</span>
+        <div className="t-sum__body">
+          <span className="app__caption t-sum__empty">{t("visit.empty")}</span>
+          <div className="t-sum__creating">
+            <span className="app__caption">{t("visit.creating")}</span>
+            <span className="t-skel"><i /><i /></span>
           </div>
-          <div className="app__row" style={{ justifyContent: "flex-end", gap: "calc(var(--u) * 16)" }}>
-            <span className="app__caption" style={{ fontSize: "calc(var(--u) * 16)" }}>{t("visit.skip")}</span>
-            <span className="a-btn a-btn--soft s-addbtn"><Plus />{t("visit.add")}</span>
+          <div className="t-sum__list">
+            {BULLETS.map((key) => <span key={key} className="t-sum__line"><Check />{t(`visit.${key}`)}</span>)}
+            <span className="app__caption">{t("visit.disclaimer")}</span>
           </div>
         </div>
+      </div>
+      <p className="t-section">{t("visit.steps")}</p>
+      <div className="a-card app__row">
+        <IconBox icon={CalendarDays} />
+        <span className="app__grow t-line"><span className="app__heading">{t("visit.step1")}</span><span className="app__caption">{t("visit.step1sub")}</span></span>
+        <ChevronRight className="a-row__chev" />
       </div>
     </AppShell>
   );

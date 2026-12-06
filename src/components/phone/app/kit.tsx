@@ -43,10 +43,13 @@ export function TabBar({ active }: { active: AppTab }) {
   );
 }
 
+/** Which space the screen belongs to: the personal account is blue, a care group violet (the app's `buildTheme(scheme, "personal")`). */
+export type Space = "personal" | "care";
+
 interface AppShellProps {
   /** Active tab; omit for a stack screen (no tab bar). */
   tab?: AppTab;
-  space?: "personal" | "care" | "dark";
+  space?: Space | "dark";
   children: ReactNode;
   style?: CSSProperties;
 }

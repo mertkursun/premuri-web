@@ -3,17 +3,18 @@
 ## Yön: "Bir günün halkası"
 Uygulamanın logosu bir halka: üç yay (bakım ekibi) ve ortada bir nokta (bakılan kişi). Site bu halkayı **24 saatlik bir kadran** olarak okur ve tek bir günü anlatır: sabah dozu, öğle ölçümü, akşam randevusu, gece bir olay. Sayfa kaydıkça gökyüzü gündüzden geceye döner, kadranın ibresi döner, saat sayaç gibi akar. Sebep: bakım işi "özellik listesi" değil, günün içindeki küçük, tekrar eden anların toplamı; hikâyeyi bu ritimle anlatmak tanıtımı jenerik "ekran + madde" düzeninden ayırır. Uygulamanın v4 görsel dilinden (mor/lavanta yüzey, Geist) bilinçli olarak ayrışıyor; yalnız logo yayları marka bağı olarak kalıyor.
 
-## Bölümler
-1. **Nav**: logo, TR/EN, App Store rozeti ("Yakında" ya da bağlantı). Sabit, bulanık zemin.
-2. **Hero**: gündüz gökyüzü, yaylar çizilerek açılan halka, telefon halkanın içinde. Başlık: "Bakım bir kişinin değil, bir halkanın işi."
-3. **Bir günün halkası** (sabitlenmiş, ~420vh): 4 an, her an için telefon ekranı geçişi, sayaçla akan saat, gün defteri. Gökyüzü gündüzden geceye kayar.
-4. **Ayrıntılar**: her karoda kendi minik hareketi olan 7 yüzey (Bluetooth tansiyon, yapay zekâ özeti, döngü takibi, acil kart/kilit ekranı, bebek grubu, gebelik takibi ("açık rıza ile" etiketi), 6 dil).
-5. **Acil durum** (etkileşimli demo): 3 saniye basılı tut → halka dolar → bildirim kanalları sırayla yanar. Düşme algılama ve acil kart notları.
-6. **Galeri** (8 ekran): masaüstünde dikey kaydırma yatay şeride dönüşür (ölçülen mesafe), 900px altında scroll-snap.
-7. **Güven**: AB'de saklama, reklam yok, izleme yok (App Privacy ile birebir).
-8. **Planlar**: Ücretsiz / Plus / Pro, fiyat yok ("fiyat App Store'da gösterilir"). Şafak: açık zemine dönüş.
-9. **Footer**: Gizlilik, Koşullar, KVKK, Destek, Hesap silme.
-Hukuki ve destek sayfaları: `/privacy`, `/terms`, `/kvkk`, `/support`, `/delete-account`.
+## Bölümler (2026-12-05: ana sayfa 3B hikâyeyle açılır)
+1. **Nav**: logo, TR/EN. Sabit, bulanık zemin.
+2. **Hikâye** (`components/story3d`, sabit WebGL sahne + gerçek HTML paneller): tek bir bakımı anlatır — annenin bakımı, ayrı şehirlerde yaşayan aile. Sahne mahalle değil, uydurma bir bölge haritasıdır (gerçek coğrafya ve şehir adı yok): kıyı kasabası (annenin evi), şehir (senin evin, hastane, eczane), tepe kasabası (kardeşinin evi); arada deniz, nehir, yol, demiryolu ve sıradağ. Açılış (hero: başlık kart içinde değil gökyüzünün üstünde, sahne ekranı doldurur, üç ev güvenli alanda) + 7 durak. Kaydırma günün saatidir; tek renk iplik (`--halo-1`) annenin evini senin telefonuna ve kardeşinin telefonuna, iki telefonu da birbirine bağlar. Duraklar: sabah dozu (geniş plan, anne → sen), tansiyon ölçümü (annenin evi), randevu (şehir hastanesi: ses kaydı → görüşme özeti → kardeşin okur), eczane (fotoğrafla ekleme + etkileşim kontrolü), nöbet (kardeşinin kasabası ve telefonu), kaçan "İyiyim" (geniş gece planı: uyarı iki telefona gider, kardeşin arar), kapanış ("Üç ev, tek bakım" + App Store rozeti).
+3. **Daha fazlası** (`sections/More`, `sections/BabyBlock`): ipliğin üç ucu marka halkasında birleşir; önce **bebek bakım grubu** bloğu (sesle kayıt, aşı kartı, WHO büyüme eğrileri; Günlük bakım ve Aşılar ekranlarıyla), sonra hikâyenin anlatmadığı 9 özellik (durum raporu, belgeler ve özetleri, hasta rolü ve izinler, gebelik, döngü, Apple Health, widget/Siri, acil tıbbi kart, altı dil).
+4. **Dene** (`TakeDemo`): kaydırarak işaretleme demosu.
+5. **Acil durum** (`Emergency`): 3 saniye basılı tut demosu, düşme algılama notları.
+6. **Galeri** (8 ekran): ana sayfa, bakım akışı, randevu kaydı, fotoğrafla ekle, nöbet çizelgesi, durum raporu, döngü, gebelik.
+7. **Güven**, 8. **Planlar**, 9. **Footer**.
+Kaldırılanlar: Hero, "Bir günün halkası" (DayStory), kaydırma saati, Ayrıntılar karoları, tansiyon kartı (hepsi hikâyede ya da "Daha fazlası"nda).
+2026-12-05 (5. tur): "iki kuşak" anlatısı, bebek ipliği, bakıcı/bebek durakları (sesli kayıt, aşı kartı), ofis binası ve mahalle sahnesi kaldırıldı; bebek bakımı "Daha fazlası"na, durum raporu "Daha fazlası" ve galeriye taşındı.
+Hitap: ana sayfa "sen"; hukuki sayfalar resmî ("siz").
+Hukuki ve destek sayfaları: `/privacy`, `/terms`, `/kvkk`, `/support`, `/delete-account`. `/hikaye` → `/` yönlendirir.
 
 ## Hareket dili
 - Tek yön: **zaman akar**. Scroll ilerlemesi `useScroll` ile saate, ibreye, gökyüzü rengine bağlanır; yükleme animasyonu halkanın yaylarını sırayla çizer (tek orkestre).
@@ -42,3 +43,173 @@ Hukuki ve destek sayfaları: `/privacy`, `/terms`, `/kvkk`, `/support`, `/delete
 - Gebelik normal bir özellik olarak anlatılır (bkz. `LEGAL-OPEN-ITEMS.md` C). Tıbbi iddia, "tedavi/teşhis" dili yok; telefon ekranları örnek verilidir ("Ekranlar örnek verilerle gösterilmiştir." dipnotu galeri altında).
 - Düşme algılama uygulama açıkken (ön planda) çalışır ve her düşümü yakalamayı garanti etmez; site bunu söyler.
 - Fiyat yazılmaz; deneme yalnız "uygunsa, Apple karar verir" biçiminde.
+
+
+## Round 6 (2026-12-05): five areas, area pages, header menu
+
+Site artık tek hikâye değil, beş alan etrafında kurulu. Tek kaynak: `src/config/areas.ts` (`AREAS`); ana sayfa girişi, hikâye dizini, header menüsü ve rotalar buradan okur, `public/sitemap.xml` elle aynı tutulur.
+
+| Rota | Sayfa | Not |
+|------|-------|-----|
+| `/` | Intro (halka + beş alan) → Hikâyeler → ortak araçlar (More) → Dene → Acil durum → Galeri → Güven → Planlar | three.js yüklenmez |
+| `/patient-care` | 3B hikâye (değişmedi) + `CareOutro` (iplikler, CTA, diğer alanlar) | three chunk yalnız burada |
+| `/personal-health`, `/baby-care`, `/cycle-tracking`, `/pregnancy-tracking` | Ortak `AreaPage` + `AREAS` verisi | "Hikâyesi yakında" etiketi; hikâye gelince `hasStory: true` ve sayfaya eklenir |
+| `/hikaye` | `/patient-care` yönlendirmesi (istemci + `render.yaml`) | |
+
+- Beş alanın hepsi uygulamanın `main` dalında var; "Yakında" yalnız mağaza rozeti ve henüz yazılmamış hikâyeler için kullanılır.
+- Döngü ve gebelik metinleri yalnız kayıt/takip anlatır; tahmin doğruluğu, doğurganlık, doğum kontrolü ya da tıbbi tavsiye iddiası yoktur, sayfalarda uygulamanın kendi uyarı cümlesi durur.
+- Header: 1000px ve üstünde beş kısa bağlantı satır içi (`aria-current`), altında menü düğmesi + modal `<dialog>` (odak tuzağı ve Esc tarayıcıdan).
+- `usePageMeta` başlık/açıklamaya ek olarak canonical ve OG/Twitter etiketlerini de sayfa başına günceller.
+- "Daha fazlası" ızgarası altı ortak araca indi; bebek bloğu bebek sayfasına taşındı.
+
+## Kişisel sağlık hikâyesi (2026-12-05): "Otuz günlük halka"
+
+`/personal-health` artık `/patient-care` gibi 3B, kaydırmayla ilerleyen bir hikâye (`hasStory: true`). Marka halkası 30 karolu bir platforma dönüşür; ortada küçük bir ev var. Kaydırdıkça halka döner, o günün karosu öne gelir ve yükselir, geçen günler renkli kalır.
+
+| Durak | Gün | Sahne | Telefon |
+|---|---|---|---|
+| 1 | 1 | İlaç kutusu, tarama ışığı, yazı satırları (YZ) | `medPhotoSolo` |
+| 2 | 3 | İkinci kutu, arada uyarı işareti (YZ) | `medPhotoSolo` + etkileşim uyarısı |
+| 3 | 9 | 4-9. gün karolarında sütunlar, halka boyunca eğilim çizgisi | `vitals` |
+| 4 | 14 | Karoya inen kâğıt, tarama, özet satırları (YZ) | `lab` (yeni) |
+| 5 | 19 | Gece; karo kırmızı, iki acil kişiye iplik; ertesi karo "İyiyim", iplikler yeşil | `home` |
+| 6 | 21 | Karoda QR'lı acil kart; arkasındaki telefonun vizörü koda kapanır, kartın bilgileri o telefonda belirir (YZ değil) | `card` (yeni) |
+| 7 | 24 | Ses dalgası, üç maddelik özet (YZ) | `visitSolo` |
+| 8 | 30 | Karolar tek sayfalık durum raporuna katlanır | `reportSolo` |
+
+- Dört YZ durağı tek imzayı paylaşır: tarama ışığı + beliren satırlar + panelde "Yapay zekâ" etiketi + çipte mor nokta.
+- Metin kuralları: tanı yok ("bilgi amaçlıdır / doktoruna sor"); SOS metni plana bağlı değil ("acil kişilerine haber gider"), konum ya da kart paylaşımı vaat edilmez.
+- Kapanış: CTA + kişisel alanın altı özelliği (`areas:items.personal.features.*`) + diğer alanlar (`PersonalOutro`).
+- Ana sayfa "Nasıl çalışır?" bölümünde iki ana kart (kişisel + hasta bakımı), üç küçük kart.
+- Önizleme kareleri: `docs/story-3d-preview/personal/`.
+- Sekiz durak (2. tur): 21. gün acil kart durağı eklendi; SOS (19) → İyiyim (20) → kart (21) tek bir güvenlik bölümü olarak okunur. Kart durağının iddiaları: kartta kan grubu, alerjiler, ilaçlar, aranacak kişiler; QR yazdırılır; okutan kişi kartı tarayıcıda açar, uygulama gerekmez; bağlantı süresi seçilir (24 saat - 1 yıl) ve iptal edilebilir. Kaynak: `supabase/functions/medical-card-view` (herkese açık, `verify_jwt = false`), `app/emergency/medical-card*.tsx`, `lib/medicalCard/ttl.ts`.
+
+## Bebek bakım hikâyesi (2026-12-05): "Bebek odası: bir gece, sonra bir yıl"
+
+`/baby-care` artık 3B hikâye (`hasStory: true`). Tek bir bebek odasının kesiti: beşik, koltuk, gece lambası, pencere, boy cetveli ve beşiğin üstünde dönence. Dönence durak göstergesidir: her durağın bir figürü var (ay, bulut, güneş, kalp, kalkan, yıldız, marka halkası); kaydırdıkça döner, o anın figürü öne gelir, alçalır ve parlar. İlk yarı bir gece (ışık ve lamba), ikinci yarı aylar (pencerede mevsim, duvarda takvim ve eğri).
+
+| Durak | An | Sahne | Telefon |
+|---|---|---|---|
+| 1 | 03:10 | Koltukta ebeveyn ve bebek; ses halkaları, YZ kâğıdı (tarama + satırlar) | `babyVoice` (yeni) |
+| 2 | 03:40 | Bebek beşikte, yanında saat; oda kararır | `babyLogNight` |
+| 3 | 07:30 | Gün ışığı; diğer ebeveynin telefonunda gecenin üç satırı | `babyLogMorning` |
+| 4 | 11:00 | Babaanne beşiğin yanında, biberon | `babyLogNoon` |
+| 5 | 3. ay | Aşı kartı YZ imzasıyla okunur; takvimde iki doz dolar, sıradaki doz sarı; cetvele ilk çizgi | `vaccines` |
+| 6 | 6. ay | Cetvelde çizgiler, yanında büyüme eğrisi | `growth` (yeni) |
+| 7 | Bir yıl sonra | Akşam, herkes odada, pencerede çiçek açmış ağaç | `babyLog` |
+
+- İddiaların dayanağı (uygulama, salt okunur): `baby-voice-log` (ses ve metin saklanmaz; satırlar "Okunanları kontrol et" adımında onaylanır), `baby-card-scan` (aşı adı, tarih, kontrol tarihi, kilo, boy, baş çevresi; "Sen onaylamadan hiçbir şey kaydedilmez"), `run-baby-reminders` (7 gün ve 1 gün önce; o gün nöbette olan + yöneticiler), `baby.growth.*` (WHO yüzdelik bandı ve medyanı), `baby.scan.consent.*` (grup bazında ayrı YZ izni).
+- Coordinator'ın "2. ay" durağı "3. ay" yapıldı: çizili `vaccines` ekranı "Deniz · 3 ay" diyor.
+- Ana sayfa "Nasıl çalışır?": üç ana kart (ilk satır), iki küçük kart.
+- Kapanış: `StoryOutro` (kişisel ile ortak): CTA + alanın özellikleri + alan uyarısı + diğer alanlar.
+- Önizleme kareleri: `docs/story-3d-preview/baby/`.
+
+## Döngü ve Gebelik tek sayfa (2026-12-05)
+
+- `/cycle-tracking` ve `/pregnancy-tracking` kaldırıldı (yayına çıkmadılar, yönlendirme yok); tek rota `/cycle-and-pregnancy`, çapalar `#cycle` ve `#pregnancy`.
+- `src/config/areas.ts`: `AREAS` beş alan olarak kalır (ana sayfa halkası beş yay); `PAGES` dört sayfa (kişisel, hasta bakımı, bebek, döngü ve gebelik). Menü, "Nasıl çalışır?", "Diğer alanlar" ve rotalar `PAGES`'ten; halka bağlantıları `areaHref` ile çapaya gider.
+- Sayfa: ortak `AreaPage`; üstte iki ekran, altta iki yarı (her biri kendi başlığı, özellik listesi ve uyarısıyla). Birleşik 3B hikâye sonraki turda sayfanın üstünü alacak.
+
+## Döngü ve Gebelik hikâyesi: "Halka açılır" (2026-12-05)
+
+- `/cycle-and-pregnancy` artık 3B hikâye (ortak Spec kabuğu, sekiz durak, `timeline` count = 8). `AreaPage` silindi; dört sayfanın dördü de hikâye.
+- İki perde. I. perde (koy, ay, halka; duraklar 1–4) kendi başına biter: dördüncü durakta kapanış cümlesi ve App Store rozeti var. II. perde (yamaç, kırk taş, üç teras; duraklar 5–8) "Bir gün, istersen" ile başlar.
+- Çapalar: `#cycle` hikâyenin başı; `#pregnancy` beşinci durağın kamera oturmuş anı (I. perde izlenmeden açılır). Ana sayfa halkasının gebelik bağlantısı buraya iner.
+- Plana bağlı özellikler durak panelinde küçük bir satırla yazar (`stops.<id>.plan`); son durak `/baby-care` hikâyesine bağlanır.
+- Bu hikâyeye özel altı telefon ekranı ve metinleri sayfanın kendi parçasında (`story3d/dial/screens`, `storyCycle.json`); ana pakete girmez.
+- "Nasıl çalışır?": dört hikâye kartı, ikişerli iki sıra.
+
+## Döngü ve Gebelik hikâyesi yeniden: "Pencere önü" (2026-12-05)
+
+Koy/yamaç dünyası kaldırıldı (kullanıcı konuyla bağ kuramadı); yukarıdaki "Halka açılır" bölümünün sahne anlatımı geçersiz. Rota, çapalar (`#cycle` başlangıç, `#pregnancy` 5. durak), sekiz durak, iki perde, 4. duraktaki gerçek bitiş, "Bir gün, istersen", iddialar, plan satırları, telefon ekranları ve outro aynen kaldı.
+
+- Tek sabit kadraj: bir evin penceresi, pervaz, saksıda çiçek, perde kenarı, pencerenin yanında duvar takvimi, içeriden sıcak lamba ışığı. Kamera uçmaz; duraklar arasında yalnız hafifçe yaklaşır.
+- Tek süreklilik: **duvar takvimi**. I. perdede 28 günlük sayfa (adet günleri dolu, diğer kayıtlar nokta, biten her sayfa altta bir şerit, sıradaki için tahmin şeridi çerçeveli); II. perdede 40 haftalık sayfa.
+- I. perde: ay pencereden her döngüde bir kez geçer ve evre değiştirir; çiçek dolunaya doğru açılır, adete doğru kapanır.
+- II. perde: şafak; pervaza ikinci saksı gelir, filiz haftada bir yaprak verir (40). Pencerenin dışındaki ağaç üç trimesterde çiçek, yaz yeşili, sonbahar olur.
+
+| # | Durak | Sahne |
+|---|---|---|
+| 1 | İlk kayıt | Takvimde ilk işaretler, çiçek tomurcuk, hilal |
+| 2 | Üçüncü döngü [YZ] | YZ taraması takvimin üstünden geçer; pervazda özet kartı yazılır; takvimin altında üç şerit + tahmin |
+| 3 | Partner | Pervaza ikinci fincan, odada ikinci sıcak ışık, "Adet yaklaşıyor" etiketi |
+| 4 | Sayfa tamamlanır | Dolunay pencerenin ortasında, çiçek tam açık; kapanış cümlesi + App Store |
+| 5 | 12. hafta [YZ] | Çay fincanı ve tabak, üstünden YZ taraması, not kartı; filiz küçük |
+| 6 | 20. hafta [YZ] | Pencere kasasına yaslı ultrason çıktısı (soyut çizim) taranır; iki fotoğraf kartı |
+| 7 | 38. hafta | Pervazda zamanlayıcı ve sıklaşan halkalar, "Haber gitti"; tabure üstünde hastane çantası |
+| 8 | Bebek odasının penceresi | Saksı kalkar, bebek odasının penceresine konur: duvar bebek odası rengine döner, perde ve takvim kalır geride, dönence görünür; `/baby-care` bağlantısı |
+
+- Düz çizim (`sill/SillMap.tsx`): statik sayfa, WebGL yer tutucu ve ana sayfa kartı aynı pencereyi çizer.
+- Önizleme kareleri: `docs/story-3d-preview/cycle-pregnancy/` (eski koy kareleri silindi).
+
+## Bebek hikâyesi: ateş gecesi durağı (2026-12-05)
+
+Sekiz durak oldu. "11:00 babaanne" ile "3. ay aşı" arasına **"Başka bir gece"** girdi: gece, lamba açık, ebeveyn beşiğin yanında, küçük kayıt kartı (termometre + satırlar). Dönence figürü: damla. Telefon önce Büyüme › Ateş sekmesini (bağlantı satırı + iki kurgusal ölçüm), sonra "Ateş ve tehlike işaretleri" ekranını gösterir. YZ etiketi yok.
+
+- Dayanak (uygulama, salt okunur): `app/baby/fever.tsx`, `lib/baby/feverSigns.ts` (yalnız NHS alıntılanır; AAP ve WHO yalnız kaynak satırı + bağlantı; "The app adds no sentence of its own, no dose, no threshold and no order"), `components/features/baby/BabyDangerSignList.tsx` ("Kaynak: yayıncı, tarih", "Sayfa: …", "Kaynağı aç", çeviri notu), `GrowthBody.tsx` + `GrowthFeverLink.tsx` (Ateş sekmesi, bağlantı satırı), `growthText.ts` (satır: değer, "gün · saat · kaydeden"), `log/CareTimelineRow.tsx` (günlükte "Ateş ölçümü · değer", saat ve kaydeden).
+- Site metninde eşik, doz, tıbbi yönlendirme yok; işaret alıntıları sitede tekrarlanmaz.
+- Aşılar özelliğinin ikonu `ShieldCheck` oldu (`config/areas.ts`).
+
+## Döngü ve Gebelik hikâyesi yeniden: "Kadran" (2026-12-06, pencere önü sahnesinin yerine)
+
+Pencere önü de reddedildi: dünya metaforları (koy, pencere, saksı) konunun önüne geçiyordu. Yeni karar: metafor yok; uygulamanın kendi halkası kahraman. Yukarıdaki "Halka açılır" ve "Pencere önü" bölümleri tarihçe olarak duruyor; geçerli olan bu bölüm.
+
+- İki paralel hikâye, tek sayfa. "Döngü | Gebelik" anahtarı (`dial/DialSwitch.tsx`, `role="tablist"`, ok tuşları / Home / End) hangi kadranın oynayacağını seçer. Sekme adreste yaşar: `#cycle` ve `#pregnancy` (`router/history.ts` → `useHash`, `replaceHash`). Ana sayfa halkasındaki döngü ve gebelik yayları kendi sekmesine iner. Biri diğerinin devamı değil; "Bir gün, istersen" köprüsü ve saksı taşıma sonu kaldırıldı. Her hikâyenin kendi sonu ve App Store rozeti var.
+- Sekme değişince three.js yeniden yüklenmez: iki sekme aynı `SpecStory`, aynı tembel `DialCanvas` ve aynı `SceneSpec`'i kullanır (`dial/dialConfig.ts`); sahne `dialMode.tab`'ı her karede okur, eski kadran yana döner, yenisi gelir. Kaydırma o hikâyenin başına alınır.
+- Kadran uygulamanın halkalarıyla aynı kurallarla çizilir (kaynak: `apps/premuri/components/features/cycle/CycleRing.tsx`, `components/features/pregnancy/PregnancyProgressRing.tsx`, `TrimesterNotches.tsx`, `lib/cycle/statusText.ts`, `lib/cycle/predict.ts`):
+  - Döngü: 28 dilim; dolu yay 1. günden bugüne, renk `--halo-1 → --halo-2 → --halo-3`; adet günleri sürerken 1,38 kat geniş; tepede kesik çizgi = sonraki adet için tahmin aralığı (ilk döngülerde ±3 gün, üç ölçülmüş döngüden sonra ölçülen yayılım; hikâyede ±1 gün), dolu yay kesik çizginin 6° gerisinde durur; ortadaki sayı adet sürerken adetin günü, değilse adete kalan gün; birim "gün".
+  - Gebelik: 40 dilim; dolu yay `--halo-1 → --halo-2`; kesik çizgi 37–42. hafta; 14. ve 28. haftada çentik; ortada hafta sayısı, birim "hafta". Uygulamada trimester rengi yok; sitede dış kenarda üç ince trimester yayı var (istenen "üç trimester rengi" için eklendi, uygulamadan fark).
+- Duraklar (başlıklar kullanıcının sorduğu sorular):
+
+| # | Sekme | Başlık | Kadranda |
+|---|---|---|---|
+| 1 | Döngü | Adetim ne zaman? | Adet günleri birer birer dolar (geniş dilim), gün kartı; kesik çizgili tahmin belirir |
+| 2 | Döngü | Bu ay neden farklı? [YZ, Pro] | Üç bitmiş döngü kadranın arkasında ince halka olur; YZ ışığı geçer, özet kartı yazılır |
+| 3 | Döngü | Eşim bilsin mi? [Plus ve Pro] | "Adet yaklaşıyor" noktasından bir işaret küçük telefona gider |
+| 4 | Döngü | Kaydım kimde? | Hatırlatma işareti ve depolama seçimi kartı (sunucu / yalnız bu cihaz); son + rozet |
+| 5 | Gebelik | Bunu yiyebilir miyim? (12. hafta) [YZ] | Tabak ve fincan taranır, not kartı yazılır |
+| 6 | Gebelik | Ultrasonda ne yazıyor? (20. hafta) [YZ] | Çıktı (soyut çizim) taranır, ölçüm satırları dolar; iki karın fotoğrafı kartı |
+| 7 | Gebelik | Bu kasılma mı? (38. hafta) | Zamanlayıcı halkaları sıklaşır; haber ancak gönderilince küçük telefona gider |
+| 8 | Gebelik | Sonra ne olur? (40. hafta) | Kadran tamamlanır; iki etiket (doğum haftası, isimler) yanında bekler; `/baby-care` bağlantısı + rozet |
+
+- Zemin: gök, bulut, oda yok; durak başına renk tonu değişen koyu zemin (`DIAL_SKY`) ve kadranın arkasında tek yumuşak ışık (`dial.css`). Açılış metni açık renk, arkasında perde yok.
+- Düz çizim (`dial/DialMap.tsx`): statik sayfa, WebGL yer tutucu ve ana sayfa "Nasıl çalışır?" kartı aynı kadranı çizer. Statik sayfada da anahtar var.
+- Dar ekran: kadran üstte, panel altta, anahtar en altta (başparmak). Panel notları dar ekranda gizlenir; aynı uyarılar hemen alttaki bölümde yazar.
+- Metin: `storyCycle.json` (döngü sekmesi + bütün telefon ekranı metinleri) ve `storyPregnancy.json` (gebelik sekmesi); birim ve anahtar etiketi `areas.json → dial`.
+- Bilinen fark: 8. durakta kadran 40. haftayı, paneldeki örnek gebelik ekranı (ortak `pregnancy` ekranı) 24 hafta 3 günü gösterir.
+- Önizleme kareleri: `docs/story-3d-preview/cycle-pregnancy/` (pencere önü kareleri silindi).
+
+## Round 7: one world, hub and spokes (2026-12-06)
+
+- **Home hero = the map hub** (`src/components/sections/Hub.tsx`, `src/components/hub/`). The region map of the care story is the world of the whole site; each area is a house on it. The pinned AreaRing intro and the "Nasıl çalışır?" stories section are gone. The hub does not pin or hijack scroll; More, Dene, Acil durum, Galeri, Güven, Planlar follow as before.
+- **Five entries, fixed order:** Hasta Bakımı, Kişisel Sağlık, Döngü, Gebelik, Bebek Bakımı (`HUB_ORDER`). The list is the accessible path (real links); houses are a pointer shortcut (`tabIndex=-1`).
+- **Houses** (`scene/layout.ts` `AREA_HOMES`, `hub/world.ts` `HUB_HOUSES`): care = the three homes of the story (focus previews the thread); personal = "your" home in the city; cycle = a city tower; pregnancy = a separate house in the coast town (deliberately not the cycle home); baby = a house on the hill-town plateau.
+- **Routes unchanged.** Header = logo + TR/EN; on every non-home page a "← Harita" link. `NavMenu`, `OtherAreas`, `AreaRing`, `Intro`, `Stories` and their i18n keys are deleted.
+- **Story page order:** story, then the outro (CTA, feature list, disclaimers) as the last panel, then the pull-out (`hub/MapExit.tsx`). With reduced motion the pull-out is a plain "Haritaya dön" link (`hub/StoryEnd.tsx`).
+- **Seen / next:** sessionStorage only (`hub/session.ts`). A story watched to the end is marked seen (check on the entry, lamp glow on the house); the next area in the order is offered (pulse on entry and house, "Sıradaki" tag). After Döngü nothing is offered, so it never reads as the way into Gebelik. Gebelik's pull-out points at the baby house.
+
+## Round 8 — tek sayfa (2026-12-06)
+
+- Rotalar: `/` + hukuki/destek sayfaları. `/patient-care`, `/personal-health`, `/baby-care`, `/cycle-and-pregnancy`, `/hikaye` → `/` (istemci + `render.yaml`), sitemap'ten çıkarıldı.
+- Beş hikâye ana sayfanın durumu; alan sayfaları, StoryOutro/CareOutro, MapGate/MapExit, Döngü | Gebelik anahtarı ve alan başına özellik listeleri kaldırıldı (özellik listeleri artık hiçbir yerde yok).
+- Hukuki bağlantılar: yalnızca merkezdeki footer'da (hikâye açıkken footer gizli).
+- Hareket azaltma / WebGL yok: düz harita merkezi, hikâyeler aynı sayfada statik bölümler + "Haritaya dön".
+
+## Round 9 — Gebelik: "Kırk Taşlı Yol" (2026-12-06)
+
+- Gebelik hikâyesi haritada: gebelik evinin kapısından çıkan kırk taş (her taş bir hafta) nehri geçip yaylaya tırmanır ve pembe çatılı bebek evinin kapısında biter. Hikâye bitince kamera merkeze döner, sıradaki "Bebek Bakımı" yanar.
+- Dört durak, telefon ekranları, plan etiketleri ve doğrulanmış metin kuralları aynı (12, 20, 38, 40. hafta). Yalnız kadrandan söz eden metin değişti: açılış (üst başlık, başlık, giriş), gösterge ve son durağın ilk cümlesi; TR + EN.
+- Büyük taşlar örnek bir kontrol takvimidir (8, 12, 16, 20, 24, 28, 32, 36, 38); uygulamada takvim ülkeye göre gelir, gösterge "örnek takvim" der. 14–28 / 37–42 aralıkları artık metinde yok, sahnede de çizilmiyor.
+- Döngü kadranda kalır; kadran kodu yalnız döngü için.
+
+## Round 10 — merkez kapısı, bölüm girişleri, planlar (2026-12-06)
+
+- Üst çubuktaki "← Harita" düğmesi kaldırıldı; hikâyeden çıkış: Esc, tarayıcının Geri'si, sona kadar kaydırma. (Hukuki sayfalardaki "Harita" bağlantısı duruyor.)
+- Merkezin altında ok + kaydırma kapısı; bölümlerin ortak giriş sistemi; Planlar gece zemininde. Ayrıntı: `docs/MOTION.md` Round 10.
+
+## Round 11: hub cards, visit state, map-to-section join (2026-12-06)
+
+- **Area cards (`.hub__entry`)**: glass ground tinted with the area colour, a leading edge in the roof colour (wider on hover/focus/next), a house-shaped icon tile (`clip-path`), lift + area glow + arrow travel on hover and `:focus-visible`; the matching house lights on the map as before (`data-on`). The offered card carries the lamp colour (edge and arrow) with no text label on the row; the map chip still names it. First load only (`data-first`): rows arrive staggered (`hub-row`, 70 ms apart, CSS, off under reduced motion).
+- **Visit state** (`hub/session.ts`) lives in memory only: nothing is written to sessionStorage; a fresh load starts with no ticks and offers the first area.
+- **Join**: `.hub::after` deepens the map's last 96 px of sea toward the night ground and fills any hub height below the map; `.more` continues that gradient and has 230 px of top room (`--map-sea` comes from `SEA_COLOR`). Narrow screens keep the plain night ground.
+- **First-screen fit**: the whole hub (headline, intro, five rows, badge, gate arrow) fits 1485×812, 1440×780 and 1366×768 in TR and EN: tighter rows (58 px min, 6 px padding), gaps scaled with `svh`, and the EN headline held to two lines (`:lang(en)`: wider column, smaller clamp, `text-wrap: balance`).

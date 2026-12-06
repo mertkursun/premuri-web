@@ -1,0 +1,1 @@
+- [Premuri denetim kalıpları](project_premuri-audit-patterns.md) — bayat çalışma ağacı, site/uygulama sapma kalıpları, park sayfası tuzağı

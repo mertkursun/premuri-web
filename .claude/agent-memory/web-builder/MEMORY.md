@@ -1,0 +1,8 @@
+- [premuri-web doğrulama kurulumu](project_premuri-web-verify-setup.md) — çalışan 5173 dev server'ı kullan; Playwright scratchpad'den, önbellekteki Chromium ile
+- [Ana sayfa = 3B hikâye kararları](project_premuri-home-story-decisions.md) — 2026-12-05: hikâye ana sayfa, TR "sen", iddia ve ekran kuralları
+- [Beş alan IA (Round 6)](project_premuri-five-areas-ia.md) — halka girişi; dört hikâye; Döngü ve Gebelik = "Kadran" (2026-12-06; koy ve pencere önü reddedildi, metafor yok)
+- [Harita merkezi (Round 7)](project_premuri-hub-world.md) — ana sayfa harita hub'ı; kaydırmayla otomatik dönüş; sıra ve zayıf noktalar (2026-12-06)
+- [Tek sayfa + evden çıkan hikâyeler (Round 8)](project_premuri-single-page-emergence.md) — rota yok, çapraz geçiş yok; emergence + join kaydı (2026-12-06)
+- [Gebelik = Kırk Taşlı Yol (Round 9)](project_premuri-pregnancy-stone-path.md) — haritada 40 taş; kadran yalnız Döngü; shader ön ısıtma (2026-12-06)
+- [Kapı + Reveal sistemi (Round 10)](project_premuri-gate-and-reveals.md) — merkez kaydırma kapısı, ortak bölüm girişleri, Planlar gece zemini (2026-12-06)
+- [Hub kartları + ziyaret durumu (Round 11)](project_premuri-hub-cards-visit-state.md) — çatı renkli kartlar; tikler yalnız bellekte; deniz→gece geçişi (2026-12-06)

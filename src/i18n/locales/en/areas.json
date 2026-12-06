@@ -1,0 +1,46 @@
+{
+  "items": {
+    "personal": {
+      "name": "Personal health care",
+      "short": "Personal Health",
+      "hook": "Thirty days, thirty tiles. Watch a month go from the first medicine box to the status report."
+    },
+    "care": {
+      "name": "Patient care group",
+      "short": "Patient Care",
+      "hook": "Three cities, one mother, one day. Watch it from the morning dose to the night-time call."
+    },
+    "baby": {
+      "name": "Baby care group",
+      "short": "Baby Care",
+      "hook": "One nursery, a night, then a year. Watch from the night feed to the growth curve."
+    },
+    "cycle": {
+      "name": "Cycle tracking",
+      "short": "Cycle",
+      "hook": "Stop marking the calendar; keep the record on your phone."
+    },
+    "pregnancy": {
+      "name": "Pregnancy tracking",
+      "short": "Pregnancy",
+      "hook": "Week by week, check-up to check-up."
+    }
+  },
+  "dial": {
+    "days": "days",
+    "weeks": "weeks"
+  },
+  "hub": {
+    "kicker": "What does Premuri do?",
+    "title": "Look after yourself and the people you love, in one place.",
+    "lead": "Five areas, one app. Each has a home on the map; pick one and its story starts there.",
+    "listLabel": "Premuri's five areas",
+    "seen": "Watched",
+    "back": "Map",
+    "backAria": "Back to the map",
+    "returnTitle": "End of the story",
+    "returnLead": "Go back to the map and pick another area.",
+    "next": "Next: {{name}}",
+    "scrollDown": "Go to the rest of the page"
+  }
+}

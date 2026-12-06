@@ -58,6 +58,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 
+/* Held while a lazily loaded page arrives, so the footer does not jump up. */
+.page-loading { min-height: 100svh; background: var(--sky-night); }
+
 .eyebrow {
   font-size: 0.8125rem;
   font-weight: 600;
@@ -78,3 +81,6 @@ ul { margin: 0; padding: 0; list-style: none; }
     scroll-behavior: auto !important;
   }
 }
+
+/* The home sections under the hub while a story is open: kept alive but neither rendered nor given any height, so showing them again costs no layout. */
+.homerest[data-off="true"] { content-visibility: hidden; contain-intrinsic-size: 0 0; height: 0; overflow: clip; }

@@ -1,0 +1,135 @@
+{
+  "intro": {
+    "kicker": "Üç ev, bir gün",
+    "title": "Ayrı şehirlerdesiniz. Annenin bakımı tek yerde.",
+    "lead": "Annen kıyıdaki evinde, kardeşin tepedeki kasabada, sen şehirdesin. Günün nasıl geçtiğini görmek için kaydır.",
+    "hint": "Kaydır"
+  },
+  "legend": {
+    "thread": "Parlayan iplik: annenin bakımı"
+  },
+  "features": "Bu anda kullanılan özellikler",
+  "stops": {
+    "dose": {
+      "kicker": "Sabah · 08:30",
+      "title": "Annen ilacını aldı, haberin oldu.",
+      "body": "Hatırlatma zamanında çaldı, annen dozunu kendi kaydetti. Sen kilometrelerce uzakta, bakım akışında gördün; kardeşin de.",
+      "features": [
+        "Doz hatırlatıcıları",
+        "Bakım akışı"
+      ],
+      "phone": "Örnek ekran: bakım akışında bugünün kayıtları"
+    },
+    "vitals": {
+      "kicker": "Sabah · 09:15",
+      "title": "Tansiyonunu ölçtü, ikiniz de gördünüz.",
+      "body": "Ölçüm kaydedildi ve bakım akışına düştü. Premuri değerleri yorumlamaz; yalnızca gösterir ve eğilimini çizer.",
+      "features": [
+        "Ölçümler",
+        "Bluetooth tansiyon aleti"
+      ],
+      "phone": "Örnek ekran: ölçümler ve son yedi tansiyon kaydı"
+    },
+    "visit": {
+      "kicker": "Öğleden sonra · 14:00",
+      "title": "Görüşmeyi kaydettin, özeti Premuri yazdı.",
+      "body": "Annen kontrol için şehre geldi; randevuya sen girdin ve görüşmeyi kaydettin. Premuri kayıttan görüşme özetini çıkardı; gelemeyen kardeşin kendi telefonundan okudu. Özet hata içerebilir; kararları doktorunla doğrula.",
+      "features": [
+        "Randevu ses kaydı",
+        "Görüşme özeti",
+        "Önerilen adımlar"
+      ],
+      "phone": "Örnek ekran: randevu detayında ses kaydı ve görüşme özeti"
+    },
+    "pharmacy": {
+      "kicker": "İkindi · 15:20",
+      "title": "Kutunun fotoğrafı yetti.",
+      "body": "Çıkışta eczaneye uğradınız. Yeni ilacın kutusunu çektin; ad ve doz forma doldu. Kaydetmeden önce Premuri olası bir etkileşimi haber verdi, eczacıya sordunuz.",
+      "features": [
+        "Fotoğrafla ilaç ekleme",
+        "İlaç etkileşimi kontrolü"
+      ],
+      "phone": "Örnek ekran: fotoğrafla ilaç ekleme ve etkileşim uyarısı"
+    },
+    "duty": {
+      "kicker": "Akşam · 19:00",
+      "title": "Bu gece nöbet kardeşinde.",
+      "body": "Annen evine döndü. Nöbet çizelgesinde bu gecenin sırası kardeşinde; o da kendi telefonundan görüyor. Kimin baktığını herkes biliyor, kimsenin sormasına gerek yok.",
+      "features": [
+        "Nöbet çizelgesi"
+      ],
+      "phone": "Örnek ekran: haftalık nöbet çizelgesi"
+    },
+    "night": {
+      "kicker": "Gece · 22:30",
+      "title": "“İyiyim” gelmedi. İkiniz de haberdar oldunuz.",
+      "body": "Annenin günlük “İyiyim” bildirimi son saate kadar gelmeyince Premuri gruba haber verdi: senin telefonun da kardeşininki de çaldı. Kardeşin aradı; uyuyakalmış. Kimse ulaşamasaydı sırada acil kişiler vardı.",
+      "features": [
+        "Günlük “İyiyim” bildirimi",
+        "Eksik check-in uyarıları"
+      ],
+      "phone": "Örnek ekran: eksik check-in uyarı ayarları"
+    },
+    "closing": {
+      "kicker": "Gün bitti",
+      "title": "Üç ev, tek bakım.",
+      "body": "Annenin ilacı, ölçümü, randevusu ve gecesi; aranızdaki yol ne kadar uzun olursa olsun aynı ailenin gözü önünde.",
+      "features": [],
+      "phone": "Örnek ekran: bakım grubu ana sayfası"
+    }
+  },
+  "chips": {
+    "place": {
+      "gran": "Annenin evi",
+      "sibling": "Kardeşinin evi",
+      "you": "Senin evin",
+      "pharmacy": "Eczane",
+      "hospital": "Hastane"
+    },
+    "phone": "Telefonun",
+    "phoneSibling": "Kardeşinin telefonu",
+    "taken": "Doz kaydedildi",
+    "bp": "Tansiyon kaydedildi",
+    "recording": "Görüşme kaydediliyor",
+    "summary": "Görüşme özeti hazır",
+    "added": "Kutu okundu",
+    "interaction": "Olası etkileşim",
+    "dutySibling": "Nöbet kardeşinde",
+    "missed": "“İyiyim” gelmedi",
+    "called": "Kardeşin arıyor",
+    "fine": "Her şey yolunda"
+  },
+  "note": "Premuri henüz App Store'da yayında değil.",
+  "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Bazı özellikler plana bağlıdır.",
+  "handoff": {
+    "eyebrow": "Hepsinde ortak",
+    "title": "Hangi alanı açarsan aç, bunlar yanında.",
+    "lead": "Beş alanın altında aynı araçlar çalışır."
+  },
+  "more": {
+    "widget": {
+      "title": "Widget ve Siri",
+      "body": "Sıradaki ilaç ana ekranda; “İyiyim” ve “ilacımı aldım” Siri kestirmeleriyle."
+    },
+    "health": {
+      "title": "Apple Health",
+      "body": "İzin verdiğin ölçümler Apple Health'ten aktarılır; bağlantıyı sen başlatırsın."
+    },
+    "documents": {
+      "title": "Belgeler ve özetleri",
+      "body": "Tahlil ve reçeteleri yükle; yapay zekâ rızan varsa okunması kolay bir özet çıkar. Özet hata içerebilir."
+    },
+    "card": {
+      "title": "Acil tıbbi kart",
+      "body": "Kan grubu, ilaçlar ve aranacak kişiler tek kartta; QR kodla ya da kilitli telefondan gösterilir."
+    },
+    "langs": {
+      "title": "Altı dil",
+      "body": "Türkçe, English, Deutsch, Français, Español ve Italiano. Herkes kendi dilinde kullanır."
+    },
+    "report": {
+      "title": "Durum raporu (PDF)",
+      "body": "Son 30 günün ilaç, doz ve ölçüm özeti tek PDF'te; randevuya giderken paylaş."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "intro": {
+    "kicker": "The Forty-Stone Path",
+    "title": "Forty weeks, forty stones, four questions.",
+    "lead": "Forty stones lead out of the pregnancy home's door, one for each week. A stone lights up when its week comes; the larger stones are check-up weeks. As you scroll, the path stops at four questions and ends at the door of the baby home.",
+    "hint": "Scroll"
+  },
+  "legend": {
+    "thread": "Lit stone: a week passed · Large stone: a check-up week (sample calendar)"
+  },
+  "features": "Features used in this moment",
+  "aiTag": "AI",
+  "note": "Premuri is not on the App Store yet. For information only; it does not diagnose or recommend treatment and does not replace your doctor.",
+  "noteShort": "For information only; not medical advice.",
+  "sample": "The story is fictional; the screens are redrawn with sample data. Where a feature depends on a plan, the stop says so.",
+  "stops": {
+    "food": {
+      "kicker": "Week 12",
+      "title": "Can I eat this?",
+      "body": "The food list only shows what needs attention; no mark ever says “you can eat it”. You can ask AI about an unlisted food and about your medications: the note has not been reviewed by a doctor, and your doctor decides. It asks for its own explicit consent.",
+      "features": [
+        "Can I eat this?",
+        "Review my medications",
+        "Week by week"
+      ],
+      "plan": "AI note: Plus and Pro",
+      "phone": "Sample screen: food list and AI note"
+    },
+    "scan": {
+      "kicker": "Week 20",
+      "title": "What does the ultrasound say?",
+      "body": "You take a photo of the printout; AI fills in its written measurements as a draft, and you compare them with the photo and confirm. The values are not interpreted; you talk about what they mean with your doctor. It asks for its own explicit consent. Your belly photos collect week by week and are never sent to AI.",
+      "features": [
+        "Ultrasound album",
+        "Read values from the photo",
+        "Belly photos"
+      ],
+      "plan": "Reading from the photo: Plus and Pro",
+      "phone": "Sample screen: ultrasound details"
+    },
+    "counters": {
+      "kicker": "Week 38",
+      "title": "Is this a contraction?",
+      "body": "The app cannot tell you that; the timer keeps the length and the gap. When contractions become regular it tells you to call your doctor or your hospital; you tap “Tell my people”, nothing is sent by itself. The kick counter keeps how many minutes ten movements take.",
+      "features": [
+        "Contraction timer",
+        "Kick counter",
+        "Bag, birth plan, name list",
+        "Pregnancy line in SOS"
+      ],
+      "plan": "Notification on every plan · SMS: Plus and Pro",
+      "phone": "Sample screen: contraction timer"
+    },
+    "closing": {
+      "kicker": "Week 40 and after",
+      "title": "What happens next?",
+      "body": "The path ends at the baby home's door, and your record stays. When you set up a baby care group you can, if you want, bring the week of birth and the names you liked from your pregnancy record into the form; nothing else moves by itself. Your pregnancy, your record.",
+      "features": [
+        "Pregnancy tracking",
+        "Fill from my pregnancy record"
+      ],
+      "phone": "Sample screen: pregnancy"
+    }
+  },
+  "chips": {
+    "entry": "The days you logged",
+    "pattern": "Summary of your last cycle",
+    "partner": "Period is near",
+    "ring": "9 days until your period · estimated",
+    "food": "Week 12",
+    "scan": "Week 20",
+    "counters": "Week 38",
+    "closing": "Week 40",
+    "estimate": "Next period · estimated",
+    "told": "They have been told"
+  },
+  "outro": {
+    "eyebrow": "End of the story",
+    "title": "Your pregnancy, your record.",
+    "lead": "Premuri is coming soon to the App Store. Pregnancy tracking and cycle tracking are switched on separately; you do not need one to use the other."
+  }
+}

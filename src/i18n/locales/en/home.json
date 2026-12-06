@@ -1,61 +1,22 @@
 {
   "meta": {
-    "title": "Premuri · One shared ring for your care team",
-    "description": "Premuri helps you and your care team track a loved one's medication, measurements, appointments and emergency alerts together. Coming soon to the App Store."
+    "title": "Premuri · Look after yourself and the people you love",
+    "description": "Personal health care, a patient care group, a baby care group, cycle tracking and pregnancy tracking in one app. Medications, readings, appointments and logs in one place with your family. Coming soon to the App Store."
   },
-  "hero": {
-    "eyebrow": "Care group app",
-    "title": "Care isn't one person's job. It's a ring.",
-    "lead": "Medication, measurements, appointments and emergency alerts: your loved one's day in one ring, in plain sight of everyone on the care team.",
-    "note": "Premuri is not on the App Store yet.",
-    "phoneLabel": "Premuri home screen: the day's care ring, the next medication and today's appointment"
+  "take": {
+    "eyebrow": "Try it",
+    "title": "One swipe to mark it. The ring closes.",
+    "lead": "When the medicine is taken, one gesture is enough. The ring fills and the care team sees it; no one has to send a message.",
+    "medName": "Morning medicine",
+    "medMeta": "8:00 AM · 1 tablet",
+    "ringLabel": "Today's doses",
+    "swipe": "Swipe to take",
+    "swipeAria": "Swipe to take. You can also mark it with the Enter or Space key.",
+    "done": "Taken",
+    "told": "The care team has been notified.",
+    "reset": "Try again",
+    "note": "This is a demo and runs on sample data."
   },
-  "story": {
-    "eyebrow": "A day in the ring",
-    "title": "One day, four moments.",
-    "logLabel": "The day's log",
-    "sample": "Sample view: names and values are fictional.",
-    "steps": {
-      "dose": {
-        "title": "The morning dose is given, and everyone sees it.",
-        "body": "Whoever gives the dose logs it, and the ring fills on every team member's home screen. A 30-minute lock also stops the same person from giving the same dose twice by mistake.",
-        "logTime": "08:02",
-        "log": "Ayşe gave the Metformin dose"
-      },
-      "measure": {
-        "title": "The midday reading logs itself.",
-        "body": "Readings from a device that supports the standard Bluetooth blood-pressure profile are passed to the app: no typing needed. Premuri does not measure anything itself. The team sees the values and can include them in a report for the doctor.",
-        "tag": "Plus plan",
-        "logTime": "13:08",
-        "log": "Mehmet took a blood pressure reading"
-      },
-      "visit": {
-        "title": "Notes from the appointment come back as tasks.",
-        "body": "Record the appointment and AI summarises the conversation and suggests possible tasks. Nothing is added until you approve it. Summaries are informational, not medical advice.",
-        "logTime": "19:30",
-        "log": "Appointment summary ready"
-      },
-      "night": {
-        "title": "If something happens at night, the alert leaves in seconds.",
-        "body": "Hold SOS for 3 seconds, or let a fall be detected while the app is open and go unanswered: a notification and location reach the care team, and SMS (limited on Free) and, with Plus, an automatic call reach your emergency contacts.",
-        "tag": "Automatic calls: Plus",
-        "logTime": "23:42",
-        "log": "Emergency alert sent"
-      }
-    }
-  },
-  "details": {
-    "eyebrow": "Everyday details",
-    "title": "Big moments are made of small details.",
-    "ble": { "title": "Bluetooth blood pressure monitor", "body": "The reading arrives from a compatible device and the app logs it. Pair once.", "tag": "Plus" },
-    "ai": { "title": "AI summaries", "body": "Appointment recordings and documents become easy-to-read summaries. The content goes to our AI provider (Groq, USA) for the feature that runs; some, such as name reading on documents and medication interaction checks, run on their own if you have given AI consent.", "tag": "Via Groq (USA)" },
-    "cycle": { "title": "Cycle tracking", "body": "Logging, estimated periods and reminders. Predictions are always labelled as estimates. Keep the data on this device only, if you prefer.", "tag": "Discreet mode" },
-    "card": { "title": "Emergency card and lock screen", "body": "A medical emergency card visible from a locked phone: blood type, medication, emergency contacts. Only you turn it on.", "tag": "Siri and Android quick settings" },
-    "baby": { "title": "Baby group", "body": "Vaccination and checkup schedules come from official sources, and growth measurements show with WHO curves.", "tag": "Schedule reminders" },
-    "preg": { "title": "Pregnancy tracking", "body": "Week-by-week information, a checkup schedule, contraction and kick counters, weight and a hospital bag list. The checkup schedule depends on your country. For information only; not medical advice, consult your doctor.", "tag": "With your consent" },
-    "lang": { "title": "Six languages", "body": "Türkçe, English, Deutsch, Français, Español and Italiano. Everyone on the team uses their own language.", "tag": "6 languages" }
-  },
-  "take": {"eyebrow": "Try it", "title": "One swipe to mark it. The ring closes.", "lead": "When the medicine is taken, one gesture is enough. The ring fills and the care team sees it; no one has to send a message.", "medName": "Morning medicine", "medMeta": "8:00 AM · 1 tablet", "ringLabel": "Today's doses", "swipe": "Swipe to take", "swipeAria": "Swipe to take. You can also mark it with the Enter or Space key.", "done": "Taken", "told": "The care team has been notified.", "reset": "Try again", "note": "This is a demo and runs on sample data.", "bpLabel": "Blood pressure", "bpNote": "Last 7 readings, drawn as you scroll", "bpUnit": "mmHg"},
   "sos": {
     "eyebrow": "Emergency",
     "title": "Hold for 3 seconds. The ring does the rest.",
@@ -73,7 +34,12 @@
     "sent": "Sent. The care team has been notified.",
     "reset": "Try again",
     "demoNote": "This is a demo; nothing is sent.",
-    "channels": { "push": "Notification", "location": "Location", "sms": "SMS", "call": "Call (Plus)" }
+    "channels": {
+      "push": "Notification",
+      "location": "Location",
+      "sms": "SMS",
+      "call": "Call (Plus)"
+    }
   },
   "gallery": {
     "eyebrow": "From the app",
@@ -82,24 +48,60 @@
     "note": "Screens are shown with sample data.",
     "scrollLabel": "App screens, scroll horizontally",
     "items": {
-      "home": { "title": "Home", "body": "The day's ring and the next medication." },
-      "meds": { "title": "Medication", "body": "Stock status and the 30-minute dose lock." },
-      "vitals": { "title": "Measurements", "body": "Blood pressure from the device, and the trend." },
-      "visit": { "title": "Appointment", "body": "A summary from the recording and suggested steps." },
-      "sos": { "title": "Emergency", "body": "The 3-second hold and how many people were reached." },
-      "cycle": { "title": "Cycle", "body": "Estimated period and the month view." },
-      "team": { "title": "Care group", "body": "Members, roles and the duty roster." },
-      "pregnancy": { "title": "Pregnancy", "body": "The week, weekly development card, checkups and tools." }
+      "home": {
+        "title": "Home",
+        "body": "The day's ring and the next medication."
+      },
+      "cycle": {
+        "title": "Cycle",
+        "body": "Estimated period and the month view."
+      },
+      "pregnancy": {
+        "title": "Pregnancy",
+        "body": "The week, weekly development card, checkups and tools."
+      },
+      "feed": {
+        "title": "Care feed",
+        "body": "Who did what, and when, in one feed."
+      },
+      "medPhoto": {
+        "title": "Add from a photo",
+        "body": "Name and dose read from the box, then the interaction check."
+      },
+      "duty": {
+        "title": "Duty roster",
+        "body": "Who is on duty each day."
+      },
+      "visit": {
+        "title": "Appointment recording",
+        "body": "The recorded visit and the summary written from it."
+      },
+      "report": {
+        "title": "Status report",
+        "body": "The last 30 days in one PDF."
+      }
     }
   },
   "trust": {
     "eyebrow": "Your data",
     "title": "Health data is sensitive. We built that into the foundation.",
     "link": "Read the full Privacy Policy",
-    "eu": { "title": "Data stored in the EU", "body": "The main database is in Ireland (Supabase). Sub-processors such as AI and emergency messaging services are listed one by one in the policy." },
-    "ads": { "title": "No ads", "body": "The app shows no ads and your data is not used for advertising." },
-    "track": { "title": "No tracking", "body": "There is no cross-app tracking, and no analytics or crash-reporting SDK." },
-    "consent": { "title": "Health data by explicit consent", "body": "The app asks for a health-data consent separate from accepting the Policy and Terms. AI processing is a separate consent; cycle, baby and pregnancy have their own too. You can delete your account from the app." }
+    "eu": {
+      "title": "Data stored in the EU",
+      "body": "The main database is in Ireland (Supabase). Sub-processors such as AI and emergency messaging services are listed one by one in the policy."
+    },
+    "ads": {
+      "title": "No ads",
+      "body": "The app shows no ads and your data is not used for advertising."
+    },
+    "track": {
+      "title": "No tracking",
+      "body": "There is no cross-app tracking, and no analytics or crash-reporting SDK."
+    },
+    "consent": {
+      "title": "Health data by explicit consent",
+      "body": "The app asks for a health-data consent separate from accepting the Policy and Terms. AI processing is a separate consent; cycle, baby and pregnancy have their own too. You can delete your account from the app."
+    }
   },
   "pricing": {
     "eyebrow": "Plans",
@@ -108,17 +110,37 @@
     "free": {
       "name": "Free",
       "for": "For yourself or a small team.",
-      "items": ["Personal space; join anyone's care group for free", "Medication, task, appointment and measurement tracking", "SOS: notification, location and email to the team; a limited number of SMS", "3 AI summaries per month", "Create one baby group"]
+      "items": [
+        "Personal space; join anyone's care group for free",
+        "Medication, task, appointment and measurement tracking",
+        "SOS: notification, location and email to the team; a limited number of SMS",
+        "3 AI summaries per month",
+        "Create one baby group"
+      ]
     },
     "plus": {
       "name": "Plus",
       "for": "For safety at full strength.",
-      "items": ["Everything in Free", "Automatic calls and SMS for SOS", "Bluetooth blood pressure monitor", "Home screen widget and 30 AI summaries per month", "Detailed cycle history and partner sharing", "Extra caregiver add-on"]
+      "items": [
+        "Everything in Free",
+        "Automatic calls and SMS for SOS",
+        "Bluetooth blood pressure monitor",
+        "Home screen widget and 30 AI summaries per month",
+        "Detailed cycle history and partner sharing",
+        "Extra caregiver add-on"
+      ]
     },
     "pro": {
       "name": "Pro",
       "for": "For several groups and a wider team.",
-      "items": ["Everything in Plus", "Unlimited AI summaries", "A status report (PDF) to take to the doctor", "Adult care group, 2 groups and 4 caregivers", "Extra group add-on", "AI summary for cycle tracking"]
+      "items": [
+        "Everything in Plus",
+        "Unlimited AI summaries",
+        "A status report (PDF) to take to the doctor",
+        "Adult care group, 2 groups and 4 caregivers",
+        "Extra group add-on",
+        "AI summary for cycle tracking"
+      ]
     },
     "fine": "Subscriptions renew automatically through your Apple ID and can be cancelled any time in your App Store settings. A free trial may be offered on the Pro monthly plan if you are eligible and Apple allows it. See the Terms of Use for details."
   }

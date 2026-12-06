@@ -1,0 +1,22 @@
+/* Flat drawing of the nursery (static story, WebGL placeholder, home card). */
+.roommap { width: 100%; height: auto; }
+.roommap--fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.roommap__wall { fill: #f6ecf2; }
+.roommap__wall--left { fill: #ecdfe9; }
+.roommap__floor { fill: #ecdcc8; }
+.roommap__pane { fill: #bfe0ff; stroke: #fff; stroke-width: 0.16; }
+.roommap__ruler { fill: none; stroke: #fff; stroke-width: 0.3; }
+.roommap__curve { fill: none; stroke: var(--halo-1); stroke-width: 0.12; stroke-linecap: round; stroke-linejoin: round; }
+.roommap__crib { fill: #e2c7a4; }
+.roommap__chair { fill: #b9a6ee; }
+.roommap__face--side { filter: brightness(0.9); }
+.roommap__face--top { filter: brightness(1.06); }
+.roommap__cord { fill: none; stroke: #c9b18f; stroke-width: 0.05; }
+.roommap__figure { fill: color-mix(in oklab, var(--area-baby) 45%, #fff); }
+.roommap__figure.is-front { fill: var(--lamp); stroke: #fff; stroke-width: 0.08; }
+.roommap--night .roommap__wall { fill: #2a2d5c; }
+.roommap--night .roommap__wall--left { fill: #24274f; }
+.roommap--night .roommap__floor { fill: #3a3550; }
+.roommap--night .roommap__pane { fill: #141a40; stroke: #5a5f92; }
+.roommap--night .roommap__crib { fill: #6f6480; }
+.roommap--night .roommap__chair { fill: #5d55a0; }

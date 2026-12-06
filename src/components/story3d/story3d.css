@@ -1,0 +1,166 @@
+/* Home page story. The WebGL stage is a sticky background; every word lives in the HTML track above it. */
+.s3d {
+  --s3d-stop-h: 108svh;
+  --s3d-edge: clamp(12px, 3vw, 40px);
+  --s3d-care: var(--halo-1);
+  --s3d-phone-w: 264px;
+  /* Opening sky: --sky-day warmed with the lamp colour at the horizon (same value as SKY_COLORS[0]), violet higher up. */
+  --s3d-dawn-base: color-mix(in srgb, var(--lamp) 18%, var(--sky-day));
+  --s3d-dawn-high: color-mix(in oklab, var(--halo-2) 30%, var(--sky-day));
+  --s3d-dawn-mid: color-mix(in oklab, var(--halo-3) 16%, var(--sky-day));
+  /* Haze line of the opening shot; keep in step with HAZE_LINE in scene/rig.ts. */
+  --s3d-haze: 37%;
+  --s3d-haze-end: 49%;
+  position: relative;
+  color: var(--on-night);
+  background: var(--sky-night);
+}
+
+/* Stage: lvh so the canvas never resizes when a phone's toolbar hides. */
+.s3d__stage { position: sticky; inset-block-start: 0; height: 100lvh; overflow: clip; pointer-events: none; }
+.s3d__sky { position: absolute; inset: 0; z-index: -2; }
+.s3d__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Label chips pinned to scene points; the scene moves them with transforms every frame. */
+.s3d__chips { position: absolute; inset: 0; }
+.s3d__chip {
+  position: absolute; inset-block-start: 0; inset-inline-start: 0; opacity: 0; will-change: transform, opacity;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill);
+  background: rgba(10, 13, 32, 0.92); border: 1px solid var(--glass-edge); color: #fff;
+  font-size: 0.75rem; font-weight: 600; line-height: 1.3; white-space: nowrap;
+}
+.s3d__chip[class*="--"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lamp); }
+.s3d__chip--care::before { background: #8fa2ff; }
+
+/* Placeholder (flat SVG of the same shot) until the WebGL scene has drawn its first frame; then a cross-fade. */
+.s3d__placeholder, .s3d__scene { position: absolute; inset: 0; transition: opacity 0.6s var(--ease-out); }
+.s3d__placeholder::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--s3d-dawn-base) var(--s3d-haze), transparent var(--s3d-haze-end)); }
+.s3d__placeholder[data-hidden="true"], .s3d__scene[data-ready="false"] { opacity: 0; }
+
+/* Dawn: a violet-to-warm sky above the haze line and a sun half risen behind it. Lies over the hazed ground. */
+.s3d__dawn { position: absolute; inset: 0 0 auto; height: var(--s3d-haze); overflow: clip; pointer-events: none; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); background: linear-gradient(180deg, var(--s3d-dawn-high), var(--s3d-dawn-mid) 45%, transparent); }
+.s3d__sun {
+  position: absolute; inset-block-end: 0; inset-inline-end: 12%; width: clamp(96px, 15vw, 220px); aspect-ratio: 1; translate: 0 42%; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--lamp) 70%, #fff) 0 34%, color-mix(in srgb, var(--lamp) 45%, transparent) 48%, transparent 70%);
+}
+
+.s3d__sink { position: absolute; inset: auto 0 0; height: 45%; pointer-events: none; background: linear-gradient(180deg, transparent, var(--sky-night) 85%); }
+
+.s3d__track { position: relative; margin-block-start: -100lvh; pointer-events: none; }
+.s3d__intro { position: relative; height: 100svh; overflow-x: clip; }
+.s3d__stop { height: var(--s3d-stop-h); display: flex; flex-direction: column; justify-content: flex-end; }
+
+/* Panel: fixed dark glass, so contrast never depends on the sky behind it. */
+.s3d__panel {
+  position: sticky;
+  inset-block-end: calc(var(--s3d-edge) + env(safe-area-inset-bottom, 0px));
+  margin: 0 var(--s3d-edge) calc(var(--s3d-edge) + env(safe-area-inset-bottom, 0px));
+  max-width: 540px;
+  padding: 18px 18px 18px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-card);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out), translate 0.3s var(--ease-out);
+  translate: 0 12px;
+}
+.s3d__panel[data-on="true"] { opacity: 1; translate: 0 0; }
+.s3d__text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.s3d__kicker { color: var(--lamp); font-variant-numeric: tabular-nums; }
+.s3d__title { font-size: clamp(1.25rem, 4.6vw, 1.75rem); color: #fff; overflow-wrap: break-word; }
+.s3d__body { font-size: 0.9375rem; line-height: 1.5; color: var(--on-night); max-width: 34em; }
+.s3d__features { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 2px; }
+.s3d__features li { padding: 3px 10px; border-radius: var(--radius-pill); background: rgba(255, 196, 107, 0.16); color: var(--lamp); font-size: 0.8125rem; font-weight: 600; line-height: 1.4; }
+/* The mock screens use fixed-size icons, so the phone is laid out at its natural width and scaled down. */
+.s3d__phone { --s3d-phone-scale: 0.34; align-self: center; width: calc(var(--s3d-phone-w) * var(--s3d-phone-scale)); height: calc(var(--s3d-phone-w) * var(--s3d-phone-scale) * 2556 / 1179); }
+.s3d__phone > .phone { width: var(--s3d-phone-w); transform: scale(var(--s3d-phone-scale)); transform-origin: 0 0; }
+.s3d__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-block-start: 6px; }
+.s3d__ainote { font-size: 0.75rem; line-height: 1.4; color: var(--on-night-soft); }
+.s3d__note { font-size: 0.8125rem; line-height: 1.45; color: var(--on-night-soft); }
+
+/* Opening: the headline sits directly on the sky. */
+.s3d__hero { position: absolute; inset: 0; padding: calc(var(--nav-h) + 22px) var(--s3d-edge) 0; color: var(--ink); pointer-events: none; opacity: 0; transition: opacity 0.3s var(--ease-out); }
+.s3d__hero[data-on="true"] { opacity: 1; }
+.s3d__herotext { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; max-width: 34rem; pointer-events: auto; }
+.s3d__herokicker { color: color-mix(in oklab, var(--halo-2) 62%, var(--ink)); }
+.s3d__headline { font-size: clamp(2rem, 8.6vw, 2.75rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; }
+.s3d__sub { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); max-width: 30em; }
+.s3d__herofoot { position: absolute; inset-inline: var(--s3d-edge); inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; pointer-events: auto; }
+.s3d__hero .s3d__legend, .s3d__hero .s3d__hint { color: var(--ink); }
+.s3d__hero .s3d__swatch { box-shadow: none; }
+
+.s3d__legend { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 600; color: var(--on-night); }
+.s3d__swatch { width: 22px; height: 6px; border-radius: 3px; background: var(--s3d-care); box-shadow: 0 0 8px var(--s3d-care); flex: none; }
+.s3d__hint { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-night-soft); }
+.s3d__hintline { width: 36px; height: 2px; border-radius: 2px; background: currentColor; transform-origin: left; animation: s3d-hint 1.8s var(--ease-in-out) infinite; }
+@keyframes s3d-hint { 0%, 100% { transform: scaleX(0.35); } 50% { transform: scaleX(1); } }
+
+/* Very narrow screens: the phone frame goes, so the panel stays short and the scene keeps its room. */
+@media (max-width: 359px) {
+  .s3d__panel { padding: 14px 16px; grid-template-columns: minmax(0, 1fr); }
+  .s3d__panel .s3d__phone { display: none; }
+  .s3d__body { font-size: 0.875rem; }
+  .s3d__title { font-size: 1.125rem; }
+  .s3d__features li { font-size: 0.75rem; }
+}
+
+/* Small landscape screens: the text keeps to the left half; the scene is framed on the right (see INTRO_FREE.landscape). */
+@media (max-width: 900px) and (orientation: landscape) {
+  .s3d__herotext { max-width: 42vw; gap: 8px; }
+  .s3d__headline { font-size: clamp(1.5rem, 4.4vw, 2.25rem); }
+  .s3d__sub { font-size: 0.875rem; }
+}
+
+@media (min-width: 901px) {
+  .s3d { --s3d-edge: clamp(32px, 4.5vw, 64px); --s3d-haze: 33%; --s3d-haze-end: 45%; }
+  .s3d__hero { padding-block-start: calc(var(--nav-h) + 4svh); }
+  .s3d__herotext { max-width: min(41vw, 42rem); gap: 16px; }
+  .s3d__headline { font-size: clamp(2.5rem, min(4.6vw, 9svh), 4.75rem); }
+  .s3d__sub { font-size: 1.125rem; }
+  .s3d__herofoot { position: relative; inset: auto; justify-content: flex-start; gap: 12px 28px; margin-block-start: 22px; max-width: min(41vw, 42rem); }
+  /* Panel widths must match panelWidth() in scene/rig.ts, which keeps the scene clear of the panel. */
+  .s3d__panel { max-width: 560px; padding: 24px 22px 24px 28px; gap: 22px; margin-block-end: 7svh; inset-block-end: 7svh; }
+  .s3d__body { font-size: 1rem; }
+  .s3d__phone { --s3d-phone-scale: 0.64; }
+}
+
+/* Wide screens: the phone is large enough to read the screen it shows (timer, waveform, summary lines). */
+@media (min-width: 1200px) and (min-height: 700px) {
+  .s3d__panel { max-width: 660px; gap: 26px; }
+  .s3d__phone { --s3d-phone-scale: 0.84; }
+}
+
+/* Static version (reduced motion or no WebGL): plain flow, every panel visible, one SVG map per stop. */
+.s3d--static { background: var(--sky-day); padding-block: 0 48px; display: grid; gap: 24px; }
+.s3d--static .s3d__intro { height: 100svh; min-height: 560px; overflow: clip; background: var(--s3d-dawn-base); }
+.s3d--static .s3d__stop { height: auto; display: grid; gap: 12px; padding-inline: var(--s3d-edge); width: 100%; max-width: 760px; margin-inline: auto; }
+.s3d--static .s3d__stop { padding-block: 16px; border-radius: var(--radius-card); background: #f6f8ff; }
+.s3d--static .s3d__stop--night { background: var(--sky-night); }
+.s3d--static .s3d__panel { position: static; margin: 0; max-width: none; opacity: 1; translate: none; transition: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: #0a0d20; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .s3d__hintline { animation: none; }
+}
+
+/* Deep links into a story: the anchor sits where the camera has settled on its stop. */
+.s3d__stop--anchored { position: relative; }
+/* A stop is held while its section crosses the viewport from the bottom edge, so "half way through" lies one viewport above the section's middle. */
+.s3d__anchor { position: absolute; inset-block-start: calc(var(--s3d-stop-h) * 0.55 - 100svh); }
+.s3d--static .s3d__stop[id] { scroll-margin-block-start: 96px; }
+/* Plan line and onward link of a stop. */
+.s3d__plan { align-self: flex-start; padding: 2px 9px; border-radius: var(--radius-pill); border: 1px solid var(--glass-edge); font-size: 0.75rem; font-weight: 600; line-height: 1.4; color: var(--on-night); }
+.s3d__link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: var(--radius-pill); background: #fff; color: var(--ink); font-size: 0.9375rem; font-weight: 600; text-decoration: none; }
+
+/* Clouds belong to the open sky of the region map only; the ring, the room and the dials have none. */
+.s3d--ring .skylayer__clouds, .s3d--room .skylayer__clouds, .s3d--dial .skylayer__clouds { display: none; }
+/* The closing's dusk at the foot of an interior story's stage (SpecScroll sets --dusk from the scroll). */
+.s3d__sink--dusk { opacity: var(--dusk, 0); }
+.s3d__canvasbox { position: absolute; inset: 0; }

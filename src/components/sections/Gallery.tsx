@@ -4,10 +4,11 @@ import { useTranslation } from "react-i18next";
 import { useGalleryDepth } from "../../hooks/useGalleryDepth";
 import { useIsDesktop } from "../../hooks/useMedia";
 import AppPhone from "../phone/AppPhone";
+import Reveal from "../ui/Reveal";
 import type { ScreenKey } from "../phone/registry";
 import "./Gallery.css";
 
-const ORDER: readonly ScreenKey[] = ["home", "meds", "vitals", "visit", "sos", "cycle", "team", "pregnancy"];
+const ORDER: readonly ScreenKey[] = ["home", "feed", "visit", "medPhoto", "duty", "report", "cycle", "pregnancy"];
 
 function Items() {
   const { t } = useTranslation("home");
@@ -56,9 +57,9 @@ export default function Gallery() {
   const note = <p className="gal__note">{t("gallery.note")}</p>;
   const heading = (
     <div className="gal__intro">
-      <p className="eyebrow">{t("gallery.eyebrow")}</p>
-      <h2 id="gallery-title">{t("gallery.title")}</h2>
-      <p>{t("gallery.lead")}</p>
+      <Reveal as="p" className="eyebrow">{t("gallery.eyebrow")}</Reveal>
+      <Reveal index={1}><h2 id="gallery-title">{t("gallery.title")}</h2></Reveal>
+      <Reveal as="p" index={2}>{t("gallery.lead")}</Reveal>
     </div>
   );
 

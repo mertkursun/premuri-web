@@ -1,0 +1,110 @@
+{
+  "intro": {
+    "kicker": "The thirty-day ring",
+    "title": "Thirty days, one ring. Your health record stays with you.",
+    "lead": "Each tile is a day. Your medications, readings, lab results and appointments go onto the ring day by day. Scroll to watch the month fill up.",
+    "hint": "Scroll"
+  },
+  "legend": {
+    "thread": "Coloured tile: a day with a record"
+  },
+  "features": "Features used in this moment",
+  "aiTag": "AI",
+  "note": "Premuri is not on the App Store yet. It is not a medical device and does not offer diagnosis or treatment.",
+  "sample": "The story is fictional; screens are redrawn with sample data. Some features depend on the plan.",
+  "stops": {
+    "box": {
+      "kicker": "Day 1",
+      "title": "Take a photo of the box and the rest fills in.",
+      "body": "The medication's name, strength and frequency are read from the photo. The reading can be wrong; you compare every field with the box before saving.",
+      "features": [
+        "Add a medication from a photo",
+        "Dose reminders"
+      ],
+      "phone": "Sample screen: adding a medication from a photo"
+    },
+    "pair": {
+      "kicker": "Day 3",
+      "title": "A warning as you add the second medication.",
+      "body": "The new medication is compared with the ones on your list; if there is a possible interaction you see it before adding. For information only; ask your doctor or pharmacist to decide.",
+      "features": [
+        "Medication interaction check"
+      ],
+      "phone": "Sample screen: medication interaction warning"
+    },
+    "vitals": {
+      "kicker": "Day 9",
+      "title": "Your blood pressure becomes a line, day by day.",
+      "body": "You enter a reading; the trend of recent days sits on one screen. If you allow it, readings also come in from Apple Health.",
+      "features": [
+        "Readings",
+        "Apple Health"
+      ],
+      "phone": "Sample screen: readings"
+    },
+    "lab": {
+      "kicker": "Day 14",
+      "title": "A lab sheet turns into a readable summary.",
+      "body": "You upload the document; with your consent, AI turns the values into a plain summary. It is not a diagnosis and can contain errors; talk your results through with your doctor.",
+      "features": [
+        "Documents",
+        "AI summary"
+      ],
+      "phone": "Sample screen: lab result analysis"
+    },
+    "sos": {
+      "kicker": "Day 19, night",
+      "title": "The night you feel unwell: Call for help.",
+      "body": "You hold the button and your emergency contacts are notified. The next day you tap “I'm OK”, and they learn that you are well, too.",
+      "features": [
+        "Call for help",
+        "I'm OK"
+      ],
+      "phone": "Sample screen: personal home with the Call for help and I'm OK buttons"
+    },
+    "card": {
+      "kicker": "Day 21",
+      "title": "The card in your wallet speaks for you.",
+      "body": "Your blood type, allergies, medications and who to call live on your emergency medical card. Print its QR code and keep it on you; whoever scans it opens the card in a browser, no app needed. You get a notification when the card is opened. You choose how long the link lasts and can revoke it any time.",
+      "features": [
+        "Emergency medical card",
+        "QR code sharing"
+      ],
+      "phone": "Sample screen: emergency medical card"
+    },
+    "visit": {
+      "kicker": "Day 24",
+      "title": "What was said at the appointment is not lost.",
+      "body": "You record the visit; AI turns what was said into a short summary. Summaries can contain errors; confirm decisions with your doctor.",
+      "features": [
+        "Appointment recording",
+        "Visit summary"
+      ],
+      "phone": "Sample screen: appointment recording and visit summary"
+    },
+    "closing": {
+      "kicker": "Day 30",
+      "title": "Your own health, in one place.",
+      "body": "The ring is complete. Thirty days of medications, doses and readings on a one-page status report; share it on your way to an appointment.",
+      "features": [
+        "Status report (PDF)"
+      ],
+      "phone": "Sample screen: status report"
+    }
+  },
+  "chips": {
+    "box": "Day 1",
+    "pair": "Day 3",
+    "vitals": "Day 9",
+    "lab": "Day 14",
+    "sos": "Day 19",
+    "card": "Day 21",
+    "visit": "Day 24",
+    "contacts": "Your emergency contacts"
+  },
+  "outro": {
+    "eyebrow": "End of the story",
+    "title": "When the month ends, you are left with a record.",
+    "lead": "Premuri is coming soon to the App Store. What waits for you in your personal space:"
+  }
+}

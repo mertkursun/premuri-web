@@ -1,0 +1,113 @@
+{
+  "intro": {
+    "kicker": "The nursery",
+    "title": "One nursery: first a night, then a year.",
+    "lead": "Each figure on the mobile is a moment. Scroll to watch the room change, from the night feed to the vaccine card and from the first weigh-in to the growth curve.",
+    "hint": "Scroll"
+  },
+  "legend": {
+    "thread": "The figure in front: the moment you are in"
+  },
+  "features": "Features used in this moment",
+  "aiTag": "AI",
+  "note": "Premuri is not on the App Store yet. It is for information only; it does not diagnose or suggest treatment and does not replace your paediatrician.",
+  "sample": "The story is fictional; the screens are redrawn with sample data. Some features depend on the plan.",
+  "stops": {
+    "feed": {
+      "kicker": "03:10",
+      "title": "Your arms are full; just say it.",
+      "body": "You say “left breast, ten minutes”; AI turns the sentence into a log row and you check it before saving. It works with the group's AI permission; neither the recording nor the transcript is stored.",
+      "features": [
+        "Voice entry",
+        "Daily care"
+      ],
+      "phone": "Sample screen: voice entry"
+    },
+    "sleep": {
+      "kicker": "03:40",
+      "title": "Diaper changed, sleep started.",
+      "body": "You log the diaper and start the sleep. It keeps running until you end it, and the screen shows how long the baby has been asleep.",
+      "features": [
+        "Diaper",
+        "Sleep"
+      ],
+      "phone": "Sample screen: daily care, sleep ongoing"
+    },
+    "handover": {
+      "kicker": "07:30",
+      "title": "Whoever takes over in the morning sees the night without asking.",
+      "body": "The other parent opens the phone: the night feed, the diaper and when sleep began are in the log, with who logged them. Nobody wakes anybody.",
+      "features": [
+        "Shared log"
+      ],
+      "phone": "Sample screen: daily care in the morning"
+    },
+    "grandma": {
+      "kicker": "11:00",
+      "title": "Grandma writes in the same log.",
+      "body": "Grandma, whom you invited to the group, gives the bottle and logs it. Whoever looks at the phone at lunch sees the same day.",
+      "features": [
+        "Baby care group",
+        "Bottle"
+      ],
+      "phone": "Sample screen: daily care at noon"
+    },
+    "fever": {
+      "kicker": "Another night",
+      "title": "You take the temperature; the record stays.",
+      "body": "You add the reading to the Temperature tab under Growth; it also shows in the log with its time and who entered it. Which signs mean getting help straight away is not Premuri’s to say: it shows the official source’s list, with its “Source” line and an “Open the source” link. The app adds no threshold, dose or comment; your paediatrician decides.",
+      "features": [
+        "Temperature record",
+        "Fever and danger signs",
+        "Open the source"
+      ],
+      "phone": "Sample screen: temperature record and the official source list"
+    },
+    "vaccine": {
+      "kicker": "Month 3",
+      "title": "A photo of the vaccine card becomes the calendar.",
+      "body": "You photograph the card or booklet; AI reads the vaccine names, the dates and the weight and length measurements. Nothing is saved until you confirm, and the group's AI permission is required. The reminder for the next dose reaches whoever is on duty that day, and the admins, 7 days and 1 day before the recommended day.",
+      "features": [
+        "Add from card or booklet",
+        "Vaccine schedule",
+        "Reminder"
+      ],
+      "phone": "Sample screen: vaccines"
+    },
+    "growth": {
+      "kicker": "Month 6",
+      "title": "Each weigh-in becomes a point on the curve.",
+      "body": "Weight, length and head circumference appear on the WHO growth curves, including the ones read from the card. The curve is for information; your paediatrician interprets it.",
+      "features": [
+        "Growth",
+        "WHO growth curves"
+      ],
+      "phone": "Sample screen: growth"
+    },
+    "closing": {
+      "kicker": "A year later",
+      "title": "One baby, everyone who cares for them, one log.",
+      "body": "The night feed, the morning handover, grandma's bottle, the vaccine card and the first weigh-ins stay in one place. Everyone who cares for the baby looks at the same log.",
+      "features": [
+        "Baby care group"
+      ],
+      "phone": "Sample screen: daily care"
+    }
+  },
+  "chips": {
+    "feed": "03:10",
+    "sleep": "03:40",
+    "handover": "07:30",
+    "grandma": "11:00",
+    "fever": "Another night",
+    "signs": "List from official sources",
+    "vaccine": "Month 3",
+    "growth": "Month 6",
+    "reminder": "Reminder for the next dose"
+  },
+  "outro": {
+    "eyebrow": "End of the story",
+    "title": "The nights pass; the record stays.",
+    "lead": "Premuri is coming to the App Store soon. What waits for you in the baby care group:"
+  }
+}

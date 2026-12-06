@@ -7,8 +7,13 @@ import "./screens.css";
 
 const SIZE = 125;
 const R = 54;
-const WEEKS = 24.4;
 const TOTAL_WEEKS = 40;
+/** Which week the screen shows: the mid-pregnancy sample, or the due week (the pregnancy story's last stop, where its dial reads 40). */
+export type PregnancyVariant = "mid" | "term";
+const VARIANTS: Record<PregnancyVariant, { weeks: number; copy: string; hasCheckups: boolean }> = {
+  mid: { weeks: 24.4, copy: "preg", hasCheckups: true },
+  term: { weeks: 40, copy: "preg.term", hasCheckups: false },
+};
 const TOOLS: ReadonlyArray<{ key: string; icon: LucideIcon; pro?: boolean }> = [
   { key: "contractions", icon: Timer },
   { key: "kicks", icon: Footprints },
@@ -16,9 +21,10 @@ const TOOLS: ReadonlyArray<{ key: string; icon: LucideIcon; pro?: boolean }> = [
   { key: "report", icon: FileText, pro: true },
 ];
 
-function Hero({ live }: { live: boolean }) {
+function Hero({ live, variant }: { live: boolean; variant: PregnancyVariant }) {
   const { t } = useTranslation("screens");
-  const share = useTween(WEEKS / TOTAL_WEEKS, live, 1.4) || (live ? 0 : WEEKS / TOTAL_WEEKS);
+  const { weeks, copy } = VARIANTS[variant];
+  const share = useTween(weeks / TOTAL_WEEKS, live, 1.4) || (live ? 0 : weeks / TOTAL_WEEKS);
   const angle = share * Math.PI * 2 - Math.PI / 2;
   const tip = { x: SIZE / 2 + R * Math.cos(angle), y: SIZE / 2 + R * Math.sin(angle) };
   const circ = 2 * Math.PI * R;
@@ -31,13 +37,13 @@ function Hero({ live }: { live: boolean }) {
           <circle cx={tip.x} cy={tip.y} r="6" className="s-pring__tip" fill="#14172b" stroke="#9db6ff" />
         </svg>
         <div className="s-pring__center">
-          <span className="s-bignum app__num">24</span>
+          <span className="s-bignum app__num">{Math.floor(weeks)}</span>
           <span className="app__caption">{t("preg.unit")}</span>
         </div>
       </div>
       <div className="app__grow s-side">
-        <span className="app__num s-preghead">{t("preg.headline")}</span>
-        <span className="app__caption">{t("preg.trimester")}</span>
+        <span className="app__num s-preghead">{t(`${copy}.headline`)}</span>
+        <span className="app__caption">{t(`${copy}.trimester`)}</span>
         <span className="app__caption">{t("preg.edd")}</span>
         <span><Chip tone="sunk">{t("preg.estimated")}</Chip></span>
       </div>
@@ -62,12 +68,13 @@ function Checkup({ title, weeks, state }: { title: string; weeks: string; state:
 }
 
 /** Pregnancy hub: the week, this week's development card, next checkups and the tool grid. */
-export default function PregnancyScreen({ live = true }: { live?: boolean }) {
+export default function PregnancyScreen({ live = true, variant = "mid" }: { live?: boolean; variant?: PregnancyVariant }) {
   const { t } = useTranslation("screens");
+  const { copy, hasCheckups } = VARIANTS[variant];
   return (
     <AppShell>
       <StackHeader title={t("preg.title")} trailing={Settings} />
-      <Hero live={live} />
+      <Hero live={live} variant={variant} />
       <div className="a-card s-devcard">
         <div className="app__row" style={{ justifyContent: "space-between" }}>
           <span className="app__heading">{t("preg.cardTitle")}</span>
@@ -76,19 +83,23 @@ export default function PregnancyScreen({ live = true }: { live?: boolean }) {
         <div className="app__row" style={{ alignItems: "flex-start", gap: "calc(var(--u) * 14)" }}>
           <span className="s-womb" aria-hidden="true"><span /></span>
           <div className="app__grow s-side">
-            <span className="app__caption">{t("preg.week")}</span>
-            <span className="app__strong">{t("preg.size")}</span>
-            <span className="app__caption">{t("preg.measure")}</span>
+            <span className="app__caption">{t(`${copy}.week`)}</span>
+            <span className="app__strong">{t(`${copy}.size`)}</span>
+            <span className="app__caption">{t(`${copy}.measure`)}</span>
           </div>
         </div>
-        <p className="app__caption s-clamp3">{t("preg.text")}</p>
+        <p className="app__caption s-clamp3">{t(`${copy}.text`)}</p>
       </div>
-      <div className="app__row" style={{ justifyContent: "space-between" }}>
-        <span className="app__heading">{t("preg.checkups")}</span>
-        <span className="s-link">{t("preg.allCheckups")}</span>
-      </div>
-      <Checkup title={t("preg.c1")} weeks={t("preg.c1weeks")} state={t("preg.now")} />
-      <Checkup title={t("preg.c2")} weeks={t("preg.c2weeks")} state={t("preg.c2state")} />
+      {hasCheckups ? (
+        <>
+          <div className="app__row" style={{ justifyContent: "space-between" }}>
+            <span className="app__heading">{t("preg.checkups")}</span>
+            <span className="s-link">{t("preg.allCheckups")}</span>
+          </div>
+          <Checkup title={t("preg.c1")} weeks={t("preg.c1weeks")} state={t("preg.now")} />
+          <Checkup title={t("preg.c2")} weeks={t("preg.c2weeks")} state={t("preg.c2state")} />
+        </>
+      ) : null}
       <span className="app__heading">{t("preg.tools")}</span>
       <div className="s-tools">
         {TOOLS.map(({ key, icon, pro }) => (

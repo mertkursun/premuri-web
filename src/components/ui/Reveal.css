@@ -1,0 +1,10 @@
+/* Scroll reveals of the home sections: tokens in tokens.css, rules in docs/MOTION.md. Only with motion allowed. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition: opacity var(--reveal-duration) var(--ease-out), transform var(--reveal-duration) var(--ease-out);
+    transition-delay: calc(var(--reveal-index, 0) * var(--reveal-stagger));
+  }
+  .reveal[data-reveal="out"] { opacity: 0; transform: translate3d(0, var(--reveal-distance), 0); }
+  .reveal[data-reveal="out"][data-from="side"] { transform: translate3d(var(--reveal-distance), 0, 0); }
+  [dir="rtl"] .reveal[data-reveal="out"][data-from="side"] { transform: translate3d(calc(var(--reveal-distance) * -1), 0, 0); }
+}

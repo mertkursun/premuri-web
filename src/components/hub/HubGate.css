@@ -1,0 +1,29 @@
+/* The arrow at the foot of the hub (wide screens): the way down, and the scroll gate's answer. */
+.hubgate {
+  position: absolute; inset-block-start: calc(100svh - 76px); inset-inline-start: 50%; translate: -50% 0; z-index: 1;
+  display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; cursor: pointer;
+  background: var(--glass); color: var(--on-night); border: 1px solid transparent;
+  box-shadow: 0 0 0 1px var(--glass-edge), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent);
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
+}
+.hubgate:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* Lit: the next scroll goes down. */
+.hubgate[data-state="armed"] {
+  background: var(--lamp); color: var(--ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--lamp) 60%, transparent), 0 0 0 9px color-mix(in srgb, var(--lamp) 22%, transparent), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent);
+}
+.hubgate__icon { display: grid; place-items: center; }
+.hubgate__ring { position: absolute; inset: -1px; border-radius: 50%; border: 2px solid var(--lamp); pointer-events: none; opacity: 0; }
+/* While the camera is away or a story is being entered, the arrow steps back with the hub's words. */
+.hub[data-busy="true"] .hubgate, .hub[data-entering="true"] .hubgate { opacity: 0; pointer-events: none; }
+@media (hover: hover) { .hubgate:hover { box-shadow: 0 0 0 2px color-mix(in oklab, var(--lamp) 70%, transparent), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent); } }
+@media (max-width: 900px) { .hubgate { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hubgate[data-state="rest"] .hubgate__icon { animation: hubgate-idle 2.4s var(--ease-in-out) infinite; }
+  .hubgate__icon[data-beat="true"] { animation: hubgate-dip 0.45s var(--ease-out) both; }
+  .hubgate[data-state="armed"] .hubgate__icon { animation: hubgate-dip 0.45s var(--ease-out) both, hubgate-idle 1.2s var(--ease-in-out) 0.45s infinite; }
+  .hubgate__ring { animation: hubgate-ring 0.6s var(--ease-out) both; }
+}
+@keyframes hubgate-idle { 50% { translate: 0 3px; } }
+@keyframes hubgate-dip { 0% { translate: 0 0; } 40% { translate: 0 7px; } 100% { translate: 0 0; } }
+@keyframes hubgate-ring { from { opacity: 0.9; scale: 1; } to { opacity: 0; scale: 1.9; } }

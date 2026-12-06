@@ -1,0 +1,25 @@
+/* The one live map behind the home page and the care story: a fixed, viewport-sized stage under the page (see WorldStage.tsx). */
+.world {
+  position: fixed; inset: 0 0 auto; z-index: 0; height: 100lvh; overflow: clip; pointer-events: none; isolation: isolate;
+  /* Same values as the care story's opening (story3d.css), which this stage draws. */
+  --s3d-dawn-base: color-mix(in srgb, var(--lamp) 18%, var(--sky-day));
+  --s3d-dawn-high: color-mix(in oklab, var(--halo-2) 30%, var(--sky-day));
+  --s3d-dawn-mid: color-mix(in oklab, var(--halo-3) 16%, var(--sky-day));
+  --s3d-haze: 37%;
+  --s3d-haze-end: 49%;
+  --s3d-care: var(--halo-1);
+}
+/* The pages over it are see-through where the map shows. */
+.s3d--world { background: transparent; }
+/* The map fades in on its own sky once its first frame is drawn; nothing else ever stands in for it. */
+.world .s3d__scene { transition-duration: 0.35s; }
+.s3d__track--world { margin-block-start: 0; }
+/* The hub's labels above the houses (pinned by the scene, like the story's chips). */
+.world__label { font-size: 0.8125rem; padding: 5px 12px; }
+.world__label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--area) 60%, #fff); }
+/* The care story's last section: scrolling through it pulls the camera back out to the hub (see StoryScroll.tsx). */
+.s3d__tail { height: 150svh; pointer-events: none; }
+/* The page lies over the map (the body's own background would otherwise hide a map placed under it). */
+.world ~ #main, .world ~ footer { position: relative; z-index: 1; }
+/* Before the map's first frame the stage already holds its two big tones, sky above and sea below, so the map fades in on its own colours. */
+.world .s3d__sky { background-image: linear-gradient(to bottom, transparent 66%, color-mix(in oklab, var(--world-sea) 72%, var(--halo-2)) 84%); }

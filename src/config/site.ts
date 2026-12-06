@@ -10,7 +10,7 @@ export const APPLE_EULA_URL = "https://www.apple.com/legal/internet-services/itu
 export const APPLE_SUBSCRIPTIONS_URL = "https://apps.apple.com/account/subscriptions";
 
 /** Date shown on every legal page. */
-export const LEGAL_UPDATED = "2026-12-05";
+export const LEGAL_UPDATED = "2026-12-07";
 
 export const ROUTES = {
   home: "/",
@@ -20,5 +20,8 @@ export const ROUTES = {
   support: "/support",
   deleteAccount: "/delete-account",
 } as const;
+
+/** Addresses the stories once had. They are states of the home page now; these redirect there (here and in render.yaml). */
+export const RETIRED_PATHS: readonly string[] = ["/hikaye", "/patient-care", "/personal-health", "/baby-care", "/cycle-and-pregnancy"];
 
 export type RouteKey = keyof typeof ROUTES;

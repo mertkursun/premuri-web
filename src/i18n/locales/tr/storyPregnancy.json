@@ -1,0 +1,82 @@
+{
+  "intro": {
+    "kicker": "Kırk Taşlı Yol",
+    "title": "Kırk hafta, kırk taş, dört soru.",
+    "lead": "Gebelik evinin kapısından kırk taş çıkar; her taş bir hafta. Haftası gelen taş yanar, büyük taşlar kontrol haftalarıdır. Kaydırdıkça yol dört soruda durur ve bebek evinin kapısında biter.",
+    "hint": "Kaydır"
+  },
+  "legend": {
+    "thread": "Yanan taş: geçen hafta · Büyük taş: kontrol haftası (örnek takvim)"
+  },
+  "features": "Bu anda kullanılan özellikler",
+  "aiTag": "Yapay zekâ",
+  "note": "Premuri henüz App Store'da yayında değil. Bilgi amaçlıdır; tanı ya da tedavi önermez, doktorunun yerini tutmaz.",
+  "noteShort": "Bilgi amaçlıdır; tıbbi tavsiye değildir.",
+  "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Plana bağlı özellikler durakta yazar.",
+  "stops": {
+    "food": {
+      "kicker": "12. hafta",
+      "title": "Bunu yiyebilir miyim?",
+      "body": "Yiyecek listesi yalnız dikkat isteyenleri gösterir; hiçbir işaret “yiyebilirsin” demez. Listede olmayanı ve ilaçlarını yapay zekâya sorabilirsin: not doktor incelemesinden geçmemiştir, kararı doktorun verir. Ayrı açık rıza ister.",
+      "features": [
+        "Bunu yiyebilir miyim?",
+        "İlaçlarımı gözden geçir",
+        "Hafta hafta gelişim"
+      ],
+      "plan": "Yapay zekâ notu: Plus ve Pro",
+      "phone": "Örnek ekran: yiyecek listesi ve yapay zekâ notu"
+    },
+    "scan": {
+      "kicker": "20. hafta",
+      "title": "Ultrasonda ne yazıyor?",
+      "body": "Çıktının fotoğrafını çekersin; yapay zekâ yazılı ölçümleri taslak olarak doldurur, sen fotoğrafla karşılaştırıp onaylarsın. Değerler yorumlanmaz, anlamını doktorunla konuşursun. Ayrı açık rıza ister. Karın fotoğrafların haftalarına göre birikir, yapay zekâya gönderilmez.",
+      "features": [
+        "Ultrason albümü",
+        "Değerleri fotoğraftan oku",
+        "Karın fotoğrafları"
+      ],
+      "plan": "Fotoğraftan okuma: Plus ve Pro",
+      "phone": "Örnek ekran: ultrason detayı"
+    },
+    "counters": {
+      "kicker": "38. hafta",
+      "title": "Bu kasılma mı?",
+      "body": "Bunu uygulama söyleyemez; zamanlayıcı süreyi ve aralığı tutar. Kasılmalar düzenli hâle gelince doktorunu ya da hastaneni aramanı söyler; “Yakınlarıma haber ver”e sen dokunursun, kendiliğinden gitmez. Hareket sayacı 10 hareketin kaç dakikada geldiğini tutar.",
+      "features": [
+        "Kasılma zamanlayıcısı",
+        "Hareket sayacı",
+        "Çanta, doğum planı, isim listesi",
+        "SOS'te gebelik satırı"
+      ],
+      "plan": "Bildirim her planda · SMS: Plus ve Pro",
+      "phone": "Örnek ekran: kasılma zamanlayıcısı"
+    },
+    "closing": {
+      "kicker": "40. hafta ve sonrası",
+      "title": "Sonra ne olur?",
+      "body": "Yol bebek evinin kapısında biter, kaydın yerinde kalır. Bebek bakım grubunu kurarken istersen doğum haftasını ve beğendiğin isimleri gebelik kaydından forma alırsın; başka hiçbir şey kendiliğinden taşınmaz. Gebeliğin, senin kaydın.",
+      "features": [
+        "Gebelik takibi",
+        "Gebelik kaydımdan doldur"
+      ],
+      "phone": "Örnek ekran: gebelik"
+    }
+  },
+  "chips": {
+    "entry": "Kaydettiğin günler",
+    "pattern": "Son döngünün özeti",
+    "partner": "Adet yaklaşıyor",
+    "ring": "Adetine 9 gün · tahmini",
+    "food": "12. hafta",
+    "scan": "20. hafta",
+    "counters": "38. hafta",
+    "closing": "40. hafta",
+    "estimate": "Sonraki adet · tahmini",
+    "told": "Haber gitti"
+  },
+  "outro": {
+    "eyebrow": "Hikâyenin sonu",
+    "title": "Gebeliğin, senin kaydın.",
+    "lead": "Premuri yakında App Store'da. Gebelik takibi ve döngü takibi ayrı ayrı açılır; birini kullanmak için diğerine gerek yok."
+  }
+}

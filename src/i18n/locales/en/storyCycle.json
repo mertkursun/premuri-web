@@ -1,0 +1,198 @@
+{
+  "intro": {
+    "kicker": "The cycle dial",
+    "title": "Four questions about your cycle, one dial.",
+    "lead": "This is the ring you see when you open the app. The filled part is the days you logged; the dashed line is the estimate for your next period. As you scroll, it goes through four questions in turn.",
+    "hint": "Scroll"
+  },
+  "legend": {
+    "thread": "Filled: what you logged · Dashed: an estimate"
+  },
+  "features": "Features used in this moment",
+  "aiTag": "AI",
+  "note": "Premuri is not on the App Store yet. For information only; it does not diagnose or recommend treatment and does not replace your doctor. Cycle estimates are approximate; they cannot be used for contraception.",
+  "noteShort": "For information only; not medical advice.",
+  "sample": "The story is fictional; the screens are redrawn with sample data. Where a feature depends on a plan, the stop says so.",
+  "stops": {
+    "entry": {
+      "kicker": "First entry",
+      "title": "When is my period?",
+      "body": "Mark the day your period started; pick the flow and your symptoms, and add a tag of your own for anything that is not on the list. The days you log fill in on the dial, and the next period shows as a dashed line: it is an estimate and cannot be used for contraception. Only you see your entries.",
+      "features": [
+        "Day log",
+        "My tags",
+        "Estimated next period"
+      ],
+      "phone": "Sample screen: day log"
+    },
+    "pattern": {
+      "kicker": "Three cycles on",
+      "title": "Why is this month different?",
+      "body": "Three cycles on, your lengths and most frequent symptoms are on one screen; the width of the estimate follows the cycles you have measured. AI prepares a summary of your last cycle and questions you could ask your doctor; it does not tell you why, and it is not a diagnosis. It asks for its own explicit consent; no name or date is sent.",
+      "features": [
+        "History and statistics",
+        "AI summary",
+        "Questions for your doctor"
+      ],
+      "plan": "AI summary and questions: Pro",
+      "phone": "Sample screen: history and AI summary"
+    },
+    "partner": {
+      "kicker": "Partner sharing",
+      "title": "Should my partner know?",
+      "body": "Only if you want. One person with a Premuri account gets only the updates you switch on: “Period is near”, “PMS days are likely”. Symptoms, notes and measurements are never shared. It asks for its own consent; either of you can switch it off at any time.",
+      "features": [
+        "Partner sharing"
+      ],
+      "plan": "Plus and Pro",
+      "phone": "Sample screen: partner sharing"
+    },
+    "ring": {
+      "kicker": "Record and reminders",
+      "title": "Who holds my record?",
+      "body": "You do. You choose where your data lives: on Premuri's server, where only you can access it, or only on this device, encrypted. The dates of your birth control method come as reminders. Your cycle, your record.",
+      "features": [
+        "Storage choice",
+        "My birth control method"
+      ],
+      "phone": "Sample screen: cycle"
+    }
+  },
+  "chips": {
+    "entry": "The days you logged",
+    "pattern": "Summary of your last cycle",
+    "partner": "Period is near",
+    "ring": "9 days until your period · estimated",
+    "food": "Week 12",
+    "scan": "Week 20",
+    "counters": "Week 38",
+    "closing": "Week 40",
+    "estimate": "Next period · estimated",
+    "told": "They have been told"
+  },
+  "outro": {
+    "eyebrow": "End of the story",
+    "title": "Your cycle, your record.",
+    "lead": "Premuri is coming soon to the App Store. Cycle tracking and pregnancy tracking are switched on separately; you do not need one to use the other."
+  },
+  "screen": {
+    "log": {
+      "title": "3 December",
+      "cycleDay": "Day 1 of your cycle",
+      "flow": "Flow",
+      "flows": {
+        "spotting": "Spotting",
+        "light": "Light",
+        "medium": "Medium",
+        "heavy": "Heavy"
+      },
+      "symptoms": "Symptoms",
+      "symptom": {
+        "cramps": "Cramps",
+        "headache": "Headache",
+        "bloating": "Bloating",
+        "fatigue": "Fatigue",
+        "backPain": "Back pain"
+      },
+      "tags": "My tags",
+      "ownTag": "Sweet craving",
+      "addTag": "Add tag",
+      "privacy": "Your note and sex information never appear in notifications or the PDF."
+    },
+    "ai": {
+      "title": "History and statistics",
+      "tiles": {
+        "cycle": "Cycle",
+        "cycleValue": "28 days",
+        "period": "Period",
+        "periodValue": "5 days",
+        "range": "Range",
+        "rangeValue": "27–29"
+      },
+      "summaryTitle": "Your last cycle's summary",
+      "pro": "Pro",
+      "preparing": "Preparing…",
+      "summary": "Your last cycle lasted 28 days and your period 5. The symptoms you logged most were cramps (4 days) and fatigue (3 days).",
+      "notDiagnosis": "This is not a diagnosis.",
+      "questionsTitle": "Questions you could ask your doctor",
+      "q1": "What would you suggest for the cramps in the first days of my period?",
+      "q2": "Could my fatigue be related to my cycle?",
+      "addToVisit": "Add to appointment"
+    },
+    "partner": {
+      "title": "Partner sharing",
+      "status": "Sharing is on · Deniz",
+      "note": "Deniz only sees the updates you switch on below. Symptoms, notes and measurements are never shared.",
+      "kinds": "What is shared",
+      "kind": {
+        "started": "When my period starts",
+        "soon": "When my period is near",
+        "pms": "When PMS days are likely",
+        "fertile": "Estimated fertile window"
+      },
+      "hint": {
+        "started": "Off",
+        "soon": "Estimated; 2 days ahead",
+        "pms": "Only if your history shows a pattern",
+        "fertile": "Off"
+      },
+      "schedule": "Sent even if you don't open the app; if you don't open it for a long time, it follows the last estimate."
+    },
+    "food": {
+      "title": "Can I eat this?",
+      "query": "rosehip tea",
+      "legend": "Marks",
+      "level": {
+        "avoid": "Avoid",
+        "limit": "Limit",
+        "prepare": "Well cooked or pasteurised",
+        "ask": "Ask your doctor"
+      },
+      "legendNote": "This list never says “you can eat it”; it only shows foods that need attention.",
+      "notListed": "“rosehip tea” is not on the list",
+      "ask": "Ask AI",
+      "askSub": "You get a short note that no doctor has reviewed. Uses 1 AI credit.",
+      "aiLabel": "AI note",
+      "aiDisclaimer": "Written by AI; it can make mistakes. No doctor has reviewed this note. Your doctor decides; check with your doctor.",
+      "notStored": "The question and answer are not saved."
+    },
+    "scan": {
+      "title": "Ultrasound Details",
+      "week": "Week 20 · drawing",
+      "readingTitle": "Reading the ultrasound result",
+      "plan": "Plus and Pro",
+      "readingBody": "Looking for the written measurements in the photo…",
+      "draftTitle": "Check the values",
+      "draftNotice": "Draft. Compare each value with the writing in the photo; nothing is saved until you save.",
+      "fieldTag": "Read from the ultrasound result",
+      "bpd": "BPD",
+      "bpdValue": "47 mm",
+      "hc": "HC",
+      "hcValue": "175 mm",
+      "ac": "AC",
+      "acValue": "152 mm",
+      "fl": "FL",
+      "flValue": "33 mm",
+      "confirm": "Confirm and save",
+      "noInterpretation": "These values are not interpreted in the app; you can talk about what they mean with your doctor."
+    },
+    "timer": {
+      "title": "Contraction timer",
+      "lastHour": "Last hour",
+      "summary": "12 contractions · on average 5 min apart · 1 min",
+      "r1": "Contraction · 1 min 02 s",
+      "r1sub": "21:40 · 5 min after the last",
+      "r2": "Contraction · 58 s",
+      "r2sub": "21:35 · 5 min after the last",
+      "r3": "Contraction · 1 min 05 s",
+      "r3sub": "21:30 · 6 min after the last",
+      "start": "Contraction started",
+      "noticeTitle": "It may be time to go to the hospital",
+      "noticeBody": "Your contractions have become regular. Call your doctor or your hospital.",
+      "source": "Source: ACOG (5-1-1 rule).",
+      "notify": "Tell my people",
+      "notifyTo": "Goes to: Deniz, Elif",
+      "keep": "Keep counting"
+    }
+  }
+}

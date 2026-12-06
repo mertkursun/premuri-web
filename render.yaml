@@ -18,6 +18,22 @@ services:
       - type: rewrite
         source: /c/*
         destination: /c/index.html
+      # The stories once had addresses of their own; they are states of the home page now (see RETIRED_PATHS in src/config/site.ts).
+      - type: redirect
+        source: /hikaye
+        destination: /
+      - type: redirect
+        source: /patient-care
+        destination: /
+      - type: redirect
+        source: /personal-health
+        destination: /
+      - type: redirect
+        source: /baby-care
+        destination: /
+      - type: redirect
+        source: /cycle-and-pregnancy
+        destination: /
       # SPA fallback: every path that is not a file serves index.html.
       - type: rewrite
         source: /*

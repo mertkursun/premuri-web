@@ -1,40 +1,65 @@
-import { lazy, Suspense } from "react";
+import { useReducedMotion } from "motion/react";
+import { lazy, Suspense, useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import WorldStage from "./components/hub/WorldStage";
+import { WorldContext } from "./components/hub/worldContext";
+import { HUB_ORDER } from "./components/hub/world";
 import Footer from "./components/sections/Footer";
 import Nav from "./components/sections/Nav";
-import { ROUTES } from "./config/site";
+import { useHeldStory } from "./components/stories/storyFlow";
+import { hasWebGL } from "./components/story3d/webgl";
+import type { AreaId } from "./config/areas";
+import { RETIRED_PATHS, ROUTES } from "./config/site";
 import { usePointerFx } from "./hooks/usePointerFx";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
-import { usePath, useScrollReset } from "./router/history";
+import { usePath, useRedirect, useScrollReset, useStory } from "./router/history";
 
 const LegalRoute = lazy(() => import("./pages/LegalRoute"));
 
 const LEGAL_PATHS: readonly string[] = [ROUTES.privacy, ROUTES.terms, ROUTES.kvkk, ROUTES.support, ROUTES.deleteAccount];
+const isArea = (value: string | null): value is AreaId => value !== null && (HUB_ORDER as readonly string[]).includes(value);
 
 export default function App() {
   const { t } = useTranslation();
   const path = usePath();
+  const isHome = path === ROUTES.home;
+  /* A story is a state of the home page: it has no address of its own. */
+  const opened = useStory();
+  /* An interior story that is out of its house stays on the page until it has gone back in. */
+  const story = useHeldStory(isHome && isArea(opened) ? opened : null);
+  useRedirect(RETIRED_PATHS, ROUTES.home);
   useSmoothScroll();
   usePointerFx();
-  useScrollReset(path);
+  useScrollReset(`${path} ${story ?? ""}`);
+  /* One live map behind the home page and its stories, mounted here so that opening and closing a story never remounts it. */
+  const isReduced = useReducedMotion();
+  const [hasWorldFailed, setHasWorldFailed] = useState(false);
+  const [isWorldReady, setIsWorldReady] = useState(false);
+  const onWorldError = useCallback(() => setHasWorldFailed(true), []);
+  const onWorldReady = useCallback(() => setIsWorldReady(true), []);
+  const isLive = isHome && !isReduced && !hasWorldFailed && hasWebGL();
+  const world = useMemo(() => ({ isLive, isReady: isLive && isWorldReady }), [isLive, isWorldReady]);
+  /* Leaving the home page unmounts the map; the next visit starts a new one. */
+  if (!isLive && isWorldReady) setIsWorldReady(false);
   return (
-    <>
+    <WorldContext value={world}>
       <a className="skip-link" href="#main">{t("nav.skip")}</a>
-      <Nav />
+      <Nav hasStory={story !== null} />
+      {isLive ? <WorldStage story={story} isReady={isWorldReady} onReady={onWorldReady} onError={onWorldError} /> : null}
       <main id="main">
-        {path === ROUTES.home ? (
-          <HomePage />
+        {isHome ? (
+          <HomePage story={story} />
         ) : LEGAL_PATHS.includes(path) ? (
           <Suspense fallback={<div className="legal legal--loading" aria-busy="true" />}>
             <LegalRoute path={path} />
           </Suspense>
-        ) : (
+        ) : RETIRED_PATHS.includes(path) ? null : (
           <NotFoundPage />
         )}
       </main>
-      <Footer />
-    </>
+      {story ? null : <Footer />}
+    </WorldContext>
   );
 }

@@ -2,6 +2,7 @@ import { animate, motion, useInView, useMotionValue, useMotionValueEvent, useRed
 import { Check, MapPin, MessageSquare, Phone, Smartphone } from "lucide-react";
 import { useRef, useState, type KeyboardEvent } from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../ui/Reveal";
 import SplitText from "../ui/SplitText";
 import "./Emergency.css";
 
@@ -74,9 +75,9 @@ export default function Emergency() {
     <section className="sos" id="emergency" aria-labelledby="sos-title">
       <div className="sos__inner wrap">
         <div className="sos__copy">
-          <p className="eyebrow sos__eyebrow">{t("sos.eyebrow")}</p>
+          <Reveal as="p" className="eyebrow sos__eyebrow">{t("sos.eyebrow")}</Reveal>
           <SplitText id="sos-title" className="sos__title" text={t("sos.title")} />
-          <p className="sos__lead">{t("sos.lead")}</p>
+          <Reveal as="p" index={2} className="sos__lead">{t("sos.lead")}</Reveal>
           <ol ref={fall} className="sos__fall" aria-label={t("sos.fallLabel")}>
             {FALL_STEPS.map((id, i) => (
               <motion.li
@@ -87,9 +88,9 @@ export default function Emergency() {
               ><span className="num sos__n">{i + 1}</span>{t(`sos.fall.${id}`)}</motion.li>
             ))}
           </ol>
-          <p className="sos__fine">{t("sos.fine")}</p>
+          <Reveal as="p" className="sos__fine">{t("sos.fine")}</Reveal>
         </div>
-        <div className="sos__demo">
+        <Reveal className="sos__demo" index={1}>
           <button
             type="button"
             ref={btn}
@@ -124,7 +125,7 @@ export default function Emergency() {
             ))}
           </ul>
           {isSent ? <button type="button" className="sos__reset" onClick={reset}>{t("sos.reset")}</button> : <p className="sos__demo-note">{t("sos.demoNote")}</p>}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

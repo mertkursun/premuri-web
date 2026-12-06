@@ -1,13 +1,1 @@
-[
-  {
-    "relation": ["delegate_permission/common.handle_all_urls"],
-    "target": {
-      "namespace": "android_app",
-      "package_name": "com.premuri.app",
-      "sha256_cert_fingerprints": [
-        "TODO_PLAY_APP_SIGNING_SHA256",
-        "TODO_UPLOAD_OR_EAS_SHA256"
-      ]
-    }
-  }
-]
+[]

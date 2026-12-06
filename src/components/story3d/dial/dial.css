@@ -1,0 +1,43 @@
+/* Cycle story (the dial): only what differs from the shared story styles (story3d.css, personal.css). */
+.s3d--dial { --dial-switch: 0px; --s3d-care: var(--halo-2); }
+/* No sky here: a calm dark ground with one soft light behind the dial. */
+.s3d--dial .skylayer { display: none; }
+.s3d--dial .s3d__sky::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(46% 52% at 72% 50%, color-mix(in srgb, var(--halo-2) 36%, transparent), transparent 72%),
+    radial-gradient(40% 44% at 18% 92%, color-mix(in srgb, var(--halo-1) 22%, transparent), transparent 70%);
+}
+/* The ground is dark from the first frame, so the opening text is light and needs nothing behind it. */
+.s3d--dial .s3d__hero, .s3d--dial .s3d__headline { color: #fff; }
+.s3d--dial .s3d__herokicker { color: var(--lamp); }
+.s3d--dial .s3d__sub { color: var(--on-night); }
+.s3d--dial .s3d__hero .s3d__legend, .s3d--dial .s3d__hero .s3d__hint { color: var(--on-night); }
+.s3d--dial .s3d__swatch { background: linear-gradient(90deg, var(--halo-1), var(--halo-2), var(--halo-3)); box-shadow: none; }
+.s3d--static.s3d--dial { background: var(--sky-night); }
+.s3d--static.s3d--dial .s3d__intro { background: var(--sky-night); }
+.s3d--static.s3d--dial .s3d__stop .dialmap { border-radius: var(--radius-card); max-height: 70svh; }
+
+/* The switch between the two stories: it stays with the story, near the top on wide screens. */
+
+/* Narrow screens: the dial above, the panel below, the switch under the thumb at the bottom edge. */
+@media (max-width: 900px) {
+  .s3d--dial:not(.s3d--static) .s3d__panel { inset-block-end: calc(var(--dial-switch) + 4px + env(safe-area-inset-bottom, 0px)); margin-block-end: calc(var(--dial-switch) + 4px + env(safe-area-inset-bottom, 0px)); padding: 14px 14px 14px 16px; gap: 10px; }
+  .s3d--dial .s3d__herofoot { inset-block-end: calc(var(--dial-switch) + 10px + env(safe-area-inset-bottom, 0px)); }
+  /* The panel must leave the dial its room: the feature chips go (the plan line and the AI tag stay) and the text is kept short. */
+  .s3d--dial:not(.s3d--static) .s3d__features { display: none; }
+  .s3d--dial:not(.s3d--static) .s3d__body { font-size: 0.875rem; line-height: 1.45; }
+  .s3d--static.s3d--dial { padding-block-end: calc(var(--dial-switch) + 24px); }
+}
+/* Narrow screens: the notes under the call to action are left to the section right below, which repeats them, so the dial stays in view. */
+@media (max-width: 900px) {
+  .s3d--dial:not(.s3d--static) .s3d__note { display: none; }
+}
+/* Narrow and lying (a small landscape window): the panel keeps to the left and the dial stands to its right (NARROW.lyingPanel in dial/framing.ts). */
+@media (max-width: 900px) and (orientation: landscape) {
+  .s3d--dial:not(.s3d--static) .s3d__panel { max-width: calc(56vw - var(--s3d-edge)); }
+}
+@media (prefers-reduced-motion: reduce) {
+}
+/* The ground is already as dark as the section below: nothing to sink into at the end. */
+.s3d--dial .s3d__sink { display: none; }

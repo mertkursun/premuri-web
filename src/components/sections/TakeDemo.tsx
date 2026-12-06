@@ -2,8 +2,9 @@ import { animate, motion, useMotionValue, useMotionValueEvent, useReducedMotion,
 import { Check, ChevronsRight, Pill } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import Reveal from "../ui/Reveal";
 import SplitText from "../ui/SplitText";
-import BpCard from "./BpCard";
+import { useDrift } from "../ui/scrollLinked";
 import "./TakeDemo.css";
 
 const HANDLE = 56;
@@ -21,6 +22,9 @@ export default function TakeDemo() {
   const { t } = useTranslation("home");
   const isReduced = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
+  const cards = useRef<HTMLDivElement>(null);
+  /* The card drifts a little against the page as the section passes. */
+  const drift = useDrift(cards);
   const [maxX, setMaxX] = useState(0);
   const [isTaken, setIsTaken] = useState(false);
   const didDrag = useRef(false);
@@ -64,12 +68,12 @@ export default function TakeDemo() {
     <section className="take" id="try" aria-labelledby="take-title">
       <div className="take__inner wrap">
         <div className="take__copy">
-          <p className="eyebrow take__eyebrow">{t("take.eyebrow")}</p>
+          <Reveal as="p" className="eyebrow take__eyebrow">{t("take.eyebrow")}</Reveal>
           <SplitText id="take-title" className="take__title" text={t("take.title")} />
-          <p className="take__lead">{t("take.lead")}</p>
-          <p className="take__note">{t("take.note")}</p>
+          <Reveal as="p" index={2} className="take__lead">{t("take.lead")}</Reveal>
+          <Reveal as="p" index={3} className="take__note">{t("take.note")}</Reveal>
         </div>
-        <div className="take__cards">
+        <motion.div ref={cards} className="take__cards" style={{ y: drift }}>
           <div className={isTaken ? "take__card is-taken" : "take__card"} data-spot>
             <div className="take__head">
               <span className="take__pill" aria-hidden="true"><Pill size={22} /></span>
@@ -110,8 +114,7 @@ export default function TakeDemo() {
               {isTaken ? <button type="button" className="take__reset" data-magnetic onClick={reset}>{t("take.reset")}</button> : null}
             </div>
           </div>
-          <BpCard />
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -145,12 +145,10 @@
 .a-seg { display: flex; padding: calc(var(--u) * 4); border-radius: calc(var(--u) * 26); background: var(--a-sunk); }
 .a-seg__item { flex: 1; height: calc(var(--u) * 44); display: grid; place-items: center; border-radius: calc(var(--u) * 22); font-weight: 500; color: var(--a-muted); font-size: calc(var(--u) * 16); }
 .a-seg__item--on { background: #14172b; color: #fff; }
-.a-rows { background: var(--a-surface); border-radius: calc(var(--u) * 24); padding: 0 calc(var(--u) * 16); box-shadow: 0 calc(var(--u) * 6) calc(var(--u) * 18) var(--a-shadow); }
 .a-row { display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 14) 0; min-height: calc(var(--u) * 64); }
 .a-row + .a-row { border-top: 1px solid var(--a-border); }
 .a-row > svg:first-child { width: calc(var(--u) * 26); height: calc(var(--u) * 26); color: var(--a-muted); }
 .a-row__chev { width: calc(var(--u) * 22); height: calc(var(--u) * 22); color: var(--a-muted); }
-.a-eyebrow { font-size: calc(var(--u) * 14); color: var(--a-muted); padding-inline: calc(var(--u) * 12); }
 
 /* Floating pill tab bar */
 .a-tabbar {

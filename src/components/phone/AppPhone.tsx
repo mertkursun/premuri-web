@@ -1,10 +1,11 @@
 import { useInView } from "motion/react";
-import { useRef } from "react";
+import { useRef, type ComponentType } from "react";
 import PhoneFrame from "./PhoneFrame";
 import { SCREENS, type ScreenKey } from "./registry";
 
 interface AppPhoneProps {
-  screen: ScreenKey;
+  /** A registry key, or a screen component that ships with its own page. */
+  screen: ScreenKey | ComponentType<{ live?: boolean }>;
   label: string;
   /** Overrides the in-view detection (the pinned story drives it by scroll). */
   live?: boolean;
@@ -15,7 +16,7 @@ interface AppPhoneProps {
 export default function AppPhone({ screen, label, live, className }: AppPhoneProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { amount: 0.45 });
-  const Screen = SCREENS[screen];
+  const Screen = typeof screen === "string" ? SCREENS[screen] : screen;
   return (
     <div ref={ref} className={className}>
       <PhoneFrame label={label}>

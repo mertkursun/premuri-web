@@ -2,7 +2,7 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["TEAMID_PLACEHOLDER.com.premuri.app"],
+        "appIDs": ["XN5L6G5Y2H.com.premuri.app"],
         "components": [
           { "/": "/join/*", "comment": "Care group invite" },
           { "/": "/c/*", "comment": "Emergency contact invite" }

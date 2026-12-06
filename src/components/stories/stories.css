@@ -1,0 +1,24 @@
+/*
+ * A story open over the home page's live map (see InteriorStory.tsx). --emerge (0..1, set every frame) says how far it has come out
+ * of its house: nothing here is switched on or off, every layer follows that one number.
+ */
+.storyhost { --emerge: 0; --veil: 1; }
+.storyhost .s3d { background: transparent; }
+/* The story's own sky comes over the map like a veil: the neighbourhood recedes into it. */
+.storyhost { --veiled: calc(clamp(0, (var(--emerge) - 0.3) / 0.65, 1) * var(--veil)); }
+.storyhost .s3d__sky, .storyhost .skylayer { opacity: var(--veiled); }
+.storyhost .s3d__sink--dusk { opacity: calc(var(--dusk, 0) * var(--veiled)); }
+/* The scene is in register with the house on the map, so it only has to come up over it. */
+.storyhost .s3d__scene { opacity: clamp(0, var(--emerge) / 0.25, 1); transition: none; }
+/* The words come last. */
+.storyhost .s3d__track { opacity: clamp(0, (var(--emerge) - 0.62) / 0.38, 1); }
+
+/* A dial grows out of its house's window; the map stays in sight behind it, dimmed (and blurred, see WorldStage.tsx). */
+.storyhost[data-kind="dial"] { --veil: 0.8; }
+.storyhost[data-kind="dial"] .s3d__scene, .storyhost[data-kind="dial"] .s3d__chips {
+  transform-origin: var(--from-x, 50%) var(--from-y, 50%);
+  transform: scale(calc(0.04 + 0.96 * var(--emerge)));
+  opacity: clamp(0, var(--emerge) / 0.22, 1);
+}
+/* A panel that is filled in while its stop is already on screen still eases in. */
+@starting-style { .storyhost .s3d__panel[data-on="true"] { opacity: 0; } }

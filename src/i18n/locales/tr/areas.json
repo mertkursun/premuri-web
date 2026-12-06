@@ -1,0 +1,46 @@
+{
+  "items": {
+    "personal": {
+      "name": "Kişisel sağlık bakımı",
+      "short": "Kişisel Sağlık",
+      "hook": "Otuz gün, otuz karo. İlk ilaç kutusundan durum raporuna bir ayı izle."
+    },
+    "care": {
+      "name": "Hasta bakım grubu",
+      "short": "Hasta Bakımı",
+      "hook": "Üç ayrı şehir, bir anne, bir gün. Sabah ilacından gece aramasına kadar izle."
+    },
+    "baby": {
+      "name": "Bebek bakım grubu",
+      "short": "Bebek Bakımı",
+      "hook": "Bir bebek odası, bir gece, sonra bir yıl. Gece beslenmesinden büyüme eğrisine izle."
+    },
+    "cycle": {
+      "name": "Döngü takibi",
+      "short": "Döngü",
+      "hook": "Takvime işaret koymayı bırak; kaydın telefonunda dursun."
+    },
+    "pregnancy": {
+      "name": "Gebelik takibi",
+      "short": "Gebelik",
+      "hook": "Hafta hafta, kontrolden kontrole."
+    }
+  },
+  "dial": {
+    "days": "gün",
+    "weeks": "hafta"
+  },
+  "hub": {
+    "kicker": "Premuri ne yapar?",
+    "title": "Kendine de sevdiklerine de tek yerden bak.",
+    "lead": "Beş alan, tek uygulama. Haritada her alanın bir evi var; birini seç, hikâyesi o evde başlar.",
+    "listLabel": "Premuri'nin beş alanı",
+    "seen": "İzlendi",
+    "back": "Harita",
+    "backAria": "Haritaya dön",
+    "returnTitle": "Hikâye bitti",
+    "returnLead": "Haritaya dönüp bir başka alanı seçebilirsin.",
+    "next": "Sıradaki: {{name}}",
+    "scrollDown": "Sayfanın devamına in"
+  }
+}

@@ -1,0 +1,22 @@
+/* Flat drawing of the thirty-day ring (static story, WebGL placeholder, home card). */
+.ringmap { width: 100%; height: auto; }
+.ringmap--fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ringmap__ground { fill: #dfe4f8; }
+.ringmap__side { fill: #a9aed6; }
+.ringmap__tile { fill: #c9cdea; stroke: #fff; stroke-width: 0.06; }
+.ringmap__tile.is-lit.ringmap__tile--arc1 { fill: var(--halo-1); }
+.ringmap__tile.is-lit.ringmap__tile--arc2 { fill: var(--halo-2); }
+.ringmap__tile.is-lit.ringmap__tile--arc3 { fill: var(--halo-3); }
+.ringmap__tile.ringmap__tile--alert { fill: var(--alert); }
+.ringmap__tile.ringmap__tile--okay { fill: var(--area-personal); }
+.ringmap__house { fill: #f6f7ff; }
+.ringmap__house--side { fill: #dfe2f6; }
+.ringmap__house--roof-front { fill: var(--halo-2); }
+.ringmap__house--roof-side { fill: color-mix(in oklab, var(--halo-2) 78%, var(--ink)); }
+.ringmap__page { fill: #fff; }
+.ringmap__thread { fill: none; stroke: var(--area-personal); stroke-width: 0.18; stroke-linecap: round; }
+.ringmap__contact { fill: var(--halo-1); stroke: #fff; stroke-width: 0.12; }
+.ringmap--night .ringmap__ground { fill: #1a1f44; }
+.ringmap--night .ringmap__tile:not(.is-lit) { fill: #343a6a; }
+.ringmap--night .ringmap__side { fill: #12163a; }
+.ringmap--night .ringmap__house { fill: #4a4f7a; }

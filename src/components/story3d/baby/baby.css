@@ -1,0 +1,3 @@
+/* Baby story: only what differs from the shared story styles (story3d.css, personal.css). */
+.s3d--room { --s3d-care: var(--lamp); }
+.s3d--static.s3d--room .s3d__intro { background: #f6ecf1; }

@@ -1,0 +1,110 @@
+{
+  "intro": {
+    "kicker": "Otuz günlük halka",
+    "title": "Otuz gün, tek halka. Sağlığının kaydı sende.",
+    "lead": "Her karo bir gün. İlacın, ölçümün, tahlilin ve randevun gün gün halkaya işlenir. Ayın nasıl dolduğunu görmek için kaydır.",
+    "hint": "Kaydır"
+  },
+  "legend": {
+    "thread": "Renkli karo: kayıt girilen gün"
+  },
+  "features": "Bu anda kullanılan özellikler",
+  "aiTag": "Yapay zekâ",
+  "note": "Premuri henüz App Store'da yayında değil. Tıbbi cihaz değildir; tanı ya da tedavi önermez.",
+  "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Bazı özellikler plana bağlıdır.",
+  "stops": {
+    "box": {
+      "kicker": "1. gün",
+      "title": "Kutunun fotoğrafını çek, gerisi dolsun.",
+      "body": "İlacın adı, dozu ve kullanım sıklığı fotoğraftan okunur. Okuma hata yapabilir; kaydetmeden önce her alanı kutuyla karşılaştırırsın.",
+      "features": [
+        "Fotoğrafla ilaç ekleme",
+        "Doz hatırlatması"
+      ],
+      "phone": "Örnek ekran: fotoğrafla ilaç ekleme"
+    },
+    "pair": {
+      "kicker": "3. gün",
+      "title": "İkinci ilacı eklerken bir uyarı.",
+      "body": "Yeni ilaç listendekilerle karşılaştırılır; olası bir etkileşim varsa eklemeden önce görürsün. Bilgi amaçlıdır; kararı doktoruna ya da eczacına sor.",
+      "features": [
+        "İlaç etkileşimi kontrolü"
+      ],
+      "phone": "Örnek ekran: ilaç etkileşim uyarısı"
+    },
+    "vitals": {
+      "kicker": "9. gün",
+      "title": "Tansiyonun gün gün çizgiye dönüşür.",
+      "body": "Ölçümünü girersin; son günlerin eğilimi tek ekranda durur. İzin verirsen ölçümlerin Apple Health'ten de aktarılır.",
+      "features": [
+        "Ölçümler",
+        "Apple Health"
+      ],
+      "phone": "Örnek ekran: ölçümler"
+    },
+    "lab": {
+      "kicker": "14. gün",
+      "title": "Tahlil kâğıdı, okunur bir özete dönüşür.",
+      "body": "Belgeyi yüklersin; rızan varsa yapay zekâ değerleri sade bir özete çevirir. Teşhis değildir ve hata içerebilir; sonuçlarını doktorunla konuş.",
+      "features": [
+        "Belgeler",
+        "Yapay zekâ özeti"
+      ],
+      "phone": "Örnek ekran: tahlil sonucu analizi"
+    },
+    "sos": {
+      "kicker": "19. gün, gece",
+      "title": "Kötü hissettiğin gece: Yardım Çağır.",
+      "body": "Düğmeyi basılı tutarsın, acil kişilerine haber gider. Ertesi gün “İyiyim”e dokunursun; iyi olduğunu da onlar öğrenir.",
+      "features": [
+        "Yardım Çağır",
+        "İyiyim"
+      ],
+      "phone": "Örnek ekran: kişisel ana sayfa, Yardım Çağır ve İyiyim düğmeleri"
+    },
+    "card": {
+      "kicker": "21. gün",
+      "title": "Cüzdanındaki kart senin yerine anlatır.",
+      "body": "Kan grubun, alerjilerin, ilaçların ve aranacak kişiler acil tıbbi kartında durur. QR kodunu yazdırıp yanında taşırsın; okutan kişi kartı tarayıcıda açar, uygulama gerekmez. Kart açıldığında sana bildirim gelir. Bağlantının süresini sen seçer, istediğinde iptal edersin.",
+      "features": [
+        "Acil tıbbi kart",
+        "QR kodla paylaşım"
+      ],
+      "phone": "Örnek ekran: acil tıbbi kart"
+    },
+    "visit": {
+      "kicker": "24. gün",
+      "title": "Randevuda konuşulan kaybolmaz.",
+      "body": "Görüşmeyi kaydedersin; yapay zekâ konuşulanı kısa bir özete çevirir. Özet hata içerebilir; kararları doktorunla doğrula.",
+      "features": [
+        "Randevu ses kaydı",
+        "Görüşme özeti"
+      ],
+      "phone": "Örnek ekran: randevu ses kaydı ve görüşme özeti"
+    },
+    "closing": {
+      "kicker": "30. gün",
+      "title": "Kendi sağlığın, tek yerde.",
+      "body": "Halka tamamlandı. Otuz günün ilaçları, dozları ve ölçümleri tek sayfalık durum raporunda; randevuya giderken paylaşırsın.",
+      "features": [
+        "Durum raporu (PDF)"
+      ],
+      "phone": "Örnek ekran: durum raporu"
+    }
+  },
+  "chips": {
+    "box": "1. gün",
+    "pair": "3. gün",
+    "vitals": "9. gün",
+    "lab": "14. gün",
+    "sos": "19. gün",
+    "card": "21. gün",
+    "visit": "24. gün",
+    "contacts": "Acil kişilerin"
+  },
+  "outro": {
+    "eyebrow": "Hikâyenin sonu",
+    "title": "Ay bitince elinde bir kayıt kalır.",
+    "lead": "Premuri yakında App Store'da. Kişisel alanda seni bekleyenler:"
+  }
+}

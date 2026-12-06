@@ -1,0 +1,198 @@
+{
+  "intro": {
+    "kicker": "Döngü kadranı",
+    "title": "Döngünle ilgili dört soru, tek kadran.",
+    "lead": "Uygulamayı açtığında gördüğün halka bu. Dolu kısım kaydettiğin günler, kesik çizgi sonraki adet için tahmin. Kaydırdıkça dört soruyu sırayla gösterir.",
+    "hint": "Kaydır"
+  },
+  "legend": {
+    "thread": "Dolu: kaydettiğin · Kesik çizgi: tahmin"
+  },
+  "features": "Bu anda kullanılan özellikler",
+  "aiTag": "Yapay zekâ",
+  "note": "Premuri henüz App Store'da yayında değil. Bilgi amaçlıdır; tanı ya da tedavi önermez, doktorunun yerini tutmaz. Döngü tahminleri yaklaşıktır; doğum kontrol için kullanılamaz.",
+  "noteShort": "Bilgi amaçlıdır; tıbbi tavsiye değildir.",
+  "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Plana bağlı özellikler durakta yazar.",
+  "stops": {
+    "entry": {
+      "kicker": "İlk kayıt",
+      "title": "Adetim ne zaman?",
+      "body": "Adetin başladığı günü işaretlersin; akışı ve belirtilerini seçer, listede olmayan için kendi etiketini eklersin. Kaydettiğin günler kadranda dolar, sonraki adet kesik çizgiyle görünür: tahmindir, doğum kontrol için kullanılamaz. Kayıtlarını yalnız sen görürsün.",
+      "features": [
+        "Gün kaydı",
+        "Etiketlerim",
+        "Tahmini sonraki adet"
+      ],
+      "phone": "Örnek ekran: gün kaydı"
+    },
+    "pattern": {
+      "kicker": "Üç döngü sonra",
+      "title": "Bu ay neden farklı?",
+      "body": "Üç döngü sonra sürelerin ve en sık belirtilerin tek ekranda; tahmin aralığı ölçülen döngülerine göre belirlenir. Yapay zekâ son döngünün özetini ve doktoruna sorabileceğin soruları hazırlar; nedenini söylemez, teşhis değildir. Ayrı açık rıza ister; ad ve tarih gönderilmez.",
+      "features": [
+        "Geçmiş ve istatistik",
+        "Yapay zekâ özeti",
+        "Doktoruna sorular"
+      ],
+      "plan": "Yapay zekâ özeti ve sorular: Pro",
+      "phone": "Örnek ekran: geçmiş ve yapay zekâ özeti"
+    },
+    "partner": {
+      "kicker": "Partner paylaşımı",
+      "title": "Eşim bilsin mi?",
+      "body": "İstersen. Premuri hesabı olan tek bir kişiye, yalnız açtığın haberler gider: “Adet yaklaşıyor”, “PMS dönemi olası”. Belirti, not ve ölçümler hiç paylaşılmaz. Ayrı rıza ister; sen de o da istediği an kapatır.",
+      "features": [
+        "Partner paylaşımı"
+      ],
+      "plan": "Plus ve Pro",
+      "phone": "Örnek ekran: partner paylaşımı"
+    },
+    "ring": {
+      "kicker": "Kayıt ve hatırlatma",
+      "title": "Kaydım kimde?",
+      "body": "Sende. Verilerinin nerede duracağını sen seçersin: Premuri sunucusunda, yalnız senin eriştiğin şekilde; ya da yalnız bu cihazda, şifreli. Doğum kontrol yönteminin tarihleri hatırlatılır. Döngün, senin kaydın.",
+      "features": [
+        "Depolama seçimi",
+        "Doğum kontrol yöntemim"
+      ],
+      "phone": "Örnek ekran: döngü"
+    }
+  },
+  "chips": {
+    "entry": "Kaydettiğin günler",
+    "pattern": "Son döngünün özeti",
+    "partner": "Adet yaklaşıyor",
+    "ring": "Adetine 9 gün · tahmini",
+    "food": "12. hafta",
+    "scan": "20. hafta",
+    "counters": "38. hafta",
+    "closing": "40. hafta",
+    "estimate": "Sonraki adet · tahmini",
+    "told": "Haber gitti"
+  },
+  "outro": {
+    "eyebrow": "Hikâyenin sonu",
+    "title": "Döngün, senin kaydın.",
+    "lead": "Premuri yakında App Store'da. Döngü takibi ve gebelik takibi ayrı ayrı açılır; birini kullanmak için diğerine gerek yok."
+  },
+  "screen": {
+    "log": {
+      "title": "3 Aralık",
+      "cycleDay": "Döngünün 1. günü",
+      "flow": "Akış",
+      "flows": {
+        "spotting": "Lekelenme",
+        "light": "Hafif",
+        "medium": "Orta",
+        "heavy": "Yoğun"
+      },
+      "symptoms": "Belirtiler",
+      "symptom": {
+        "cramps": "Kramp",
+        "headache": "Baş ağrısı",
+        "bloating": "Şişkinlik",
+        "fatigue": "Yorgunluk",
+        "backPain": "Bel ve sırt ağrısı"
+      },
+      "tags": "Etiketlerim",
+      "ownTag": "Tatlı isteği",
+      "addTag": "Etiket ekle",
+      "privacy": "Not ve cinsel ilişki bilgisi bildirimlere ve PDF'e girmez."
+    },
+    "ai": {
+      "title": "Geçmiş ve istatistik",
+      "tiles": {
+        "cycle": "Döngü",
+        "cycleValue": "28 gün",
+        "period": "Adet",
+        "periodValue": "5 gün",
+        "range": "Aralık",
+        "rangeValue": "27–29"
+      },
+      "summaryTitle": "Son döngünün özeti",
+      "pro": "Pro",
+      "preparing": "Hazırlanıyor…",
+      "summary": "Son döngün 28 gün, adetin 5 gün sürdü. En sık kaydettiğin belirtiler kramp (4 gün) ve yorgunluk (3 gün).",
+      "notDiagnosis": "Bu bir teşhis değildir.",
+      "questionsTitle": "Doktoruna sorabileceğin sorular",
+      "q1": "Adetimin ilk günlerindeki kramplar için ne önerirsiniz?",
+      "q2": "Yorgunluğum döngümle ilişkili olabilir mi?",
+      "addToVisit": "Randevuya ekle"
+    },
+    "partner": {
+      "title": "Partner paylaşımı",
+      "status": "Paylaşım açık · Deniz",
+      "note": "Deniz yalnız aşağıda açtığın haberleri görür. Belirti, not ve ölçümler asla paylaşılmaz.",
+      "kinds": "Paylaşılanlar",
+      "kind": {
+        "started": "Adet başladığında",
+        "soon": "Adet yaklaşırken",
+        "pms": "PMS dönemi olasıyken",
+        "fertile": "Tahmini doğurgan pencere"
+      },
+      "hint": {
+        "started": "Kapalı",
+        "soon": "Tahmini; 2 gün kala",
+        "pms": "Yalnız geçmiş örüntün varsa",
+        "fertile": "Kapalı"
+      },
+      "schedule": "Uygulamayı açmasan da gönderilir; uzun süre açmazsan son tahmine göre gider."
+    },
+    "food": {
+      "title": "Bunu yiyebilir miyim?",
+      "query": "kuşburnu çayı",
+      "legend": "İşaretler",
+      "level": {
+        "avoid": "Kaçın",
+        "limit": "Sınırlı tüket",
+        "prepare": "İyi pişmiş ya da pastörize",
+        "ask": "Doktoruna sor"
+      },
+      "legendNote": "Bu liste “yiyebilirsin” demez; yalnız dikkat isteyen yiyecekleri gösterir.",
+      "notListed": "“kuşburnu çayı” listede yok",
+      "ask": "Yapay zekâya sor",
+      "askSub": "Doktor incelemesinden geçmemiş kısa bir not alırsın. 1 yapay zekâ hakkı kullanır.",
+      "aiLabel": "Yapay zekâ notu",
+      "aiDisclaimer": "Yapay zekâ üretti; hata yapabilir. Bu not doktor incelemesinden geçmedi. Kararı doktorun verir; doktoruna danış.",
+      "notStored": "Soru ve cevap kaydedilmez."
+    },
+    "scan": {
+      "title": "Ultrason Detayı",
+      "week": "20 hafta · çizim",
+      "readingTitle": "Ultrason sonucu okunuyor",
+      "plan": "Plus ve Pro",
+      "readingBody": "Fotoğraftaki yazılı ölçümler aranıyor…",
+      "draftTitle": "Değerleri kontrol et",
+      "draftNotice": "Taslak. Her değeri fotoğraftaki yazıyla karşılaştır; kaydedene kadar hiçbir şey yazılmaz.",
+      "fieldTag": "Ultrason sonucundan okundu",
+      "bpd": "BPD",
+      "bpdValue": "47 mm",
+      "hc": "HC",
+      "hcValue": "175 mm",
+      "ac": "AC",
+      "acValue": "152 mm",
+      "fl": "FL",
+      "flValue": "33 mm",
+      "confirm": "Onayla ve kaydet",
+      "noInterpretation": "Bu değerler uygulamada yorumlanmaz; anlamlarını doktorunla konuşabilirsin."
+    },
+    "timer": {
+      "title": "Kasılma zamanlayıcısı",
+      "lastHour": "Son 1 saat",
+      "summary": "12 kasılma · ortalama 5 dk arayla · 1 dk",
+      "r1": "Kasılma · 1 dk 02 sn",
+      "r1sub": "21:40 · öncekinden 5 dk sonra",
+      "r2": "Kasılma · 58 sn",
+      "r2sub": "21:35 · öncekinden 5 dk sonra",
+      "r3": "Kasılma · 1 dk 05 sn",
+      "r3sub": "21:30 · öncekinden 6 dk sonra",
+      "start": "Kasılma başladı",
+      "noticeTitle": "Hastaneye gitme zamanı olabilir",
+      "noticeBody": "Kasılmaların düzenli hâle geldi. Doktorunu ya da hastaneni ara.",
+      "source": "Kaynak: ACOG (5-1-1 kuralı).",
+      "notify": "Yakınlarıma haber ver",
+      "notifyTo": "Gidecek kişiler: Deniz, Elif",
+      "keep": "Saymaya devam et"
+    }
+  }
+}

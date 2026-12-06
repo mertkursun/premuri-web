@@ -1,0 +1,17 @@
+/* Screens that only the cycle and pregnancy story shows. Built from the app kit; only the few extra layouts live here. */
+.c-pad { padding-inline: calc(var(--u) * 6); }
+.c-gap { gap: calc(var(--u) * 8); }
+.c-between { justify-content: space-between; align-self: stretch; gap: calc(var(--u) * 8); }
+.c-chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8); }
+.c-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 10); }
+.c-tile { display: flex; flex-direction: column; gap: calc(var(--u) * 6); padding: calc(var(--u) * 14); border-radius: calc(var(--u) * 18); background: var(--a-sunk); }
+.c-tile__value { font-size: calc(var(--u) * 20); font-weight: 600; }
+.c-skel { align-items: stretch; align-self: stretch; }
+.c-off { background: var(--a-strong); }
+.c-off::after { inset-inline: calc(var(--u) * 3) auto; }
+.c-search svg { width: calc(var(--u) * 20); height: calc(var(--u) * 20); color: var(--a-muted); }
+.c-notice { background: var(--a-warning-soft); box-shadow: none; }
+/* A drawn stand-in for the ultrasound photo: no real image is used. */
+.c-scan { position: relative; height: calc(var(--u) * 150); border-radius: calc(var(--u) * 20); overflow: clip; background: #14172b; }
+.c-scan__arc { position: absolute; inset: 18% 14% -60%; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #8a90b4 0, #3b4064 38%, transparent 62%); }
+.c-scan__week { position: absolute; inset-block-start: calc(var(--u) * 10); inset-inline-start: calc(var(--u) * 12); color: #c9cde6; }
