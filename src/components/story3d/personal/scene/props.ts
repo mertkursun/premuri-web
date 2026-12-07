@@ -37,22 +37,12 @@ function medicineBox(band: string, z: number): Group {
   ], [-0.4, 0, z]);
 }
 
-/** Day 1: a medicine box; the scan passes and its name, dose and frequency write themselves. */
-function addBox(stage: Stage, palette: RingPalette): void {
-  const anchor = onTile(stage, dayOf("box"));
-  const scene = group([medicineBox(palette.arcs[0], 0)]);
-  anchor.add(scene);
-  const scan = scanLight(scene, palette.ai);
-  const write = textLines(scene, PAPER_COLOR, [1.1, 0.7, 0.9], 0.3);
-  present(stage, scene, "box", (event) => {
-    scan(event, 0.1, 0.45);
-    write(ramp(event, 0.35, 0.8));
-  });
-}
-
-/** Day 3: a second box arrives; the check runs and a warning bar lights between the two. */
-function addPair(stage: Stage, palette: RingPalette): void {
-  const anchor = onTile(stage, dayOf("pair"));
+/**
+ * Day 1, two beats on one tile. First a medicine box: the scan passes and its name, dose and frequency write themselves. Then a second
+ * box arrives, the check runs and a warning bar lights between the two.
+ */
+function addMeds(stage: Stage, palette: RingPalette): void {
+  const anchor = onTile(stage, dayOf("meds"));
   const second = medicineBox(palette.arcs[2], -0.5);
   const warn = glow(palette.lamp);
   const bar = part(GEO.box, warn, { at: [-0.4, 1.12, 0], scale: [0.1, 0.1, 0.24] });
@@ -60,16 +50,21 @@ function addPair(stage: Stage, palette: RingPalette): void {
   const scene = group([medicineBox(palette.arcs[0], 0.5), second, bar, mark]);
   anchor.add(scene);
   const scan = scanLight(scene, palette.ai);
-  const write = textLines(scene, palette.lamp, [1.2, 0.8], 0.4);
-  present(stage, scene, "pair", (event, time) => {
-    const arrived = ramp(event, 0, 0.2);
+  const read = textLines(scene, PAPER_COLOR, [1.1, 0.7, 0.9], 0.3);
+  const caution = textLines(scene, palette.lamp, [1.2, 0.8], 0.4);
+  present(stage, scene, "meds", (event, time) => {
+    const isSecondBeat = event >= MOMENT.second;
+    const arrived = ramp(event, MOMENT.second, MOMENT.second + 0.1);
     second.position.y = (1 - arrived) * 1.6;
     second.visible = arrived > HIDDEN;
-    scan(event, 0.2, MOMENT.warning);
-    const warned = ramp(event, MOMENT.warning - 0.05, MOMENT.warning + 0.1);
+    if (isSecondBeat) scan(event, MOMENT.second + 0.08, MOMENT.warning);
+    else scan(event, 0.06, 0.26);
+    /* What was read from the first box makes room for the warning's lines. */
+    read(ramp(event, 0.2, 0.42) * (1 - ramp(event, MOMENT.warning - 0.12, MOMENT.warning - 0.02)));
+    const warned = ramp(event, MOMENT.warning - 0.04, MOMENT.warning + 0.08);
     bar.visible = mark.visible = warned > HIDDEN;
     mark.scale.setScalar(0.16 * warned * (1 + 0.18 * Math.sin(time * 5)));
-    write(ramp(event, MOMENT.warning, 0.9));
+    caution(ramp(event, MOMENT.warning, 0.92));
   });
 }
 
@@ -151,6 +146,6 @@ function addVisit(stage: Stage, palette: RingPalette): void {
 /** The little scenes that appear on the tiles of the day stops (the SOS has its own module). */
 export function addProps(stage: Stage): void {
   const palette = readRingPalette();
-  [addBox, addPair, addVitals, addLab, addVisit].forEach((add) => add(stage, palette));
+  [addMeds, addVitals, addLab, addVisit].forEach((add) => add(stage, palette));
 }
 

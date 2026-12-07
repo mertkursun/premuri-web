@@ -45,7 +45,7 @@
     "grandma": {
       "kicker": "11:00",
       "title": "Babaanne de aynı günlüğe yazar.",
-      "body": "Gruba davet ettiğin babaanne biberonu verir ve kaydeder. Öğle arasında telefona bakan herkes aynı günü görür.",
+      "body": "Gruba davet ettiğin babaanne biberonu verir ve kaydeder. Öğle arasında telefona bakan herkes aynı günü görür. Bakıcı rolündeki kaydeder; izleyici her şeyi görür ama değiştiremez. İzleyiciler her planda ücretsizdir.",
       "features": [
         "Bebek bakım grubu",
         "Biberon"
@@ -55,7 +55,7 @@
     "fever": {
       "kicker": "Başka bir gece",
       "title": "Ateşi ölçersin; kayıt yerinde durur.",
-      "body": "Ölçtüğün değeri Büyüme’deki Ateş sekmesine eklersin; saatiyle ve kimin girdiğiyle günlükte de görünür. Hangi işaretlerde hemen yardım istenir, onu Premuri söylemez: resmî kaynağın listesini, “Kaynak” satırı ve “Kaynağı aç” bağlantısıyla gösterir. Uygulama eşik, doz ya da yorum eklemez; kararı çocuk doktorun verir.",
+      "body": "Ölçtüğün değeri Ateş sekmesine eklersin; saatiyle ve kimin girdiğiyle günlükte görünür. Hangi işaretlerde hemen yardım istenir, onu Premuri söylemez: resmî kaynağın listesini “Kaynağı aç” bağlantısıyla gösterir. Eşik, doz ya da yorum eklemez; kararı çocuk doktorun verir.",
       "features": [
         "Ateş kaydı",
         "Ateş ve tehlike işaretleri",
@@ -63,14 +63,25 @@
       ],
       "phone": "Örnek ekran: ateş kaydı ve resmî kaynak listesi"
     },
+    "dose": {
+      "kicker": "Ertesi gün · 14:00",
+      "title": "Şurubu kim verdi?",
+      "body": "Dozu vermek üzeresin; ekran durur: “Babaanne 2 saat önce verdi.” İlacın en az kaç saat arayla verileceğini doktorunun söylediği gibi sen yazarsın; süre dolmadan Premuri kimin, ne zaman verdiğini gösterir. Karar senin; uygulama doz ya da aralık önermez.",
+      "features": [
+        "İlaçlar",
+        "Çift doz uyarısı"
+      ],
+      "phone": "Örnek ekran: erken doz uyarısı"
+    },
     "vaccine": {
       "kicker": "3. ay",
       "title": "Aşı kartının fotoğrafı takvime dönüşür.",
-      "body": "Kartın ya da defterin fotoğrafını çekersin; yapay zekâ aşı adlarını, tarihleri ve kilo, boy ölçümlerini okur. Sen onaylamadan hiçbir şey kaydedilmez; grubun yapay zekâ izni gerekir. Sıradaki doz için hatırlatma, önerilen günden 7 gün ve 1 gün önce o gün nöbette olana ve yöneticilere gelir.",
+      "body": "Kartın ya da defterin fotoğrafını çekersin; yapay zekâ, grubun izniyle aşı adlarını, tarihleri ve ölçümleri okur; sen onaylamadan hiçbir şey kaydedilmez. Takvim doğum tarihine ve ülkene göre resmî kaynaktan gelir; sıradaki doz 7 ve 1 gün önce hatırlatılır. Girdiğin aşıların listesini kreş için PDF alırsın; resmî belge değildir.",
       "features": [
         "Karttan veya defterden ekle",
         "Aşı takvimi",
-        "Hatırlatma"
+        "Hatırlatma",
+        "Aşı listesi (PDF)"
       ],
       "phone": "Örnek ekran: aşılar"
     },
@@ -82,14 +93,28 @@
         "Büyüme",
         "WHO büyüme eğrileri"
       ],
+      "plan": "Persentil sayıları: Plus ve Pro",
       "phone": "Örnek ekran: büyüme"
+    },
+    "prep": {
+      "kicker": "9. ay",
+      "title": "Kontrole giderken soruların hazır.",
+      "body": "“Doktora hazırlık” son kontrolden bu yana olanları tek ekrana toplar: ölçümler, ateşler, verilen ilaçlar ve aşılar. Aklına geldikçe yazdığın sorular “Sorularım”da birikir; randevuya ekler ya da paylaşırsın.",
+      "features": [
+        "Doktora hazırlık",
+        "Sorularım",
+        "Kontroller ve taramalar"
+      ],
+      "plan": "PDF olarak paylaşma: Pro",
+      "phone": "Örnek ekran: doktora hazırlık"
     },
     "closing": {
       "kicker": "Bir yıl sonra",
       "title": "Bir bebek, ona bakan herkes, tek günlük.",
-      "body": "Gece beslenmesi, sabah devri, babaannenin biberonu, aşı kartı ve ilk tartılar aynı yerde durur. Ona bakan herkes aynı günlüğe bakar.",
+      "body": "Gece beslenmesi, sabah devri, babaannenin biberonu, aşı kartı ve ilk tartılar aynı yerde durur. Ona bakan herkes aynı günlüğe bakar. Bebeğin acil kartını dadıyla ya da kreşle paylaşırsın. Bir bebek grubunu her planda kurabilirsin.",
       "features": [
-        "Bebek bakım grubu"
+        "Bebek bakım grubu",
+        "Bebek acil kartı"
       ],
       "phone": "Örnek ekran: günlük bakım"
     }
@@ -101,8 +126,11 @@
     "grandma": "11:00",
     "fever": "Başka bir gece",
     "signs": "Resmî kaynaklardan liste",
+    "dose": "Ertesi gün · 14:00",
+    "given": "Babaanne 2 saat önce verdi",
     "vaccine": "3. ay",
     "growth": "6. ay",
+    "prep": "9. ay",
     "reminder": "Sıradaki doza hatırlatma"
   },
   "outro": {

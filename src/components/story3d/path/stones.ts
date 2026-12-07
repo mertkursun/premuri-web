@@ -1,8 +1,9 @@
 import { AREA_HOMES, ROOF_RISE, type BuildingShape, type Vec3 } from "../scene/layout";
 import { HAZE_LINE, frameFor, isDesktop, toScreen, type Frame, type Size } from "../scene/rig";
-import { groundY } from "../scene/terrain";
+import { groundY, pathDistance } from "../scene/terrain";
 import { boundsOf, type Bounds } from "../scene/view";
 import { cameraKey, clamp01, lerp } from "../timeline";
+import { PATH_STOP_IDS } from "./moments";
 
 /**
  * The pregnancy story's path on the map, as pure maths (no three.js): forty stepping stones, one per week, from the door of the
@@ -10,10 +11,10 @@ import { cameraKey, clamp01, lerp } from "../timeline";
  * the flat drawing all read it from here.
  */
 export const WEEKS = 40;
-/** Stops of the story: weeks 12, 20, 38 and 40. */
-export const PATH_COUNT = 4;
-/** Week the marker stands on per camera key: the door, then the four stops. */
-const WEEK_AT: readonly number[] = [1, 12, 20, 38, 40];
+/** Stops of the story (see `PATH_STOP_IDS`). */
+export const PATH_COUNT = PATH_STOP_IDS.length;
+/** Week the marker stands on per camera key: the door, then the eight stops (the last two both stand at the baby home's door). */
+export const WEEK_AT: readonly number[] = [1, 8, 12, 20, 30, 34, 38, 40, 40];
 /** Weeks drawn as larger stones: a sample check-up calendar (the app's own calendar depends on the country chosen). */
 export const CHECKUP_WEEKS: readonly number[] = [8, 12, 16, 20, 24, 28, 32, 36, 38];
 /** The last stones: they pulse at the contraction stop. */
@@ -47,6 +48,10 @@ const WALKED: readonly number[] = LINE.reduce<number[]>((sums, [x, z], index) =>
 }, []);
 const LENGTH = WALKED[WALKED.length - 1];
 
+/** A stone on or beside a road or the river sits on that surface (they are drawn a little above the ground), not under it. */
+const SURFACE = { reach: 1.1, rise: 0.16 } as const;
+const surfaceY = (x: number, z: number): number => groundY(x, z) + (pathDistance(x, z) < SURFACE.reach ? SURFACE.rise : 0);
+
 /** The point of the path at a share of its length (0 the pregnancy door, 1 the baby door), on the ground. */
 export function pathPoint(share: number): Vec3 {
   const target = clamp01(share) * LENGTH;
@@ -54,7 +59,7 @@ export function pathPoint(share: number): Vec3 {
   const [from, to] = [LINE[next - 1], LINE[next]];
   const t = (target - WALKED[next - 1]) / Math.max(1e-6, WALKED[next] - WALKED[next - 1]);
   const [x, z] = [lerp(from[0], to[0], t), lerp(from[1], to[1], t)];
-  return [x, groundY(x, z), z];
+  return [x, surfaceY(x, z), z];
 }
 
 export interface Stone { week: number; at: Vec3; isCheckup: boolean }
@@ -81,9 +86,13 @@ const walls = (home: BuildingShape, room: number): Vec3[] => [
 /** Camera framing per key: the home and the first stones; the stretch around each stop's week; the baby home's door at the end. */
 export const PATH_BOUNDS: readonly Bounds[] = [
   boundsOf([...walls(FROM, 1.2), ...reach(1, 12)]),
+  boundsOf(reach(3, 12)),
   boundsOf(reach(6, 15)),
   boundsOf(reach(14, 23)),
+  boundsOf(reach(25, 34)),
+  boundsOf(reach(29, 38)),
   boundsOf([...reach(32, 40), ...walls(TO, 0.8)]),
+  boundsOf([...reach(36, 40), ...walls(TO, 1.1)]),
   boundsOf([...reach(37, 40), ...walls(TO, 1.4)]),
 ];
 const MAX_ZOOM = 64;

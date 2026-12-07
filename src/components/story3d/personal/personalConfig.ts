@@ -17,7 +17,7 @@ export const PERSONAL_STORY: StoryConfig<PersonalStop> = {
   Placeholder: PersonalPlaceholder,
   Map: RingMap,
   /* These phones wait for a scroll moment before they play their result state, in step with the scene. */
-  phoneMoment: { pair: MOMENT.warning, visit: MOMENT.summary },
-  /* The first stop shows the photo screen before anything has been read. */
-  neverLive: ["box"],
+  phoneMoment: { meds: MOMENT.warning, visit: MOMENT.summary },
+  /* A settings screen: it has no result state to play. */
+  neverLive: ["checkin"],
 };

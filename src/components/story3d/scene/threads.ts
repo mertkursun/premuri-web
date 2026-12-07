@@ -1,6 +1,6 @@
 import { KEY } from "../stops";
 import { eventProgress, ramp, stopPresence } from "../timeline";
-import { AT, HOP, between, quadAt } from "./events";
+import { AT, HOP, LATE_AT, between, quadAt } from "./events";
 import { HUB_SIBLING, HUB_YOU, roofTop, type Vec3 } from "./layout";
 import { WAKE_AT } from "./lights";
 
@@ -35,12 +35,16 @@ const night = (pos: number): number => eventProgress(pos, KEY.night);
 const quietNight = (pos: number): number => stopPresence(pos, KEY.night) * (1 - ramp(night(pos), WAKE_AT.gran, WAKE_AT.gran + 0.1));
 /** The missed check-in reaches both phones at the same moment. */
 const alert = (pos: number): number => stopPresence(pos, KEY.night) * between(night(pos), WAKE_AT.alert, WAKE_AT.call);
+/** The late dose alert goes to the person on duty only: your thread stays still. */
+const late = (pos: number): number => eventProgress(pos, KEY.late);
+const lateAlert = (pos: number): number => stopPresence(pos, KEY.late) * between(late(pos), LATE_AT.alert, LATE_AT.call);
+const lateCall = (pos: number): number => stopPresence(pos, KEY.late) * ramp(late(pos), LATE_AT.call - 0.04, LATE_AT.call + 0.06);
 const care = (pos: number): number => 1 - QUIET * quietNight(pos);
 const news = (pos: number): number => Math.max(opening(pos), during(KEY.dose, AT.dose.taken)(pos), during(KEY.vitals, AT.vitals.saved)(pos), alert(pos), closing(pos));
 
 export const THREADS: readonly ThreadSpec[] = [
   { id: "you", from: roofTop("gran"), to: HUB_YOU, ends: "you", lift: 5, radius: MAIN_RADIUS, phase: 0, opacity: care, pulse: news },
-  { id: "sibling", from: roofTop("gran"), to: HUB_SIBLING, ends: "sibling", lift: 4, radius: MAIN_RADIUS, phase: 0.45, opacity: care, pulse: news },
+  { id: "sibling", from: roofTop("gran"), to: HUB_SIBLING, ends: "sibling", lift: 4, radius: MAIN_RADIUS, phase: 0.45, opacity: care, pulse: (pos) => Math.max(news(pos), lateAlert(pos)) },
   {
     id: "family", from: HUB_YOU, to: HUB_SIBLING, ends: "sibling", lift: 3, radius: BRANCH_RADIUS, phase: 0.2,
     opacity: () => 0.85,
@@ -58,8 +62,8 @@ export const THREADS: readonly ThreadSpec[] = [
   },
   {
     id: "call", from: HUB_SIBLING, to: roofTop("gran"), ends: "gran", lift: 7.5, radius: BRANCH_RADIUS, phase: 0.3,
-    opacity: (pos) => stopPresence(pos, KEY.night) * ramp(night(pos), WAKE_AT.call - 0.04, WAKE_AT.call + 0.06),
-    pulse: during(KEY.night, WAKE_AT.call),
+    opacity: (pos) => Math.max(stopPresence(pos, KEY.night) * ramp(night(pos), WAKE_AT.call - 0.04, WAKE_AT.call + 0.06), lateCall(pos)),
+    pulse: (pos) => Math.max(during(KEY.night, WAKE_AT.call)(pos), lateCall(pos) * (1 - ramp(late(pos), LATE_AT.taken + 0.06, LATE_AT.taken + 0.16))),
   },
 ];
 

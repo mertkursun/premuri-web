@@ -6,3 +6,7 @@
 - [Gebelik = Kırk Taşlı Yol (Round 9)](project_premuri-pregnancy-stone-path.md) — haritada 40 taş; kadran yalnız Döngü; shader ön ısıtma (2026-12-06)
 - [Kapı + Reveal sistemi (Round 10)](project_premuri-gate-and-reveals.md) — merkez kaydırma kapısı, ortak bölüm girişleri, Planlar gece zemini (2026-12-06)
 - [Hub kartları + ziyaret durumu (Round 11)](project_premuri-hub-cards-visit-state.md) — çatı renkli kartlar; tikler yalnız bellekte; deniz→gece geçişi (2026-12-06)
+- [Hasta Bakımı 8 durak (Round 12)](project_premuri-care-late-dose-stop.md) — geciken doz durağı + komşu anı; doğruluk sınırları (2026-12-07)
+- [Kişisel Sağlık yeniden kuruldu (Round 13)](project_premuri-personal-story-rework.md) — İyiyim durağı, ilaç tek durak; iddia sınırları (2026-12-07)
+- [Döngü beş durak (Round 14)](project_premuri-cycle-five-stops.md) — mode durağı, tahmini doğurgan pencere yayı; gebelik ekranları ölü değil (2026-12-07)
+- [Gebelik 8, Bebek 10 durak (Round 15)](project_premuri-pregnancy-baby-expansion.md) — yeni duraklar, uygulamayla çelişen iki nokta, durak ekleme kalıbı (2026-12-07)

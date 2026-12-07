@@ -34,7 +34,7 @@ const REGION_PAD = 3;
 const CITY: Vec3[] = [...block("hospital"), ...block("pharmacy")];
 const REGION: Vec3[] = [...FAMILY, ...CITY, ...[...FAMILY, ...CITY].map(([x, y, z]): Vec3 => [x + (x > 0 ? REGION_PAD : -REGION_PAD), y, z + (z > 0 ? REGION_PAD : -REGION_PAD)])];
 
-/** Fit points per camera key: intro, dose, vitals, visit, pharmacy, duty, night, closing. */
+/** Fit points per camera key: intro, dose, vitals, visit, pharmacy, duty, late, night, closing. */
 const FITS: readonly Vec3[][] = [
   FAMILY,
   [...block("gran"), ...block("you"), ...hub(HUB_YOU), ...arc("you")],
@@ -42,6 +42,8 @@ const FITS: readonly Vec3[][] = [
   close("hospital", 10),
   close("pharmacy"),
   [...close("sibling", 10), ...hub(HUB_SIBLING)],
+  /* The late dose: the mother's house, the house on duty, both phones and the two threads between them. */
+  [...block("gran"), ...block("sibling"), ...hub(HUB_SIBLING), ...hub(HUB_YOU), ...arc("sibling"), ...arc("call")],
   FAMILY,
   REGION,
 ];

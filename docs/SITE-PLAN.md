@@ -5,7 +5,7 @@ Uygulamanın logosu bir halka: üç yay (bakım ekibi) ve ortada bir nokta (bak�
 
 ## Bölümler (2026-12-05: ana sayfa 3B hikâyeyle açılır)
 1. **Nav**: logo, TR/EN. Sabit, bulanık zemin.
-2. **Hikâye** (`components/story3d`, sabit WebGL sahne + gerçek HTML paneller): tek bir bakımı anlatır — annenin bakımı, ayrı şehirlerde yaşayan aile. Sahne mahalle değil, uydurma bir bölge haritasıdır (gerçek coğrafya ve şehir adı yok): kıyı kasabası (annenin evi), şehir (senin evin, hastane, eczane), tepe kasabası (kardeşinin evi); arada deniz, nehir, yol, demiryolu ve sıradağ. Açılış (hero: başlık kart içinde değil gökyüzünün üstünde, sahne ekranı doldurur, üç ev güvenli alanda) + 7 durak. Kaydırma günün saatidir; tek renk iplik (`--halo-1`) annenin evini senin telefonuna ve kardeşinin telefonuna, iki telefonu da birbirine bağlar. Duraklar: sabah dozu (geniş plan, anne → sen), tansiyon ölçümü (annenin evi), randevu (şehir hastanesi: ses kaydı → görüşme özeti → kardeşin okur), eczane (fotoğrafla ekleme + etkileşim kontrolü), nöbet (kardeşinin kasabası ve telefonu), kaçan "İyiyim" (geniş gece planı: uyarı iki telefona gider, kardeşin arar), kapanış ("Üç ev, tek bakım" + App Store rozeti).
+2. **Hikâye** (`components/story3d`, sabit WebGL sahne + gerçek HTML paneller): tek bir bakımı anlatır — annenin bakımı, ayrı şehirlerde yaşayan aile. Sahne mahalle değil, uydurma bir bölge haritasıdır (gerçek coğrafya ve şehir adı yok): kıyı kasabası (annenin evi), şehir (senin evin, hastane, eczane), tepe kasabası (kardeşinin evi); arada deniz, nehir, yol, demiryolu ve sıradağ. Açılış (hero: başlık kart içinde değil gökyüzünün üstünde, sahne ekranı doldurur, üç ev güvenli alanda) + 8 durak. Kaydırma günün saatidir; tek renk iplik (`--halo-1`) annenin evini senin telefonuna ve kardeşinin telefonuna, iki telefonu da birbirine bağlar. Duraklar: sabah dozu (geniş plan, anne → sen), tansiyon ölçümü (annenin evi), randevu (şehir hastanesi: ses kaydı → görüşme özeti → kardeşin okur), eczane (fotoğrafla ekleme + etkileşim kontrolü), nöbet (kardeşinin kasabası ve telefonu), geciken akşam dozu (20:15, geniş alacakaranlık planı: bildirim önce nöbetçinin telefonuna gider, kardeşin arar, doz kaydedilir; senin telefonun sessiz), kaçan "İyiyim" (geniş gece planı: uyarı iki telefona gider, kardeşin arar; annen yanıt verince komşunun evi de aydınlanır), kapanış ("Üç ev, tek bakım" + App Store rozeti).
 3. **Daha fazlası** (`sections/More`, `sections/BabyBlock`): ipliğin üç ucu marka halkasında birleşir; önce **bebek bakım grubu** bloğu (sesle kayıt, aşı kartı, WHO büyüme eğrileri; Günlük bakım ve Aşılar ekranlarıyla), sonra hikâyenin anlatmadığı 9 özellik (durum raporu, belgeler ve özetleri, hasta rolü ve izinler, gebelik, döngü, Apple Health, widget/Siri, acil tıbbi kart, altı dil).
 4. **Dene** (`TakeDemo`): kaydırarak işaretleme demosu.
 5. **Acil durum** (`Emergency`): 3 saniye basılı tut demosu, düşme algılama notları.
@@ -68,17 +68,17 @@ Site artık tek hikâye değil, beş alan etrafında kurulu. Tek kaynak: `src/co
 
 | Durak | Gün | Sahne | Telefon |
 |---|---|---|---|
-| 1 | 1 | İlaç kutusu, tarama ışığı, yazı satırları (YZ) | `medPhotoSolo` |
-| 2 | 3 | İkinci kutu, arada uyarı işareti (YZ) | `medPhotoSolo` + etkileşim uyarısı |
-| 3 | 9 | 4-9. gün karolarında sütunlar, halka boyunca eğilim çizgisi | `vitals` |
-| 4 | 14 | Karoya inen kâğıt, tarama, özet satırları (YZ) | `lab` (yeni) |
-| 5 | 19 | Gece; karo kırmızı, iki acil kişiye iplik; ertesi karo "İyiyim", iplikler yeşil | `home` |
-| 6 | 21 | Karoda QR'lı acil kart; arkasındaki telefonun vizörü koda kapanır, kartın bilgileri o telefonda belirir (YZ değil) | `card` (yeni) |
+| 1 | 1 | İlaç kutusu, tarama ışığı, yazı satırları; ardından ikinci kutu ve arada uyarı işareti (YZ, tek karoda iki vuruş) | `medPhotoSolo` → etkileşim uyarısı |
+| 2 | 9 | 4-9. gün karolarında sütunlar, halka boyunca eğilim çizgisi | `vitals` |
+| 3 | 14 | Karoya inen kâğıt, tarama, özet satırları (YZ) | `lab` |
+| 4 | 16 | Önceki günlerin karolarında "İyiyim" işaretleri; bugünün işareti boş halka, son saat geçince karo nabız atar, iplik önce ilk acil kişiye sonra sıradakine çekilir; "İyiyim" deyince işaret yanar, iplikler yeşile döner | `checkinSolo` (yeni) |
+| 5 | 19 | Gece; karo kırmızı, iki acil kişiye iplik; ertesi karo yeşil, iplikler yeşil | `home` |
+| 6 | 21 | Karoda QR'lı acil kart; arkasındaki telefonun vizörü koda kapanır, kartın bilgileri o telefonda belirir (YZ değil) | `card` |
 | 7 | 24 | Ses dalgası, üç maddelik özet (YZ) | `visitSolo` |
-| 8 | 30 | Karolar tek sayfalık durum raporuna katlanır | `reportSolo` |
+| 8 | 30 | Karolar durum raporuna katlanır | `reportSolo` |
 
-- Dört YZ durağı tek imzayı paylaşır: tarama ışığı + beliren satırlar + panelde "Yapay zekâ" etiketi + çipte mor nokta.
-- Metin kuralları: tanı yok ("bilgi amaçlıdır / doktoruna sor"); SOS metni plana bağlı değil ("acil kişilerine haber gider"), konum ya da kart paylaşımı vaat edilmez.
+- Üç YZ durağı (ilaç, tahlil, randevu) tek imzayı paylaşır: tarama ışığı + beliren satırlar + panelde "Yapay zekâ" etiketi + çipte mor nokta.
+- Metin kuralları: tanı yok ("bilgi amaçlıdır / doktoruna sor"); SOS metni kanalları plana göre söyler (bildirim ve e-posta her planda; SMS ve arama Plus/Pro), konum yalnız izin zaten verilmişse eklenir; düşme algılama ana sayfadaki kadar koşullu anlatılır (2026-12-07 denetimi).
 - Kapanış: CTA + kişisel alanın altı özelliği (`areas:items.personal.features.*`) + diğer alanlar (`PersonalOutro`).
 - Ana sayfa "Nasıl çalışır?" bölümünde iki ana kart (kişisel + hasta bakımı), üç küçük kart.
 - Önizleme kareleri: `docs/story-3d-preview/personal/`.
@@ -213,3 +213,24 @@ Pencere önü de reddedildi: dünya metaforları (koy, pencere, saksı) konunun 
 - **Visit state** (`hub/session.ts`) lives in memory only: nothing is written to sessionStorage; a fresh load starts with no ticks and offers the first area.
 - **Join**: `.hub::after` deepens the map's last 96 px of sea toward the night ground and fills any hub height below the map; `.more` continues that gradient and has 230 px of top room (`--map-sea` comes from `SEA_COLOR`). Narrow screens keep the plain night ground.
 - **First-screen fit**: the whole hub (headline, intro, five rows, badge, gate arrow) fits 1485×812, 1440×780 and 1366×768 in TR and EN: tighter rows (58 px min, 6 px padding), gaps scaled with `svh`, and the EN headline held to two lines (`:lang(en)`: wider column, smaller clamp, `text-wrap: balance`).
+
+## Round 12: care story has 8 stops (2026-12-07)
+
+A "late dose" stop (Akşam · 20:15) sits between duty and night: the alert goes to the person on duty first, then to the whole team. The duty stop keeps the roster and the care load only. The night stop shows the neighbour (linked emergency contact) hearing that the mother is fine. Details in MOTION.md (Round 12) and SCREEN-PARITY.md (6. durak).
+
+## Döngü hikâyesi: beş durak (2026-12-07)
+
+- Sıra: `entry` (Adetim ne zaman?) → `mode` (Hangi dönemdeyim?, yeni) → `pattern` → `partner` → `ring`. `DIAL_COUNT = DIAL_STOPS.length`; anahtar başına diziler altı girdili (`DIAL_SKY`, `CYCLE_DAYS_AT = [19, 29, 36, 126, 138, 159]`, `RANGE_DAYS_AT`, `DIAL_BOUNDS`). Açılış metni "beş soru".
+- `mode` durağında kadran: ikinci döngünün 8. günü (ortada "20 gün"), arkada geçmiş halkası yok. Sol üstte beş satırlı mod kartı belirir, ikinci satır (hamile kalmaya çalışıyorum) yanar; ardından dilimlerin iç kenarında 9–15. günler arasına sarı kesik yay tek tek çizilir (`FERTILE`, `scene/modeMoment.ts`) ve "Tahmini doğurgan pencere" etiketi çıkar. Kesik çizgi = tahmin (göstergeyle aynı dil). Yay yalnız bu durakta görünür; başka modda çizilmez. Düz çizimde (`DialMap`) aynı yay `.dialmap__fertile`.
+- Uygulamadan fark: uygulama doğurgan pencereyi halkada değil takvim ızgarasında işaretler; kadrandaki yay sitenin anlatımıdır. Pencerenin günleri (9–15) 28 günlük örnek döngü içindir.
+- Dört eski durağın metni güçlendirildi (hızlı kayıt / Siri, PMS tahmini ve bilgilendirme notu, partner = bağlı acil kişi, gizli bildirimler, gecikme → gebelik testi sorusu, verileri sil). TR kullanıcı onaylı; EN karşılığı yazıldı.
+- Temizlik: `storyCycle.json` içinden kullanılmayan `chips.food/scan/counters/closing/told` silindi. `screen.food/scan/timer` ve `dial/screens/{Food,Scan,Contractions,PregnancyTerm}Screen` duruyor: gebelik taş yolu (`story3d/path/pathStops.ts`) kullanıyor.
+
+## Gebelik sekiz durak, Bebek Bakımı on durak (2026-12-07)
+
+- Gebelik (Kırk Taşlı Yol): `week`(8) → `food`(12) → `scan`(20) → `call`(30) → `bag`(34) → `counters`(38) → `labor`(40) → `closing` (Doğumdan sonra). `PATH_STOP_IDS` tek kaynak (`path/moments.ts`); `PATH_COUNT`, `PATH_KEY`, `WEEK_AT`, `PATH_BOUNDS` ondan türer. Açılış "sekiz soru".
+  - Sahne dili aynı: fener durağın haftasındaki taşta durur, etiket haftayı yazar. `week` durağında kontrol taşları hafifçe kabarır ve "Büyük taş: kontrol haftası" etiketi 12. hafta taşına çıkar. Son üç taşın atımı `counters`'ta başlar, `labor`'da düzenli sürer. "Haber gitti" etiketi artık `labor` durağında, telefon gönderildi durumuna geçince çıkar (`SENT_AT`).
+  - `storyPregnancy.json` `chips`: döngüden kalan `entry/pattern/partner/ring/estimate` silindi.
+- Bebek Bakımı: `feed, sleep, handover, grandma, fever, dose, vaccine, growth, prep, closing`. Anahtar başına listeler on bir girdili (`BABY_SKY`, `DARKNESS`, `LAMP`, `SUNBEAM`, `BABY_BOUNDS`, `PANE_COLORS`, `FOLIAGE_COLORS`); dönencede on figür (yeni: ilaç şişesi, soru listesi).
+  - `dose`: gündüz; diğer ebeveyn odada, elindeki telefonda sarı uyarı satırı ve iki seçenek belirir; "Babaanne 2 saat önce verdi" etiketi (alert tonu).
+  - `prep`: gündüz; koltuğun yanında bir kâğıtta satırlar birer birer dolar, son ikisi sorular (alan rengi). Yapay zekâ imzası yok.

@@ -1,8 +1,8 @@
 {
   "intro": {
     "kicker": "The Forty-Stone Path",
-    "title": "Forty weeks, forty stones, four questions.",
-    "lead": "Forty stones lead out of the pregnancy home's door, one for each week. A stone lights up when its week comes; the larger stones are check-up weeks. As you scroll, the path stops at four questions and ends at the door of the baby home.",
+    "title": "Forty weeks, forty stones, eight questions.",
+    "lead": "Forty stones lead out of the pregnancy home's door, one for each week. A stone lights up when its week comes; the larger stones are check-up weeks. As you scroll, the path stops at eight questions and ends at the door of the baby home.",
     "hint": "Scroll"
   },
   "legend": {
@@ -14,14 +14,23 @@
   "noteShort": "For information only; not medical advice.",
   "sample": "The story is fictional; the screens are redrawn with sample data. Where a feature depends on a plan, the stop says so.",
   "stops": {
+    "week": {
+      "kicker": "Week 8",
+      "title": "What is happening this week?",
+      "body": "Every week a new card opens: your baby's size that week, a comparison with a fruit and a short note on development. The large stones on the path are check-up weeks: the calendar follows your country, and you tick off what is done. Your doctor's schedule always takes priority.",
+      "features": [
+        "Week by week",
+        "Check-up calendar"
+      ],
+      "phone": "Sample screen: week by week"
+    },
     "food": {
       "kicker": "Week 12",
       "title": "Can I eat this?",
       "body": "The food list only shows what needs attention; no mark ever says “you can eat it”. You can ask AI about an unlisted food and about your medications: the note has not been reviewed by a doctor, and your doctor decides. It asks for its own explicit consent.",
       "features": [
         "Can I eat this?",
-        "Review my medications",
-        "Week by week"
+        "Review my medications"
       ],
       "plan": "AI note: Plus and Pro",
       "phone": "Sample screen: food list and AI note"
@@ -38,45 +47,153 @@
       "plan": "Reading from the photo: Plus and Pro",
       "phone": "Sample screen: ultrasound details"
     },
+    "call": {
+      "kicker": "Week 30",
+      "title": "When should I call?",
+      "body": "The danger signs are on one screen: 14 signs such as bleeding, a severe headache or your baby moving less; below them, the emergency number, your doctor and SOS. If your blood pressure reads high, you see the “call your doctor” alert. The kick counter keeps how many minutes ten movements take. The app does not diagnose.",
+      "features": [
+        "Danger signs",
+        "Blood pressure alert",
+        "Kick counter",
+        "Pregnancy line on the emergency card"
+      ],
+      "phone": "Sample screen: danger signs"
+    },
+    "bag": {
+      "kicker": "Week 34",
+      "title": "Is my bag ready?",
+      "body": "The hospital bag comes with a ready-made list; you add items of your own. In the birth plan you mark your seven preferences and share it with your doctor as a PDF: a list of preferences, not medical advice. The names you like collect only on your phone.",
+      "features": [
+        "Hospital bag",
+        "Birth plan (PDF)",
+        "Name list"
+      ],
+      "phone": "Sample screen: hospital bag"
+    },
     "counters": {
       "kicker": "Week 38",
       "title": "Is this a contraction?",
-      "body": "The app cannot tell you that; the timer keeps the length and the gap. When contractions become regular it tells you to call your doctor or your hospital; you tap “Tell my people”, nothing is sent by itself. The kick counter keeps how many minutes ten movements take.",
+      "body": "The app cannot tell you that; the timer keeps the length and the gap. When contractions become regular it tells you to call your doctor or your hospital; if your doctor gave you a different time, you follow that. You tap “Tell my people”; nothing is sent by itself.",
       "features": [
         "Contraction timer",
-        "Kick counter",
-        "Bag, birth plan, name list",
-        "Pregnancy line in SOS"
+        "Tell my people"
       ],
       "plan": "Notification on every plan · SMS: Plus and Pro",
       "phone": "Sample screen: contraction timer"
     },
+    "labor": {
+      "kicker": "Week 40",
+      "title": "Labor has started; who will know?",
+      "body": "You hold the “Labor has started” button for 2 seconds and confirm: the people you chose, five at most, are told. The message says only your name and what happened; no week, no measurement. If you switched it on, your hospital's name and location are added. On the same screen you call your hospital and open directions.",
+      "features": [
+        "Labor has started",
+        "Hospital and directions"
+      ],
+      "plan": "Notification on every plan · SMS: Plus and Pro",
+      "phone": "Sample screen: labor has started"
+    },
     "closing": {
-      "kicker": "Week 40 and after",
+      "kicker": "After the birth",
       "title": "What happens next?",
-      "body": "The path ends at the baby home's door, and your record stays. When you set up a baby care group you can, if you want, bring the week of birth and the names you liked from your pregnancy record into the form; nothing else moves by itself. Your pregnancy, your record.",
+      "body": "The path ends at the baby home's door, and your record stays. When you set up a baby care group you can, if you want, bring the week of birth and the names you liked into the form; nothing else moves by itself. If you want, a postpartum card opens. Your pregnancy, your record.",
       "features": [
         "Pregnancy tracking",
-        "Fill from my pregnancy record"
+        "Fill from my pregnancy record",
+        "Postpartum"
       ],
       "phone": "Sample screen: pregnancy"
     }
   },
   "chips": {
-    "entry": "The days you logged",
-    "pattern": "Summary of your last cycle",
-    "partner": "Period is near",
-    "ring": "9 days until your period · estimated",
+    "week": "Week 8",
     "food": "Week 12",
     "scan": "Week 20",
+    "call": "Week 30",
+    "bag": "Week 34",
     "counters": "Week 38",
-    "closing": "Week 40",
-    "estimate": "Next period · estimated",
-    "told": "They have been told"
+    "labor": "Week 40",
+    "closing": "After the birth",
+    "told": "They have been told",
+    "checkup": "Large stone: a check-up week"
   },
   "outro": {
     "eyebrow": "End of the story",
     "title": "Your pregnancy, your record.",
     "lead": "Premuri is coming soon to the App Store. Pregnancy tracking and cycle tracking are switched on separately; you do not need one to use the other."
+  },
+  "screen": {
+    "development": {
+      "title": "Weekly development",
+      "week": "This week · 8 weeks",
+      "size": "The size of a raspberry",
+      "measure": "About 1.6 cm",
+      "text": "The head starts to uncurl and the arms grow longer. The baby makes small movements, still too small to feel.",
+      "averages": "Size and weight are averages; every baby is different. The drawing is illustrative.",
+      "source": "Source: NHS (England) · Version 2026.12-2"
+    },
+    "danger": {
+      "title": "Danger signs",
+      "intro": "If you have one of these, call your doctor or the emergency line (112) without waiting.",
+      "signs": {
+        "bleeding": "Vaginal bleeding",
+        "fluid": "Waters breaking",
+        "headache": "Severe headache or disturbed vision",
+        "movement": "Your baby moving less",
+        "pain": "Severe abdominal pain"
+      },
+      "notes": {
+        "bleeding": "Even a little, even without pain.",
+        "fluid": "A sudden gush or a steady leak."
+      },
+      "callEmergency": "Call 112",
+      "callDoctor": "Call the doctor",
+      "sos": "SOS",
+      "source": "Source: CDC “Hear Her” urgent warning signs, ACOG, WHO."
+    },
+    "bag": {
+      "title": "Hospital bag",
+      "progress": "12/38 ready",
+      "hint": "Have it ready as the birth gets closer.",
+      "sections": {
+        "mother": "For you",
+        "baby": "For the baby",
+        "documents": "Documents"
+      },
+      "counts": {
+        "mother": "7/15",
+        "baby": "3/10",
+        "documents": "2/6"
+      },
+      "own": "Added by you",
+      "items": {
+        "nightgown": "Front-opening nightgown (2)",
+        "pads": "Maternity pads",
+        "charger": "Phone and a long charging cable",
+        "own": "My own pillow",
+        "bodysuits": "Vests or bodysuits (4–5)",
+        "diapers": "Newborn nappies",
+        "idCard": "ID card"
+      }
+    },
+    "labor": {
+      "title": "Labor has started",
+      "question": "Shall we tell your people?",
+      "to": "Who it goes to",
+      "people": {
+        "p1": "Deniz",
+        "p2": "Elif",
+        "p3": "Selin"
+      },
+      "message": "The message",
+      "messageText": "Zeynep says labor has started.",
+      "hospital": "Hospital: Sample Hospital",
+      "hospitalNote": "Its name and location appear in the SMS and on their screen.",
+      "notEnding": "This does not end your tracking.",
+      "hold": "Hold to send",
+      "holdHint": "Hold for 2 seconds.",
+      "callHospital": "Call the hospital",
+      "directions": "Directions",
+      "closeLater": "When your baby is born you can close tracking in settings."
+    }
   }
 }

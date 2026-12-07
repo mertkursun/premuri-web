@@ -41,7 +41,7 @@ export const BUILDINGS: readonly BuildingSpec[] = [
   { id: "gran", ...place(TOWNS.coast, 0, 0, 0, { width: 3.2, depth: 3, height: 2, roof: "pyramid", wall: "#fbf8ff", roofColor: "#5f78ee" }) },
   { id: "you", ...place(TOWNS.city, -4.5, 3.2, 0, { width: 3.2, depth: 3, height: 2.4, roof: "pyramid", wall: "#fff6fa", roofColor: "#7a5cf0" }) },
   { id: "sibling", ...place(TOWNS.hill, 0, 0, PLATEAU_HEIGHT, { width: 3, depth: 2.8, height: 2, roof: "pyramid", wall: "#f7f3ff", roofColor: "#8a70f2" }) },
-  { id: "pharmacy", ...place(TOWNS.city, 4.6, 4.4, 0, { width: 3.2, depth: 2.6, height: 1.8, roof: "flat", wall: "#f4fbf7", roofColor: "#63c7a2" }) },
+  { id: "pharmacy", ...place(TOWNS.city, 4.6, 7.6, 0, { width: 3.2, depth: 2.6, height: 1.8, roof: "flat", wall: "#f4fbf7", roofColor: "#63c7a2" }) },
   { id: "hospital", ...place(TOWNS.city, 1.2, -4.2, 0, { width: 5, depth: 3.6, height: 3.8, roof: "flat", wall: "#ffffff", roofColor: "#c9d4fb" }) },
 ];
 
@@ -71,6 +71,12 @@ export const FILLERS: readonly BuildingShape[] = [
   place(TOWNS.city, 3.6, -8.4, 0, tower(7.4)),
   place(TOWNS.city, -6, -4.6, 0, tower(3.4, "#d0d7f6", "#a9b5ee")),
 ];
+
+/** The house next door to the mother's: her neighbour, an emergency contact. */
+export const NEIGHBOUR: BuildingShape = FILLERS[2];
+/** Top of the neighbour's roof (their light), and a spot beside the house, clear of the mother's own labels (their label). */
+export const NEIGHBOUR_TOP: Vec3 = [NEIGHBOUR.x, NEIGHBOUR.base + NEIGHBOUR.height + ROOF_RISE, NEIGHBOUR.z];
+export const NEIGHBOUR_SIDE: Vec3 = [NEIGHBOUR.x + 3.6, NEIGHBOUR.base + 0.4, NEIGHBOUR.z - 1.4];
 
 export const buildingById = (id: BuildingId): BuildingSpec => {
   const spec = BUILDINGS.find((b) => b.id === id);

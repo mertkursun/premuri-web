@@ -6,6 +6,12 @@
 .c-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(var(--u) * 10); }
 .c-tile { display: flex; flex-direction: column; gap: calc(var(--u) * 6); padding: calc(var(--u) * 14); border-radius: calc(var(--u) * 18); background: var(--a-sunk); }
 .c-tile__value { font-size: calc(var(--u) * 20); font-weight: 600; }
+.c-mode { display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 12) calc(var(--u) * 14); border: calc(var(--u) * 2) solid transparent; }
+.c-mode .a-iconbox { width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 14); }
+.c-mode .a-iconbox svg { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.c-mode--on { border-color: var(--a-primary); }
+.c-radio { flex: none; width: calc(var(--u) * 22); height: calc(var(--u) * 22); border-radius: 50%; border: calc(var(--u) * 2) solid var(--a-strong); }
+.c-mode--on .c-radio { border-color: var(--a-primary); background: radial-gradient(circle, var(--a-primary) 0 42%, transparent 46%); }
 .c-skel { align-items: stretch; align-self: stretch; }
 .c-off { background: var(--a-strong); }
 .c-off::after { inset-inline: calc(var(--u) * 3) auto; }

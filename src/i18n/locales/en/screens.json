@@ -246,6 +246,17 @@
     "mehmet": "Mehmet Yılmaz",
     "explain": "When nobody is assigned, everyone is responsible and notifications go to everyone. Medication time reminders always go to everyone."
   },
+  "lateDose": {
+    "title": "Notifications",
+    "important": "Important",
+    "med": "Metformin · 20:00",
+    "late": "Nur Hanım's dose is 15 minutes late",
+    "markAll": "Mark all as read",
+    "today": "Today",
+    "pushTitle": "Late medication dose",
+    "pushBody": "Medication for Nur Hanım hasn't been logged yet. Tap to check.",
+    "time": "20:15"
+  },
   "checkin": {
     "title": "Missed check-in alerts",
     "sub": "Premuri alerts the group and emergency contacts if the daily check-in is missed.",
@@ -257,6 +268,24 @@
     "contactValue": "15 min",
     "sms": "Wait before texting the first contact",
     "smsValue": "30 min"
+  },
+  "checkinSolo": {
+    "title": "I'm okay",
+    "use": "Use I'm okay",
+    "useBody": "Let people know you're okay with one tap a day.",
+    "ladder": "Tell my people if I forget",
+    "reminder": "You get a reminder 30 minutes before the deadline.",
+    "enabled": "Tell my people if I forget",
+    "deadline": "Check-in deadline",
+    "deadlineValue": "10:00",
+    "preview": "What happens after the deadline",
+    "selfWhen": "At deadline",
+    "self": "Notification to you: “You haven't said I'm Okay today, are you okay?”",
+    "firstWhen": "+30 min",
+    "first": "Push notification to Mehmet Yılmaz",
+    "nextWhen": "+45 min",
+    "next": "Push notification to Zeynep Demir",
+    "note": "No calls. At most 3 SMS a day. Saying I'm Okay late still stops the ladder."
   },
   "visit": {
     "title": "Appointment Details",
@@ -378,5 +407,38 @@
     "open": "Open the source",
     "translated": "",
     "source2": "Source: AAP HealthyChildren.org, 2 December 2022"
+  },
+  "babyDose": {
+    "title": "Syrup",
+    "med": "Syrup",
+    "schedule": "As Needed",
+    "intervalRow": "Minimum interval (entered)",
+    "intervalValue": "6 hours",
+    "gave": "Sevim gave it 2 hours ago.",
+    "interval": "The interval you entered is 6 hours.",
+    "cancel": "Cancel",
+    "proceed": "Save anyway"
+  },
+  "babyPrep": {
+    "title": "Doctor visit prep",
+    "period": "Last checkup: 6-month check-up · 2 March 2027 – 2 June 2027",
+    "sections": {
+      "measurements": "Measurements",
+      "fever": "Temperature records",
+      "medications": "Medicines",
+      "vaccines": "Vaccines entered"
+    },
+    "values": {
+      "measurements": "8.6 kg · 71 cm · 12 May",
+      "fever": "1 record · 37.9 °C · 12 May",
+      "medications": "Syrup · 2 times · last 13 May",
+      "vaccines": "Hepatitis B vaccine, dose 3 · 2 March"
+    },
+    "questions": "My questions",
+    "q1": "In what order should we start solids?",
+    "q2": "What do you suggest for the night wakings?",
+    "toAppointment": "Add to appointment",
+    "pdf": "Share as PDF",
+    "pro": "Pro"
   }
 }

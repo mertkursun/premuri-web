@@ -13,33 +13,27 @@
   "note": "Premuri henüz App Store'da yayında değil. Tıbbi cihaz değildir; tanı ya da tedavi önermez.",
   "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Bazı özellikler plana bağlıdır.",
   "stops": {
-    "box": {
+    "meds": {
       "kicker": "1. gün",
       "title": "Kutunun fotoğrafını çek, gerisi dolsun.",
-      "body": "İlacın adı, dozu ve kullanım sıklığı fotoğraftan okunur. Okuma hata yapabilir; kaydetmeden önce her alanı kutuyla karşılaştırırsın.",
+      "body": "Kutunun fotoğrafından ilacın adı, dozu ve sıklığı okunur; yapay zekâ rızanla çalışır, kaydetmeden önce kutuyla karşılaştırırsın. Yeni ilaç listendekilerle karşılaştırılır; olası etkileşimi önce sen görür, kararı doktoruna ya da eczacına sorarsın. İşaretlemediğin doz yeniden hatırlatılır.",
       "features": [
         "Fotoğrafla ilaç ekleme",
+        "İlaç etkileşimi kontrolü",
         "Doz hatırlatması"
       ],
-      "phone": "Örnek ekran: fotoğrafla ilaç ekleme"
-    },
-    "pair": {
-      "kicker": "3. gün",
-      "title": "İkinci ilacı eklerken bir uyarı.",
-      "body": "Yeni ilaç listendekilerle karşılaştırılır; olası bir etkileşim varsa eklemeden önce görürsün. Bilgi amaçlıdır; kararı doktoruna ya da eczacına sor.",
-      "features": [
-        "İlaç etkileşimi kontrolü"
-      ],
-      "phone": "Örnek ekran: ilaç etkileşim uyarısı"
+      "phone": "Örnek ekran: fotoğrafla ilaç ekleme ve etkileşim uyarısı"
     },
     "vitals": {
       "kicker": "9. gün",
       "title": "Tansiyonun gün gün çizgiye dönüşür.",
-      "body": "Ölçümünü girersin; son günlerin eğilimi tek ekranda durur. İzin verirsen ölçümlerin Apple Health'ten de aktarılır.",
+      "body": "Ölçümünü girersin; son günlerin eğilimi tek ekranda durur. Premuri değerleri yorumlamaz. İstersen ölçümlerini Apple Health'ten kendin içe aktarırsın. 7 günlük ev tansiyon protokolü sabah ve akşam ölçümlerini hatırlatmalarla yürütür.",
       "features": [
         "Ölçümler",
-        "Apple Health"
+        "Apple Health",
+        "7 günlük tansiyon protokolü"
       ],
+      "plan": "7 günlük tansiyon protokolü: Pro",
       "phone": "Örnek ekran: ölçümler"
     },
     "lab": {
@@ -52,23 +46,38 @@
       ],
       "phone": "Örnek ekran: tahlil sonucu analizi"
     },
+    "checkin": {
+      "kicker": "16. gün",
+      "title": "Bir sabah “İyiyim” demedin. Yakınların öğrendi.",
+      "body": "“İyiyim”i açarsan günde bir dokunuş, hesabını bağlamış acil kişilerine bildirim yollar. “Unutursam haber ver” açıksa ve saat geçerse önce sana sorulur; 30 dakika sonra ilk acil kişin, ardından 15 dakika arayla sıradaki haber alır, en çok üç kişi. Geç de olsa “İyiyim” dersen takip durur.",
+      "features": [
+        "İyiyim",
+        "Unutursam haber ver",
+        "Acil kişiler"
+      ],
+      "plan": "Bildirim her planda · SMS: Plus ve Pro",
+      "phone": "Örnek ekran: İyiyim ve “Unutursam haber ver” ayarları"
+    },
     "sos": {
       "kicker": "19. gün, gece",
       "title": "Kötü hissettiğin gece: Yardım Çağır.",
-      "body": "Düğmeyi basılı tutarsın, acil kişilerine haber gider. Ertesi gün “İyiyim”e dokunursun; iyi olduğunu da onlar öğrenir.",
+      "body": "Düğmeyi basılı tutarsın, acil kişilerine haber gider; konum iznin açıksa harita bağlantısıyla. Düşme algılamayı açarsan, uygulama açıkken sert bir düşüşten sonra hareketsiz kalırsan “İyi misin?” diye sorar; 30 saniye yanıt gelmezse SOS'u gönderir.",
       "features": [
         "Yardım Çağır",
-        "İyiyim"
+        "Konum bağlantısı",
+        "Düşme algılama"
       ],
+      "plan": "Bildirim ve e-posta her planda · SMS ve arama: Plus ve Pro",
       "phone": "Örnek ekran: kişisel ana sayfa, Yardım Çağır ve İyiyim düğmeleri"
     },
     "card": {
       "kicker": "21. gün",
       "title": "Cüzdanındaki kart senin yerine anlatır.",
-      "body": "Kan grubun, alerjilerin, ilaçların ve aranacak kişiler acil tıbbi kartında durur. QR kodunu yazdırıp yanında taşırsın; okutan kişi kartı tarayıcıda açar, uygulama gerekmez. Kart açıldığında sana bildirim gelir. Bağlantının süresini sen seçer, istediğinde iptal edersin.",
+      "body": "Kan grubun, alerjilerin, ilaçların ve aranacak kişiler acil tıbbi kartında durur. QR kodunu yanında taşırsın; okutan kişi kartı tarayıcıda açar, sana bildirim gelir. Bağlantının süresini sen seçer, istediğinde iptal edersin. Kart kilitli telefonda da gösterilebilir.",
       "features": [
         "Acil tıbbi kart",
-        "QR kodla paylaşım"
+        "QR kodla paylaşım",
+        "Kilitli telefonda gösterme"
       ],
       "phone": "Örnek ekran: acil tıbbi kart"
     },
@@ -85,7 +94,7 @@
     "closing": {
       "kicker": "30. gün",
       "title": "Kendi sağlığın, tek yerde.",
-      "body": "Halka tamamlandı. Otuz günün ilaçları, dozları ve ölçümleri tek sayfalık durum raporunda; randevuya giderken paylaşırsın.",
+      "body": "Halka tamamlandı. Otuz günün ilaçları, dozları ve ölçümleri durum raporunda; randevuya giderken paylaşırsın. Durum raporu Pro planında.",
       "features": [
         "Durum raporu (PDF)"
       ],
@@ -93,14 +102,19 @@
     }
   },
   "chips": {
-    "box": "1. gün",
-    "pair": "3. gün",
+    "meds": "1. gün",
     "vitals": "9. gün",
     "lab": "14. gün",
+    "checkin": "16. gün",
     "sos": "19. gün",
     "card": "21. gün",
     "visit": "24. gün",
-    "contacts": "Acil kişilerin"
+    "contacts": "Acil kişilerin",
+    "contactsOther": "Acil kişilerin",
+    "checkinSelf": "10:00 geçti · önce sana soruldu",
+    "checkinFirst": "+30 dk · ilk acil kişin",
+    "checkinNext": "+15 dk · sıradaki kişi",
+    "checkinOkay": "“İyiyim” dedin · takip durdu"
   },
   "outro": {
     "eyebrow": "Hikâyenin sonu",

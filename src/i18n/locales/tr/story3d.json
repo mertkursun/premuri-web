@@ -13,9 +13,10 @@
     "dose": {
       "kicker": "Sabah · 08:30",
       "title": "Annen ilacını aldı, haberin oldu.",
-      "body": "Hatırlatma zamanında çaldı, annen dozunu kendi kaydetti. Sen kilometrelerce uzakta, bakım akışında gördün; kardeşin de.",
+      "body": "Hatırlatma zamanında çaldı, annen dozunu kendi kaydetti. Onun telefonunda sade bir ekran var: “İyiyim”, ilaçları ve randevuları. Sen kilometrelerce uzakta, bakım akışında gördün; kardeşin de.",
       "features": [
         "Doz hatırlatıcıları",
+        "Sade hasta ekranı",
         "Bakım akışı"
       ],
       "phone": "Örnek ekran: bakım akışında bugünün kayıtları"
@@ -54,26 +55,39 @@
     "duty": {
       "kicker": "Akşam · 19:00",
       "title": "Bu gece nöbet kardeşinde.",
-      "body": "Annen evine döndü. Nöbet çizelgesinde bu gecenin sırası kardeşinde; o da kendi telefonundan görüyor. Kimin baktığını herkes biliyor, kimsenin sormasına gerek yok.",
+      "body": "Annen evine döndü. Nöbet çizelgesinde bu gecenin sırası kardeşinde; o da kendi telefonundan görüyor. Bakım yükü ekranı kimin ne kadar üstlendiğini gösterir; denge bozulursa nöbetleri yeniden dağıtmayı önerir.",
       "features": [
-        "Nöbet çizelgesi"
+        "Nöbet çizelgesi",
+        "Bakım yükü"
       ],
       "phone": "Örnek ekran: haftalık nöbet çizelgesi"
+    },
+    "late": {
+      "kicker": "Akşam · 20:15",
+      "title": "Akşam dozu gecikti. Önce nöbetçi duydu.",
+      "body": "20:00 dozu işaretlenmedi. 15 dakika sonra bildirim önce bugünün nöbetçisine, kardeşine gitti; içinde ilaç adı yazmaz. Kardeşin aradı, annen dozunu alıp kaydetti; senin telefonun hiç çalmadı. Doz yine kaydedilmezse bildirim bütün ekibe gider.",
+      "features": [
+        "Geciken doz bildirimi",
+        "Nöbet çizelgesi"
+      ],
+      "phone": "Örnek ekran: nöbetçinin bildirimlerinde geciken doz"
     },
     "night": {
       "kicker": "Gece · 22:30",
       "title": "“İyiyim” gelmedi. İkiniz de haberdar oldunuz.",
-      "body": "Annenin günlük “İyiyim” bildirimi son saate kadar gelmeyince Premuri gruba haber verdi: senin telefonun da kardeşininki de çaldı. Kardeşin aradı; uyuyakalmış. Kimse ulaşamasaydı sırada acil kişiler vardı.",
+      "body": "Annenin günlük “İyiyim”i son saate kadar gelmedi; senin telefonun da kardeşininki de çaldı. Kardeşin “Ben ilgileniyorum”a bastı, takip durdu; aradı, annen uyuyakalmış; uyanınca “İyiyim”e bastı. Kimse ilgilenmeseydi sıra acil kişilerdeydi: önce SMS, gece değilse otomatik arama. Komşusu gibi bir acil kişi, gruba girmeden bu haberleri alır.",
       "features": [
         "Günlük “İyiyim” bildirimi",
-        "Eksik check-in uyarıları"
+        "Kademeli takip",
+        "“Ben ilgileniyorum”",
+        "Haber alan acil kişi"
       ],
       "phone": "Örnek ekran: eksik check-in uyarı ayarları"
     },
     "closing": {
       "kicker": "Gün bitti",
       "title": "Üç ev, tek bakım.",
-      "body": "Annenin ilacı, ölçümü, randevusu ve gecesi; aranızdaki yol ne kadar uzun olursa olsun aynı ailenin gözü önünde.",
+      "body": "Annenin ilacı, ölçümü, randevusu ve gecesi; aranızdaki yol ne kadar uzun olursa olsun aynı ailenin gözü önünde. Bakım grubunu kurmak Pro planında; annen ve kardeşin ücretsiz katılır.",
       "features": [],
       "phone": "Örnek ekran: bakım grubu ana sayfası"
     }
@@ -97,7 +111,12 @@
     "dutySibling": "Nöbet kardeşinde",
     "missed": "“İyiyim” gelmedi",
     "called": "Kardeşin arıyor",
-    "fine": "Her şey yolunda"
+    "fine": "Her şey yolunda",
+    "lateDue": "20:00 · akşam dozu bekliyor",
+    "lateOver": "20:15 · doz hâlâ kayıtsız",
+    "lateAlert": "Bildirim önce nöbetçiye",
+    "lateQuiet": "Senin telefonun sessiz",
+    "neighbour": "Komşusu da haberdar"
   },
   "note": "Premuri henüz App Store'da yayında değil.",
   "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Bazı özellikler plana bağlıdır.",
@@ -117,7 +136,7 @@
     },
     "documents": {
       "title": "Belgeler ve özetleri",
-      "body": "Tahlil ve reçeteleri yükle; yapay zekâ rızan varsa okunması kolay bir özet çıkar. Özet hata içerebilir."
+      "body": "Tahlil, reçete ve raporları yükle; tahlil ve sigorta belgelerinde, yapay zekâ rızan varsa okunması kolay bir özet çıkar. Özet hata içerebilir."
     },
     "card": {
       "title": "Acil tıbbi kart",

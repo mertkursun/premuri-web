@@ -1,7 +1,7 @@
 import { Color, InstancedMesh, MeshBasicMaterial, Object3D, type Group } from "three";
 import { GEO, glow, group, lit, part, type Stage } from "./kit";
-import { BUILDINGS, FILLERS, ROOF_RISE, type BuildingId, type BuildingShape } from "./layout";
-import { WINDOW_GLOW, fillerGlow } from "./lights";
+import { BUILDINGS, FILLERS, NEIGHBOUR, ROOF_RISE, type BuildingId, type BuildingShape } from "./layout";
+import { WINDOW_GLOW, fillerGlow, neighbourGlow } from "./lights";
 import { DOOR_COLOR, PHARMACY_SIGN_COLOR, WINDOW_DAY_COLOR, WINDOW_LIT_COLOR } from "./palette";
 
 const WINDOW_SIZE = 0.42;
@@ -91,5 +91,5 @@ export function addBuildings(stage: Stage): void {
     if (spec.id === "gran") node.add(part(GEO.box, lit(spec.wall), { at: [-0.8, spec.height + 0.6, -0.5], scale: [0.4, 1, 0.4] }));
     stage.root.add(node);
   });
-  FILLERS.forEach((shape) => stage.root.add(building(stage, shape, { glowAt: fillerGlow })));
+  FILLERS.forEach((shape) => stage.root.add(building(stage, shape, { glowAt: shape === NEIGHBOUR ? neighbourGlow : fillerGlow })));
 }

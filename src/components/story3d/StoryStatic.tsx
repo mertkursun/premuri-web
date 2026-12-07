@@ -18,7 +18,8 @@ export default function StoryStatic() {
       {STOPS.map((stop) => (
         <section key={stop.id} className={stop.isNight ? "s3d__stop s3d__stop--night" : "s3d__stop"} aria-labelledby={`s3d-${stop.id}`}>
           <StaticMap stop={stop} />
-          <StopPanel stop={stop} isOn />
+          {/* The late-dose phone keeps its alert on the page: the cleared inbox says nothing by itself. */}
+          <StopPanel stop={stop} isOn isLive={stop.id !== "late"} />
         </section>
       ))}
     </div>

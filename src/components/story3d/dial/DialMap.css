@@ -6,6 +6,7 @@
 .dialmap__segment { fill: none; stroke: #dcdef0; }
 .dialmap__history { fill: none; stroke-width: 0.06; opacity: 0.75; }
 .dialmap__estimate { fill: none; stroke: var(--ink); stroke-width: 0.2; stroke-dasharray: 0.2 0.16; }
+.dialmap__fertile { fill: none; stroke: var(--lamp); stroke-width: 0.16; stroke-dasharray: 0.22 0.16; }
 .dialmap__label { fill: #4a4f7a; font-family: var(--font-body); font-size: 0.25px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
 .dialmap__numeral { fill: var(--ink); font-family: var(--font-num); font-size: 1.7px; text-anchor: middle; }
 .dialmap__unit { fill: #4a4f7a; font-family: var(--font-body); font-size: 0.36px; font-weight: 600; text-anchor: middle; }

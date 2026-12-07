@@ -3,12 +3,10 @@ import { STONE_COLOR } from "../scene/palette";
 import { toPlane } from "../scene/view";
 import { PATH_KEY } from "./moments";
 import type { PathStop } from "./pathStops";
-import { PATH_BOUNDS, STONES } from "./stones";
+import { PATH_BOUNDS, STONES, WEEK_AT } from "./stones";
 import "./path.css";
 
 const PAD = 1;
-/** Week the lamp stands on per camera key (the opening, then the four stops). */
-const WEEK_OF: readonly number[] = [1, 12, 20, 38, 40];
 const RADIUS = { stone: 0.3, checkup: 0.46, squash: 0.62 } as const;
 
 /** Flat drawing of the path for the plain page (reduced motion, no WebGL): the map with the stones, lit up to the stop's week. */
@@ -28,7 +26,7 @@ export default function PathMap({ stop, viewBox: given, className = "" }: PathMa
       {STONES.map(({ week, at, isCheckup }) => {
         const [x, y] = toPlane(at);
         const radius = isCheckup ? RADIUS.checkup : RADIUS.stone;
-        return <ellipse key={week} fill={STONE_COLOR} cx={x} cy={-y} rx={radius} ry={radius * RADIUS.squash} className={week <= WEEK_OF[key] ? "pathmap__stone is-lit" : "pathmap__stone"} data-checkup={isCheckup} />;
+        return <ellipse key={week} fill={STONE_COLOR} cx={x} cy={-y} rx={radius} ry={radius * RADIUS.squash} className={week <= WEEK_AT[key] ? "pathmap__stone is-lit" : "pathmap__stone"} data-checkup={isCheckup} />;
       })}
     </StaticMap>
   );

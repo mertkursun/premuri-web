@@ -13,9 +13,10 @@
     "dose": {
       "kicker": "Morning · 08:30",
       "title": "Mum took her medication. You already know.",
-      "body": "The reminder rang on time and she logged the dose herself. You saw it in the care feed from miles away; so did your brother.",
+      "body": "The reminder rang on time and she logged the dose herself. Her phone shows a simple screen: “I’m okay”, her medications and her appointments. You saw it in the care feed from miles away; so did your brother.",
       "features": [
         "Dose reminders",
+        "Simple patient screen",
         "Care feed"
       ],
       "phone": "Sample screen: today’s entries in the care feed"
@@ -54,26 +55,39 @@
     "duty": {
       "kicker": "Evening · 19:00",
       "title": "Tonight your brother is on duty.",
-      "body": "Mum is back home. On the duty roster tonight is your brother’s turn, and he sees it on his own phone. Everyone knows who is looking in tonight; nobody has to ask.",
+      "body": "Mum is back home. On the duty roster tonight is your brother’s turn, and he sees it on his own phone. The care load screen shows who is carrying how much and suggests redistributing duty days when it tips.",
       "features": [
-        "Duty roster"
+        "Duty roster",
+        "Care load"
       ],
       "phone": "Sample screen: the weekly duty roster"
+    },
+    "late": {
+      "kicker": "Evening · 20:15",
+      "title": "The evening dose was late. The person on duty heard first.",
+      "body": "The 20:00 dose wasn’t logged. Fifteen minutes later the alert went first to today’s person on duty, your brother; it doesn’t name the medication. He called, Mum took the dose and logged it; your phone never rang. If the dose still isn’t logged, the alert goes to the whole team.",
+      "features": [
+        "Late dose alert",
+        "Duty roster"
+      ],
+      "phone": "Sample screen: the late dose in the notifications of the person on duty"
     },
     "night": {
       "kicker": "Night · 22:30",
       "title": "No “I’m okay” tonight. You both heard.",
-      "body": "When Mum’s daily “I’m okay” had not arrived by the deadline, Premuri alerted the group: your phone rang, and so did your brother’s. He called her; she had dozed off. Had nobody reached her, her emergency contacts were next.",
+      "body": "Mum’s daily “I’m okay” hadn’t come by the deadline; your phone rang, and your brother’s. He tapped “I’m on it”, the follow-up stopped; he called, she had dozed off; once awake she tapped “I’m okay”. Had nobody stepped in, her emergency contacts were next: a text, then a call outside night hours. A contact like her neighbour gets this news without joining the group.",
       "features": [
         "Daily “I’m okay” check-in",
-        "Missed check-in alerts"
+        "Step-by-step follow-up",
+        "“I’m on it”",
+        "Emergency contact who gets the news"
       ],
       "phone": "Sample screen: missed check-in alert settings"
     },
     "closing": {
       "kicker": "End of the day",
       "title": "Three homes, one care.",
-      "body": "Mum’s medication, her readings, her appointment and her night: in front of the same family, however long the road between you.",
+      "body": "Mum’s medication, her readings, her appointment and her night: in front of the same family, however long the road between you. Creating the care group is on the Pro plan; Mum and your brother join for free.",
       "features": [],
       "phone": "Sample screen: care group home"
     }
@@ -97,7 +111,12 @@
     "dutySibling": "Your brother is on duty",
     "missed": "No “I’m okay” yet",
     "called": "Your brother is calling",
-    "fine": "All is well"
+    "fine": "All is well",
+    "lateDue": "20:00 · evening dose due",
+    "lateOver": "20:15 · still not logged",
+    "lateAlert": "Alert goes to the person on duty first",
+    "lateQuiet": "Your phone stays quiet",
+    "neighbour": "Her neighbour knows too"
   },
   "note": "Premuri is not on the App Store yet.",
   "sample": "The story is fictional; screens are redrawn with sample data. Some features depend on the plan.",
@@ -117,7 +136,7 @@
     },
     "documents": {
       "title": "Documents and summaries",
-      "body": "Upload test results and prescriptions; with your AI consent you get a summary that is easy to read. Summaries can contain errors."
+      "body": "Upload test results, prescriptions and reports; for test results and insurance documents, with your AI consent, you get a summary that is easy to read. Summaries can contain errors."
     },
     "card": {
       "title": "Emergency medical card",

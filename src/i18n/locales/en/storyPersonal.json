@@ -13,33 +13,27 @@
   "note": "Premuri is not on the App Store yet. It is not a medical device and does not offer diagnosis or treatment.",
   "sample": "The story is fictional; screens are redrawn with sample data. Some features depend on the plan.",
   "stops": {
-    "box": {
+    "meds": {
       "kicker": "Day 1",
       "title": "Take a photo of the box and the rest fills in.",
-      "body": "The medication's name, strength and frequency are read from the photo. The reading can be wrong; you compare every field with the box before saving.",
+      "body": "The medication’s name, strength and frequency are read from a photo of the box; AI works with your consent, and you compare with the box before saving. A new medication is checked against your list; you see a possible interaction first and ask your doctor or pharmacist to decide. A dose you don’t mark is reminded again.",
       "features": [
         "Add a medication from a photo",
+        "Medication interaction check",
         "Dose reminders"
       ],
-      "phone": "Sample screen: adding a medication from a photo"
-    },
-    "pair": {
-      "kicker": "Day 3",
-      "title": "A warning as you add the second medication.",
-      "body": "The new medication is compared with the ones on your list; if there is a possible interaction you see it before adding. For information only; ask your doctor or pharmacist to decide.",
-      "features": [
-        "Medication interaction check"
-      ],
-      "phone": "Sample screen: medication interaction warning"
+      "phone": "Sample screen: adding a medication from a photo, and the interaction warning"
     },
     "vitals": {
       "kicker": "Day 9",
       "title": "Your blood pressure becomes a line, day by day.",
-      "body": "You enter a reading; the trend of recent days sits on one screen. If you allow it, readings also come in from Apple Health.",
+      "body": "You enter a reading; the trend of recent days sits on one screen. Premuri does not interpret the values. If you like, you import readings from Apple Health yourself. The 7-day home blood pressure protocol runs morning and evening sessions with reminders.",
       "features": [
         "Readings",
-        "Apple Health"
+        "Apple Health",
+        "7-day blood pressure protocol"
       ],
+      "plan": "7-day blood pressure protocol: Pro",
       "phone": "Sample screen: readings"
     },
     "lab": {
@@ -52,23 +46,38 @@
       ],
       "phone": "Sample screen: lab result analysis"
     },
+    "checkin": {
+      "kicker": "Day 16",
+      "title": "One morning you didn’t say “I’m okay”. Your people found out.",
+      "body": "Turn on “I’m okay” and one tap a day notifies emergency contacts who have linked their account. With “Tell my people if I forget” on, you are asked first once the time passes; 30 minutes later your first contact is told, then the next every 15 minutes, three people at most. Saying “I’m okay”, even late, stops the follow-up.",
+      "features": [
+        "I’m okay",
+        "Tell my people if I forget",
+        "Emergency contacts"
+      ],
+      "plan": "Notification on every plan · SMS: Plus and Pro",
+      "phone": "Sample screen: the I’m okay and “Tell my people if I forget” settings"
+    },
     "sos": {
       "kicker": "Day 19, night",
       "title": "The night you feel unwell: Call for help.",
-      "body": "You hold the button and your emergency contacts are notified. The next day you tap “I'm OK”, and they learn that you are well, too.",
+      "body": "Hold the button and your emergency contacts are told, with a map link if location permission is on. If you turn on fall detection, a hard fall followed by stillness while the app is open asks “Are you okay?”; with no answer in 30 seconds it sends the SOS.",
       "features": [
         "Call for help",
-        "I'm OK"
+        "Location link",
+        "Fall detection"
       ],
-      "phone": "Sample screen: personal home with the Call for help and I'm OK buttons"
+      "plan": "Notification and e-mail on every plan · SMS and call: Plus and Pro",
+      "phone": "Sample screen: personal home with the Call for help and I’m okay buttons"
     },
     "card": {
       "kicker": "Day 21",
       "title": "The card in your wallet speaks for you.",
-      "body": "Your blood type, allergies, medications and who to call live on your emergency medical card. Print its QR code and keep it on you; whoever scans it opens the card in a browser, no app needed. You get a notification when the card is opened. You choose how long the link lasts and can revoke it any time.",
+      "body": "Your blood type, allergies, medications and who to call live on your emergency medical card. You carry its QR code; whoever scans it opens the card in a browser, and you get a notification. You choose how long the link lasts and can revoke it any time. The card can also be shown on a locked phone.",
       "features": [
         "Emergency medical card",
-        "QR code sharing"
+        "QR code sharing",
+        "Showing it on a locked phone"
       ],
       "phone": "Sample screen: emergency medical card"
     },
@@ -85,7 +94,7 @@
     "closing": {
       "kicker": "Day 30",
       "title": "Your own health, in one place.",
-      "body": "The ring is complete. Thirty days of medications, doses and readings on a one-page status report; share it on your way to an appointment.",
+      "body": "The ring is complete. Thirty days of medications, doses and readings in a status report; share it on your way to an appointment. The status report is on the Pro plan.",
       "features": [
         "Status report (PDF)"
       ],
@@ -93,14 +102,19 @@
     }
   },
   "chips": {
-    "box": "Day 1",
-    "pair": "Day 3",
+    "meds": "Day 1",
     "vitals": "Day 9",
     "lab": "Day 14",
+    "checkin": "Day 16",
     "sos": "Day 19",
     "card": "Day 21",
     "visit": "Day 24",
-    "contacts": "Your emergency contacts"
+    "contacts": "Your emergency contacts",
+    "contactsOther": "Your emergency contacts",
+    "checkinSelf": "Past 10:00 · you were asked first",
+    "checkinFirst": "+30 min · your first contact",
+    "checkinNext": "+15 min · the next contact",
+    "checkinOkay": "You said “I’m okay” · follow-up stops"
   },
   "outro": {
     "eyebrow": "End of the story",

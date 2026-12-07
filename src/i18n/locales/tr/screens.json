@@ -246,6 +246,17 @@
     "mehmet": "Mehmet Yılmaz",
     "explain": "Kimse atanmadığında herkes sorumludur ve bildirimler herkese gider. İlaç saati hatırlatmaları her zaman herkese gelir."
   },
+  "lateDose": {
+    "title": "Bildirimler",
+    "important": "Önemli",
+    "med": "Metformin · 20:00",
+    "late": "Nur Hanım için doz 15 dakika gecikti",
+    "markAll": "Tümünü okundu yap",
+    "today": "Bugün",
+    "pushTitle": "Geciken ilaç dozu var",
+    "pushBody": "Henüz ilaç kaydı yok: Nur Hanım. Kontrol etmek için dokunun.",
+    "time": "20:15"
+  },
   "checkin": {
     "title": "Eksik check-in uyarıları",
     "sub": "Günlük check-in yapılmazsa Premuri gruba ve acil kişilere haber verir.",
@@ -257,6 +268,24 @@
     "contactValue": "15 dk",
     "sms": "İlk kişiye SMS'ten önce bekleme",
     "smsValue": "30 dk"
+  },
+  "checkinSolo": {
+    "title": "İyiyim",
+    "use": "İyiyim'i kullan",
+    "useBody": "Her gün bir dokunuşla iyi olduğunu haber ver.",
+    "ladder": "Unutursam haber ver",
+    "reminder": "Son saatten 30 dakika önce sana bir hatırlatma gelir.",
+    "enabled": "Unutursam yakınlarıma haber ver",
+    "deadline": "Check-in için son saat",
+    "deadlineValue": "10:00",
+    "preview": "Son saatten sonra ne olur",
+    "selfWhen": "Son saatte",
+    "self": "Sana bildirim: “Bugün İyiyim demedin, iyi misin?”",
+    "firstWhen": "+30 dk",
+    "first": "Mehmet Yılmaz kişisine anlık bildirim",
+    "nextWhen": "+45 dk",
+    "next": "Zeynep Demir kişisine anlık bildirim",
+    "note": "Arama yapılmaz. Günde en çok 3 SMS gider. Geç de olsa İyiyim dersen merdiven durur."
   },
   "visit": {
     "title": "Randevu Detayı",
@@ -378,5 +407,38 @@
     "open": "Kaynağı aç",
     "translated": "Bu bölüm çeviridir; aslı için kaynağı aç.",
     "source2": "Kaynak: AAP HealthyChildren.org, 2 Aralık 2022"
+  },
+  "babyDose": {
+    "title": "Şurup",
+    "med": "Şurup",
+    "schedule": "Gerektiğinde",
+    "intervalRow": "En az aralık (girilen)",
+    "intervalValue": "6 saat",
+    "gave": "Sevim 2 saat önce verdi.",
+    "interval": "Girdiğin aralık 6 saat.",
+    "cancel": "Vazgeç",
+    "proceed": "Yine de kaydet"
+  },
+  "babyPrep": {
+    "title": "Doktora hazırlık",
+    "period": "Son kontrol: 6. ay kontrolü · 2 Mart 2027 – 2 Haziran 2027",
+    "sections": {
+      "measurements": "Ölçümler",
+      "fever": "Ateş kayıtları",
+      "medications": "İlaçlar",
+      "vaccines": "Girilen aşılar"
+    },
+    "values": {
+      "measurements": "8,6 kg · 71 cm · 12 Mayıs",
+      "fever": "1 kayıt · 37,9 °C · 12 Mayıs",
+      "medications": "Şurup · 2 kez · son 13 Mayıs",
+      "vaccines": "Hepatit B aşısı, 3. doz · 2 Mart"
+    },
+    "questions": "Sorularım",
+    "q1": "Ek gıdada sırayı nasıl kuralım?",
+    "q2": "Gece uyanmaları için ne önerirsiniz?",
+    "toAppointment": "Randevuya ekle",
+    "pdf": "PDF olarak paylaş",
+    "pro": "Pro"
   }
 }

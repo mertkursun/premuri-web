@@ -8,6 +8,7 @@ import { MOMENT, eventOf, presenceOf } from "../stops";
 import { CYCLE_AT } from "../spots";
 import { DIAL, NEAR_SHARE, around } from "../world";
 import { PAPER_COLOR, SLAB_COLOR, readDialPalette, type DialPalette } from "./colors";
+import { addMode } from "./modeMoment";
 import { card, hop } from "./props";
 import { rigOf } from "./rig";
 
@@ -88,5 +89,5 @@ function addRecord(stage: Stage, palette: DialPalette): void {
 /** What happens on and beside the cycle dial, stop by stop. */
 export function addCycleMoments(stage: Stage): void {
   const palette = readDialPalette();
-  [addLog, addSummary, addPartner, addRecord].forEach((add) => add(stage, palette));
+  [addLog, addMode, addSummary, addPartner, addRecord].forEach((add) => add(stage, palette));
 }

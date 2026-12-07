@@ -1,0 +1,14 @@
+/* Screens that only the pregnancy path shows. Built from the app kit; only the few extra layouts live here. */
+.p-weeks { display: flex; gap: calc(var(--u) * 8); padding-inline: calc(var(--u) * 6); }
+.p-berry { align-self: center; width: calc(var(--u) * 84); height: calc(var(--u) * 84); border-radius: 50%; background: radial-gradient(circle at 36% 32%, var(--a-surface) 0 8%, var(--a-primary-soft) 9% 100%); border: calc(var(--u) * 2) solid var(--a-primary); }
+.p-sign { align-items: flex-start; padding-block: calc(var(--u) * 9); }
+.p-sign > svg { flex: none; width: calc(var(--u) * 18); height: calc(var(--u) * 18); margin-block-start: calc(var(--u) * 2); color: var(--a-danger); }
+.p-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--u) * 10); }
+.p-bar { align-self: stretch; height: calc(var(--u) * 8); border-radius: calc(var(--u) * 4); background: var(--a-sunk); overflow: clip; }
+.p-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--a-primary); }
+.p-head { display: flex; align-items: baseline; justify-content: space-between; padding-inline: calc(var(--u) * 6); }
+.p-item { padding-block: calc(var(--u) * 8); }
+.p-box { flex: none; display: grid; place-items: center; width: calc(var(--u) * 22); height: calc(var(--u) * 22); border-radius: calc(var(--u) * 7); border: calc(var(--u) * 2) solid var(--a-strong); color: var(--a-surface); }
+.p-box svg { width: calc(var(--u) * 15); height: calc(var(--u) * 15); }
+.p-box--on { border-color: var(--a-primary); background: var(--a-primary); }
+.p-person { display: flex; align-items: center; gap: calc(var(--u) * 10); }

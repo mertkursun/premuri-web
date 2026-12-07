@@ -1,8 +1,8 @@
 {
   "intro": {
     "kicker": "Döngü kadranı",
-    "title": "Döngünle ilgili dört soru, tek kadran.",
-    "lead": "Uygulamayı açtığında gördüğün halka bu. Dolu kısım kaydettiğin günler, kesik çizgi sonraki adet için tahmin. Kaydırdıkça dört soruyu sırayla gösterir.",
+    "title": "Döngünle ilgili beş soru, tek kadran.",
+    "lead": "Uygulamayı açtığında gördüğün halka bu. Dolu kısım kaydettiğin günler, kesik çizgi sonraki adet için tahmin. Kaydırdıkça beş soruyu sırayla gösterir.",
     "hint": "Kaydır"
   },
   "legend": {
@@ -17,30 +17,44 @@
     "entry": {
       "kicker": "İlk kayıt",
       "title": "Adetim ne zaman?",
-      "body": "Adetin başladığı günü işaretlersin; akışı ve belirtilerini seçer, listede olmayan için kendi etiketini eklersin. Kaydettiğin günler kadranda dolar, sonraki adet kesik çizgiyle görünür: tahmindir, doğum kontrol için kullanılamaz. Kayıtlarını yalnız sen görürsün.",
+      "body": "Adetin başladığı günü işaretlersin; akışı, ağrını, ruh hâlini ve belirtilerini seçer, kendi etiketini eklersin. Kaydettiğin günler kadranda dolar, sonraki adet kesik çizgiyle görünür: tahmindir, doğum kontrol için kullanılamaz. Kayıtlarını yalnız sen görürsün.",
       "features": [
         "Gün kaydı",
         "Etiketlerim",
-        "Tahmini sonraki adet"
+        "Tahmini sonraki adet",
+        "Siri ile hızlı kayıt"
       ],
       "phone": "Örnek ekran: gün kaydı"
+    },
+    "mode": {
+      "kicker": "Senin dönemin",
+      "title": "Hangi dönemdeyim?",
+      "body": "Takibi dönemine göre kurarsın: yalnız takip, hamile kalmaya çalışıyorum, doğum kontrol, doğum sonrası ya da perimenopoz. Kadran buna uyar: hamile kalmaya çalışırken tahmini doğurgan pencere öne çıkar, doğum kontrol modunda hiç gösterilmez. Hiçbiri doğum kontrol yöntemi değildir.",
+      "features": [
+        "Beş takip modu",
+        "Tahmini doğurgan pencere",
+        "LH testi ve ısı kaydı"
+      ],
+      "plan": "LH testi, ısı kaydı ve ısı grafiği: Pro",
+      "phone": "Örnek ekran: takip modu seçimi"
     },
     "pattern": {
       "kicker": "Üç döngü sonra",
       "title": "Bu ay neden farklı?",
-      "body": "Üç döngü sonra sürelerin ve en sık belirtilerin tek ekranda; tahmin aralığı ölçülen döngülerine göre belirlenir. Yapay zekâ son döngünün özetini ve doktoruna sorabileceğin soruları hazırlar; nedenini söylemez, teşhis değildir. Ayrı açık rıza ister; ad ve tarih gönderilmez.",
+      "body": "Üç döngü sonra sürelerin ve en sık belirtilerin tek ekranda. Tekrar eden bir örüntü varsa olası PMS günlerini önceden görürsün. Yapay zekâ son döngünün özetini ve doktoruna sorabileceğin soruları hazırlar; nedenini söylemez, teşhis değildir. Ayrı açık rıza ister; ad ve tarih gönderilmez.",
       "features": [
         "Geçmiş ve istatistik",
         "Yapay zekâ özeti",
-        "Doktoruna sorular"
+        "Doktoruna sorular",
+        "PMS tahmini"
       ],
-      "plan": "Yapay zekâ özeti ve sorular: Pro",
+      "plan": "Tüm geçmiş ve PMS tahmini: Plus · Yapay zekâ özeti ve sorular: Pro",
       "phone": "Örnek ekran: geçmiş ve yapay zekâ özeti"
     },
     "partner": {
       "kicker": "Partner paylaşımı",
       "title": "Eşim bilsin mi?",
-      "body": "İstersen. Premuri hesabı olan tek bir kişiye, yalnız açtığın haberler gider: “Adet yaklaşıyor”, “PMS dönemi olası”. Belirti, not ve ölçümler hiç paylaşılmaz. Ayrı rıza ister; sen de o da istediği an kapatır.",
+      "body": "İstersen. Hesabını bağlamış acil kişilerinden tek birine, yalnız açtığın haberler gider: “Adet yaklaşıyor”, “PMS dönemi olası”. Bildirimde içerik yazmaz; belirti, not ve ölçümler hiç paylaşılmaz. Ayrı rıza ister; sen de o da istediği an kapatır.",
       "features": [
         "Partner paylaşımı"
       ],
@@ -50,30 +64,29 @@
     "ring": {
       "kicker": "Kayıt ve hatırlatma",
       "title": "Kaydım kimde?",
-      "body": "Sende. Verilerinin nerede duracağını sen seçersin: Premuri sunucusunda, yalnız senin eriştiğin şekilde; ya da yalnız bu cihazda, şifreli. Doğum kontrol yönteminin tarihleri hatırlatılır. Döngün, senin kaydın.",
+      "body": "Sende. Kayıtların Premuri sunucusunda yalnız senin eriştiğin şekilde ya da yalnız bu cihazda, şifreli durur; sen seçersin. Hatırlatmalar gizli gelir: ekranda yalnız “Bir hatırlatman var” yazar. İstediğin an takibi kapatır ya da tüm döngü verini silersin.",
       "features": [
         "Depolama seçimi",
-        "Doğum kontrol yöntemim"
+        "Gizli bildirimler",
+        "Doğum kontrol yöntemim",
+        "Verilerimi sil"
       ],
       "phone": "Örnek ekran: döngü"
     }
   },
   "chips": {
     "entry": "Kaydettiğin günler",
+    "mode": "Mod: hamile kalmaya çalışıyorum",
     "pattern": "Son döngünün özeti",
     "partner": "Adet yaklaşıyor",
     "ring": "Adetine 9 gün · tahmini",
-    "food": "12. hafta",
-    "scan": "20. hafta",
-    "counters": "38. hafta",
-    "closing": "40. hafta",
     "estimate": "Sonraki adet · tahmini",
-    "told": "Haber gitti"
+    "window": "Tahmini doğurgan pencere"
   },
   "outro": {
     "eyebrow": "Hikâyenin sonu",
     "title": "Döngün, senin kaydın.",
-    "lead": "Premuri yakında App Store'da. Döngü takibi ve gebelik takibi ayrı ayrı açılır; birini kullanmak için diğerine gerek yok."
+    "lead": "Premuri yakında App Store'da. Adetin gecikirse test sorulur; pozitifse gebelik takibini son adet tarihinle başlatabilirsin. İki takip ayrı ayrı açılır."
   },
   "screen": {
     "log": {
@@ -98,6 +111,33 @@
       "ownTag": "Tatlı isteği",
       "addTag": "Etiket ekle",
       "privacy": "Not ve cinsel ilişki bilgisi bildirimlere ve PDF'e girmez."
+    },
+    "mode": {
+      "title": "Takip modu",
+      "hint": "Mod, ekranda neyin gösterileceğini belirler.",
+      "changeNote": "İstediğin zaman değiştirebilirsin; kayıtların silinmez.",
+      "modes": {
+        "track": {
+          "title": "Sadece takip",
+          "desc": "Adet tahmini ve sade bir doğurgan pencere gösterimi."
+        },
+        "ttc": {
+          "title": "Hamile kalmaya çalışıyorum",
+          "desc": "Doğurgan günler öne çıkar; folik asit önerisi, LH ve ısı kaydı (Pro)."
+        },
+        "contraception": {
+          "title": "Doğum kontrol kullanıyorum",
+          "desc": "Doğurgan pencere gizlenir; hap hatırlatması eklemen önerilir."
+        },
+        "postpartum": {
+          "title": "Doğum sonrası veya emzirme",
+          "desc": "Tahmin gösterilmez; kanamanı ve belirtilerini kaydetmeye devam edersin. Doğum tarihi sorulmaz."
+        },
+        "perimenopause": {
+          "title": "Perimenopoz",
+          "desc": "Döngülerin düzensizleşmesi bu dönemde beklenir; tahminler daha geniş aralıkla gösterilir."
+        }
+      }
     },
     "ai": {
       "title": "Geçmiş ve istatistik",

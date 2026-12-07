@@ -50,11 +50,11 @@ export function atKey(values: readonly number[], pos: number): number {
 }
 
 /** How dark the room is per camera key (0 day, 1 the deep of the night). */
-const DARKNESS: readonly number[] = [0.15, 0.82, 1, 0.08, 0, 0.88, 0, 0, 0.72];
+const DARKNESS: readonly number[] = [0.15, 0.82, 1, 0.08, 0, 0.88, 0, 0, 0, 0, 0.72];
 /** How bright the night lamp burns per camera key. */
-const LAMP: readonly number[] = [0.5, 1, 0.3, 0, 0, 1, 0, 0, 1];
+const LAMP: readonly number[] = [0.5, 1, 0.3, 0, 0, 1, 0, 0, 0, 0, 1];
 /** Daylight falling through the window onto the floor. */
-const SUNBEAM: readonly number[] = [0.25, 0, 0, 1, 0.7, 0, 0.5, 0.4, 0];
+const SUNBEAM: readonly number[] = [0.25, 0, 0, 1, 0.7, 0, 0.8, 0.5, 0.4, 0.6, 0];
 export const darkness = (pos: number): number => atKey(DARKNESS, pos);
 export const lampGlow = (pos: number): number => atKey(LAMP, pos);
 export const sunbeam = (pos: number): number => atKey(SUNBEAM, pos);
@@ -78,5 +78,5 @@ const CORNER: Bounds = boundsOf([[-H, 0, -H], [-H, ROOM.height, -H], [-H, 0.2, 1
 const GROWTH: Bounds = boundsOf([[-H, 0, -H], [-H, ROOM.height, -H], [-H, 0, H], [-H, ROOM.height, H], [-1.2, 0, 2], [-0.5, 0, -H]]);
 
 /** Camera framing per key. One room: the camera only leans in and out. */
-export const BABY_BOUNDS: readonly Bounds[] = [WHOLE, CORNER, CORNER, WHOLE, CORNER, CORNER, WHOLE, GROWTH, WHOLE];
+export const BABY_BOUNDS: readonly Bounds[] = [WHOLE, CORNER, CORNER, WHOLE, CORNER, CORNER, WHOLE, WHOLE, GROWTH, WHOLE, WHOLE];
 export const BABY_MAX_ZOOM = 78;

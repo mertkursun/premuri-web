@@ -45,7 +45,7 @@
     "grandma": {
       "kicker": "11:00",
       "title": "Grandma writes in the same log.",
-      "body": "Grandma, whom you invited to the group, gives the bottle and logs it. Whoever looks at the phone at lunch sees the same day.",
+      "body": "Grandma, whom you invited to the group, gives the bottle and logs it. Whoever looks at the phone at lunch sees the same day. Someone in the caregiver role logs; a viewer sees everything but cannot change it. Viewers are free on every plan.",
       "features": [
         "Baby care group",
         "Bottle"
@@ -55,7 +55,7 @@
     "fever": {
       "kicker": "Another night",
       "title": "You take the temperature; the record stays.",
-      "body": "You add the reading to the Temperature tab under Growth; it also shows in the log with its time and who entered it. Which signs mean getting help straight away is not Premuri’s to say: it shows the official source’s list, with its “Source” line and an “Open the source” link. The app adds no threshold, dose or comment; your paediatrician decides.",
+      "body": "You add the reading to the Temperature tab; it shows in the log with its time and who entered it. Which signs mean getting help straight away is not Premuri’s to say: it shows the official source’s list with an “Open the source” link. It adds no threshold, dose or comment; your paediatrician decides.",
       "features": [
         "Temperature record",
         "Fever and danger signs",
@@ -63,14 +63,25 @@
       ],
       "phone": "Sample screen: temperature record and the official source list"
     },
+    "dose": {
+      "kicker": "The next day · 14:00",
+      "title": "Who gave the syrup?",
+      "body": "You are about to give the dose; the screen stops you: “Grandma gave it 2 hours ago.” You enter the minimum hours between doses yourself, as your doctor told you; before that time has passed, Premuri shows who gave the last one and when. The decision is yours; the app suggests no dose or interval.",
+      "features": [
+        "Medications",
+        "Double-dose warning"
+      ],
+      "phone": "Sample screen: early dose warning"
+    },
     "vaccine": {
       "kicker": "Month 3",
       "title": "A photo of the vaccine card becomes the calendar.",
-      "body": "You photograph the card or booklet; AI reads the vaccine names, the dates and the weight and length measurements. Nothing is saved until you confirm, and the group's AI permission is required. The reminder for the next dose reaches whoever is on duty that day, and the admins, 7 days and 1 day before the recommended day.",
+      "body": "You photograph the card or booklet; AI, with the group's consent, reads the vaccine names, dates and measurements; nothing is saved until you confirm. The schedule follows the official source for your baby's birth date and country; the next dose is reminded 7 days and 1 day ahead. For nursery you get a PDF of the vaccines you entered; not an official document.",
       "features": [
         "Add from card or booklet",
         "Vaccine schedule",
-        "Reminder"
+        "Reminder",
+        "Vaccine list (PDF)"
       ],
       "phone": "Sample screen: vaccines"
     },
@@ -82,14 +93,28 @@
         "Growth",
         "WHO growth curves"
       ],
+      "plan": "Percentile numbers: Plus and Pro",
       "phone": "Sample screen: growth"
+    },
+    "prep": {
+      "kicker": "Month 9",
+      "title": "Your questions are ready for the check-up.",
+      "body": "“Doctor visit prep” gathers what has happened since the last check-up on one screen: measurements, temperatures, medicines given and vaccines. The questions you write down as they come to mind collect in “My questions”; you add them to the appointment or share them.",
+      "features": [
+        "Doctor visit prep",
+        "My questions",
+        "Check-ups and screenings"
+      ],
+      "plan": "Sharing as PDF: Pro",
+      "phone": "Sample screen: doctor visit prep"
     },
     "closing": {
       "kicker": "A year later",
       "title": "One baby, everyone who cares for them, one log.",
-      "body": "The night feed, the morning handover, grandma's bottle, the vaccine card and the first weigh-ins stay in one place. Everyone who cares for the baby looks at the same log.",
+      "body": "The night feed, the morning handover, grandma's bottle, the vaccine card and the first weigh-ins stay in one place. Everyone who cares for the baby looks at the same log. You share your baby's emergency card with the nanny or the nursery. You can set up one baby group on every plan.",
       "features": [
-        "Baby care group"
+        "Baby care group",
+        "Baby emergency card"
       ],
       "phone": "Sample screen: daily care"
     }
@@ -101,8 +126,11 @@
     "grandma": "11:00",
     "fever": "Another night",
     "signs": "List from official sources",
+    "dose": "The next day · 14:00",
+    "given": "Grandma gave it 2 hours ago",
     "vaccine": "Month 3",
     "growth": "Month 6",
+    "prep": "Month 9",
     "reminder": "Reminder for the next dose"
   },
   "outro": {

@@ -80,8 +80,5 @@ const labelAt = (area: AreaId) => {
   const [x, y, z] = roofOf(mainHouse(area));
   return () => [x, y + LABEL_RISE, z] as const;
 };
-/** Two labels per area, above the roof of its main house: its name while it is pointed at, "next: name" while it is offered. */
-export const HUB_CHIPS: readonly ChipSpec[] = HUB_ORDER.flatMap((area): ChipSpec[] => [
-  { id: `hub-${area}`, isFree: true, anchor: labelAt(area), amount: () => shown[area].active * bareShare() },
-  { id: `hubnext-${area}`, isFree: true, anchor: labelAt(area), amount: () => shown[area].next * bareShare() },
-]);
+/** One label per area, above the roof of its main house: its name while it is pointed at. */
+export const HUB_CHIPS: readonly ChipSpec[] = HUB_ORDER.map((area): ChipSpec => ({ id: `hub-${area}`, isFree: true, anchor: labelAt(area), amount: () => shown[area].active * bareShare() }));

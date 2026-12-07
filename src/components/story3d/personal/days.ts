@@ -35,6 +35,9 @@ export function dayAt(pos: number): number {
   return okay > 0 ? Math.max(day, PERSONAL_STOPS[PERSONAL_KEY.sos - 1].day + okay) : day;
 }
 
+/** How far the missed check-in has been answered (0..1): the mark lights, the pulse stops, the threads turn to the okay colour. */
+export const answeredAmount = (pos: number): number => ramp(eventProgress(pos, PERSONAL_KEY.checkin), MOMENT.answered, MOMENT.answered + 0.14);
+
 /** Local angle of a day's tile inside the ring group (day is 1-based). */
 export const tileAngle = (day: number): number => (day - 1) * STEP;
 /** Rotation of the ring group that brings the current day's tile to the front. */
@@ -92,7 +95,7 @@ const SOS: Bounds = boundsOf([
 ]);
 const SHEET: Bounds = boundsOf([...circle(Math.hypot(PAGE_SIZE.width, PAGE_SIZE.depth) / 2 + 1.2, 0), [0, 2, 0]]);
 
-/** Camera framing per key: the whole ring, a close-up of the front tile for each stop, the page at the end. */
-export const PERSONAL_BOUNDS: readonly Bounds[] = [WHOLE, CLOSE, CLOSE, VITALS, CLOSE, SOS, CLOSE, CLOSE, SHEET];
+/** Camera framing per key: the whole ring, a close-up of the front tile for each stop (wider where the emergency contacts stand outside the ring), the page at the end. */
+export const PERSONAL_BOUNDS: readonly Bounds[] = [WHOLE, CLOSE, VITALS, CLOSE, SOS, SOS, CLOSE, CLOSE, SHEET];
 /** Tiles are small: the close-ups zoom further than the care map does. */
 export const PERSONAL_MAX_ZOOM = 64;

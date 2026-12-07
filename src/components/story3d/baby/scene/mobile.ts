@@ -26,6 +26,12 @@ const SHAPES: readonly Shape[] = [
     part(GEO.disc, tint(palette.blue), { at: [0, -0.07, 0], scale: 0.2 }),
     part(GEO.box, tint(palette.blue), { at: [0, 0.07, 0], scale: [0.27, 0.27, 0.01], turn: [0, 0, QUARTER] }),
   ],
+  /* The day after: a medicine bottle. */
+  (palette, tint) => [
+    part(GEO.box, tint(palette.lamp), { at: [0, -0.06, 0], scale: [0.32, 0.4, 0.01] }),
+    part(GEO.box, tint(PAPER_COLOR), { at: [0, -0.08, 0.01], scale: [0.32, 0.14, 0.01] }),
+    part(GEO.box, tint(palette.ink), { at: [0, 0.2, 0], scale: [0.2, 0.12, 0.01] }),
+  ],
   /* Vaccine: a shield. */
   (palette, tint) => [
     part(GEO.box, tint(palette.okay), { at: [0, 0.1, 0], scale: [0.46, 0.3, 0.01] }),
@@ -34,6 +40,11 @@ const SHAPES: readonly Shape[] = [
   ],
   /* Growth: a star. */
   (palette, tint) => [0, 1, 2, 3].map((index) => part(GEO.box, tint(palette.blue), { scale: [0.62, 0.11, 0.01], turn: [0, 0, index * QUARTER] })),
+  /* The check-up: a list of questions. */
+  (palette, tint) => [
+    part(GEO.box, tint(PAPER_COLOR), { scale: [0.44, 0.56, 0.01] }),
+    ...[0.14, 0, -0.14].map((y) => part(GEO.box, tint(palette.area), { at: [0, y, 0.01], scale: [0.28, 0.06, 0.01] })),
+  ],
   /* Closing: the brand ring. */
   (palette, tint) => [part(GEO.ring, tint(palette.ai), { scale: 0.27 }), part(GEO.disc, tint(palette.ai), { scale: 0.09 })],
 ];

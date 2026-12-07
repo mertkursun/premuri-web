@@ -94,6 +94,40 @@ function addFever(stage: Stage, palette: RoomPalette): void {
   });
 }
 
+/** The day after: the other parent's phone is about to log a dose; a row lights instead, saying who gave the last one, and the two choices wait under it. */
+function addDose(stage: Stage, palette: RoomPalette): void {
+  const phone = facing(AT.dose);
+  const warning = glow(palette.lamp, 0.99);
+  const choices = [-0.14, 0.14].map((x) => part(GEO.box, glow(GUIDE_COLOR), { at: [x, -0.3, 0.05], scale: [0.22, 0.12, 0.01] }));
+  phone.add(
+    part(GEO.box, lit(palette.ink), { scale: [0.66, 1.16, 0.06] }), part(GEO.box, glow(PAPER_COLOR), { at: [0, 0, 0.02], scale: [0.56, 1.02, 0.04] }),
+    part(GEO.box, glow(GUIDE_COLOR), { at: [0, 0.34, 0.05], scale: [0.42, 0.1, 0.01] }), part(GEO.box, warning, { at: [0, 0.02, 0.05], scale: [0.46, 0.3, 0.01] }), ...choices,
+  );
+  stage.root.add(phone);
+  stage.onFrame((pos, time) => {
+    const event = eventProgress(pos, BABY_KEY.dose);
+    show(phone, stopPresence(pos, BABY_KEY.dose) * ramp(event, 0.06, 0.2));
+    const warned = ramp(event, MOMENT.warned - 0.1, MOMENT.warned);
+    warning.opacity = warned * (0.8 + 0.19 * Math.sin(time * 2.2));
+    choices.forEach((choice) => { choice.visible = event > MOMENT.warned + 0.1; });
+  });
+}
+
+const PREP_ROWS = 5;
+/** Month 9: a sheet by the table gathers what happened since the last check-up, row by row; the last rows are the questions. No AI: nothing is scanned. */
+function addPrep(stage: Stage, palette: RoomPalette): void {
+  const sheet = facing(AT.prep);
+  const rows = Array.from({ length: PREP_ROWS }, (_, index) =>
+    part(GEO.box, glow(index < PREP_ROWS - 2 ? GUIDE_COLOR : palette.area), { at: [index < PREP_ROWS - 2 ? -0.08 : 0, 0.56 - index * 0.28, 0.03], scale: [index < PREP_ROWS - 2 ? 0.9 : 1.06, 0.13, 0.01] }));
+  sheet.add(part(GEO.box, glow(PAPER_COLOR), { scale: [1.4, 1.75, 0.04] }), ...rows);
+  stage.root.add(sheet);
+  stage.onFrame((pos) => {
+    const event = eventProgress(pos, BABY_KEY.prep);
+    show(sheet, stopPresence(pos, BABY_KEY.prep) * ramp(event, 0.06, 0.2));
+    rows.forEach((row, index) => { row.visible = event > 0.22 + index * 0.1; });
+  });
+}
+
 const DONE_CELLS: readonly number[] = [0, 1];
 const NEXT_CELL = 6;
 
@@ -123,8 +157,8 @@ function addVaccine(stage: Stage, palette: RoomPalette): void {
   });
 }
 
-/** The small events of the night, of the fever night and of the vaccine day (the growth chart has its own module). */
+/** The small events of the night, of the fever night and the day after, of the vaccine day and of the check-up (the growth chart has its own module). */
 export function addMoments(stage: Stage): void {
   const palette = readRoomPalette();
-  [addFeed, addSleep, addHandover, addFever, addVaccine].forEach((add) => add(stage, palette));
+  [addFeed, addSleep, addHandover, addFever, addDose, addVaccine, addPrep].forEach((add) => add(stage, palette));
 }

@@ -5,8 +5,8 @@
   },
   "take": {
     "eyebrow": "Dene",
-    "title": "Bir kaydırışla işaretle. Halka kapanır.",
-    "lead": "İlacı aldığında tek hareket yeter. Halka dolar, bakım ekibi görür; kimseye mesaj yazman gerekmez.",
+    "title": "İlacını aldın mı? Tek kaydırışla işaretle.",
+    "lead": "Günün halkası dolar, bakım ekibin görür; kimseye mesaj yazman gerekmez.",
     "medName": "Sabah ilacı",
     "medMeta": "08:00 · 1 tablet",
     "ringLabel": "Bugünkü dozlar",

@@ -1,8 +1,8 @@
 {
   "intro": {
     "kicker": "Kırk Taşlı Yol",
-    "title": "Kırk hafta, kırk taş, dört soru.",
-    "lead": "Gebelik evinin kapısından kırk taş çıkar; her taş bir hafta. Haftası gelen taş yanar, büyük taşlar kontrol haftalarıdır. Kaydırdıkça yol dört soruda durur ve bebek evinin kapısında biter.",
+    "title": "Kırk hafta, kırk taş, sekiz soru.",
+    "lead": "Gebelik evinin kapısından kırk taş çıkar; her taş bir hafta. Haftası gelen taş yanar, büyük taşlar kontrol haftalarıdır. Kaydırdıkça yol sekiz soruda durur ve bebek evinin kapısında biter.",
     "hint": "Kaydır"
   },
   "legend": {
@@ -14,14 +14,23 @@
   "noteShort": "Bilgi amaçlıdır; tıbbi tavsiye değildir.",
   "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Plana bağlı özellikler durakta yazar.",
   "stops": {
+    "week": {
+      "kicker": "8. hafta",
+      "title": "Bu hafta ne oluyor?",
+      "body": "Her hafta yeni bir kart açılır: bebeğin o haftaki ölçüsü, bir meyveyle karşılaştırması ve kısa bir gelişim notu. Yoldaki büyük taşlar kontrol haftaları: takvim ülkene göre gelir, yapılanı işaretlersin. Doktorunun takvimi her zaman geçerlidir.",
+      "features": [
+        "Hafta hafta gelişim",
+        "Kontrol takvimi"
+      ],
+      "phone": "Örnek ekran: hafta hafta gelişim"
+    },
     "food": {
       "kicker": "12. hafta",
       "title": "Bunu yiyebilir miyim?",
       "body": "Yiyecek listesi yalnız dikkat isteyenleri gösterir; hiçbir işaret “yiyebilirsin” demez. Listede olmayanı ve ilaçlarını yapay zekâya sorabilirsin: not doktor incelemesinden geçmemiştir, kararı doktorun verir. Ayrı açık rıza ister.",
       "features": [
         "Bunu yiyebilir miyim?",
-        "İlaçlarımı gözden geçir",
-        "Hafta hafta gelişim"
+        "İlaçlarımı gözden geçir"
       ],
       "plan": "Yapay zekâ notu: Plus ve Pro",
       "phone": "Örnek ekran: yiyecek listesi ve yapay zekâ notu"
@@ -38,45 +47,153 @@
       "plan": "Fotoğraftan okuma: Plus ve Pro",
       "phone": "Örnek ekran: ultrason detayı"
     },
+    "call": {
+      "kicker": "30. hafta",
+      "title": "Ne zaman aramalıyım?",
+      "body": "Tehlike işaretleri tek ekranda: kanama, şiddetli baş ağrısı, bebeğin hareketlerinin azalması gibi 14 işaret; altında acil numara, doktorun ve SOS düğmeleri. Tansiyonun yüksek çıkarsa “doktorunu ara” uyarısını görürsün. Hareket sayacı 10 hareketin kaç dakikada geldiğini tutar. Uygulama tanı koymaz.",
+      "features": [
+        "Tehlike işaretleri",
+        "Tansiyon uyarısı",
+        "Hareket sayacı",
+        "Acil kartta gebelik satırı"
+      ],
+      "phone": "Örnek ekran: tehlike işaretleri"
+    },
+    "bag": {
+      "kicker": "34. hafta",
+      "title": "Çantam hazır mı?",
+      "body": "Hastane çantası hazır bir listeyle gelir; kendi maddelerini eklersin. Doğum planında yedi tercihini işaretler, PDF olarak doktorunla paylaşırsın: tercih listesidir, tıbbi tavsiye değildir. Beğendiğin isimler yalnız telefonunda birikir.",
+      "features": [
+        "Hastane çantası",
+        "Doğum planı (PDF)",
+        "İsim listesi"
+      ],
+      "phone": "Örnek ekran: hastane çantası"
+    },
     "counters": {
       "kicker": "38. hafta",
       "title": "Bu kasılma mı?",
-      "body": "Bunu uygulama söyleyemez; zamanlayıcı süreyi ve aralığı tutar. Kasılmalar düzenli hâle gelince doktorunu ya da hastaneni aramanı söyler; “Yakınlarıma haber ver”e sen dokunursun, kendiliğinden gitmez. Hareket sayacı 10 hareketin kaç dakikada geldiğini tutar.",
+      "body": "Bunu uygulama söyleyemez; zamanlayıcı süreyi ve aralığı tutar. Kasılmalar düzenli hâle gelince doktorunu ya da hastaneni aramanı söyler; doktorun farklı bir zaman söylediyse onu izlersin. “Yakınlarıma haber ver”e sen dokunursun, kendiliğinden gitmez.",
       "features": [
         "Kasılma zamanlayıcısı",
-        "Hareket sayacı",
-        "Çanta, doğum planı, isim listesi",
-        "SOS'te gebelik satırı"
+        "Yakınlarıma haber ver"
       ],
       "plan": "Bildirim her planda · SMS: Plus ve Pro",
       "phone": "Örnek ekran: kasılma zamanlayıcısı"
     },
+    "labor": {
+      "kicker": "40. hafta",
+      "title": "Doğum başladı; kim bilecek?",
+      "body": "“Doğum başladı” düğmesini 2 saniye basılı tutar, onaylarsın: seçtiğin en çok beş kişiye haber gider. Mesajda yalnız adın ve olay yazar; hafta ya da ölçüm yazmaz. Açtıysan hastanenin adı ve konumu da eklenir. Aynı ekranda hastaneni arar, yol tarifini açarsın.",
+      "features": [
+        "Doğum başladı",
+        "Hastane ve yol tarifi"
+      ],
+      "plan": "Bildirim her planda · SMS: Plus ve Pro",
+      "phone": "Örnek ekran: doğum başladı"
+    },
     "closing": {
-      "kicker": "40. hafta ve sonrası",
+      "kicker": "Doğumdan sonra",
       "title": "Sonra ne olur?",
-      "body": "Yol bebek evinin kapısında biter, kaydın yerinde kalır. Bebek bakım grubunu kurarken istersen doğum haftasını ve beğendiğin isimleri gebelik kaydından forma alırsın; başka hiçbir şey kendiliğinden taşınmaz. Gebeliğin, senin kaydın.",
+      "body": "Yol bebek evinin kapısında biter, kaydın yerinde kalır. Bebek bakım grubunu kurarken istersen doğum haftasını ve beğendiğin isimleri forma alırsın; başka hiçbir şey kendiliğinden taşınmaz. İstersen doğum sonrası kartı açılır. Gebeliğin, senin kaydın.",
       "features": [
         "Gebelik takibi",
-        "Gebelik kaydımdan doldur"
+        "Gebelik kaydımdan doldur",
+        "Doğum sonrası"
       ],
       "phone": "Örnek ekran: gebelik"
     }
   },
   "chips": {
-    "entry": "Kaydettiğin günler",
-    "pattern": "Son döngünün özeti",
-    "partner": "Adet yaklaşıyor",
-    "ring": "Adetine 9 gün · tahmini",
+    "week": "8. hafta",
     "food": "12. hafta",
     "scan": "20. hafta",
+    "call": "30. hafta",
+    "bag": "34. hafta",
     "counters": "38. hafta",
-    "closing": "40. hafta",
-    "estimate": "Sonraki adet · tahmini",
-    "told": "Haber gitti"
+    "labor": "40. hafta",
+    "closing": "Doğumdan sonra",
+    "told": "Haber gitti",
+    "checkup": "Büyük taş: kontrol haftası"
   },
   "outro": {
     "eyebrow": "Hikâyenin sonu",
     "title": "Gebeliğin, senin kaydın.",
     "lead": "Premuri yakında App Store'da. Gebelik takibi ve döngü takibi ayrı ayrı açılır; birini kullanmak için diğerine gerek yok."
+  },
+  "screen": {
+    "development": {
+      "title": "Haftalık gelişim",
+      "week": "Bu hafta · 8 hafta",
+      "size": "Ahududu büyüklüğünde",
+      "measure": "Yaklaşık 1,6 cm",
+      "text": "Baş yavaş yavaş doğruluyor, kollar uzuyor. Bebek küçük hareketler yapıyor; bunlar henüz hissedilemeyecek kadar küçük.",
+      "averages": "Boyut ve ağırlık ortalama değerlerdir; her bebek farklıdır. Çizim temsilîdir.",
+      "source": "Kaynak: NHS (England) · Sürüm 2026.12-2"
+    },
+    "danger": {
+      "title": "Tehlike işaretleri",
+      "intro": "Bunlardan biri varsa beklemeden doktorunu ya da acil hattı (112) ara.",
+      "signs": {
+        "bleeding": "Vajinal kanama",
+        "fluid": "Su gelmesi",
+        "headache": "Şiddetli baş ağrısı ya da görme bozukluğu",
+        "movement": "Bebeğin hareketlerinde azalma",
+        "pain": "Şiddetli karın ağrısı"
+      },
+      "notes": {
+        "bleeding": "Az da olsa, ağrısız da olsa.",
+        "fluid": "Ani boşalma ya da sürekli sızıntı."
+      },
+      "callEmergency": "Acil hattı ara: 112",
+      "callDoctor": "Doktoru ara",
+      "sos": "SOS",
+      "source": "Kaynak: CDC “Hear Her” uyarı işaretleri, ACOG, WHO."
+    },
+    "bag": {
+      "title": "Hastane çantası",
+      "progress": "12/38 hazır",
+      "hint": "Doğuma yaklaşırken hazır olsun.",
+      "sections": {
+        "mother": "Senin için",
+        "baby": "Bebek için",
+        "documents": "Belgeler"
+      },
+      "counts": {
+        "mother": "7/15",
+        "baby": "3/10",
+        "documents": "2/6"
+      },
+      "own": "Senin eklediğin",
+      "items": {
+        "nightgown": "Önden açılan gecelik (2 adet)",
+        "pads": "Lohusa pedi",
+        "charger": "Telefon ve uzun şarj kablosu",
+        "own": "Kendi yastığım",
+        "bodysuits": "Zıbın ya da body (4–5 adet)",
+        "diapers": "Yenidoğan bezi",
+        "idCard": "Kimlik kartı"
+      }
+    },
+    "labor": {
+      "title": "Doğum başladı",
+      "question": "Yakınlarına haber verelim mi?",
+      "to": "Kime gidecek",
+      "people": {
+        "p1": "Deniz",
+        "p2": "Elif",
+        "p3": "Selin"
+      },
+      "message": "Gidecek mesaj",
+      "messageText": "Zeynep doğumun başladığını bildirdi.",
+      "hospital": "Hastane: Örnek Hastanesi",
+      "hospitalNote": "Adı ve konumu SMS'te ve onların ekranında görünür.",
+      "notEnding": "Bu, takibini sonlandırmaz.",
+      "hold": "Göndermek için basılı tut",
+      "holdHint": "2 saniye basılı tut.",
+      "callHospital": "Hastaneyi ara",
+      "directions": "Yol tarifi",
+      "closeLater": "Bebek doğduğunda takibi ayarlardan kapatabilirsin."
+    }
   }
 }

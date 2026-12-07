@@ -25,6 +25,9 @@ export const AT = {
   pharmacy: { framed: 0.08, flash: 0.22, added: 0.34, warned: 0.62 },
 } as const;
 
+/** The late evening dose (0..1 of its stop): due and open, the alert reaches the person on duty, they call, the dose is logged. */
+export const LATE_AT = { alert: 0.24, call: 0.48, taken: 0.74 } as const;
+
 /** When (0..1 of the evening stop) the duty marker leaves your phone and lands on your sibling's. */
 export const HOP = { from: 0.25, to: 0.7 } as const;
 export const dutyHop = (pos: number): number => ramp(eventProgress(pos, KEY.duty), HOP.from, HOP.to);

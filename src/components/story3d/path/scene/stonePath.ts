@@ -2,14 +2,15 @@ import { Color, InstancedMesh, Matrix4, MeshBasicMaterial, MeshLambertMaterial, 
 import { GEO, glow, group, part, type Stage } from "../../scene/kit";
 import { STONE_COLOR, token } from "../../scene/palette";
 import { eventProgress, ramp, stopPresence } from "../../timeline";
-import { CONTRACTIONS_KEY, REGULAR_AT } from "../moments";
+import { CHECKUP_AT, CONTRACTIONS_KEY, PATH_KEY, REGULAR_AT } from "../moments";
 import { LAST_WEEKS, STONES, WEEKS, weekAt, weekPoint } from "../stones";
 import { walk } from "../walk";
 
 /**
  * The forty stepping stones of the pregnancy story, on the live map. They are part of the map's scene but belong to the story: they
  * rise out of the ground one after the other as the story comes on (door first) and sink again as it leaves. A stone is lit once its
- * week has come; check-up weeks are larger and ringed; a lamp stands on the current week; the last stones beat at the contraction stop.
+ * week has come; check-up weeks are larger and ringed (they swell at the first stop); a lamp stands on the current week; the last stones
+ * beat from the contraction stop until the birth.
  */
 const SIZE = { stone: 0.66, checkup: 1, thick: 0.16, light: 0.4, ring: 0.62 } as const;
 const LIFT = 0.05;
@@ -19,6 +20,8 @@ const RISE = { spread: 0.55, each: 0.45 } as const;
 const HIDDEN = 0.01;
 const FLAT = -Math.PI / 2;
 const BEAT = { calm: 2.1, regular: 4.6, swell: 0.22 } as const;
+/** The check-up stones swell a little while the first stop points them out. */
+const CHECKUP_PULSE = { rate: 2.6, swell: 0.16 } as const;
 const LAMP = { rise: 0.85, bob: 0.07, size: 0.17, ring: 0.5 } as const;
 
 const dummy = new Object3D();
@@ -69,8 +72,11 @@ export function addStonePath(stage: Stage): void {
     [bodies, lights, rings, lamp].forEach((node) => { node.visible = isOn || warming > 0; });
     if (!isOn) return;
     const week = weekAt(walk.pos);
-    const labour = stopPresence(walk.pos, CONTRACTIONS_KEY);
-    const regular = ramp(eventProgress(walk.pos, CONTRACTIONS_KEY), REGULAR_AT - 0.08, REGULAR_AT + 0.04);
+    /* The last stones beat from the contraction stop on; once labour has started the beat stays even. */
+    const started = stopPresence(walk.pos, PATH_KEY.labor);
+    const labour = Math.max(stopPresence(walk.pos, CONTRACTIONS_KEY), started);
+    const regular = Math.max(started, ramp(eventProgress(walk.pos, CONTRACTIONS_KEY), REGULAR_AT - 0.08, REGULAR_AT + 0.04));
+    const pointed = stopPresence(walk.pos, PATH_KEY.week) * ramp(eventProgress(walk.pos, PATH_KEY.week), CHECKUP_AT - 0.1, CHECKUP_AT);
     let ring = 0;
     STONES.forEach((stone, index) => {
       /* Coming on, the door's stones are first; at the story's end the ones at the baby home are the last to go. */
@@ -80,7 +86,8 @@ export function addStonePath(stage: Stage): void {
       const shine = ramp(week, stone.week - 0.7, stone.week);
       const last = stone.week - (WEEKS - LAST_WEEKS);
       const beat = last > 0 ? labour * beatOf(time, last, regular) : 0;
-      const width = (stone.isCheckup ? SIZE.checkup : SIZE.stone) * up * (1 + beat * BEAT.swell);
+      const pulse = stone.isCheckup ? pointed * CHECKUP_PULSE.swell * (0.5 + 0.5 * Math.sin(time * CHECKUP_PULSE.rate - order * 9)) : 0;
+      const width = (stone.isCheckup ? SIZE.checkup : SIZE.stone) * up * (1 + beat * BEAT.swell + pulse);
       const [x, y, z] = stone.at;
       const top = y + LIFT - (1 - up) * SUNK;
       setAt(bodies, index, [x, top, z], width, SIZE.thick, false);

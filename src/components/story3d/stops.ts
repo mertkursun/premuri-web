@@ -1,7 +1,7 @@
 import type { ScreenKey } from "../phone/registry";
 import type { BuildingId } from "./scene/layout";
 
-export type StopId = "dose" | "vitals" | "visit" | "pharmacy" | "duty" | "night" | "closing";
+export type StopId = "dose" | "vitals" | "visit" | "pharmacy" | "duty" | "late" | "night" | "closing";
 
 export interface StoryStop {
   id: StopId;
@@ -18,6 +18,7 @@ export const STOPS: readonly StoryStop[] = [
   { id: "visit", screen: "visit", focus: ["hospital"], isNight: false },
   { id: "pharmacy", screen: "medPhoto", focus: ["pharmacy"], isNight: false },
   { id: "duty", screen: "duty", focus: ["sibling"], isNight: false },
+  { id: "late", screen: "lateDose", focus: ["gran", "sibling"], isNight: false },
   { id: "night", screen: "checkin", focus: ["gran", "sibling", "you"], isNight: true },
   { id: "closing", screen: "homeCare", focus: ["gran", "sibling", "you"], isNight: true },
 ];
@@ -28,4 +29,4 @@ export const KEY: Record<StopId, number> = Object.fromEntries(STOPS.map((stop, i
 /** Sky (and horizon haze) colour per camera key. Intro: --sky-day warmed with 18% --lamp. Dusk and night come from the site tokens. */
 /** The dawn the sky passes through when the map returns from the story's night to the hub's morning (see skyRamp.ts): dusk violet, then rose. */
 export const DAWN_COLORS = { indigo: "#463a8c", rose: "#eab3ad" } as const;
-export const SKY_COLORS: readonly string[] = ["#f1e9e4", "#fbeae3", "#f3ecf4", "#dbe5ff", "#f6e6d2", "#463a8c", "#0b0e24", "#080b1a"];
+export const SKY_COLORS: readonly string[] = ["#f1e9e4", "#fbeae3", "#f3ecf4", "#dbe5ff", "#f6e6d2", "#463a8c", "#2a2668", "#0b0e24", "#080b1a"];

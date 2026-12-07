@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import Reveal from "../ui/Reveal";
 import SplitText from "../ui/SplitText";
 import { useDrift } from "../ui/scrollLinked";
+import TakeFaces from "./TakeFaces";
 import "./TakeDemo.css";
 
 const HANDLE = 56;
@@ -17,7 +18,7 @@ const BURST = Array.from({ length: 16 }, (_, i) => ({
 }));
 const SPRING = { type: "spring", duration: 0.45, bounce: 0 } as const;
 
-/** Interactive demo: drag (or press Enter on) the handle, the dose ring closes and the care team dots light up. */
+/** Interactive demo: drag (or press Enter on) the handle, the dose ring closes and the care team faces light up. */
 export default function TakeDemo() {
   const { t } = useTranslation("home");
   const isReduced = useReducedMotion();
@@ -107,9 +108,7 @@ export default function TakeDemo() {
               </motion.button>
             </div>
             <div className="take__seen" role="status">
-              <span className="take__dots" aria-hidden="true">
-                {[0, 1, 2].map((i) => <i key={i} className="take__dot" style={{ transitionDelay: isTaken ? `${0.5 + i * 0.2}s` : "0s" }} />)}
-              </span>
+              <TakeFaces isLit={isTaken} />
               {isTaken ? <span>{t("take.told")}</span> : null}
               {isTaken ? <button type="button" className="take__reset" data-magnetic onClick={reset}>{t("take.reset")}</button> : null}
             </div>

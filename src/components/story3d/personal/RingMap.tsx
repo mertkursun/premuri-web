@@ -59,6 +59,8 @@ export default function RingMap({ stop, viewBox, className = "" }: RingMapProps)
   const key = stop ? PERSONAL_KEY[stop.id] : 0;
   const isSos = stop?.id === "sos";
   const isClosing = stop?.id === "closing";
+  /* Both the SOS and the missed check-in reach the emergency contacts standing outside the ring. */
+  const hasContacts = stop !== null && (isSos || stop.id === "checkin");
   /* The SOS stop ends one tile later, on the day "İyiyim" is marked. */
   const day = stop ? stop.day + (isSos ? 1 : 0) : 0;
   const turn = tileAngle(Math.max(1, day)) - FRONT;
@@ -81,7 +83,7 @@ export default function RingMap({ stop, viewBox, className = "" }: RingMapProps)
           {tiles.filter(({ top }) => depth(top[0]) > 0).map(({ tileDay, top }) => <Tile key={tileDay} tileDay={tileDay} top={top} day={day} isSos={isSos} />)}
           {HOUSE_FACES.map((face) => <polygon key={face.id} points={face.d} className={`ringmap__house ringmap__house--${face.id}`} />)}
           {tiles.filter(({ top }) => depth(top[0]) <= 0).map(({ tileDay, top }) => <Tile key={tileDay} tileDay={tileDay} top={top} day={day} isSos={isSos} />)}
-          {isSos ? [-1, 1].map((side) => {
+          {hasContacts ? [-1, 1].map((side) => {
             const contact = toWorld(onRing(tileAngle(stop.day) + side * CONTACTS.spread, CONTACTS.radius, 0.6), turn);
             return (
               <g key={side}>

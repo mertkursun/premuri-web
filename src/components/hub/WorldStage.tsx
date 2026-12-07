@@ -1,5 +1,5 @@
 import { motion, transform, useAnimationFrame, useMotionValue, useTransform } from "motion/react";
-import { Fragment, lazy, useRef, useState } from "react";
+import { lazy, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { AreaId } from "../../config/areas";
 import SceneLoader from "../story3d/SceneLoader";
@@ -106,10 +106,7 @@ export default function WorldStage({ story, isReady, onReady, onError }: WorldSt
           <span key={chip.id} data-chip={chip.id} className={`s3d__chip s3d__chip--${chip.tone ?? "lamp"}`}>{t(`${PREGNANCY_NS}:chips.${chip.id.replace("path-", "")}`)}</span>
         ))}
         {HUB_ORDER.map((area) => (
-          <Fragment key={area}>
-            <span data-chip={`hub-${area}`} data-area={area} className="s3d__chip world__label">{t(`areas:items.${area}.short`)}</span>
-            <span data-chip={`hubnext-${area}`} data-area={area} className="s3d__chip world__label">{t("areas:hub.next", { name: t(`areas:items.${area}.short`) })}</span>
-          </Fragment>
+          <span key={area} data-chip={`hub-${area}`} data-area={area} className="s3d__chip world__label">{t(`areas:items.${area}.short`)}</span>
         ))}
       </div>
     </div>

@@ -38,9 +38,9 @@ export const TRUNK_COLOR = "#8a6f5c";
 /** The three carers, in the app's person-light colours. */
 export const CARER_COLORS: readonly string[] = ["#f1a7d6", "#7fa2ff", "#b7a8ff"];
 /** Window pane per camera key: evening, night, deep night, dawn, day, the fever night, then the seasons and a night a year on. */
-export const PANE_COLORS: readonly string[] = ["#f9d8c4", "#1d2452", "#141a40", "#ffe1b5", "#bfe0ff", "#1a2150", "#d9e6f2", "#e3ebf5", "#1b2150"];
-/** The tree outside per camera key: summer green through the night, autumn, winter, blossom. */
-export const FOLIAGE_COLORS: readonly string[] = ["#74c494", "#3d6b62", "#2f5550", "#7fcf9c", "#74c494", "#35605a", "#e89a4c", "#f4f7fd", "#f5a9cb"];
+export const PANE_COLORS: readonly string[] = ["#f9d8c4", "#1d2452", "#141a40", "#ffe1b5", "#bfe0ff", "#1a2150", "#bfe0ff", "#d9e6f2", "#e3ebf5", "#cfe8f5", "#1b2150"];
+/** The tree outside per camera key: summer green through the night and the day after, autumn, winter, the first leaves, blossom. */
+export const FOLIAGE_COLORS: readonly string[] = ["#74c494", "#3d6b62", "#2f5550", "#7fcf9c", "#74c494", "#35605a", "#74c494", "#e89a4c", "#f4f7fd", "#a9dc9c", "#f5a9cb"];
 export const LIGHT_KEYS = {
   day: { sky: "#ffffff", ground: "#e6d6d2", fill: 2.3, sun: "#fff3e0", sunPower: 1.5 },
   night: { sky: "#515aa6", ground: "#15173a", fill: 0.85, sun: "#8f9cf0", sunPower: 0.25 },

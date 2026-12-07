@@ -22,4 +22,6 @@ export const AT = {
   phone: [SPOT.parent[0] + 0.95, 1.9, SPOT.parent[2] - 0.35] as Vec3,
   fever: [-1.35, 3.45, -0.7] as Vec3,
   card: [2.1, 2.5, -2.9] as Vec3,
+  dose: [SPOT.parent[0] + 1.05, 2.1, SPOT.parent[2] - 0.4] as Vec3,
+  prep: [1.9, 2.6, -2.6] as Vec3,
 } as const;

@@ -6,13 +6,15 @@ import { worldProgress } from "../hub/worldFlow";
 import { useStoryExit } from "../stories/storyFlow";
 import Hero from "./Hero";
 import StopPanel from "./StopPanel";
-import { AT } from "./scene/events";
+import { AT, LATE_AT } from "./scene/events";
 import { KEY, STOPS } from "./stops";
 import { activePanel, eventProgress, toPos } from "./timeline";
 
 const INTRO_PANEL = 0;
 /** The appointment phone switches from "recording" to "summary" at the same scroll moment as the scene. */
 const isSummaryReady = (pos: number): boolean => eventProgress(pos, KEY.visit) >= AT.visit.summary;
+/** The late-dose phone clears its alert when the scene logs the dose. */
+const isDoseLogged = (pos: number): boolean => eventProgress(pos, KEY.late) >= LATE_AT.taken;
 /** The last panel steps back as the pull-out starts. */
 const PANEL_OUT_AT = 0.04;
 
@@ -28,6 +30,7 @@ export default function StoryScroll() {
   const onExit = useStoryExit("care", 0);
   const [active, setActive] = useState(INTRO_PANEL);
   const [hasSummary, setHasSummary] = useState(false);
+  const [isLogged, setIsLogged] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
   const { scrollYProgress } = useScroll({ target: track, offset: ["start start", "end end"] });
   const { scrollYProgress: exit } = useScroll({ target: tail, offset: ["start end", "end end"] });
@@ -47,6 +50,7 @@ export default function StoryScroll() {
     const pos = toPos(progress);
     setActive(activePanel(pos));
     setHasSummary(isSummaryReady(pos));
+    setIsLogged(isDoseLogged(pos));
   });
   useMotionValueEvent(exit, "change", (progress) => {
     setIsLeaving(progress > PANEL_OUT_AT);
@@ -63,7 +67,7 @@ export default function StoryScroll() {
           const isOn = active === index + 1 && !isLeaving;
           return (
             <section key={stop.id} className="s3d__stop" aria-labelledby={`s3d-${stop.id}`}>
-              <StopPanel stop={stop} isOn={isOn} isLive={isOn && (stop.id !== "visit" || hasSummary)} isNear={Math.abs(active - (index + 1)) <= 1} />
+              <StopPanel stop={stop} isOn={isOn} isLive={isOn && (stop.id !== "visit" || hasSummary) && (stop.id !== "late" || isLogged)} isNear={Math.abs(active - (index + 1)) <= 1} />
             </section>
           );
         })}

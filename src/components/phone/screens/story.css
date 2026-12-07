@@ -138,3 +138,27 @@
 .t-fever__open { align-self: flex-start; }
 .t-fever__note { font-size: calc(var(--u) * 14); }
 .t-fever__note svg { flex: none; }
+
+/* Notifications (the late-dose stop): the pinned "Important" tile and one inbox row, as in the app's notifications screen. */
+.t-pinned { display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 14) calc(var(--u) * 16); border-radius: calc(var(--u) * 20); background: var(--a-warning-soft); }
+.t-pinned > svg:first-child { width: calc(var(--u) * 24); height: calc(var(--u) * 24); color: var(--a-warning); flex: none; }
+.t-linkrow--end { align-self: flex-end; }
+.t-inbox__day { font-size: calc(var(--u) * 17); }
+.t-inbox { display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 12); border-radius: calc(var(--u) * 20); background: color-mix(in srgb, var(--a-surface) 70%, transparent); }
+.t-inbox--unread { background: var(--a-primary-soft); }
+.t-inbox__icon { display: grid; place-items: center; flex: none; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 12); background: var(--a-sunk); color: var(--a-muted); }
+.t-inbox--unread .t-inbox__icon { background: var(--a-warning-soft); color: var(--a-warning); }
+.t-inbox__icon svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.t-inbox__title { font-size: calc(var(--u) * 16); line-height: 1.3; }
+.t-inbox--unread .t-inbox__title { font-weight: 600; }
+.t-inbox__when { display: grid; justify-items: end; gap: calc(var(--u) * 8); flex: none; font-size: calc(var(--u) * 13); color: var(--a-muted); }
+.t-inbox__when i { width: calc(var(--u) * 8); height: calc(var(--u) * 8); border-radius: 50%; background: var(--a-primary); }
+
+/* "İyiyim" settings in the personal space (the check-in stop): section label, reminder note and the ladder preview. */
+.t-caps { text-transform: uppercase; letter-spacing: 0.05em; font-size: calc(var(--u) * 12.5); font-weight: 600; }
+.t-note { display: flex; align-items: flex-start; gap: calc(var(--u) * 8); color: var(--a-muted); font-size: calc(var(--u) * 13.5); line-height: 1.35; }
+.t-note svg { flex: none; width: calc(var(--u) * 16); height: calc(var(--u) * 16); margin-block-start: calc(var(--u) * 1); }
+.t-ladder { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
+.t-ladder__row { display: grid; grid-template-columns: calc(var(--u) * 78) auto minmax(0, 1fr); gap: calc(var(--u) * 10); align-items: start; font-size: calc(var(--u) * 14); line-height: 1.35; }
+.t-ladder__when { font-weight: 600; color: var(--a-muted); font-variant-numeric: tabular-nums; }
+.t-ladder__row svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); color: var(--a-primary); }

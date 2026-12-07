@@ -36,9 +36,10 @@ export function addPeople(stage: Stage): void {
     const awake = 1 - ramp(pos, BABY_KEY.sleep + 0.02, BABY_KEY.sleep + 0.3);
     night.position.set(...(all > 0 ? SPOT.closing[0] : mix(SPOT.seat, SPOT.cribside, laid)));
     /* The fever night: the same parent is back at the crib. */
-    show(night, Math.max(ramp(pos, 0.1, 0.4) * awake, during(pos, BABY_KEY.fever), all), all > 0 ? 1 : lerp(0.86, 1, laid));
+    show(night, Math.max(ramp(pos, 0.1, 0.4) * awake, during(pos, BABY_KEY.fever), during(pos, BABY_KEY.prep), all), all > 0 ? 1 : lerp(0.86, 1, laid));
     morning.position.set(...(all > 0 ? SPOT.closing[1] : SPOT.parent));
-    show(morning, Math.max(during(pos, BABY_KEY.handover), all));
+    /* The day after the fever the other parent is the one about to give the syrup. */
+    show(morning, Math.max(during(pos, BABY_KEY.handover), during(pos, BABY_KEY.dose), all));
     grandma.position.set(...(all > 0 ? SPOT.closing[2] : SPOT.grandma));
     show(grandma, Math.max(during(pos, BABY_KEY.grandma), all));
     show(bottle, during(pos, BABY_KEY.grandma));

@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from "react";
-import { BUILDINGS, FILLERS, HUB_SIBLING, HUB_YOU, ROOF_RISE, buildingById, type BuildingShape, type Vec3 } from "./scene/layout";
+import { BUILDINGS, FILLERS, HUB_SIBLING, HUB_YOU, NEIGHBOUR, ROOF_RISE, buildingById, type BuildingShape, type Vec3 } from "./scene/layout";
 import { KEY_BOUNDS } from "./scene/framing";
 import { BUMPS, PATHS, PLATEAU_HEIGHT, SEA_LEVEL, TOWNS, coastAt, fromMap, groundY, samplePath } from "./scene/terrain";
 import { THREADS, threadControl, threadPoint, type ThreadSpec } from "./scene/threads";
@@ -21,12 +21,12 @@ const PLATEAU = { top: 9.5, foot: 14, sides: 18 } as const;
 /** Threads drawn at each stop; the ones listed in PULSING also carry a pulse. */
 const CARE = ["you", "sibling", "family"] as const;
 const SHOWN: Record<StopId, readonly string[]> = {
-  dose: CARE, vitals: CARE, visit: [...CARE, "summary"], pharmacy: [...CARE, "medication"], duty: CARE, night: [...CARE, "call"], closing: CARE,
+  dose: CARE, vitals: CARE, visit: [...CARE, "summary"], pharmacy: [...CARE, "medication"], duty: CARE, late: [...CARE, "call"], night: [...CARE, "call"], closing: CARE,
 };
 const PULSING: Record<StopId, readonly string[]> = {
-  dose: ["you", "sibling"], vitals: ["you", "sibling"], visit: ["summary"], pharmacy: ["medication"], duty: ["family"], night: ["call"], closing: CARE,
+  dose: ["you", "sibling"], vitals: ["you", "sibling"], visit: ["summary"], pharmacy: ["medication"], duty: ["family"], late: ["sibling", "call"], night: ["call"], closing: CARE,
 };
-const DUTY_STOPS: readonly StopId[] = ["duty", "night", "closing"];
+const DUTY_STOPS: readonly StopId[] = ["duty", "late", "night", "closing"];
 
 /** SVG y grows downwards; the image plane's y grows upwards. */
 const project = (point: Vec3): Point => {
@@ -137,7 +137,8 @@ export default function StaticMap({ stop, viewBox, className = "", isBare = fals
   const pulsing = stop ? PULSING[stop.id] : CARE;
   const focus = stop ? stop.focus : [];
   const isNight = stop?.isNight ?? false;
-  const lit = new Set(focus.map((id) => buildingById(id) as BuildingShape));
+  /* At night the neighbour (an emergency contact) has heard too: their window is lit with the family's. */
+  const lit = new Set<BuildingShape>([...focus.map((id) => buildingById(id)), ...(stop?.id === "night" ? [NEIGHBOUR] : [])]);
   const bounds = KEY_BOUNDS[key];
   const ownBox = [bounds.minX - VIEW_PAD, -bounds.maxY - VIEW_PAD, bounds.maxX - bounds.minX + VIEW_PAD * 2, bounds.maxY - bounds.minY + VIEW_PAD * 2].map((n) => n.toFixed(2)).join(" ");
   return (

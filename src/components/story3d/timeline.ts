@@ -5,7 +5,7 @@
  */
 
 /** Stops of the patient care story; a story with another count passes its own to the functions below. */
-export const STOP_COUNT = 7;
+export const STOP_COUNT = 8;
 /** Camera keys: 0 is the intro overview, 1..STOP_COUNT are the stops. */
 export const KEY_COUNT = STOP_COUNT + 1;
 

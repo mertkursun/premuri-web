@@ -32,9 +32,9 @@ export function atKey(values: readonly number[], pos: number): number {
 export const CYCLE = { days: 28, periodDays: 5, gapShare: 6 / 360, labels: [1, 7, 14, 21, 28] } as const;
 /**
  * Days since the story's first cycle began, per camera key: the opening mirrors the app ("9 days to your period"), then day 1 of the
- * next period, day 14 three cycles on, day 26 (the period is near) and day 19 again (the phone's cycle screen shows the same day).
+ * next period, day 8 of that cycle (the fertile window is still ahead), day 14 three cycles on, day 26 (the period is near) and day 19 again (the phone's cycle screen shows the same day).
  */
-const CYCLE_DAYS_AT: readonly number[] = [19, 29, 126, 138, 159];
+const CYCLE_DAYS_AT: readonly number[] = [19, 29, 36, 126, 138, 159];
 /** At the first stop the period's days are logged one after the other while the camera rests there. */
 const logged = (pos: number): number => (CYCLE.periodDays - 1) * ramp(eventProgress(pos, 1), 0.2, 0.75) * (1 - ramp(pos, 1, 1.35));
 export const cycleDays = (pos: number): number => atKey(CYCLE_DAYS_AT, pos) + logged(pos);
@@ -46,24 +46,29 @@ export const isPeriodDay = (day: number): boolean => day >= 1 && day <= CYCLE.pe
 /** The number in the middle, as in the app: the day of the period while it lasts, else the days until the next one. */
 export const cycleNumeral = (pos: number): number => { const day = cycleDay(pos); return isPeriodDay(day) ? day : CYCLE.days - day; };
 /** Finished cycles kept as history rings behind the dial (none at the first entry, three at the pattern), as a running amount. */
-export const cyclesKept = (pos: number): number => Math.min(3, Math.max(0, cycleDays(pos) / CYCLE.days - 1.2));
+export const cyclesKept = (pos: number): number => Math.min(3, Math.max(0, cycleDays(pos) / CYCLE.days - 1.4));
 /**
  * Half width of the dashed estimate at the top, as a share of the turn. The app starts with three days either side and narrows it
  * once enough cycles have been measured.
  */
-const RANGE_DAYS_AT: readonly number[] = [3, 3, 1, 1, 1];
+const RANGE_DAYS_AT: readonly number[] = [3, 3, 3, 1, 1, 1];
 export const cycleRange = (pos: number): number => atKey(RANGE_DAYS_AT, pos) / CYCLE.days;
 /** The lit arc stops short of the dashed estimate, as on the app's ring. */
 export const cycleLit = (pos: number): number => Math.min(cycleShare(pos), 1 - cycleRange(pos) - CYCLE.gapShare);
 /** Where the "period is near" update leaves the dial (two days before the estimate). */
 export const NEAR_SHARE = 26 / CYCLE.days;
+/**
+ * The estimated fertile window of a 28 day cycle (days 9 to 15), drawn as a dashed arc inside the track: dashed means estimated,
+ * as everywhere on the dial. Only the mode stop shows it.
+ */
+export const FERTILE = { from: 8 / CYCLE.days, to: 15 / CYCLE.days, radius: 1.95 } as const;
 
 const frame = (half: number, low: number = -half, high: number = half): Bounds => boundsOf([onDial(-half, low), onDial(half, low), onDial(-half, high), onDial(half, high)]);
 /** Radius of the outermost history ring of the cycle dial. */
 export const HISTORY = { first: DIAL.plate + 0.28, step: 0.2 } as const;
 const [NEAR, WITH_HISTORY] = [frame(3.72), frame(HISTORY.first + HISTORY.step * 2 + 0.12)];
 /** Camera framing per key. One subject: the camera only pushes in or out a little; the dial itself does the moving. */
-export const DIAL_BOUNDS: readonly Bounds[] = [frame(3.9), NEAR, WITH_HISTORY, WITH_HISTORY, WITH_HISTORY];
+export const DIAL_BOUNDS: readonly Bounds[] = [frame(3.9), NEAR, NEAR, WITH_HISTORY, WITH_HISTORY, WITH_HISTORY];
 export const DIAL_MAX_ZOOM = 110;
 
 /** A story position at which the camera rests on a key: what the flat drawings show for a stop. */
