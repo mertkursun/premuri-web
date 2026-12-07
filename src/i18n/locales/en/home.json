@@ -13,14 +13,14 @@
     "swipe": "Swipe to take",
     "swipeAria": "Swipe to take. You can also mark it with the Enter or Space key.",
     "done": "Taken",
-    "told": "The care team has been notified.",
+    "told": "This is only a practice run. Nobody was notified.",
     "reset": "Try again",
     "note": "This is a demo and runs on sample data."
   },
   "sos": {
     "eyebrow": "Emergency",
     "title": "Hold for 3 seconds. The ring does the rest.",
-    "lead": "SOS is free on every plan: a notification, location and email go to the team. On the Free plan a limited number of SMS can also go to emergency contacts; Plus adds automatic calls.",
+    "lead": "SOS is free on every plan: a notification and email go to the team. If location access was already granted, a map link is added to the messages; if no position is available, the SOS goes out without one. On the Free plan you can also send an SMS to your emergency contacts from your own phone line, with the location link included; Plus adds automatic SMS and calls.",
     "fallLabel": "How fall detection works",
     "fall": {
       "impact": "The phone detects a hard impact",
@@ -31,7 +31,7 @@
     "fine": "Fall detection only works while the app is open and cannot promise to catch every fall. Premuri does not replace emergency services; in a serious situation call your local emergency number (112 in Türkiye and the EU, 911 in the US).",
     "btnAria": "SOS demo button. Press and hold; after 3 seconds a sample alert is sent.",
     "hold": "Keep holding, seconds left:",
-    "sent": "Sent. The care team has been notified.",
+    "sent": "Sent. This is only a practice run, nobody was notified.",
     "reset": "Try again",
     "demoNote": "This is a demo; nothing is sent.",
     "channels": {
@@ -113,7 +113,7 @@
       "items": [
         "Personal space; join anyone's care group for free",
         "Medication, task, appointment and measurement tracking",
-        "SOS: notification, location and email to the team; a limited number of SMS",
+        "SOS: notification and email to the team, with a location link when allowed; SMS from your own line",
         "3 AI summaries per month",
         "Create one baby group"
       ]

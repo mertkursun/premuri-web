@@ -13,14 +13,14 @@
     "swipe": "Almak için kaydır",
     "swipeAria": "Almak için kaydır. Klavyede Enter veya Boşluk tuşuyla da işaretlenir.",
     "done": "Alındı",
-    "told": "Bakım ekibi bilgilendirildi.",
+    "told": "Bu bir deneme. Kimseye bildirim gitmedi.",
     "reset": "Yeniden dene",
     "note": "Bu bir demodur; örnek verilerle çalışır."
   },
   "sos": {
     "eyebrow": "Acil durum",
     "title": "3 saniye basılı tut. Gerisini halka halleder.",
-    "lead": "SOS her planda ücretsizdir: ekibe bildirim, konum ve e-posta gider. Ücretsiz planda acil kişilere sınırlı sayıda SMS da gönderilebilir; Plus ile otomatik arama eklenir.",
+    "lead": "SOS her planda ücretsizdir: ekibe bildirim ve e-posta gider. Konum izni zaten verilmişse mesajlara harita bağlantısı eklenir; konum alınamazsa SOS konumsuz gider. Ücretsiz planda acil kişilere kendi hattınızdan SMS de gönderebilirsiniz, konum bağlantısı bu SMS'e de eklenir; Plus ile otomatik SMS ve arama eklenir.",
     "fallLabel": "Düşme algılama nasıl çalışır",
     "fall": {
       "impact": "Telefon sert bir çarpma algılar",
@@ -31,7 +31,7 @@
     "fine": "Düşme algılama yalnızca uygulama açıkken çalışır ve her düşmeyi yakalamayı garanti etmez. Premuri acil servisin yerini tutmaz; ciddi durumda doğrudan yerel acil numarayı ara (Türkiye ve AB'de 112, ABD'de 911).",
     "btnAria": "SOS demo düğmesi. Basılı tut, 3 saniye sonra örnek bildirim gönderilir.",
     "hold": "Basılı tut, kalan saniye:",
-    "sent": "Gönderildi. Bakım ekibi bilgilendirildi.",
+    "sent": "Gönderildi. Bu bir deneme, kimseye bildirim gitmedi.",
     "reset": "Yeniden dene",
     "demoNote": "Bu bir demodur; hiçbir şey gönderilmez.",
     "channels": {
@@ -113,7 +113,7 @@
       "items": [
         "Kişisel alan; başkasının bakım grubuna ücretsiz katılım",
         "İlaç, görev, randevu ve ölçüm takibi",
-        "SOS: ekibe bildirim, konum ve e-posta; sınırlı sayıda SMS",
+        "SOS: ekibe bildirim ve e-posta, izin varsa konum bağlantısıyla; kendi hattınızdan SMS",
         "Ayda 3 yapay zekâ özeti",
         "Bir bebek grubu kurma"
       ]
