@@ -10,7 +10,7 @@ export const APPLE_EULA_URL = "https://www.apple.com/legal/internet-services/itu
 export const APPLE_SUBSCRIPTIONS_URL = "https://apps.apple.com/account/subscriptions";
 
 /** Date shown on every legal page. */
-export const LEGAL_UPDATED = "2026-12-07";
+export const LEGAL_UPDATED = "2026-12-09";
 
 export const ROUTES = {
   home: "/",
