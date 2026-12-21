@@ -1,8 +1,8 @@
 {
   "intro": {
-    "kicker": "Kırk Taşlı Yol",
-    "title": "Kırk hafta, kırk taş, sekiz soru.",
-    "lead": "Gebelik evinin kapısından kırk taş çıkar; her taş bir hafta. Haftası gelen taş yanar, büyük taşlar kontrol haftalarıdır. Kaydırdıkça yol sekiz soruda durur ve bebek evinin kapısında biter.",
+    "kicker": "Gebelik",
+    "title": "Kırk hafta, kırk taşlı yol.",
+    "lead": "Her taş bir haftayı gösteriyor. Sarı renkle yanan taşlar geçen haftalar, büyük taşlar örnek takvimdeki kontrol haftaları. Yol boyunca belirli haftalarda durup gebelik takibini tanıtacağız.",
     "hint": "Kaydır"
   },
   "legend": {
@@ -14,107 +14,242 @@
   "noteShort": "Bilgi amaçlıdır; tıbbi tavsiye değildir.",
   "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Plana bağlı özellikler durakta yazar.",
   "stops": {
-    "week": {
-      "kicker": "8. hafta",
-      "title": "Bu hafta ne oluyor?",
-      "body": "Her hafta yeni bir kart açılır: bebeğin o haftaki ölçüsü, bir meyveyle karşılaştırması ve kısa bir gelişim notu. Yoldaki büyük taşlar kontrol haftaları: takvim ülkene göre gelir, yapılanı işaretlersin. Doktorunun takvimi her zaman geçerlidir.",
+    "start": {
+      "kicker": "5. hafta · Yolculuğun başlangıcı",
+      "title": "İki çizgi. Binlerce düşünce.",
+      "body": "Biraz heyecan, biraz şaşkınlık, belki de biraz endişe… Son adet tarihini, tahmini doğum tarihini veya ultrason bilgilerini girerek gebelik takibini başlat. Bebeğinle tanışacağın güne doğru ilk adımını at.",
       "features": [
-        "Hafta hafta gelişim",
-        "Kontrol takvimi"
+        {
+          "title": "Tahmini doğum tarihi",
+          "body": "Son adet tarihinden ya da ultrason tarihinden hesaplanır; doktorunun verdiği tarihi doğrudan da girebilirsin. Sonradan düzeltebilirsin."
+        },
+        {
+          "title": "Gebelik haftası",
+          "body": "Haftan ve günün her gün kendiliğinden ilerler; doğuma kaç gün kaldığını ana ekranda görürsün."
+        },
+        {
+          "title": "Kişisel alan",
+          "body": "Gebelik takibi yalnız kişisel alanında açılır. Verilerin AB'de saklanır; sen açmadıkça kimse göremez."
+        }
+      ],
+      "phone": "Örnek ekran: gebelik haftasının hesaplanması"
+    },
+    "week": {
+      "kicker": "8. hafta · Haftalık gelişim",
+      "title": "Bu hafta ne oluyor?",
+      "body": "Her hafta yeni bir kart açılır; bebeğinin o haftaki ölçüsü, bir meyveyle karşılaştırması ve kısa bir gelişim notu. Her hafta bebeğinin yaklaşık büyüklüğünü, ağırlığını ve gelişiminde yaşanan değişimleri keşfet.",
+      "features": [
+        "Hafta hafta gelişim"
       ],
       "phone": "Örnek ekran: hafta hafta gelişim"
     },
-    "food": {
-      "kicker": "12. hafta",
-      "title": "Bunu yiyebilir miyim?",
-      "body": "Yiyecek listesi yalnız dikkat isteyenleri gösterir; hiçbir işaret “yiyebilirsin” demez. Listede olmayanı ve ilaçlarını yapay zekâya sorabilirsin: not doktor incelemesinden geçmemiştir, kararı doktorun verir. Ayrı açık rıza ister.",
+    "checkups": {
+      "kicker": "12. hafta · Kontrol takvimi",
+      "title": "Kontroller, doktor randevuları, unutmak istemediğin sorular…",
+      "body": "Ülkene uygun kontrol takvimini incele, tamamlanan kontrolleri işaretle ve yaklaşanları randevularınla ilişkilendir. Doktoruna sormak istediklerini de aklına geldikçe ekle.",
       "features": [
-        "Bunu yiyebilir miyim?",
-        "İlaçlarımı gözden geçir"
+        {
+          "title": "Kontrol takvimi",
+          "body": "Türkiye, Birleşik Krallık ve Almanya için ülkeye özel takvim, diğer ülkeler için uluslararası takvim gösterilir."
+        },
+        {
+          "title": "Randevu",
+          "body": "Kontrolü randevunla eşleştirebilir, tamamlandığında işaretleyebilirsin."
+        }
+      ],
+      "notes": [
+        "Kontrol tarihleri için doktorunun yönlendirmesini esas al."
+      ],
+      "phone": "Örnek ekran: kontrol takvimi"
+    },
+    "food": {
+      "kicker": "14. hafta · Yiyecek kontrolü",
+      "title": "Menüye bakarken bir de Premuri’ye bak.",
+      "body": "Premuri’de gebelikte dikkat gerektiren yiyeceklere göz atabilir, listede bulamadıklarını yapay zekâya sorabilirsin.",
+      "features": [
+        {
+          "title": "Yiyecek rehberi",
+          "body": "Dikkat isteyen 67 yiyecek dört işaretle listelenir: kaçın, sınırlı tüket, iyi pişmiş ya da pastörize, doktoruna sor. Her birinin kaynağı yazar; hiçbir işaret “yiyebilirsin” demez."
+        },
+        {
+          "title": "Çevrimdışı erişim",
+          "body": "Liste uygulamanın içinde gelir; internet olmadan da arayabilirsin, aramaların cihazında kalır. Yapay zekâya sormak için internet gerekir."
+        }
       ],
       "plan": "Yapay zekâ notu: Plus ve Pro",
+      "notes": [
+        "Liste bilgilendirme amaçlıdır. Listede bulunmaması bir yiyeceğin güvenli olduğunu göstermez. Yapay zekâ hata içerebilir. Doktoruna danış."
+      ],
       "phone": "Örnek ekran: yiyecek listesi ve yapay zekâ notu"
     },
+    "photo": {
+      "kicker": "18. hafta · Fotoğraf günlüğü",
+      "title": "Aynanın karşısında her gün fark etmeyebilirsin.",
+      "body": "Ama birkaç hafta önceki fotoğrafına baktığında değişimi göreceksin. Her hafta aynı aynanın karşısına geç. Bir fotoğraf çek. Bebeğin büyürken senin de nasıl değiştiğini hafta hafta sakla. Bir gün birlikte bakabileceğiniz bir anı olsun.",
+      "features": [
+        {
+          "title": "Haftalık hatırlatma",
+          "body": "Seçtiğin gün ve saatte telefonun hatırlatır; o haftanın fotoğrafı varsa hatırlatma atlanır. Bildirimde yalnız “Bir hatırlatman var” yazar."
+        },
+        {
+          "title": "Konum gizliliği",
+          "body": "Yüklemeden önce fotoğrafın konum ve cihaz bilgileri silinir. Fotoğraflarını yalnız sen görebilirsin."
+        }
+      ],
+      "phone": "Örnek ekran: karın fotoğrafları"
+    },
     "scan": {
-      "kicker": "20. hafta",
-      "title": "Ultrasonda ne yazıyor?",
-      "body": "Çıktının fotoğrafını çekersin; yapay zekâ yazılı ölçümleri taslak olarak doldurur, sen fotoğrafla karşılaştırıp onaylarsın. Değerler yorumlanmaz, anlamını doktorunla konuşursun. Ayrı açık rıza ister. Karın fotoğrafların haftalarına göre birikir, yapay zekâya gönderilmez.",
+      "kicker": "20. hafta · Ultrason",
+      "title": "Ultrason çıktısındaki ölçümler",
+      "body": "Çıktının fotoğrafını ultrason albümüne ekle. İzin verirsen yapay zekâ fotoğrafta yazan ölçümleri forma aktarır, onaylarsan kaydedilir. Karın fotoğrafların haftalarına göre birikir, yapay zekâya gönderilmez.",
       "features": [
         "Ultrason albümü",
-        "Değerleri fotoğraftan oku",
-        "Karın fotoğrafları"
+        "Değerleri fotoğraftan oku"
       ],
       "plan": "Fotoğraftan okuma: Plus ve Pro",
       "phone": "Örnek ekran: ultrason detayı"
     },
-    "call": {
-      "kicker": "30. hafta",
-      "title": "Ne zaman aramalıyım?",
-      "body": "Tehlike işaretleri tek ekranda: kanama, şiddetli baş ağrısı, bebeğin hareketlerinin azalması gibi 14 işaret; altında acil numara, doktorun ve SOS düğmeleri. Tansiyonun yüksek çıkarsa “doktorunu ara” uyarısını görürsün. Hareket sayacı 10 hareketin kaç dakikada geldiğini tutar. Uygulama tanı koymaz.",
+    "kicks": {
+      "kicker": "28. hafta · Bebek hareketleri",
+      "title": "İçeride biri var. Hem de oldukça hareketli.",
+      "body": "Bazen küçük bir tekme, bazen bir dönüş, bazen de karnının bir ucundan diğerine doğru uzanan bir hareket. Artık bebeğinin kendine özgü hareketlerini tanımaya başlıyorsun. Doktorun hareket takibi önerdiyse Premuri'nin hareket sayacını başlat. Bebeğinin her hareketini hissettiğinde ekrana dokun. Premuri, 10 hareketi ne kadar sürede hissettiğini kaydetsin.",
       "features": [
-        "Tehlike işaretleri",
-        "Tansiyon uyarısı",
-        "Hareket sayacı",
-        "Acil kartta gebelik satırı"
+        {
+          "title": "Hareket sayacı",
+          "body": "Bebeğinin hissettiğin tekme, dönüş ve diğer hareketlerini birer dokunuşla kaydet."
+        },
+        {
+          "title": "Süre takibi",
+          "body": "İlk hareketten itibaren 10 hareketin ne kadar sürede gerçekleştiğini takip et."
+        },
+        {
+          "title": "Çevrimdışı kayıt",
+          "body": "İnternet bağlantın olmadığında kayıtların cihazında bekler. Bağlantı yeniden kurulduğunda eşitlenir."
+        }
+      ],
+      "notes": [
+        "Bu sayı tıbbi bir güvenlik eşiği değildir."
+      ],
+      "phone": "Örnek ekran: hareket sayacı"
+    },
+    "call": {
+      "kicker": "30. hafta · Tehlike işaretleri",
+      "title": "Hangi belirtileri ciddiye alman gerektiğini önceden bilmek önemlidir.",
+      "body": "Premuri, gebelikte dikkat edilmesi gereken 14 tehlike işaretini tek ekranda bir araya getirir. Bu belirtilerden birini yaşarsan beklemeden tıbbi yardım al.",
+      "features": [
+        {
+          "title": "14 tehlike işareti",
+          "body": "Gebelikte acil değerlendirme gerektirebilecek belirtileri önceden tanı. Liste CDC “Hear Her” uyarı işaretlerine, ACOG ve WHO kaynaklarına dayanır."
+        },
+        {
+          "title": "Doktorunu ara",
+          "body": "Kayıtlı doktorunun telefon numarasına aynı ekrandan ulaş."
+        },
+        {
+          "title": "Acil yardım",
+          "body": "Bulunduğun ülkedeki acil yardım numarasını doğrudan ara."
+        },
+        {
+          "title": "SOS",
+          "body": "Belirlediğin yakınlarına acil durum bildirimi gönder. İzin verdiysen ve konumun alınabilirse konum bağlantın da paylaşılır."
+        }
+      ],
+      "notes": [
+        "Premuri tanı koymaz ve acil sağlık hizmetlerinin yerini tutmaz."
       ],
       "phone": "Örnek ekran: tehlike işaretleri"
     },
+    "mind": {
+      "kicker": "33. hafta · Ruh sağlığı",
+      "title": "Her gün aynı heyecanla uyanmak zorunda değilsin.",
+      "body": "Bazen mutlu, bazen kaygılı, bazen de sadece yorgun hissedebilirsin. Kendine birkaç dakika ayır. Bugün nasıl hissettiğini kaydet. Zaman içinde duygularının nasıl değiştiğini fark et. Senin nasıl hissettiğin de önemli.",
+      "features": [
+        {
+          "title": "Ruh hâli takibi",
+          "body": "Her gün altı duygudan sana uyanları ve uykunu işaretlersin; son dört haftanı tek bakışta görürsün."
+        },
+        {
+          "title": "Kişisel günlük",
+          "body": "Günün kaydına 500 karaktere kadar kendi notunu eklersin. Kayıtların yalnız sana açıktır."
+        },
+        {
+          "title": "Destek kaynakları",
+          "body": "Ülkene göre destek hatları, doktorunu arama satırı ve dokuz soruluk ruh hâli soruları bir arada. Soruların yanıtları kaydedilmez ve tanı koymaz."
+        }
+      ],
+      "phone": "Örnek ekran: belirtiler ve ruh hâli"
+    },
     "bag": {
-      "kicker": "34. hafta",
-      "title": "Çantam hazır mı?",
-      "body": "Hastane çantası hazır bir listeyle gelir; kendi maddelerini eklersin. Doğum planında yedi tercihini işaretler, PDF olarak doktorunla paylaşırsın: tercih listesidir, tıbbi tavsiye değildir. Beğendiğin isimler yalnız telefonunda birikir.",
+      "kicker": "35. hafta · Doğum çantası",
+      "title": "Zaman yaklaştıkça stres ve heyecan artar. Bir şeyleri unutmak istemezsin.",
+      "body": "Hastane çantası için hazır bir liste gelir, kendi maddelerini ekleyebilirsin. Doğum planında tercihlerini işaretler, PDF olarak doktorunla paylaşabilirsin.",
       "features": [
         "Hastane çantası",
-        "Doğum planı (PDF)",
-        "İsim listesi"
+        "Doğum planı (PDF)"
       ],
       "phone": "Örnek ekran: hastane çantası"
     },
-    "counters": {
-      "kicker": "38. hafta",
-      "title": "Bu kasılma mı?",
-      "body": "Bunu uygulama söyleyemez; zamanlayıcı süreyi ve aralığı tutar. Kasılmalar düzenli hâle gelince doktorunu ya da hastaneni aramanı söyler; doktorun farklı bir zaman söylediyse onu izlersin. “Yakınlarıma haber ver”e sen dokunursun, kendiliğinden gitmez.",
-      "features": [
-        "Kasılma zamanlayıcısı",
-        "Yakınlarıma haber ver"
-      ],
-      "plan": "Bildirim her planda · SMS: Plus ve Pro",
-      "phone": "Örnek ekran: kasılma zamanlayıcısı"
-    },
     "labor": {
-      "kicker": "40. hafta",
-      "title": "Doğum başladı; kim bilecek?",
-      "body": "“Doğum başladı” düğmesini 2 saniye basılı tutar, onaylarsın: seçtiğin en çok beş kişiye haber gider. Mesajda yalnız adın ve olay yazar; hafta ya da ölçüm yazmaz. Açtıysan hastanenin adı ve konumu da eklenir. Aynı ekranda hastaneni arar, yol tarifini açarsın.",
+      "kicker": "40. hafta · Doğum başladı",
+      "title": "Aylardır beklediğin o an geldi.",
+      "body": "Çantan hazır. Hastanen belli. Şimdi belki de yapmak isteyeceğin son şey herkesi tek tek aramak. “Doğum başladı” düğmesini iki saniye basılı tut ve seçtiğin beş kişiye kadar haber gönder.",
       "features": [
-        "Doğum başladı",
-        "Hastane ve yol tarifi"
+        {
+          "title": "Doğum bildirimi",
+          "body": "Göndermeden önce kime gideceğini ve mesajı görürsün. Mesajda yalnız adın ve doğumun başladığı yazar; hafta ya da ölçüm yazmaz."
+        },
+        {
+          "title": "Hastane konumu",
+          "body": "Açtıysan hastanenin adı ve konumu da habere eklenir; kapatırsan gönderilmez."
+        },
+        {
+          "title": "Yol tarifi",
+          "body": "Haber gittikten sonra aynı ekrandan hastaneni arar, yol tarifini açarsın."
+        }
       ],
       "plan": "Bildirim her planda · SMS: Plus ve Pro",
       "phone": "Örnek ekran: doğum başladı"
     },
     "closing": {
       "kicker": "Doğumdan sonra",
-      "title": "Sonra ne olur?",
-      "body": "Yol bebek evinin kapısında biter, kaydın yerinde kalır. Bebek bakım grubunu kurarken istersen doğum haftasını ve beğendiğin isimleri forma alırsın; başka hiçbir şey kendiliğinden taşınmaz. İstersen doğum sonrası kartı açılır. Gebeliğin, senin kaydın.",
+      "title": "Herkes bebeği soruyor. Peki sen nasılsın?",
+      "body": "Bebeğinin beslenmesini, uykusunu ve kontrollerini takip ederken kendi ihtiyaçlarını ertelemek kolay olabilir ama beslenmen ve dinlenmen hâlâ bebeğini etkiliyor. O yüzden senin sağlığın da hâlâ bebeğininki kadar önemli.",
       "features": [
-        "Gebelik takibi",
-        "Gebelik kaydımdan doldur",
-        "Doğum sonrası"
+        {
+          "title": "Doğum sonrası takip",
+          "body": "İstersen doğumdan sonraki ilk 12 haftanı izlersin: haftan, tehlike işaretleri, ruh hâli soruları ve destek seçenekleri bir arada. Doğum tarihin yalnız telefonunda tutulur."
+        },
+        {
+          "title": "6. hafta kontrolü",
+          "body": "Doğumdan sonraki 4. ve 8. haftalar arasında ekranda hatırlatılır; randevunu oluşturur, yapıldığında işaretlersin."
+        },
+        {
+          "title": "Tehlike işaretleri",
+          "body": "Doğumdan sonraki haftalarda dikkat edilmesi gereken 15 işaret tek ekranda; doktorunu ya da acil hattı aynı yerden ararsın."
+        },
+        {
+          "title": "Bebek bakım grubu",
+          "body": "Bebeğinin sağlığını da Premuri üzerinden takip edebilmek için bebek bakım grubu kurabilirsin. İstersen gebelik kaydından doğum haftasını ve beğendiğin isimleri forma alırsın. Ücretsiz planda partnerini ikinci bakıcı olarak davet edebilirsin; davet edilenler ücretsiz katılır."
+        }
       ],
-      "phone": "Örnek ekran: gebelik"
+      "phone": "Örnek ekran: doğum sonrası"
     }
   },
   "chips": {
+    "start": "5. hafta",
     "week": "8. hafta",
-    "food": "12. hafta",
+    "checkups": "12. hafta",
+    "food": "14. hafta",
+    "photo": "18. hafta",
     "scan": "20. hafta",
+    "kicks": "28. hafta",
     "call": "30. hafta",
-    "bag": "34. hafta",
-    "counters": "38. hafta",
+    "mind": "33. hafta",
+    "bag": "35. hafta",
     "labor": "40. hafta",
     "closing": "Doğumdan sonra",
     "told": "Haber gitti",
-    "checkup": "Büyük taş: kontrol haftası"
+    "checkup": "Büyük taş: sıradaki kontrol"
   },
   "outro": {
     "eyebrow": "Hikâyenin sonu",
@@ -194,6 +329,125 @@
       "callHospital": "Hastaneyi ara",
       "directions": "Yol tarifi",
       "closeLater": "Bebek doğduğunda takibi ayarlardan kapatabilirsin."
+    },
+    "dating": {
+      "title": "Haftanı nasıl hesaplayalım?",
+      "methods": {
+        "lmp": {
+          "title": "Son adet tarihim",
+          "desc": "İlk günü biliyorsan"
+        },
+        "edd": {
+          "title": "Doktorumun verdiği doğum tarihi",
+          "desc": "Doktorun bir tarih söylediyse"
+        },
+        "ultrasound": {
+          "title": "Ultrason tarihi",
+          "desc": "Doktorun düzelttiği tarih"
+        }
+      },
+      "dateLabel": "Son adetinin ilk günü",
+      "date": "3 Kasım",
+      "today": "Bugün 5 hafta 2 gün",
+      "edd": "TDT 10 Ağustos (tahmini)",
+      "storage": "Verilerin AB'de saklanır; sen açmadıkça kimse göremez.",
+      "continue": "Devam et"
+    },
+    "checkups": {
+      "title": "Kontrol takvimi",
+      "intro": "Doktorunun takvimi her zaman geçerlidir.",
+      "today": "Bugün · 12 hafta",
+      "rows": {
+        "visit1": {
+          "title": "1. izlem",
+          "weeks": "0–13. hafta"
+        },
+        "nt": {
+          "title": "Ense saydamlığı ultrasonu ve kombine test",
+          "weeks": "11–14. hafta"
+        },
+        "afp": {
+          "title": "AFP kan testi",
+          "weeks": "16–20. hafta"
+        },
+        "visit2": {
+          "title": "2. izlem",
+          "weeks": "18–24. hafta"
+        }
+      },
+      "states": {
+        "done": "Yapıldı",
+        "planned": "Randevu var",
+        "soon": "4 hafta içinde",
+        "later": "6 hafta içinde"
+      },
+      "source": "Kaynak: T.C. Sağlık Bakanlığı, Doğum Öncesi Bakım Yönetim Rehberi"
+    },
+    "belly": {
+      "title": "Karın fotoğrafları",
+      "tabs": {
+        "weeks": "Haftalar",
+        "compare": "Karşılaştır"
+      },
+      "summary": "Fotoğraflı hafta: 9/15",
+      "reminder": "Haftalık hatırlatma",
+      "reminderValue": "Pazar 10:00",
+      "add": "Bu haftanın fotoğrafını ekle",
+      "privacy": "Fotoğrafların yalnız sana açık, özel bir alanda saklanır. Hiçbir fotoğraf yapay zekâya gönderilmez."
+    },
+    "kicks": {
+      "title": "Hareket sayacı",
+      "count": "7",
+      "target": "/ 10",
+      "elapsed": "18 dakikadır",
+      "button": "Hareket",
+      "hint": "Her harekette düğmeye dokun.",
+      "finish": "Bitir",
+      "result": "10 hareket 26 dakikada",
+      "newCount": "Yeni sayım",
+      "offline": "Kayıtların telefonunda tutuluyor; bağlantı gelince eşitlenir.",
+      "pattern": "Amaç bebeğinin kendi hareket düzenini tanımak. Her bebek farklıdır; tek bir doğru sayı yok.",
+      "history": "Önceki sayımlar",
+      "earlier": "10 hareket · 31 dk",
+      "earlierWhen": "Dün"
+    },
+    "mood": {
+      "title": "Belirtiler ve ruh hali",
+      "weave": "Son 4 hafta",
+      "weaveCount": "28 günde 20 kayıt",
+      "today": "Bugün nasılsın?",
+      "moods": {
+        "calm": "Sakin",
+        "happy": "Mutlu",
+        "anxious": "Kaygılı",
+        "low": "Hüzünlü",
+        "irritable": "Sinirli",
+        "overwhelmed": "Bunalmış"
+      },
+      "noteLabel": "Not (isteğe bağlı)",
+      "note": "Akşam yürüyüşü iyi geldi.",
+      "mental": "Ruh sağlığın",
+      "check": "Ruh hali soruları",
+      "checkSub": "9 soru · yaklaşık 2 dakika",
+      "support": "Destek seçenekleri",
+      "supportSub": "Konuşmak istersen"
+    },
+    "postpartum": {
+      "title": "Doğum sonrası",
+      "week": "Doğumdan sonra 5. hafta",
+      "days": "Doğumun üzerinden 31 gün geçti",
+      "check": "6. hafta kontrolü",
+      "now": "Şimdi",
+      "window": "4–8. hafta arası",
+      "checkBody": "Doğumdan sonraki kontrolünde iyileşmeni ve nasıl hissettiğini doktorunla konuşursun.",
+      "tools": {
+        "danger": "Tehlike işaretleri",
+        "mood": "Ruh hali soruları",
+        "support": "Destek seçenekleri"
+      },
+      "emergencyLead": "Acil bir durumdaysan",
+      "callEmergency": "Acil hattı ara: 112",
+      "privacy": "Doğum tarihin yalnız bu telefonda tutulur."
     }
   }
 }

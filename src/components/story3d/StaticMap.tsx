@@ -21,12 +21,14 @@ const PLATEAU = { top: 9.5, foot: 14, sides: 18 } as const;
 /** Threads drawn at each stop; the ones listed in PULSING also carry a pulse. */
 const CARE = ["you", "sibling", "family"] as const;
 const SHOWN: Record<StopId, readonly string[]> = {
-  dose: CARE, vitals: CARE, visit: [...CARE, "summary"], pharmacy: [...CARE, "medication"], duty: CARE, late: [...CARE, "call"], night: [...CARE, "call"], closing: CARE,
+  dose: CARE, vitals: CARE, appt: [...CARE, "share", "call"], visit: [...CARE, "summary"], pharmacy: [...CARE, "medication"], duty: CARE, late: [...CARE, "call"],
+  night: [...CARE, "call"], notes: CARE, tasks: [...CARE, "share"], closing: CARE,
 };
 const PULSING: Record<StopId, readonly string[]> = {
-  dose: ["you", "sibling"], vitals: ["you", "sibling"], visit: ["summary"], pharmacy: ["medication"], duty: ["family"], late: ["sibling", "call"], night: ["call"], closing: CARE,
+  dose: ["you", "sibling"], vitals: ["you", "sibling"], appt: ["share", "call"], visit: ["summary"], pharmacy: ["medication"], duty: ["family"], late: ["sibling", "call"],
+  night: ["call"], notes: ["you", "sibling"], tasks: ["share"], closing: CARE,
 };
-const DUTY_STOPS: readonly StopId[] = ["duty", "late", "night", "closing"];
+const DUTY_STOPS: readonly StopId[] = ["duty", "late", "night", "notes", "tasks", "closing"];
 
 /** SVG y grows downwards; the image plane's y grows upwards. */
 const project = (point: Vec3): Point => {

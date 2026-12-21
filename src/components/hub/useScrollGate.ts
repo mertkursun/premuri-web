@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * The hub's scroll gate (wheel and trackpad only). At the top of the page the first scroll gesture does not move the page: it is
  * absorbed and the arrow answers (one or two beats); the arrow is then lit and the next gesture scrolls as usual. Keys, touch, the
  * scrollbar and focus are never held, and nothing is held for longer than `maxMs`.
+ *
+ * With `onPass` the lit gate leads somewhere else than down the page (into a story): the next gesture is absorbed too and handed to
+ * `onPass`. It answers whether it took the gesture; if it did, the page stays put until the hub is replaced or `onPass` is withdrawn.
  */
 const GATE = {
   /** The page counts as at its top within this many pixels. */
@@ -22,12 +25,16 @@ const GATE = {
 } as const;
 
 export type GateState = "rest" | "arming" | "armed";
+type Phase = GateState | "passed";
 interface Gate { state: GateState; beat: number; open: () => void }
 
-export function useScrollGate(isEnabled: boolean, isReturning: boolean): Gate {
+export function useScrollGate(isEnabled: boolean, isReturning: boolean, onPass: (() => boolean) | null = null): Gate {
   const [state, setState] = useState<GateState>("rest");
   const [beat, setBeat] = useState(0);
-  const now = useRef({ phase: "rest" as GateState, startedAt: 0, lastAt: 0, beats: 0, quietUntil: 0, quietCap: 0, wasAway: false, timer: 0 });
+  const now = useRef({ phase: "rest" as Phase, startedAt: 0, lastAt: 0, beats: 0, quietUntil: 0, quietCap: 0, wasAway: false, timer: 0 });
+
+  const pass = useRef(onPass);
+  useEffect(() => { pass.current = onPass; }, [onPass]);
 
   const open = useCallback(() => {
     window.clearTimeout(now.current.timer);
@@ -53,7 +60,7 @@ export function useScrollGate(isEnabled: boolean, isReturning: boolean): Gate {
         absorb(event);
         return;
       }
-      if (event.deltaY <= 0 || gate.phase === "armed") return;
+      if (event.deltaY <= 0 || gate.phase === "armed" || gate.phase === "passed") return;
       if (gate.phase === "rest") {
         Object.assign(gate, { phase: "arming", startedAt: time, lastAt: time, beats: 1 });
         setState("arming");
@@ -75,12 +82,25 @@ export function useScrollGate(isEnabled: boolean, isReturning: boolean): Gate {
     };
     /* The arming time has passed but the same gesture's momentum is still coming: it is absorbed until it pauses. */
     const onWheelArmed = (event: WheelEvent): void => {
-      if (gate.phase !== "armed" || event.ctrlKey || window.scrollY > GATE.top || event.deltaY <= 0 || gate.startedAt === 0) return;
+      if (event.ctrlKey || window.scrollY > GATE.top || event.deltaY <= 0) return;
+      /* Handed on: the page waits for what the gesture started. */
+      if (gate.phase === "passed") return pass.current ? absorb(event) : undefined;
+      if (gate.phase !== "armed" || (gate.startedAt === 0 && !pass.current)) return;
       const time = performance.now();
-      const isSameGesture = time - gate.lastAt < GATE.gapMs && time - gate.startedAt < GATE.maxMs;
-      gate.lastAt = isSameGesture ? time : 0;
-      if (isSameGesture) absorb(event);
-      else gate.startedAt = 0;
+      const isSameGesture = gate.startedAt !== 0 && time - gate.lastAt < GATE.gapMs && time - gate.startedAt < GATE.maxMs;
+      if (isSameGesture) {
+        gate.lastAt = time;
+        absorb(event);
+        return;
+      }
+      if (!pass.current) {
+        Object.assign(gate, { lastAt: 0, startedAt: 0 });
+        return;
+      }
+      /* A new gesture at the lit gate: it goes where the gate leads. Refused (the hub is busy): its momentum is absorbed, the next one asks again. */
+      absorb(event);
+      if (pass.current()) gate.phase = "passed";
+      else Object.assign(gate, { lastAt: time, startedAt: time });
     };
     const onScroll = (): void => {
       if (window.scrollY > GATE.awayPx) gate.wasAway = true;

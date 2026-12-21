@@ -1,4 +1,4 @@
-import { AREA_HOMES, ROOF_RISE, type BuildingShape, type Vec3 } from "../scene/layout";
+import { AREA_HOMES, ROOF_RISE, buildingById, type BuildingShape, type Vec3 } from "../scene/layout";
 import { HAZE_LINE, frameFor, isDesktop, toScreen, type Frame, type Size } from "../scene/rig";
 import { groundY, pathDistance } from "../scene/terrain";
 import { boundsOf, type Bounds } from "../scene/view";
@@ -7,25 +7,28 @@ import { PATH_STOP_IDS } from "./moments";
 
 /**
  * The pregnancy story's path on the map, as pure maths (no three.js): forty stepping stones, one per week, from the door of the
- * pregnancy home in the coastal town to the door of the pink-roofed baby home on the plateau. The scene, the camera, the labels and
+ * pregnancy home in the coastal town to the door of the hospital in the city (the birth happens there, not at the baby home). The scene, the camera, the labels and
  * the flat drawing all read it from here.
  */
 export const WEEKS = 40;
 /** Stops of the story (see `PATH_STOP_IDS`). */
 export const PATH_COUNT = PATH_STOP_IDS.length;
-/** Week the marker stands on per camera key: the door, then the eight stops (the last two both stand at the baby home's door). */
-export const WEEK_AT: readonly number[] = [1, 8, 12, 20, 30, 34, 38, 40, 40];
+/** Week the marker stands on per camera key: the door, then the twelve stops (the last two both stand at the hospital's door). */
+export const WEEK_AT: readonly number[] = [1, 5, 8, 12, 14, 18, 20, 28, 30, 33, 35, 40, 40];
 /** Weeks drawn as larger stones: a sample check-up calendar (the app's own calendar depends on the country chosen). */
 export const CHECKUP_WEEKS: readonly number[] = [8, 12, 16, 20, 24, 28, 32, 36, 38];
-/** The last stones: they pulse at the contraction stop. */
+/** The last stones: they beat at the labour stop. */
 export const LAST_WEEKS = 3;
 
 const DOOR_OUT = 1.05;
-const [FROM, TO] = [AREA_HOMES.pregnancy, AREA_HOMES.baby];
+const [FROM, TO] = [AREA_HOMES.pregnancy, buildingById("hospital")];
 const door = (home: BuildingShape): readonly [number, number] => [home.x, home.z + home.depth / 2 + DOOR_OUT];
-/** Offsets from the first door (world x, z): out of the door and past the side of the house that faces the camera, over the river, up the slope, to the other door. */
+/**
+ * Offsets from the first door (world x, z): out of the door and past the side of the house that faces the camera, over the river,
+ * across the fields and the hill road, into the city between the houses, to the hospital's door (checked clear of every building).
+ */
 const VIA: readonly (readonly [number, number])[] = [
-  [1.2, 0.27], [1.75, -0.83], [1.75, -2.43], [1.9, -4.13], [0.9, -6.33], [-0.7, -9.8], [-3.1, -12.6], [-2.9, -15.8], [-0.9, -18.8], [-0.5, -22.3], [-2.9, -25.3], [-5.1, -28.3], [-4.7, -31.3],
+  [1.2, 0.27], [1.75, -0.83], [1.75, -2.43], [1.9, -4.13], [0.9, -6.33], [-0.7, -9.8], [0.14, -14.32], [1.91, -18.21], [5.09, -22.1], [9.62, -24.64], [13.15, -25.35], [14.85, -27.9], [15.98, -31.01],
 ];
 const KNOTS: readonly (readonly [number, number])[] = [door(FROM), ...VIA.map(([dx, dz]): readonly [number, number] => [FROM.x + dx, door(FROM)[1] + dz]), door(TO)];
 
@@ -83,17 +86,21 @@ const walls = (home: BuildingShape, room: number): Vec3[] => [
   [home.x - home.width / 2 - room, home.base, home.z + home.depth / 2 + room], [home.x + home.width / 2 + room, home.base, home.z + home.depth / 2 + room],
   [home.x + home.width / 2 + room, home.base, home.z - home.depth / 2], [home.x - home.width / 2, home.base + home.height + ROOF_RISE + room * 0.5, home.z - home.depth / 2],
 ];
-/** Camera framing per key: the home and the first stones; the stretch around each stop's week; the baby home's door at the end. */
+/** Camera framing per key: the home and the first stones; the stretch around each stop's week; the hospital's door at the end. */
 export const PATH_BOUNDS: readonly Bounds[] = [
   boundsOf([...walls(FROM, 1.2), ...reach(1, 12)]),
+  boundsOf([...walls(FROM, 0.6), ...reach(1, 9)]),
   boundsOf(reach(3, 12)),
-  boundsOf(reach(6, 15)),
-  boundsOf(reach(14, 23)),
+  boundsOf(reach(7, 16)),
+  boundsOf(reach(9, 18)),
+  boundsOf(reach(13, 22)),
+  boundsOf(reach(15, 24)),
+  boundsOf(reach(23, 32)),
   boundsOf(reach(25, 34)),
-  boundsOf(reach(29, 38)),
-  boundsOf([...reach(32, 40), ...walls(TO, 0.8)]),
-  boundsOf([...reach(36, 40), ...walls(TO, 1.1)]),
-  boundsOf([...reach(37, 40), ...walls(TO, 1.4)]),
+  boundsOf(reach(28, 37)),
+  boundsOf(reach(30, 39)),
+  boundsOf([...reach(35, 40), ...walls(TO, 1.1)]),
+  boundsOf([...reach(36, 40), ...walls(TO, 1.6)]),
 ];
 const MAX_ZOOM = 64;
 

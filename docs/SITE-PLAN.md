@@ -234,3 +234,17 @@ A "late dose" stop (Akşam · 20:15) sits between duty and night: the alert goes
 - Bebek Bakımı: `feed, sleep, handover, grandma, fever, dose, vaccine, growth, prep, closing`. Anahtar başına listeler on bir girdili (`BABY_SKY`, `DARKNESS`, `LAMP`, `SUNBEAM`, `BABY_BOUNDS`, `PANE_COLORS`, `FOLIAGE_COLORS`); dönencede on figür (yeni: ilaç şişesi, soru listesi).
   - `dose`: gündüz; diğer ebeveyn odada, elindeki telefonda sarı uyarı satırı ve iki seçenek belirir; "Babaanne 2 saat önce verdi" etiketi (alert tonu).
   - `prep`: gündüz; koltuğun yanında bir kâğıtta satırlar birer birer dolar, son ikisi sorular (alan rengi). Yapay zekâ imzası yok.
+
+## Bebek Bakımı on iki durak (2026-12-21, revizyon belgesi)
+
+- Sıra: `feed`(İlk gece) → `sleep`(Bez ve uyku) → `handover`(Günlük) → `grandma`(Bakım paylaşımı) → `tasks`(Görev atama, yeni) → `fever` → `vaccine` → `growth` → `prep`(Kontrole giderken) → `visit`(Kontrol, yeni, YZ) → `solids`(Ek gıda, yeni) → `closing`(Bir yıl). `dose` durağı çıktı (belgede yok). Kicker'lar belgenin ekran başlıkları; sahne etiketleri (`chips`) saat/ay olarak kaldı.
+- Anahtar başına listeler on üç girdili; dönencede on iki figür (yeni: işaretli kutu, konuşma balonu, kâse; ilaç şişesi çıktı). Sahne: `tasks` öğleden sonra, diğer ebeveynin telefonunda yeni görev satırı + "Yeni görev: Can" etiketi; `visit` ses halkaları, sonra YZ kâğıdında özet (`scene/checkup.ts`); `solids` yan masada kâse ve kaşık, yanında iki satırlı günlük kartı.
+- Yeni ekranlar hikâyenin kendi parçasında (`story3d/baby/babyScreens.tsx`): `BabyTasksScreen`, `BabyVisitScreen`, `BabyLogScreen moment="firstBowl"`. Dipnotlar `stops.<id>.notes`.
+
+## Round 16: scroll leads through the map (2026-12-19)
+
+- **The scroll is the way in.** On the hub, scrolling brings the offered area forward and then enters its story; each story's end offers the next in `HUB_ORDER` (all five: the "nothing after Döngü" rule of Round 7 is gone, the offer only names the area); after Bebek Bakımı the scroll goes down to "Hepsinde ortak". Rows and houses remain shortcuts; after a shortcut story the chain goes on with the area after it. This replaces "the hub does not pin or hijack scroll" (Round 7) on the live map.
+- **"Haritadan çık"** in the nav bar, on the hub and in every story: closes any open story and goes down to the first section under the map. Once the visitor has left the map, scrolling on the hub no longer opens stories during that visit.
+- Scrolling up at a story's top goes back to the hub. Esc and the browser's Back work as before.
+- Without a live map (reduced motion, no WebGL) nothing takes the scroll: each story ends with "Sıradaki hikâye", "Haritadan çık" and "Haritaya dön".
+- Mechanics and thresholds: `docs/MOTION.md`, Round 16.

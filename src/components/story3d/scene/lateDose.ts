@@ -31,7 +31,7 @@ export function addLateDose(stage: Stage): void {
   pop(stage, { at: door, isIcon: true, amount: (pos) => stopPresence(pos, KEY.late) * after(late(pos), LATE_AT.taken) * WIDE_SIZE }, badge(palette.lamp, check(palette.ink)));
 
   /* Night: a small light over the neighbour's roof when the news reaches them. */
-  const heard = (pos: number): number => ramp(pos, KEY.night - 1, KEY.night - 0.9) * ramp(eventProgress(pos, KEY.night), WAKE_AT.neighbour, WAKE_AT.neighbour + 0.08) * (1 - ramp(pos, KEY.closing - 0.6, KEY.closing - 0.45));
+  const heard = (pos: number): number => ramp(pos, KEY.night - 1, KEY.night - 0.9) * ramp(eventProgress(pos, KEY.night), WAKE_AT.neighbour, WAKE_AT.neighbour + 0.08) * (1 - ramp(pos, KEY.night + 0.4, KEY.night + 0.55));
   pop(stage, { at: [NEIGHBOUR_TOP[0], NEIGHBOUR_TOP[1] + NEWS_LIFT, NEIGHBOUR_TOP[2]], isIcon: true, amount: (pos, time) => heard(pos) * (1 + 0.06 * Math.sin(time * BREATH_SPEED)) },
     group([part(GEO.blob, glow(palette.lamp), { scale: 0.34 }), part(GEO.blob, glow(palette.lamp, 0.25), { scale: 0.9 })]));
 }

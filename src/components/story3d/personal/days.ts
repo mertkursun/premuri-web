@@ -96,6 +96,6 @@ const SOS: Bounds = boundsOf([
 const SHEET: Bounds = boundsOf([...circle(Math.hypot(PAGE_SIZE.width, PAGE_SIZE.depth) / 2 + 1.2, 0), [0, 2, 0]]);
 
 /** Camera framing per key: the whole ring, a close-up of the front tile for each stop (wider where the emergency contacts stand outside the ring), the page at the end. */
-export const PERSONAL_BOUNDS: readonly Bounds[] = [WHOLE, CLOSE, VITALS, CLOSE, SOS, SOS, CLOSE, CLOSE, SHEET];
+export const PERSONAL_BOUNDS: readonly Bounds[] = [WHOLE, CLOSE, CLOSE, VITALS, CLOSE, SOS, SOS, CLOSE, CLOSE, SHEET];
 /** Tiles are small: the close-ups zoom further than the care map does. */
 export const PERSONAL_MAX_ZOOM = 64;

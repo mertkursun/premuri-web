@@ -1,8 +1,8 @@
 {
   "intro": {
     "kicker": "Döngü kadranı",
-    "title": "Döngünle ilgili beş soru, tek kadran.",
-    "lead": "Uygulamayı açtığında gördüğün halka bu. Dolu kısım kaydettiğin günler, kesik çizgi sonraki adet için tahmin. Kaydırdıkça beş soruyu sırayla gösterir.",
+    "title": "Döngünle ilgili her şey, tek kadran.",
+    "lead": "Farklı amaçlarla döngü takibi yapabilir, tahmini adet dönemi, yumurtlama ve doğurgan pencere, son döngü özeti, PMS tahmini, belirtiler ve kendi belirlediğin etiketleri takip edebilirsin. İstersen partnerinle paylaşabilirsin.",
     "hint": "Kaydır"
   },
   "legend": {
@@ -14,64 +14,126 @@
   "noteShort": "Bilgi amaçlıdır; tıbbi tavsiye değildir.",
   "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Plana bağlı özellikler durakta yazar.",
   "stops": {
+    "mode": {
+      "kicker": "Dönem",
+      "title": "Hangi dönemdeyim?",
+      "body": "Takibi dönemine göre yaparsın; sadece takip, hamile kalmaya çalışıyorum, doğum kontrol, doğum sonrası ya da perimenopoz. Kadran buna uyar. Hamile kalmaya çalışırken tahmini doğurgan pencere öne çıkar, doğum kontrol modunda hiç gösterilmez.",
+      "features": [
+        {
+          "title": "Perimenopoz",
+          "body": "Tek tarih yerine bir aralık görürsün. Evre, doğurganlık ve PMS tahminleri gizlenir."
+        },
+        {
+          "title": "LH testi",
+          "body": "Pro’da yumurtlama testi ve bazal vücut ısısı kaydı tutabilirsin."
+        }
+      ],
+      "plan": "LH testi, ısı kaydı ve ısı grafiği: Pro",
+      "phone": "Örnek ekran: takip modu seçimi",
+      "notes": [
+        "Hiçbiri doğum kontrol yöntemi değildir. Yalnızca bilgi amaçlıdır."
+      ]
+    },
     "entry": {
       "kicker": "İlk kayıt",
       "title": "Adetim ne zaman?",
-      "body": "Adetin başladığı günü işaretlersin; akışı, ağrını, ruh hâlini ve belirtilerini seçer, kendi etiketini eklersin. Kaydettiğin günler kadranda dolar, sonraki adet kesik çizgiyle görünür: tahmindir, doğum kontrol için kullanılamaz. Kayıtlarını yalnız sen görürsün.",
+      "body": "Döngü ve kanama süresini seçersin. Adetin başladığı günü işaretlersin; akışı, ağrını, ruh hâlini ve belirtilerini seçer, kendi etiketini eklersin. Sonraki adet kesik çizgiyle görünür: tahmindir, doğum kontrol için kullanılamaz. Kayıtlarını yalnız sen görürsün.",
       "features": [
-        "Gün kaydı",
-        "Etiketlerim",
-        "Tahmini sonraki adet",
-        "Siri ile hızlı kayıt"
+        {
+          "title": "Gün kaydı",
+          "body": "Cinsel ilişki ve akıntı kaydı tutabilirsin. Takvimde gizli görünür."
+        },
+        {
+          "title": "Etiketlerim",
+          "body": "Listede olmayan belirtiler için kendi etiketlerini eklersin. Etiketler yapay zekâ özetine, partner paylaşımına ve durum raporuna girmez."
+        },
+        {
+          "title": "Siri ile hızlı kayıt",
+          "body": "Siri’ye ya da Kestirmeler’e “Hızlı kayıt” dersin; uygulama açılır, adetinin başladığını tek dokunuşla onaylarsın. Komutun adında döngü geçmez."
+        },
+        {
+          "title": "Widget",
+          "body": "Plus ve Pro’da ana ekran widget’ına döngün için tek satır eklenir; kilit ekranında yalnız gün sayısı görünür."
+        }
       ],
       "phone": "Örnek ekran: gün kaydı"
     },
-    "mode": {
-      "kicker": "Senin dönemin",
-      "title": "Hangi dönemdeyim?",
-      "body": "Takibi dönemine göre kurarsın: yalnız takip, hamile kalmaya çalışıyorum, doğum kontrol, doğum sonrası ya da perimenopoz. Kadran buna uyar: hamile kalmaya çalışırken tahmini doğurgan pencere öne çıkar, doğum kontrol modunda hiç gösterilmez. Hiçbiri doğum kontrol yöntemi değildir.",
-      "features": [
-        "Beş takip modu",
-        "Tahmini doğurgan pencere",
-        "LH testi ve ısı kaydı"
-      ],
-      "plan": "LH testi, ısı kaydı ve ısı grafiği: Pro",
-      "phone": "Örnek ekran: takip modu seçimi"
-    },
     "pattern": {
-      "kicker": "Üç döngü sonra",
+      "kicker": "İstatistikler",
       "title": "Bu ay neden farklı?",
-      "body": "Üç döngü sonra sürelerin ve en sık belirtilerin tek ekranda. Tekrar eden bir örüntü varsa olası PMS günlerini önceden görürsün. Yapay zekâ son döngünün özetini ve doktoruna sorabileceğin soruları hazırlar; nedenini söylemez, teşhis değildir. Ayrı açık rıza ister; ad ve tarih gönderilmez.",
+      "body": "Üç döngü sonra sürelerin ve en sık belirtilerin tek ekranda. Tekrar eden bir örüntü varsa olası PMS günlerini önceden görürsün. Yapay zekâ son döngünün özetini ve doktoruna sorabileceğin soruları hazırlar.",
       "features": [
-        "Geçmiş ve istatistik",
-        "Yapay zekâ özeti",
-        "Doktoruna sorular",
-        "PMS tahmini"
+        {
+          "title": "Geçmiş ve istatistik",
+          "body": "Döngü ve adet sürelerin, aralığın ve en sık belirtilerin. Ücretsiz planda son 3 döngü; tüm geçmiş ve evreye göre belirti sıklığı Plus’ta."
+        },
+        {
+          "title": "Yapay zekâ özeti",
+          "body": "Pro’da son döngünü kısa bir paragrafta özetler: süreler ve en sık belirtiler. Yalnız sayılar gönderilir; ad, tarih ve not gönderilmez."
+        },
+        {
+          "title": "Doktoruna sorular",
+          "body": "Kayıtlarına göre randevuda sorabileceğin soruları hazırlar; istersen kopyalar ya da randevuna eklersin."
+        },
+        {
+          "title": "PMS tahmini",
+          "body": "Plus’ta, kendi kayıtlarında tekrar eden belirtilerden önümüzdeki 7 günde başlaması olası en çok üç belirtiyi önceden gösterir."
+        }
       ],
       "plan": "Tüm geçmiş ve PMS tahmini: Plus · Yapay zekâ özeti ve sorular: Pro",
-      "phone": "Örnek ekran: geçmiş ve yapay zekâ özeti"
+      "phone": "Örnek ekran: geçmiş ve yapay zekâ özeti",
+      "notes": [
+        "Yapay zekâ ayrı açık rıza ister; teşhiste bulunmaz, ad ve tarih paylaşılmaz."
+      ]
     },
     "partner": {
       "kicker": "Partner paylaşımı",
-      "title": "Eşim bilsin mi?",
-      "body": "İstersen. Hesabını bağlamış acil kişilerinden tek birine, yalnız açtığın haberler gider: “Adet yaklaşıyor”, “PMS dönemi olası”. Bildirimde içerik yazmaz; belirti, not ve ölçümler hiç paylaşılmaz. Ayrı rıza ister; sen de o da istediği an kapatır.",
+      "title": "Partnerim bilsin mi?",
+      "body": "Seni kızdırmak istemeyiz, o gün evde tatlı olsun istersen döngünü paylaşabilirsin. Hesabını bağlamış acil kişilerinden tek birine, yalnız açtığın haberler gider: “Adet yaklaşıyor”, “PMS dönemi olası”. Bildirimde içerik yazmaz; belirti, not ve ölçümler hiç paylaşılmaz. Ayrı rıza ister; sen de o da istediği an kapatabilir.",
       "features": [
-        "Partner paylaşımı"
+        {
+          "title": "Gizli bildirim",
+          "body": "Bildirimde yalnız “Ayşe seninle bir güncelleme paylaştı.” yazar; haberin türü, döngü sözcüğü ya da tarih geçmez."
+        },
+        {
+          "title": "Paylaşım kapatma",
+          "body": "Paylaşımı istediğin an durdurursun: haber gitmez, onun ekranındaki döngü satırı ve paylaşım geçmişin silinir. O da bildirimleri kendi uygulamasından kapatabilir."
+        },
+        {
+          "title": "Bildirim detayı",
+          "body": "Hangi haber olduğunu yalnız Premuri’yi açınca görür, örneğin “Adet yaklaşıyor”. Bu haber tahminidir ve 2 gün kala gider."
+        }
       ],
       "plan": "Plus ve Pro",
       "phone": "Örnek ekran: partner paylaşımı"
     },
     "ring": {
-      "kicker": "Kayıt ve hatırlatma",
-      "title": "Kaydım kimde?",
-      "body": "Sende. Kayıtların Premuri sunucusunda yalnız senin eriştiğin şekilde ya da yalnız bu cihazda, şifreli durur; sen seçersin. Hatırlatmalar gizli gelir: ekranda yalnız “Bir hatırlatman var” yazar. İstediğin an takibi kapatır ya da tüm döngü verini silersin.",
+      "kicker": "Gizlilik",
+      "title": "Kayıtlarım nerede tutuluyor?",
+      "body": "Sende. Kayıtların yalnızca senin telefonunda ya da Premuri sunucusunda sadece senin eriştiğin şekilde şifreli olarak durur; sen seçersin. Hatırlatmalar gizli gelir: ekranda yalnız “Bir hatırlatman var” yazar. İstediğin an takibi kapatır ya da tüm döngü verini silersin.",
       "features": [
-        "Depolama seçimi",
-        "Gizli bildirimler",
-        "Doğum kontrol yöntemim",
-        "Verilerimi sil"
+        {
+          "title": "Depolama seçimi",
+          "body": "Kayıtların ya Premuri sunucusunda yalnız senin erişeceğin şekilde ya da yalnız bu cihazda şifreli durur. Cihazda tutarsan yedeğini kendin alırsın."
+        },
+        {
+          "title": "Gizli bildirimler",
+          "body": "Varsayılan olarak açık: hatırlatmada yalnız “Bir hatırlatman var” yazar."
+        },
+        {
+          "title": "Doğum kontrol yöntemim",
+          "body": "Doğum kontrol modunda halka, bant, iğne, spiral ya da implantını seçersin; takma, çıkarma ve değişim günleri hatırlatılır."
+        },
+        {
+          "title": "Verilerimi sil",
+          "body": "Tüm döngü verini silersin; geri alınamaz. Yalnız takibi kapatırsan kayıtların silinmez."
+        },
+        {
+          "title": "Ekran gizleme",
+          "body": "Uygulamalar arasında geçerken döngü ekranlarının önizlemesi bulanık görünür; Android’de bu ekranlarda ekran görüntüsü de alınamaz."
+        }
       ],
-      "phone": "Örnek ekran: döngü"
+      "phone": "Örnek ekran: döngü ayarları"
     }
   },
   "chips": {
@@ -79,7 +141,7 @@
     "mode": "Mod: hamile kalmaya çalışıyorum",
     "pattern": "Son döngünün özeti",
     "partner": "Adet yaklaşıyor",
-    "ring": "Adetine 9 gün · tahmini",
+    "ring": "Bir hatırlatman var",
     "estimate": "Sonraki adet · tahmini",
     "window": "Tahmini doğurgan pencere"
   },
@@ -233,6 +295,22 @@
       "notify": "Yakınlarıma haber ver",
       "notifyTo": "Gidecek kişiler: Deniz, Elif",
       "keep": "Saymaya devam et"
+    },
+    "privacy": {
+      "title": "Döngü ayarları",
+      "privacy": "Gizlilik",
+      "discreet": "Gizli bildirimler",
+      "discreetHint": "Bildirimde yalnız “Bir hatırlatman var” yazar.",
+      "switcher": "Uygulama değiştiricide gizle",
+      "switcherHint": "Uygulamalar arasında geçerken döngü ekranlarının önizlemesi bulanık görünür.",
+      "storage": "Depolama",
+      "where": "Verilerimi nerede sakla",
+      "device": "Yalnız bu cihazda · şifreli",
+      "data": "Verilerin",
+      "close": "Döngü takibini kapat",
+      "closeHint": "Kayıtların silinmez.",
+      "delete": "Döngü verilerimi sil",
+      "deleteHint": "Geri alınamaz."
     }
   }
 }

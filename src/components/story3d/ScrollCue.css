@@ -1,0 +1,13 @@
+/* The opening's scroll cue: a dark pill on the light sky, with an arrow that keeps pointing down. */
+.scrollcue {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 6px 6px 20px; border: 1px solid transparent; border-radius: var(--radius-pill);
+  background: var(--ink); color: #fff; font: inherit; font-size: 1rem; font-weight: 650; line-height: 1.2; cursor: pointer;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 28%, transparent); transition: scale 0.15s ease-out;
+}
+.scrollcue:active { scale: 0.96; }
+.scrollcue:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.scrollcue__icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--lamp); color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .scrollcue__icon svg { animation: scrollcue-nudge 1.6s var(--ease-in-out) infinite; }
+}
+@keyframes scrollcue-nudge { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 4px; } }

@@ -20,8 +20,8 @@ const EVENING = key("#8f86d8", "#352d6a", 1.8, "#ff9d7a", 1.1);
 const LATE = key("#6c68c0", "#252256", 1.55, "#d98f96", 0.85);
 const NIGHT = key("#3a417c", "#12142b", 1.15, "#7d8fe0", 0.55);
 
-/** Light per camera key: intro, dose, vitals, visit, pharmacy, duty, late, night, closing. */
-const LIGHT_KEYS: readonly LightKey[] = [DAWN, MORNING, MORNING, NOON, AFTERNOON, EVENING, LATE, NIGHT, NIGHT];
+/** Light per camera key: intro, dose, vitals, appt, visit, pharmacy, duty, late, night, notes, tasks, closing. */
+const LIGHT_KEYS: readonly LightKey[] = [DAWN, MORNING, MORNING, MORNING, NOON, AFTERNOON, EVENING, LATE, NIGHT, NIGHT, NIGHT, NIGHT];
 
 const HAZE_KEYS = SKY_COLORS.map((color) => new Color(color));
 const SKY_DAWN: Dawn = { day: toRgb(SKY_COLORS[0]), rose: toRgb(DAWN_COLORS.rose), indigo: toRgb(DAWN_COLORS.indigo) };

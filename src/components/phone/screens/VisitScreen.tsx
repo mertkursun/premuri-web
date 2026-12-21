@@ -14,7 +14,14 @@ const BULLETS = ["b1", "b2", "b3"] as const;
  * Appointment detail in two states. Not `live`: the visit is being recorded (red dot, timer, "Stop").
  * `live`: the saved recording with its waveform, then the summary written from it (the resting result).
  */
-export default function VisitScreen({ live = false, space = "care" }: { live?: boolean; space?: Space }) {
+interface VisitScreenProps {
+  live?: boolean;
+  space?: Space;
+  /** i18n key (in `screens`) of the line under the recording: who recorded it. */
+  recorderKey?: string;
+}
+
+export default function VisitScreen({ live = false, space = "care", recorderKey = "visit.audioBy" }: VisitScreenProps) {
   const { t } = useTranslation("screens");
   return (
     <AppShell space={space}>
@@ -36,7 +43,7 @@ export default function VisitScreen({ live = false, space = "care" }: { live?: b
             <span className="t-wave app__grow">{WAVE.map((height, index) => <i key={index} className={index < PLAYED ? "is-played" : undefined} style={{ height: `${height * 100}%` }} />)}</span>
             <span className="app__num">{t("visit.duration")}</span>
           </div>
-          <span className="app__caption">{t("visit.audioBy")}</span>
+          <span className="app__caption">{t(recorderKey)}</span>
         </div>
       </div>
       <div className={live ? "a-card t-sum is-live" : "a-card t-sum"}>

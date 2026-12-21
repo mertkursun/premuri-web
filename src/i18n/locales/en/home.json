@@ -96,7 +96,7 @@
     },
     "track": {
       "title": "No tracking",
-      "body": "There is no cross-app tracking, and no analytics or crash-reporting SDK."
+      "body": "There is no cross-app tracking and no third-party analytics SDK. Usage is measured only with your permission and never includes health data; crash reports are not linked to your identity."
     },
     "consent": {
       "title": "Health data by explicit consent",

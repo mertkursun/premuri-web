@@ -6,6 +6,7 @@ import { worldProgress } from "../hub/worldFlow";
 import { useStoryExit } from "../stories/storyFlow";
 import Hero from "./Hero";
 import StopPanel from "./StopPanel";
+import "./care/care.css";
 import { AT, LATE_AT } from "./scene/events";
 import { KEY, STOPS } from "./stops";
 import { activePanel, eventProgress, toPos } from "./timeline";
@@ -58,7 +59,7 @@ export default function StoryScroll() {
   });
 
   return (
-    <div className="s3d s3d--world" id="story">
+    <div className="s3d s3d--world s3d--care" id="story">
       <div ref={track} className="s3d__track s3d__track--world">
         <header className="s3d__intro">
           <Hero isOn={active === INTRO_PANEL} isPinned />

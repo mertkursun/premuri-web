@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { toPlane, type Bounds } from "../scene/view";
 import { DIAL_KEY, DIAL_SKY, type DialMoment } from "./stops";
 import {
-  CYCLE, DIAL, DIAL_BOUNDS, DIAL_SQUASH, FERTILE, HISTORY as HISTORY_AT, around, cycleDay, cycleLit, cycleNumeral, cycleRange, cyclesKept,
+  CYCLE, DIAL, DIAL_BOUNDS, DIAL_SQUASH, FERTILE, HISTORY as HISTORY_AT, around, cycleDay, CYCLE_RANGE, cycleLit, cycleNumeral, cyclesKept,
   isPeriodDay, onDial, restPos,
 } from "./world";
 import "./DialMap.css";
@@ -40,7 +40,7 @@ export default function DialMap({ stop, viewBox, className = "" }: DialMapProps)
   const pos = restPos(key);
   const count = CYCLE.days;
   const lit = cycleLit(pos);
-  const range = cycleRange(pos);
+  const range = CYCLE_RANGE;
   const isWide = isPeriodDay(cycleDay(pos));
   const [mx, my] = around(lit, DIAL.track);
   const gap = 0.07 / count;

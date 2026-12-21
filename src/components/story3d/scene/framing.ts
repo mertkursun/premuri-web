@@ -34,16 +34,24 @@ const REGION_PAD = 3;
 const CITY: Vec3[] = [...block("hospital"), ...block("pharmacy")];
 const REGION: Vec3[] = [...FAMILY, ...CITY, ...[...FAMILY, ...CITY].map(([x, y, z]): Vec3 => [x + (x > 0 ? REGION_PAD : -REGION_PAD), y, z + (z > 0 ? REGION_PAD : -REGION_PAD)])];
 
-/** Fit points per camera key: intro, dose, vitals, visit, pharmacy, duty, late, night, closing. */
+/** The mother's house and both phones with their threads: the dose reaches you and your sibling at once. */
+const BOTH_PHONES: Vec3[] = [...block("gran"), ...block("you"), ...block("sibling"), ...hub(HUB_YOU), ...hub(HUB_SIBLING), ...arc("you"), ...arc("sibling")];
+
+/** Fit points per camera key: intro, dose, vitals, appt, visit, pharmacy, duty, late, night, notes, tasks, closing. */
 const FITS: readonly Vec3[][] = [
   FAMILY,
-  [...block("gran"), ...block("you"), ...hub(HUB_YOU), ...arc("you")],
+  BOTH_PHONES,
   close("gran"),
+  /* The appointment is made at your sibling's: their house, their phone and the family threads it travels on. */
+  [...block("sibling"), ...block("gran"), ...hub(HUB_SIBLING), ...hub(HUB_YOU), ...arc("share"), ...arc("call")],
   close("hospital", 10),
   close("pharmacy"),
   [...close("sibling", 10), ...hub(HUB_SIBLING)],
   /* The late dose: the mother's house, the house on duty, both phones and the two threads between them. */
   [...block("gran"), ...block("sibling"), ...hub(HUB_SIBLING), ...hub(HUB_YOU), ...arc("sibling"), ...arc("call")],
+  FAMILY,
+  /* The caregiver's note is written at the mother's house. */
+  close("gran", 10),
   FAMILY,
   REGION,
 ];

@@ -8,7 +8,8 @@ const EVENTS = ["wheel", "touchmove", "keydown"] as const;
 export function holdScroll(maxMs: number): () => void {
   const block = (event: Event): void => {
     if (event instanceof KeyboardEvent && !SCROLL_KEYS.includes(event.key)) return;
-    event.preventDefault();
+    /* A touch scroll that is already under way cannot be cancelled (the launch from the hub's foot starts in one). */
+    if (event.cancelable) event.preventDefault();
     event.stopPropagation();
   };
   EVENTS.forEach((name) => document.addEventListener(name, block, { capture: true, passive: false }));

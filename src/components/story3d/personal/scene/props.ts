@@ -1,4 +1,4 @@
-import { CatmullRomCurve3, Group, Mesh, TubeGeometry, Vector3, type Object3D } from "three";
+import { CatmullRomCurve3, Color, Group, Mesh, MeshLambertMaterial, TubeGeometry, Vector3, type Object3D } from "three";
 import { scanLight, textLines } from "../../scene/aiSignature";
 import { GEO, glow, group, lit, part, type Stage } from "../../scene/kit";
 import { eventProgress, ramp, stopPresence } from "../../timeline";
@@ -65,6 +65,34 @@ function addMeds(stage: Stage, palette: RingPalette): void {
     bar.visible = mark.visible = warned > HIDDEN;
     mark.scale.setScalar(0.16 * warned * (1 + 0.18 * Math.sin(time * 5)));
     caution(ramp(event, MOMENT.warning, 0.92));
+  });
+}
+
+const PACK_DAYS = 7;
+const DAYS_LEFT = 2;
+const PILL_STEP = 0.23;
+const PILL_SIZE = 0.12;
+
+/** Day 5: a week's pills stand in front of the box and run down to two; those two turn to the alert colour. */
+function addStock(stage: Stage, palette: RingPalette): void {
+  const anchor = onTile(stage, dayOf("stock"));
+  /* Its own material: `lit` shares one per colour, and this one changes colour. */
+  const warn = new MeshLambertMaterial({ color: palette.arcs[0], flatShading: true });
+  const [from, to] = [new Color(palette.arcs[0]), new Color(palette.alert)];
+  const pills = Array.from({ length: PACK_DAYS }, (_, index) =>
+    part(GEO.orb, index < DAYS_LEFT ? warn : lit(palette.arcs[0]), { at: [0.45, PILL_SIZE, (index - (PACK_DAYS - 1) / 2) * PILL_STEP], scale: PILL_SIZE }));
+  const scene = group([medicineBox(palette.arcs[0], 0), ...pills]);
+  anchor.add(scene);
+  present(stage, scene, "stock", (event, time) => {
+    pills.forEach((pill, index) => {
+      /* The last pills go first, one after another, until two days are left. */
+      const gone = index < DAYS_LEFT ? 0 : ramp(event, 0.12 + (PACK_DAYS - 1 - index) * 0.08, 0.2 + (PACK_DAYS - 1 - index) * 0.08);
+      pill.visible = gone < 1 - HIDDEN;
+      pill.scale.setScalar(PILL_SIZE * (1 - gone));
+    });
+    const low = ramp(event, MOMENT.runLow, MOMENT.runLow + 0.1);
+    warn.color.lerpColors(from, to, low);
+    pills.slice(0, DAYS_LEFT).forEach((pill) => pill.position.setY(PILL_SIZE + low * 0.06 * Math.abs(Math.sin(time * 4))));
   });
 }
 
@@ -146,6 +174,6 @@ function addVisit(stage: Stage, palette: RingPalette): void {
 /** The little scenes that appear on the tiles of the day stops (the SOS has its own module). */
 export function addProps(stage: Stage): void {
   const palette = readRingPalette();
-  [addMeds, addVitals, addLab, addVisit].forEach((add) => add(stage, palette));
+  [addMeds, addStock, addVitals, addLab, addVisit].forEach((add) => add(stage, palette));
 }
 

@@ -11,7 +11,7 @@ import { CELL_COLOR, GUIDE_COLOR, PAPER_COLOR, readRoomPalette, type RoomPalette
 import { HIDDEN, facing, show, upright } from "../../scene/facing";
 
 /** A sheet facing the camera on which the shared AI signature plays: the scan passes, then the lines write themselves. */
-function aiSheet(stage: Stage, at: Vec3, palette: RoomPalette, lines: readonly number[]): { node: Group; play: (event: number, from: number, read: number) => void } {
+export function aiSheet(stage: Stage, at: Vec3, palette: RoomPalette, lines: readonly number[]): { node: Group; play: (event: number, from: number, read: number) => void } {
   const node = facing(at);
   const sheet = upright();
   sheet.add(part(GEO.box, glow(PAPER_COLOR), { scale: [1.5, 0.05, 1.9] }));
@@ -94,27 +94,28 @@ function addFever(stage: Stage, palette: RoomPalette): void {
   });
 }
 
-/** The day after: the other parent's phone is about to log a dose; a row lights instead, saying who gave the last one, and the two choices wait under it. */
-function addDose(stage: Stage, palette: RoomPalette): void {
-  const phone = facing(AT.dose);
-  const warning = glow(palette.lamp, 0.99);
-  const choices = [-0.14, 0.14].map((x) => part(GEO.box, glow(GUIDE_COLOR), { at: [x, -0.3, 0.05], scale: [0.22, 0.12, 0.01] }));
+const TASK_ROWS = 3;
+/** The afternoon: the other parent's phone holds the list; a new task lands at the top, assigned to them. */
+function addTasks(stage: Stage, palette: RoomPalette): void {
+  const phone = facing(AT.tasks);
+  const fresh = glow(palette.area, 0.99);
+  const rows = Array.from({ length: TASK_ROWS }, (_, index) => part(GEO.box, glow(GUIDE_COLOR), { at: [0.04, 0.02 - index * 0.2, 0.05], scale: [0.4, 0.11, 0.01] }));
+  const ticks = rows.map((row) => part(GEO.disc, glow(PAPER_COLOR), { at: [-0.2, row.position.y, 0.06], scale: 0.05 }));
   phone.add(
     part(GEO.box, lit(palette.ink), { scale: [0.66, 1.16, 0.06] }), part(GEO.box, glow(PAPER_COLOR), { at: [0, 0, 0.02], scale: [0.56, 1.02, 0.04] }),
-    part(GEO.box, glow(GUIDE_COLOR), { at: [0, 0.34, 0.05], scale: [0.42, 0.1, 0.01] }), part(GEO.box, warning, { at: [0, 0.02, 0.05], scale: [0.46, 0.3, 0.01] }), ...choices,
+    part(GEO.box, fresh, { at: [0.04, 0.3, 0.05], scale: [0.44, 0.16, 0.01] }), ...rows, ...ticks,
   );
   stage.root.add(phone);
   stage.onFrame((pos, time) => {
-    const event = eventProgress(pos, BABY_KEY.dose);
-    show(phone, stopPresence(pos, BABY_KEY.dose) * ramp(event, 0.06, 0.2));
-    const warned = ramp(event, MOMENT.warned - 0.1, MOMENT.warned);
-    warning.opacity = warned * (0.8 + 0.19 * Math.sin(time * 2.2));
-    choices.forEach((choice) => { choice.visible = event > MOMENT.warned + 0.1; });
+    const event = eventProgress(pos, BABY_KEY.tasks);
+    show(phone, stopPresence(pos, BABY_KEY.tasks) * ramp(event, 0.06, 0.2));
+    const landed = ramp(event, MOMENT.assigned - 0.1, MOMENT.assigned);
+    fresh.opacity = landed * (0.8 + 0.19 * Math.sin(time * 2.2));
   });
 }
 
 const PREP_ROWS = 5;
-/** Month 9: a sheet by the table gathers what happened since the last check-up, row by row; the last rows are the questions. No AI: nothing is scanned. */
+/** Before the check-up: a sheet by the table gathers what happened since the last check-up, row by row; the last rows are the questions. No AI: nothing is scanned. */
 function addPrep(stage: Stage, palette: RoomPalette): void {
   const sheet = facing(AT.prep);
   const rows = Array.from({ length: PREP_ROWS }, (_, index) =>
@@ -157,8 +158,8 @@ function addVaccine(stage: Stage, palette: RoomPalette): void {
   });
 }
 
-/** The small events of the night, of the fever night and the day after, of the vaccine day and of the check-up (the growth chart has its own module). */
+/** The small events of the first night and day, of the fever night, of the vaccine day and of the days before the check-up (the growth chart and the check-up itself have their own modules). */
 export function addMoments(stage: Stage): void {
   const palette = readRoomPalette();
-  [addFeed, addSleep, addHandover, addFever, addDose, addVaccine, addPrep].forEach((add) => add(stage, palette));
+  [addFeed, addSleep, addHandover, addTasks, addFever, addVaccine, addPrep].forEach((add) => add(stage, palette));
 }

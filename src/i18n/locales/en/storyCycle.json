@@ -1,8 +1,8 @@
 {
   "intro": {
     "kicker": "The cycle dial",
-    "title": "Five questions about your cycle, one dial.",
-    "lead": "This is the ring you see when you open the app. The filled part is the days you logged; the dashed line is the estimate for your next period. As you scroll, it goes through five questions in turn.",
+    "title": "Everything about your cycle, on one dial.",
+    "lead": "Track your cycle for whatever you need it for: the estimated period, ovulation and the fertile window, a summary of your last cycle, a PMS forecast, your symptoms and tags you set yourself. If you like, share it with your partner.",
     "hint": "Scroll"
   },
   "legend": {
@@ -14,64 +14,126 @@
   "noteShort": "For information only; not medical advice.",
   "sample": "The story is fictional; the screens are redrawn with sample data. Where a feature depends on a plan, the stop says so.",
   "stops": {
+    "mode": {
+      "kicker": "Stage",
+      "title": "Which stage am I in?",
+      "body": "You track by your stage: just tracking, trying to conceive, contraception, postpartum or perimenopause. The dial follows. While you are trying to conceive the estimated fertile window comes forward; in contraception mode it is never shown.",
+      "features": [
+        {
+          "title": "Perimenopause",
+          "body": "You see a range instead of a single date. Phase, fertility and PMS estimates are hidden."
+        },
+        {
+          "title": "LH test",
+          "body": "With Pro you can log ovulation tests and basal body temperature."
+        }
+      ],
+      "plan": "LH test, temperature log and temperature chart: Pro",
+      "phone": "Sample screen: choosing a tracking mode",
+      "notes": [
+        "None of them is a method of contraception. For information only."
+      ]
+    },
     "entry": {
       "kicker": "First entry",
       "title": "When is my period?",
-      "body": "Mark the day your period started; pick the flow, your pain, your mood and your symptoms, and add a tag of your own. The days you log fill in on the dial, and the next period shows as a dashed line: it is an estimate and cannot be used for contraception. Only you see your entries.",
+      "body": "You choose your cycle and bleeding length. You mark the day your period started; pick the flow, your pain, your mood and your symptoms, and add a tag of your own. The next period shows as a dashed line: it is an estimate and cannot be used for contraception. Only you see your entries.",
       "features": [
-        "Day log",
-        "My tags",
-        "Estimated next period",
-        "Quick log with Siri"
+        {
+          "title": "Day log",
+          "body": "You can log sexual activity and discharge. They stay hidden on the calendar."
+        },
+        {
+          "title": "My tags",
+          "body": "Add your own tags for symptoms the list doesn’t have. Tags never go into the AI summary, partner sharing or the status report."
+        },
+        {
+          "title": "Quick log with Siri",
+          "body": "Say “Quick log” to Siri or Shortcuts; the app opens and one tap confirms your period started. The command never names the cycle."
+        },
+        {
+          "title": "Widget",
+          "body": "With Plus and Pro, your home-screen widget gets one line for your cycle; the lock screen shows only the number of days."
+        }
       ],
       "phone": "Sample screen: day log"
     },
-    "mode": {
-      "kicker": "Your stage",
-      "title": "Which stage am I in?",
-      "body": "You set tracking up for your stage: just tracking, trying to conceive, contraception, postpartum or perimenopause. The dial follows: while you are trying to conceive the estimated fertile window comes forward; in contraception mode it is never shown. None of them is a method of contraception.",
-      "features": [
-        "Five tracking modes",
-        "Estimated fertile window",
-        "LH test and temperature log"
-      ],
-      "plan": "LH test, temperature log and temperature chart: Pro",
-      "phone": "Sample screen: choosing a tracking mode"
-    },
     "pattern": {
-      "kicker": "Three cycles on",
+      "kicker": "Statistics",
       "title": "Why is this month different?",
-      "body": "Three cycles on, your lengths and most frequent symptoms are on one screen. If there is a repeating pattern, you see likely PMS days ahead. AI prepares a summary of your last cycle and questions for your doctor; it gives no cause and is not a diagnosis. It asks for its own explicit consent; no name or date is sent.",
+      "body": "Three cycles on, your lengths and most frequent symptoms are on one screen. If a pattern repeats, you see likely PMS days ahead. AI prepares a summary of your last cycle and questions you can ask your doctor.",
       "features": [
-        "History and statistics",
-        "AI summary",
-        "Questions for your doctor",
-        "PMS forecast"
+        {
+          "title": "History and statistics",
+          "body": "Your cycle and period lengths, their range and your most frequent symptoms. Free keeps the last 3 cycles; full history and symptoms by phase come with Plus."
+        },
+        {
+          "title": "AI summary",
+          "body": "With Pro, your last cycle in a short paragraph: lengths and most frequent symptoms. Only numbers are sent; no name, date or note."
+        },
+        {
+          "title": "Questions for your doctor",
+          "body": "Questions you could ask at a visit, based on your entries; copy them or add them to an appointment."
+        },
+        {
+          "title": "PMS forecast",
+          "body": "With Plus, up to three symptoms likely to start in the next 7 days, from patterns in your own entries."
+        }
       ],
       "plan": "Full history and PMS forecast: Plus · AI summary and questions: Pro",
-      "phone": "Sample screen: history and AI summary"
+      "phone": "Sample screen: history and AI summary",
+      "notes": [
+        "AI asks for its own explicit consent; it makes no diagnosis, and no name or date is shared."
+      ]
     },
     "partner": {
       "kicker": "Partner sharing",
       "title": "Should my partner know?",
-      "body": "Only if you want. One of your emergency contacts who has linked their account gets only the updates you switch on: “Period is near”, “PMS days are likely”. The notification carries no content; symptoms, notes and measurements are never shared. It asks for its own consent; either of you can switch it off any time.",
+      "body": "We’d hate to upset you; if you’d like something sweet at home that day, share your cycle. One emergency contact with a linked account gets only the updates you switch on: “Period is near”, “PMS days are likely”. The notification carries no content; symptoms, notes and measurements are never shared. It needs its own consent; either of you can turn it off any time.",
       "features": [
-        "Partner sharing"
+        {
+          "title": "Discreet notification",
+          "body": "The notification only says “Ayşe shared an update with you.”; no kind of update, no word about the cycle, no date."
+        },
+        {
+          "title": "Stopping sharing",
+          "body": "Stop sharing any time: no more updates go out, and the cycle line on their screen and your sharing history are deleted. They can also turn the notifications off in their own app."
+        },
+        {
+          "title": "Update details",
+          "body": "They only see which update it is when they open Premuri, for example “Period is near”. That one is an estimate and goes out 2 days ahead."
+        }
       ],
       "plan": "Plus and Pro",
       "phone": "Sample screen: partner sharing"
     },
     "ring": {
-      "kicker": "Record and reminders",
-      "title": "Who holds my record?",
-      "body": "You do. Your entries live on Premuri's server, where only you can access them, or only on this device, encrypted; you choose. Reminders arrive discreetly: the screen only says “You have a reminder”. You can switch tracking off or delete all your cycle data at any time.",
+      "kicker": "Privacy",
+      "title": "Where are my entries kept?",
+      "body": "With you. Your entries stay encrypted, either only on your phone or on Premuri’s server where only you can access them; you choose. Reminders arrive discreetly: the screen only says “You have a reminder”. You can switch tracking off or delete all your cycle data any time.",
       "features": [
-        "Storage choice",
-        "Discreet notifications",
-        "My birth control method",
-        "Delete my data"
+        {
+          "title": "Storage choice",
+          "body": "Your entries stay either on Premuri’s server where only you can access them, or only on this device, encrypted. On the device, you make your own backups."
+        },
+        {
+          "title": "Discreet notifications",
+          "body": "On by default: a reminder only says “You have a reminder”."
+        },
+        {
+          "title": "My birth control method",
+          "body": "In contraception mode, pick your ring, patch, injection, IUD or implant; insertion, removal and replacement days are reminded."
+        },
+        {
+          "title": "Delete my data",
+          "body": "Delete all your cycle data; this can’t be undone. Turning tracking off alone keeps your entries."
+        },
+        {
+          "title": "Screen hiding",
+          "body": "While you switch between apps, the preview of cycle screens is blurred; on Android, screenshots are blocked on these screens too."
+        }
       ],
-      "phone": "Sample screen: cycle"
+      "phone": "Sample screen: cycle settings"
     }
   },
   "chips": {
@@ -79,7 +141,7 @@
     "mode": "Mode: trying to conceive",
     "pattern": "Summary of your last cycle",
     "partner": "Period is near",
-    "ring": "9 days until your period · estimated",
+    "ring": "You have a reminder",
     "estimate": "Next period · estimated",
     "window": "Estimated fertile window"
   },
@@ -233,6 +295,22 @@
       "notify": "Tell my people",
       "notifyTo": "Goes to: Deniz, Elif",
       "keep": "Keep counting"
+    },
+    "privacy": {
+      "title": "Cycle settings",
+      "privacy": "Privacy",
+      "discreet": "Discreet notifications",
+      "discreetHint": "The notification only says “You have a reminder”.",
+      "switcher": "Hide in the app switcher",
+      "switcherHint": "The preview of cycle screens is blurred while you switch between apps.",
+      "storage": "Storage",
+      "where": "Where to keep my data",
+      "device": "Only on this device · encrypted",
+      "data": "Your data",
+      "close": "Turn off cycle tracking",
+      "closeHint": "Your logs are not deleted.",
+      "delete": "Delete my cycle data",
+      "deleteHint": "This can’t be undone."
     }
   }
 }

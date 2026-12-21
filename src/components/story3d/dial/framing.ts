@@ -15,10 +15,15 @@ const OPENING = {
   landscape: { left: 0.46, right: 0.02, top: 0.2, bottom: 0.12 },
 } as const;
 /**
- * Stops on screens narrower than the desktop layout (shares of the screen, below the navigation). Upright: the panel sits under the
- * dial, and the ending's panel is taller. Lying: the panel keeps to the left (see dial.css) and the dial stands to its right.
+ * Stops on screens narrower than the desktop layout (pixels). Upright: the panel sits under the dial, so the dial keeps clear of the
+ * room each stop's panel takes at rest; the panel's height depends on its copy, so these are the tallest measured (EN at 360 px wide,
+ * 2026-12-21) plus a small gap. The dial never gets less than `minDial` of height. Lying: the panel keeps to the left (see
+ * dial.css) and the dial stands to its right (shares of the screen).
  */
-const NARROW = { top: 82, side: 8, panel: 0.42, endingPanel: 0.52, lyingPanel: 0.58, switchBar: 70 } as const;
+const NARROW = { top: 82, side: 8, minDial: 240, lyingPanel: 0.58, switchBar: 70 } as const;
+/** Room the panel takes at rest, per stop (camera keys 1..5: mode, entry, pattern, partner, ending). Re-measure when the copy changes. */
+const PANEL_PX: readonly number[] = [370, 325, 410, 415, 430];
+const panelRoom = (key: number, size: Size): number => Math.min(PANEL_PX[key - 1], size.height - NARROW.top - NARROW.minDial);
 
 /** Largest zoom at which `bounds` fits the free part of the screen, centred there. */
 function fitInto(bounds: Bounds, size: Size, free: Insets): Frame {
@@ -37,7 +42,7 @@ function keyFrame(key: number, size: Size): Frame {
   }
   if (isDesktop(size)) return fit(bounds, size, key, DIAL_MAX_ZOOM);
   if (isLying) return fitInto(bounds, size, { left: size.width * NARROW.lyingPanel, right: NARROW.side, top: NARROW.top, bottom: NARROW.switchBar });
-  return fitInto(bounds, size, { left: NARROW.side, right: NARROW.side, top: NARROW.top, bottom: size.height * (key === DIAL_COUNT ? NARROW.endingPanel : NARROW.panel) });
+  return fitInto(bounds, size, { left: NARROW.side, right: NARROW.side, top: NARROW.top, bottom: panelRoom(key, size) });
 }
 
 /** One subject, almost no camera: the frame holds on each stop and only pushes in or out a little between them. */

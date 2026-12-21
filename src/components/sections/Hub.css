@@ -50,9 +50,13 @@
 /* The English headline is longer: a wider column and a smaller size keep it on two lines, so the whole hub stays on the first screen. */
 :lang(en) .hub__text { max-width: min(46vw, 40rem); }
 :lang(en) .hub__title { font-size: clamp(2rem, min(3.3vw, 5.2svh), 2.75rem); text-wrap: balance; }
-.hub__kicker { color: color-mix(in oklab, var(--halo-2) 62%, var(--ink)); }
+/* The page's question: larger than an eyebrow, in sentence case, so it is the first thing read. */
+.hub__kicker { color: color-mix(in oklab, var(--halo-2) 62%, var(--ink)); font-size: clamp(1.125rem, min(1.7vw, 3svh), 1.5rem); font-weight: 700; letter-spacing: -0.005em; line-height: 1.2; text-transform: none; }
 .hub__title { font-size: clamp(2.125rem, min(4vw, 6.4svh), 3.375rem); line-height: 1.04; letter-spacing: -0.03em; }
-.hub__lead { font-size: 1.0625rem; line-height: 1.5; color: var(--ink-soft); max-width: 28em; }
+/* How to use the map: full ink and a violet rule on its leading edge, so it reads as the instruction it is. */
+.hub__lead { font-size: 1.125rem; line-height: 1.45; font-weight: 500; color: var(--ink); max-width: 28em; padding-inline-start: 12px; border-inline-start: 3px solid var(--halo-2); text-wrap: pretty; }
+/* Short desktop windows: the lead gives back a little height so the five rows and the badge stay on the first screen. */
+@media (min-width: 901px) and (max-height: 780px) { .hub__lead { font-size: 1rem; line-height: 1.4; max-width: 34em; } }
 .hub__list { display: grid; gap: 6px; width: min(100%, 27rem); }
 /* An entry is its area's home on the map, as a row: the roof's colour on its leading edge and in a house-shaped tile, on dark glass. */
 .hub__entry {
@@ -98,6 +102,26 @@
 /* Into the care story: everything of the hub steps back and the same map carries on. */
 .hub[data-entering="true"] .hub__inner, .hub[data-entering="true"] .hub__cover { opacity: 0; }
 
+/* Desktop: a slightly smaller headline in a wider column (two lines), so the question, the rows and the badge fit the first screen. */
+@media (min-width: 901px) {
+  .hub__text { max-width: min(46vw, 38rem); }
+  .hub__title { font-size: clamp(2rem, min(3.4vw, 5.6svh), 3rem); }
+  .hub__lead { font-size: 1rem; line-height: 1.42; max-width: 34em; }
+}
+/* Desktop: the five rows stay one under the other, a little more compact, so the list and the badge fit the first screen. */
+@media (min-width: 901px) {
+  .hub__list { width: min(100%, 30rem); gap: 6px; }
+  .hub__entry { min-height: 0; gap: 10px; padding: 6px 14px 6px 12px; }
+  .hub__icon { width: 36px; height: 38px; padding-block-end: 7px; }
+  .hub__words strong { font-size: 0.9375rem; }
+  .hub__words span { font-size: 0.75rem; line-height: 1.35; }
+}
+/* Short desktop windows (a laptop with the browser's bars): a touch tighter still. */
+@media (min-width: 901px) and (max-height: 680px) {
+  .hub__inner { gap: 12px; }
+  .hub__lead { font-size: 0.9375rem; line-height: 1.38; }
+  .hub__entry { padding-block: 4px; }
+}
 /* Narrow screens: the map in the upper half of the first viewport, the words and five large rows from there down. */
 @media (max-width: 900px) {
   .hub { min-height: 0; background: var(--hub-sky); }

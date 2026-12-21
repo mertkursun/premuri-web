@@ -1,7 +1,7 @@
 import type { Vec3 } from "../scene/layout";
 import { PITCH, boundsOf, type Bounds } from "../scene/view";
 import { eventProgress, holdRange, lerp, ramp } from "../timeline";
-import { DIAL_COUNT, dialKey } from "./stops";
+import { DIAL_COUNT, DIAL_KEY, dialKey } from "./stops";
 
 /**
  * Pure maths of the cycle dial (no three.js): shared by the 3D scene, the flat SVG, the labels and the camera.
@@ -31,30 +31,36 @@ export function atKey(values: readonly number[], pos: number): number {
 
 export const CYCLE = { days: 28, periodDays: 5, gapShare: 6 / 360, labels: [1, 7, 14, 21, 28] } as const;
 /**
- * Days since the story's first cycle began, per camera key: the opening mirrors the app ("9 days to your period"), then day 1 of the
- * next period, day 8 of that cycle (the fertile window is still ahead), day 14 three cycles on, day 26 (the period is near) and day 19 again (the phone's cycle screen shows the same day).
+ * Days since the story's first cycle began, per camera key. Never decreasing, so the number in the middle only counts down and
+ * starts again once, when the next period begins. Days into the cycle (and days left): the opening 6 (22), the mode 8 (20; the
+ * fertile window is still ahead), the first entry 0 of the next cycle, then 1 once its first day is logged (27), the pattern 14 (14;
+ * "three cycles on" is told by the history rings, the dial does not spin through them), the partner 26 (2: the period is near) and
+ * the ending 27 (1).
  */
-const CYCLE_DAYS_AT: readonly number[] = [19, 29, 36, 126, 138, 159];
-/** At the first stop the period's days are logged one after the other while the camera rests there. */
-const logged = (pos: number): number => (CYCLE.periodDays - 1) * ramp(eventProgress(pos, 1), 0.2, 0.75) * (1 - ramp(pos, 1, 1.35));
+const CYCLE_DAYS_AT: readonly number[] = [6, 8, 28, 41, 53, 54];
+/** While the camera rests on the first entry, its first day is logged; it stays logged after. */
+const logged = (pos: number): number => ramp(eventProgress(pos, DIAL_KEY.entry), 0.2, 0.5);
 export const cycleDays = (pos: number): number => atKey(CYCLE_DAYS_AT, pos) + logged(pos);
+/** Days into the current cycle (0..28, continuous). */
+const elapsed = (pos: number): number => cycleDays(pos) % CYCLE.days;
 /** Day of the current cycle as a share of the turn. */
-export const cycleShare = (pos: number): number => (cycleDays(pos) % CYCLE.days) / CYCLE.days;
-/** Whole day of the cycle (0..27) and whether it is a day of the period. */
-export const cycleDay = (pos: number): number => Math.round(cycleDays(pos)) % CYCLE.days;
+export const cycleShare = (pos: number): number => elapsed(pos) / CYCLE.days;
+/** Whole days into the current cycle (0..27); days 1 to 5 are the period's (its segments are drawn wide while it lasts). */
+export const cycleDay = (pos: number): number => Math.floor(elapsed(pos) + 1e-6) % CYCLE.days;
 export const isPeriodDay = (day: number): boolean => day >= 1 && day <= CYCLE.periodDays;
-/** The number in the middle, as in the app: the day of the period while it lasts, else the days until the next one. */
-export const cycleNumeral = (pos: number): number => { const day = cycleDay(pos); return isPeriodDay(day) ? day : CYCLE.days - day; };
-/** Finished cycles kept as history rings behind the dial (none at the first entry, three at the pattern), as a running amount. */
-export const cyclesKept = (pos: number): number => Math.min(3, Math.max(0, cycleDays(pos) / CYCLE.days - 1.4));
 /**
- * Half width of the dashed estimate at the top, as a share of the turn. The app starts with three days either side and narrows it
- * once enough cycles have been measured.
+ * The number in the middle: the days left until the estimated period, as the app's ring says it between periods. It only ever
+ * counts down while the story moves on, and starts again from 28 when a new cycle begins.
  */
-const RANGE_DAYS_AT: readonly number[] = [3, 3, 3, 1, 1, 1];
-export const cycleRange = (pos: number): number => atKey(RANGE_DAYS_AT, pos) / CYCLE.days;
-/** The lit arc stops short of the dashed estimate, as on the app's ring. */
-export const cycleLit = (pos: number): number => Math.min(cycleShare(pos), 1 - cycleRange(pos) - CYCLE.gapShare);
+export const cycleNumeral = (pos: number): number => CYCLE.days - cycleDay(pos);
+/** Finished cycles kept as history rings behind the dial, per camera key: none until the pattern, three from it on. */
+const KEPT_AT: readonly number[] = [0, 0, 0, 3, 3, 3];
+export const cyclesKept = (pos: number): number => atKey(KEPT_AT, pos);
+/** Half width of the dashed estimate at the top, as a share of the turn: the app's three days either side, the same all story long. */
+const RANGE_DAYS = 3;
+export const CYCLE_RANGE = RANGE_DAYS / CYCLE.days;
+/** The lit arc follows the day all the way round, so the last days of the cycle light up too; the dashed estimate is drawn over it. */
+export const cycleLit = (pos: number): number => cycleShare(pos);
 /** Where the "period is near" update leaves the dial (two days before the estimate). */
 export const NEAR_SHARE = 26 / CYCLE.days;
 /**

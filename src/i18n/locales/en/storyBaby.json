@@ -1,8 +1,8 @@
 {
   "intro": {
-    "kicker": "The nursery",
-    "title": "One nursery: first a night, then a year.",
-    "lead": "Each figure on the mobile is a moment. Scroll to watch the room change, from the night feed to the vaccine card and from the first weigh-in to the growth curve.",
+    "kicker": "Baby care",
+    "title": "One baby. One family. One log kept together.",
+    "lead": "From the first feed to the first birthday, everyone who looks after your baby adds their own line to the same log.",
     "hint": "Scroll"
   },
   "legend": {
@@ -14,108 +14,181 @@
   "sample": "The story is fictional; the screens are redrawn with sample data. Some features depend on the plan.",
   "stops": {
     "feed": {
-      "kicker": "03:10",
-      "title": "Your arms are full; just say it.",
-      "body": "You say “left breast, ten minutes”; AI turns the sentence into a log row and you check it before saving. It works with the group's AI permission; neither the recording nor the transcript is stored.",
+      "kicker": "The first night",
+      "title": "Just say it.",
+      "body": "One hand is on your baby’s back. With the other, they hold your thumb tight. You say “Left breast, fed for ten minutes”, and Premuri turns what you said into a log entry.",
       "features": [
-        "Voice entry",
-        "Daily care"
+        {
+          "title": "Voice entry",
+          "body": "AI splits what you said into entries; you check them and save. Up to 60 seconds, uses 1 AI credit; medicines are not logged by voice."
+        },
+        {
+          "title": "Daily care",
+          "body": "Breastfeeds, bottles, solids, diapers and sleep go into the log with one tap or by voice; each row shows the time and who logged it."
+        },
+        {
+          "title": "Privacy",
+          "body": "Neither the recording nor the transcript is kept. Voice entry turns on once AI consent is given for the group; you can withdraw it in Baby details."
+        }
       ],
       "phone": "Sample screen: voice entry"
     },
     "sleep": {
-      "kicker": "03:40",
-      "title": "Diaper changed, sleep started.",
-      "body": "You log the diaper and start the sleep. It keeps running until you end it, and the screen shows how long the baby has been asleep.",
-      "features": [
-        "Diaper",
-        "Sleep"
-      ],
-      "phone": "Sample screen: daily care, sleep ongoing"
+      "kicker": "Diapers and sleep",
+      "title": "You changed the diaper, and this time they really fell asleep.",
+      "body": "You add the diaper change to the log and start the sleep timer. You both see how long the sleep has lasted and the sleeps before it.",
+      "phone": "Sample screen: daily care, sleep in progress"
     },
     "handover": {
-      "kicker": "07:30",
-      "title": "Whoever takes over in the morning sees the night without asking.",
-      "body": "The other parent opens the phone: the night feed, the diaper and when sleep began are in the log, with who logged them. Nobody wakes anybody.",
+      "kicker": "The log",
+      "title": "When did they last feed?",
+      "body": "Your partner opens their phone and sees the feeds, diapers and sleep. You keep sleeping.",
       "features": [
-        "Shared log"
+        {
+          "title": "Log",
+          "body": "Next to feeds, diapers and sleep you also see temperatures, medicine doses and care notes."
+        },
+        {
+          "title": "Entries",
+          "body": "Every row shows the name of whoever logged it. You can follow the day in order of time."
+        }
       ],
-      "phone": "Sample screen: daily care in the morning"
+      "phone": "Sample screen: daily care, morning"
     },
     "grandma": {
-      "kicker": "11:00",
-      "title": "Grandma writes in the same log.",
-      "body": "Grandma, whom you invited to the group, gives the bottle and logs it. Whoever looks at the phone at lunch sees the same day. Someone in the caregiver role logs; a viewer sees everything but cannot change it. Viewers are free on every plan.",
+      "kicker": "Sharing the care",
+      "title": "Grandma joins the care too.",
+      "body": "She gives the bottle and logs it. Anyone who checks their phone over lunch sees the entry. As a caregiver she logs; as a viewer she sees everything but cannot change it.",
+      "plan": "Caregivers (you included): 2 on Free and Plus, 4 on Pro; extra caregivers on Plus and Pro. Viewers are free on every plan.",
+      "phone": "Sample screen: daily care, noon"
+    },
+    "tasks": {
+      "kicker": "Assigning tasks",
+      "title": "Shopping, measurements or everyday jobs.",
+      "body": "Diapers are running low, you are switching to a new formula, or supplements need buying. Assign a task to your partner, and set a repeat for the jobs that come round regularly.",
       "features": [
-        "Baby care group",
-        "Bottle"
+        {
+          "title": "Assigning tasks",
+          "body": "Assign a task to someone in the group or to everyone; the row shows whose it is. An assigned task is completed by that person or an admin."
+        },
+        {
+          "title": "Repeating jobs",
+          "body": "A task comes back every day, week or month; add an end date if you like."
+        },
+        {
+          "title": "Care calendar",
+          "body": "The Care calendar section of Calendar shows tasks, appointments, given medicines and care notes day by day."
+        }
       ],
-      "phone": "Sample screen: daily care at noon"
+      "phone": "Sample screen: tasks"
     },
     "fever": {
-      "kicker": "Another night",
-      "title": "You take the temperature; the record stays.",
-      "body": "You add the reading to the Temperature tab; it shows in the log with its time and who entered it. Which signs mean getting help straight away is not Premuri’s to say: it shows the official source’s list with an “Open the source” link. It adds no threshold, dose or comment; your paediatrician decides.",
-      "features": [
-        "Temperature record",
-        "Fever and danger signs",
-        "Open the source"
+      "kicker": "Taking a temperature",
+      "title": "You take a temperature and keep track of it.",
+      "body": "The reading shows in the log with its time and who entered it. You learn the fever and danger signs from their source.",
+      "notes": [
+        "Premuri adds no threshold, dose or comment for fever; it quotes the list from the official source. Your paediatrician decides."
       ],
       "phone": "Sample screen: temperature record and the official source list"
     },
-    "dose": {
-      "kicker": "The next day · 14:00",
-      "title": "Who gave the syrup?",
-      "body": "You are about to give the dose; the screen stops you: “Grandma gave it 2 hours ago.” You enter the minimum hours between doses yourself, as your doctor told you; before that time has passed, Premuri shows who gave the last one and when. The decision is yours; the app suggests no dose or interval.",
-      "features": [
-        "Medications",
-        "Double-dose warning"
-      ],
-      "phone": "Sample screen: early dose warning"
-    },
     "vaccine": {
-      "kicker": "Month 3",
-      "title": "A photo of the vaccine card becomes the calendar.",
-      "body": "You photograph the card or booklet; AI, with the group's consent, reads the vaccine names, dates and measurements; nothing is saved until you confirm. The schedule follows the official source for your baby's birth date and country; the next dose is reminded 7 days and 1 day ahead. For nursery you get a PDF of the vaccines you entered; not an official document.",
+      "kicker": "Vaccine schedule",
+      "title": "In Premuri you follow the vaccine schedule of the country you live in.",
+      "body": "You can add other vaccines too. Add them by hand, or photograph the vaccine card or booklet; AI reads the vaccine names, dates and measurements and suggests matches with the official schedule. The next dose is reminded ahead of time.",
       "features": [
-        "Add from card or booklet",
-        "Vaccine schedule",
-        "Reminder",
-        "Vaccine list (PDF)"
+        {
+          "title": "Status labels",
+          "body": "Each dose carries a factual label: Upcoming, Coming up, Recommended age reached, Done or Not planned. Premuri never says “late”."
+        },
+        {
+          "title": "Reminder",
+          "body": "The next dose in the schedule is reminded to the group 7 days and 1 day before the recommended date. Vaccines added by hand are recorded as given doses and get no reminder."
+        },
+        {
+          "title": "Schedule source",
+          "body": "For Türkiye, the US, the UK, Germany, France, Spain and Italy the schedule is taken from the official publisher’s document. The screen shows the source, its version date and an “Open the source” link."
+        }
       ],
+      "notes": [
+        "Nothing read from a photo is saved until you confirm it."
+      ],
+      "plan": "Card reading on every plan; each page uses 1 AI credit.",
       "phone": "Sample screen: vaccines"
     },
     "growth": {
-      "kicker": "Month 6",
-      "title": "Each weigh-in becomes a point on the curve.",
-      "body": "Weight, length and head circumference appear on the WHO growth curves, including the ones read from the card. The curve is for information; your paediatrician interprets it.",
+      "kicker": "Growth",
+      "title": "“Did it shrink in the wash?”",
+      "body": "The onesie whose sleeves you rolled up twice not long ago now leaves the wrists showing. When they grow in front of you every day, it is hard to notice. Log your baby’s length, weight and head circumference in Premuri. Follow how they have grown since the first measurement on the World Health Organization (WHO) growth curves.",
       "features": [
-        "Growth",
-        "WHO growth curves"
+        {
+          "title": "Length and weight",
+          "body": "Add weigh-ins and length measurements with their dates; each becomes a point on the curve and a row in the list."
+        },
+        {
+          "title": "Head circumference",
+          "body": "Head circumference has its own tab and its own WHO curve."
+        },
+        {
+          "title": "Percentile curves",
+          "body": "Every plan draws WHO’s 3rd–97th percentile band and the median. The five percentile lines, the percentile number and the z-score are on Plus and Pro."
+        }
       ],
-      "plan": "Percentile numbers: Plus and Pro",
+      "notes": [
+        "The curve is for information; your paediatrician interprets it."
+      ],
+      "plan": "Percentile number, z-score and five lines: Plus and Pro",
       "phone": "Sample screen: growth"
     },
     "prep": {
-      "kicker": "Month 9",
+      "kicker": "Before the check-up",
       "title": "Your questions are ready for the check-up.",
-      "body": "“Doctor visit prep” gathers what has happened since the last check-up on one screen: measurements, temperatures, medicines given and vaccines. The questions you write down as they come to mind collect in “My questions”; you add them to the appointment or share them.",
-      "features": [
-        "Doctor visit prep",
-        "My questions",
-        "Check-ups and screenings"
-      ],
+      "body": "“Doctor visit prep” gathers what happened since the last check-up on one screen: measurements, temperatures, medicines given and vaccines. Questions you write down as they come to you collect in “My questions”; add them to the appointment or share them as a PDF.",
       "plan": "Sharing as PDF: Pro",
       "phone": "Sample screen: doctor visit prep"
     },
-    "closing": {
-      "kicker": "A year later",
-      "title": "One baby, everyone who cares for them, one log.",
-      "body": "The night feed, the morning handover, grandma's bottle, the vaccine card and the first weigh-ins stay in one place. Everyone who cares for the baby looks at the same log. You share your baby's emergency card with the nanny or the nursery. You can set up one baby group on every plan.",
+    "visit": {
+      "kicker": "The check-up",
+      "title": "There is so much you must not forget.",
+      "body": "The answers to all your questions, starting solids, a new feeding plan, vaccines, supplements… With your doctor’s permission you can record the appointment, and Premuri writes a summary of the visit from the recording. Your partner can go over the recording and the summary at work, and grandma at home.",
       "features": [
-        "Baby care group",
-        "Baby emergency card"
+        {
+          "title": "Suggested steps",
+          "body": "The summary may suggest a task, an appointment or a care note. Nothing is added until you check the form and confirm it."
+        }
       ],
+      "notes": [
+        "The summary may contain errors; confirm decisions against the recording or with your doctor."
+      ],
+      "plan": "A visit summary uses 1 AI credit.",
+      "phone": "Sample screen: appointment, recording and visit summary"
+    },
+    "solids": {
+      "kicker": "Solids",
+      "title": "Today you set one more plate at the table.",
+      "body": "For a while now their eyes have followed your fork while you eat. Sometimes they even open their mouth before you do. Today there is a small bowl in front of them too. As your baby meets new tastes, log in Premuri which foods you tried and when, what they enjoyed and how they reacted. Share these small discoveries with everyone who looks after them.",
+      "features": [
+        {
+          "title": "Solids log",
+          "body": "In a solids entry you write the food and how it went under “What did they eat?”; the entry lands in the log with its time."
+        },
+        {
+          "title": "Feeding history",
+          "body": "Breastfeeds, bottles and solids build up day by day; go back to earlier days under “Older entries”."
+        },
+        {
+          "title": "Care notes",
+          "body": "Add the reactions you notice as a care note; it stays in the log, with its time, for everyone in the group."
+        }
+      ],
+      "notes": [
+        "Premuri adds no advice or comment on foods or reactions; it keeps what you write as you wrote it."
+      ],
+      "phone": "Sample screen: daily care, solids"
+    },
+    "closing": {
+      "kicker": "One year",
+      "title": "Sharing your baby’s care for a year, you kept the diary of their first year without noticing.",
+      "body": "Vaccines, check-ups, the first spoons of solids, temperatures taken with worry, feeds before dawn, sleepless nights… Looking back in Premuri today, you notice a memory behind every entry. We know how precious your baby is to you. That is why every plan, the free one included, lets you set up a baby care group.",
       "phone": "Sample screen: daily care"
     }
   },
@@ -124,13 +197,15 @@
     "sleep": "03:40",
     "handover": "07:30",
     "grandma": "11:00",
+    "tasks": "16:00",
+    "assigned": "New task: Can",
     "fever": "Another night",
     "signs": "List from official sources",
-    "dose": "The next day · 14:00",
-    "given": "Grandma gave it 2 hours ago",
     "vaccine": "Month 3",
     "growth": "Month 6",
-    "prep": "Month 9",
+    "prep": "Before the check-up",
+    "visit": "6-month check-up",
+    "solids": "The first bowl",
     "reminder": "Reminder for the next dose"
   },
   "outro": {

@@ -1,3 +1,4 @@
+import { KEY } from "../stops";
 import { KEY_COUNT, cameraKey, lerp } from "../timeline";
 import { KEY_BOUNDS } from "./framing";
 import type { Vec3 } from "./layout";
@@ -80,11 +81,11 @@ export function withDrift(frame: Frame, pos: number, time: number): Frame {
 /** After dark the land must dissolve into the night sky again, or the wide closing shot becomes a lit field. */
 const NIGHT_HAZE = { nightLine: 0.06, closingLine: { phone: 0.08, desktop: 0.3 }, nightDepth: 0.2, closingDepth: 0.3 } as const;
 
-/** Value per camera key (intro, the day stops, night, closing), interpolated like the camera. */
+/** Value per camera key (intro, the day stops, the night stops, closing), interpolated like the camera. */
 function perKey(pos: number, intro: number, day: number, night: number, closing: number): number {
   const key = cameraKey(pos);
   const index = Math.min(KEY_COUNT - 2, Math.floor(key));
-  const at = (k: number): number => (k === 0 ? intro : k === KEY_COUNT - 1 ? closing : k === KEY_COUNT - 2 ? night : day);
+  const at = (k: number): number => (k === 0 ? intro : k === KEY_COUNT - 1 ? closing : k >= KEY.night ? night : day);
   return lerp(at(index), at(index + 1), key - index);
 }
 

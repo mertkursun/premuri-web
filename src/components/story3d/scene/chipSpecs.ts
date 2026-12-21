@@ -46,12 +46,18 @@ const PLACES: readonly ChipSpec[] = BUILDINGS.map((b) => ({ id: `place.${b.id}`,
 export const CHIPS: readonly ChipSpec[] = [
   ...PLACES,
   { id: "phone", anchor: fixed(lift(HUB_YOU, PHONE_RISE)), amount: (pos) => Math.max(stopPresence(pos, KEY.dose), stopPresence(pos, KEY.night)), tone: "lamp" },
-  { id: "phoneSibling", anchor: fixed(lift(HUB_SIBLING, PHONE_RISE)), amount: (pos) => stopPresence(pos, KEY.night) * (1 - after(night(pos), WAKE_AT.call - 0.08)), tone: "lamp" },
+  {
+    id: "phoneSibling", anchor: fixed(lift(HUB_SIBLING, PHONE_RISE)), tone: "lamp",
+    amount: (pos) => Math.max(stopPresence(pos, KEY.dose), stopPresence(pos, KEY.night) * (1 - after(night(pos), WAKE_AT.call - 0.08))),
+  },
   {
     id: "taken", tone: "care", anchor: fixed(lift(beside("gran", 0.2, 2.2))),
     amount: (pos) => Math.max(stopPresence(pos, KEY.dose) * after(eventProgress(pos, KEY.dose), AT.dose.taken + 0.04), atLate(pos, after(late(pos), LATE_AT.taken + 0.04))),
   },
   event("bp", KEY.vitals, "gran", (ev) => after(ev, AT.vitals.saved + 0.04), "care"),
+  /* The appointment: saved on your sibling's phone, then on yours. */
+  { id: "apptSaved", tone: "care", anchor: fixed(lift(HUB_SIBLING, PHONE_RISE)), amount: (pos) => stopPresence(pos, KEY.appt) * after(eventProgress(pos, KEY.appt), AT.appt.saved) },
+  { id: "apptShared", tone: "lamp", anchor: fixed(lift(HUB_YOU, PHONE_RISE)), amount: (pos) => stopPresence(pos, KEY.appt) * after(eventProgress(pos, KEY.appt), AT.appt.shared + 0.06) },
   event("recording", KEY.visit, "hospital", (ev) => between(ev, AT.visit.recording, AT.visit.summary - 0.08), "lamp"),
   event("summary", KEY.visit, "hospital", (ev) => after(ev, AT.visit.summary), "care"),
   event("added", KEY.pharmacy, "pharmacy", (ev) => between(ev, AT.pharmacy.added, AT.pharmacy.warned - 0.06), "care"),
@@ -65,5 +71,8 @@ export const CHIPS: readonly ChipSpec[] = [
   event("missed", KEY.night, "gran", (ev) => between(ev, 0.02, WAKE_AT.gran - 0.06), "lamp", 2.2),
   { id: "called", anchor: fixed(lift(HUB_SIBLING, PHONE_RISE)), amount: (pos) => Math.max(stopPresence(pos, KEY.night) * between(night(pos), WAKE_AT.call, WAKE_AT.gran + 0.1), atLate(pos, between(late(pos), LATE_AT.call, LATE_AT.taken + 0.1))), tone: "care" },
   event("fine", KEY.night, "gran", (ev) => after(ev, WAKE_AT.gran + 0.04), "lamp", 2.2),
+  event("noteSaved", KEY.notes, "gran", (ev) => after(ev, AT.notes.saved), "care", 2.2),
+  { id: "taskYours", tone: "care", anchor: fixed(lift(HUB_YOU, PHONE_RISE)), amount: (pos) => stopPresence(pos, KEY.tasks) * after(eventProgress(pos, KEY.tasks), AT.tasks.yours) },
+  { id: "taskTheirs", tone: "care", anchor: fixed(lift(HUB_SIBLING, PHONE_RISE)), amount: (pos) => stopPresence(pos, KEY.tasks) * after(eventProgress(pos, KEY.tasks), AT.tasks.theirs) },
   { id: "neighbour", anchor: fixed(NEIGHBOUR_SIDE), amount: (pos) => stopPresence(pos, KEY.night) * after(night(pos), WAKE_AT.neighbour + 0.02), tone: "lamp" },
 ];

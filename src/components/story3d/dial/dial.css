@@ -24,10 +24,24 @@
 @media (max-width: 900px) {
   .s3d--dial:not(.s3d--static) .s3d__panel { inset-block-end: calc(var(--dial-switch) + 4px + env(safe-area-inset-bottom, 0px)); margin-block-end: calc(var(--dial-switch) + 4px + env(safe-area-inset-bottom, 0px)); padding: 14px 14px 14px 16px; gap: 10px; }
   .s3d--dial .s3d__herofoot { inset-block-end: calc(var(--dial-switch) + 10px + env(safe-area-inset-bottom, 0px)); }
-  /* The panel must leave the dial its room: the feature chips go (the plan line and the AI tag stay) and the text is kept short. */
-  .s3d--dial:not(.s3d--static) .s3d__features { display: none; }
+  /* The feature chips stay on narrow screens too (the user's brief lists them for every stop); the body text is kept short. */
   .s3d--dial:not(.s3d--static) .s3d__body { font-size: 0.875rem; line-height: 1.45; }
   .s3d--static.s3d--dial { padding-block-end: calc(var(--dial-switch) + 24px); }
+}
+/*
+ * Narrow and upright: the small phone stands beside the kicker, headline and sentence only; the feature chips, the plan line and
+ * the notes take the panel's full width below it, so the chips wrap two or three to a row and the panel stays low under the dial.
+ */
+@media (max-width: 900px) and (orientation: portrait) {
+  .s3d--dial:not(.s3d--static) .s3d__panel { row-gap: 6px; column-gap: 12px; align-items: start; }
+  .s3d--dial:not(.s3d--static) .s3d__text { display: contents; }
+  .s3d--dial:not(.s3d--static) .s3d__text > * { grid-column: 1 / -1; }
+  .s3d--dial:not(.s3d--static) .s3d__text > :is(.s3d__kicker, .s3d__title, .s3d__body) { grid-column: 1; }
+  .s3d--dial:not(.s3d--static) .s3d__text > .s3d__plan { justify-self: start; }
+  .s3d--dial:not(.s3d--static) .s3d__phone { grid-column: 2; grid-row: 1 / span 3; align-self: start; --s3d-phone-scale: 0.3; }
+  .s3d--dial:not(.s3d--static) .s3d__body { font-size: 0.8125rem; line-height: 1.45; }
+  .s3d--dial:not(.s3d--static) .s3d__features { gap: 5px; }
+  .s3d--dial:not(.s3d--static) .s3d__features li { padding: 2px 9px; font-size: 0.75rem; }
 }
 /* Narrow screens: the notes under the call to action are left to the section right below, which repeats them, so the dial stays in view. */
 @media (max-width: 900px) {

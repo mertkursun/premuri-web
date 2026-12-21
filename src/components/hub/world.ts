@@ -8,10 +8,10 @@ import { pathViewAt } from "../story3d/path/stones";
 
 /** The home page hub as pure maths (no three.js): which houses belong to which area and how the camera frames them. */
 
-/** Order of the areas on the hub; "next" follows it. */
+/** Order of the areas on the hub; "next" follows it, and so does the scroll: each story's end offers the one after it. */
 export const HUB_ORDER: readonly AreaId[] = ["care", "personal", "cycle", "pregnancy", "baby"];
-/** After the cycle story nothing is suggested: it must never read as the way into pregnancy. */
-export const nextArea = (area: AreaId): AreaId | null => (area === "cycle" ? null : HUB_ORDER[HUB_ORDER.indexOf(area) + 1] ?? null);
+/** The area after one, in the hub's order; none after the last. The offer names the area only: after the cycle story it must not read as the way into pregnancy. */
+export const nextArea = (area: AreaId): AreaId | null => HUB_ORDER[HUB_ORDER.indexOf(area) + 1] ?? null;
 
 /** Houses of each area. Care is the three homes of its story; personal is "your" home in the city. */
 export const HUB_HOUSES: Record<AreaId, readonly BuildingShape[]> = {

@@ -1,9 +1,30 @@
 {
   "intro": {
     "kicker": "Three homes, one day",
-    "title": "You live cities apart. Mum’s care lives in one place.",
-    "lead": "Mum is in her house by the coast, your brother in the hill town, you in the city. Scroll to see how the day goes.",
-    "hint": "Scroll"
+    "title": "You live cities apart, yet with Premuri it feels like next door.",
+    "lead": "Mum is in her house by the coast, your brother in the hill town, and you live in the city. Scroll to see how the day goes.",
+    "team": "A care group has room for up to 4 caregivers, the admin included; viewers and patients are unlimited. Each role can do different things:",
+    "rolesLabel": "Roles in a care group",
+    "roles": [
+      {
+        "title": "Admin",
+        "body": "Sets up the group; manages members, invites and permissions."
+      },
+      {
+        "title": "Caregiver",
+        "body": "Adds medications, appointments and tasks; logs doses."
+      },
+      {
+        "title": "Viewer",
+        "body": "Sees the records read-only and cannot change anything. For relatives far away."
+      },
+      {
+        "title": "Patient",
+        "body": "Logs her doses and her “I’m okay” from a simple screen."
+      }
+    ],
+    "hint": "Scroll",
+    "cta": "Scroll to start the day"
   },
   "legend": {
     "thread": "The glowing thread: Mum’s care"
@@ -12,82 +33,182 @@
   "stops": {
     "dose": {
       "kicker": "Morning · 08:30",
-      "title": "Mum took her medication. You already know.",
-      "body": "The reminder rang on time and she logged the dose herself. Her phone shows a simple screen: “I’m okay”, her medications and her appointments. You saw it in the care feed from miles away; so did your brother.",
+      "title": "Mum took her medication, and you both know.",
+      "body": "Premuri reminded her and she logged the dose herself. You and your brother, miles away, saw it in the care feed. Her phone shows a simple screen: her next medication and, if you allow it, her appointments.",
       "features": [
-        "Dose reminders",
-        "Simple patient screen",
-        "Care feed"
+        {
+          "title": "Simple screen",
+          "body": "Big buttons let Mum log her dose, send her “I’m okay” and see who is on duty today."
+        },
+        {
+          "title": "Medication information",
+          "body": "Details of each medication you add are shown from a health database."
+        },
+        {
+          "title": "Patient leaflet",
+          "body": "Lost the box? No need to worry: the leaflet opens from the medication screen."
+        },
+        {
+          "title": "Dose lock",
+          "body": "The same medication cannot be marked as given again for 30 minutes. The time left is on screen."
+        },
+        {
+          "title": "Archive",
+          "body": "Medications no longer in use can be archived with their history kept, and made active again if they are needed."
+        }
       ],
       "phone": "Sample screen: today’s entries in the care feed"
     },
     "vitals": {
       "kicker": "Morning · 09:15",
       "title": "She took her blood pressure. You both saw it.",
-      "body": "The reading was saved and landed in the care feed. Premuri does not interpret values; it shows them and draws the trend.",
+      "body": "The reading was saved and landed in the care feed. Besides manual entries, Premuri connects to the health apps on iOS and Android and saves pulse, blood pressure, blood sugar, temperature, SpO2, steps and weight from the phone or other devices. Every reading’s history is kept.",
       "features": [
         "Measurements",
         "Bluetooth blood pressure cuff"
       ],
+      "notes": [
+        "Premuri does not interpret values; it shows them and draws the trend."
+      ],
       "phone": "Sample screen: vitals and the last seven blood pressure readings"
+    },
+    "appt": {
+      "kicker": "Morning · 10:00",
+      "title": "Mum’s check-up is due.",
+      "body": "Your brother is on duty today, so he booked it. The appointment landed in the care feed and the care calendar, where Mum and you both saw it.",
+      "features": [
+        {
+          "title": "Directions to the hospital",
+          "body": "Pick the place from search and the appointment screen opens directions to the hospital in one tap."
+        },
+        {
+          "title": "Questions for the doctor",
+          "body": "Write your questions in the appointment’s “Questions for Doctor” field; at the visit everyone has the list to hand."
+        }
+      ],
+      "phone": "Sample screen: the new appointment form"
     },
     "visit": {
       "kicker": "Afternoon · 14:00",
-      "title": "You recorded the visit. Premuri wrote the summary.",
-      "body": "Mum came to the city for a check-up; you went in with her and recorded the visit. Premuri wrote the visit summary from the recording, and your brother, who could not come, read it on his own phone. The summary may contain errors; confirm decisions with your doctor.",
+      "title": "Your brother recorded the visit. Premuri wrote the summary.",
+      "body": "Mum went into the city for her check-up; with her and the doctor’s permission, your brother recorded the visit. Premuri writes a visit summary from the recording, and you check the recording and the summary on your phone at work. No one has to brief everyone separately, nothing is forgotten, and it is still there months later.",
       "features": [
-        "Appointment recording",
-        "Visit summary",
-        "Suggested steps"
+        {
+          "title": "Suggested steps",
+          "body": "The summary may suggest a task, an appointment or a care note. Nothing is added until you check the form and confirm."
+        },
+        {
+          "title": "Care calendar",
+          "body": "See medication times, tasks and appointments day by day. You can sync it with your device calendar."
+        }
+      ],
+      "notes": [
+        "The summary may contain errors; confirm decisions with your doctor."
       ],
       "phone": "Sample screen: the recording and the visit summary in appointment details"
     },
     "pharmacy": {
       "kicker": "Afternoon · 15:20",
-      "title": "A photo of the box was enough.",
-      "body": "You stopped at the pharmacy on the way out. You photographed the new box; name and dose filled in. Before saving, Premuri flagged a possible interaction, so you asked the pharmacist.",
+      "title": "New medication: a photo of the box is enough.",
+      "body": "They stopped at the pharmacy on the way out. The new medication is added from a photo of its box. Before saving, Premuri flags a possible interaction. On your phone you see the medication details, the leaflet and the dose.",
       "features": [
-        "Add medication from a photo",
-        "Drug interaction check"
+        {
+          "title": "Stock tracking",
+          "body": "Stock is tracked from each medication’s daily doses, with a warning when it runs critically low."
+        },
+        {
+          "title": "Pharmacies nearby",
+          "body": "When stock runs low, “Order from pharmacy” opens pharmacies nearby on the map, including ones open now."
+        }
       ],
       "phone": "Sample screen: adding a medication from a photo, with the interaction warning"
     },
     "duty": {
       "kicker": "Evening · 19:00",
-      "title": "Tonight your brother is on duty.",
-      "body": "Mum is back home. On the duty roster tonight is your brother’s turn, and he sees it on his own phone. The care load screen shows who is carrying how much and suggests redistributing duty days when it tips.",
+      "title": "Today your brother is on duty.",
+      "body": "Mum is back home. On the duty roster you can see your own turn. The care load screen shows who is carrying how much and suggests redistributing duty days when it tips.",
       "features": [
-        "Duty roster",
-        "Care load"
+        {
+          "title": "Duty roster",
+          "body": "The duty roster is optional. Duty is planned week by week; “Copy week” carries it to the next, and you can assign up to about three months ahead."
+        },
+        {
+          "title": "Care load",
+          "body": "Gives each caregiver a score out of 100 from the tasks they completed and the doses they gave this week, with a warning at 70 and above. It helps keep the care balanced."
+        }
       ],
       "phone": "Sample screen: the weekly duty roster"
     },
     "late": {
       "kicker": "Evening · 20:15",
-      "title": "The evening dose was late. The person on duty heard first.",
-      "body": "The 20:00 dose wasn’t logged. Fifteen minutes later the alert went first to today’s person on duty, your brother; it doesn’t name the medication. He called, Mum took the dose and logged it; your phone never rang. If the dose still isn’t logged, the alert goes to the whole team.",
+      "title": "The evening dose is late, and the person on duty hears first.",
+      "body": "The 20:00 dose wasn’t logged. Fifteen minutes later the alert goes first to today’s person on duty, your brother. He called, Mum took the dose and logged it; your phone never rang.",
       "features": [
-        "Late dose alert",
-        "Duty roster"
+        {
+          "title": "Late dose",
+          "body": "If the dose isn’t logged within the set time, the alert goes to everyone in the care group."
+        },
+        {
+          "title": "Dose not taken",
+          "body": "When a dose is skipped on purpose you can log that separately. The status report shows it apart from missed doses."
+        },
+        {
+          "title": "Private notifications",
+          "body": "Notifications never name the medication, so nobody looking at the screen sees the details."
+        }
       ],
       "phone": "Sample screen: the late dose in the notifications of the person on duty"
     },
     "night": {
       "kicker": "Night · 22:30",
       "title": "No “I’m okay” tonight. You both heard.",
-      "body": "Mum’s daily “I’m okay” hadn’t come by the deadline; your phone rang, and your brother’s. He tapped “I’m on it”, the follow-up stopped; he called, she had dozed off; once awake she tapped “I’m okay”. Had nobody stepped in, her emergency contacts were next: a text, then a call outside night hours. A contact like her neighbour gets this news without joining the group.",
+      "body": "Mum’s daily “I’m okay” hadn’t come by the deadline; you and your brother were alerted. He tapped “I’m on it” and the follow-up stopped; he called, and she had dozed off. Had nobody stepped in, her emergency contacts were next: a text first, then an automatic call outside night hours. The emergency contacts you choose get this news without joining the group.",
       "features": [
-        "Daily “I’m okay” check-in",
-        "Step-by-step follow-up",
-        "“I’m on it”",
-        "Emergency contact who gets the news"
+        {
+          "title": "Emergency medical card",
+          "body": "Her medications, allergies and the people to call are on her emergency medical card."
+        },
+        {
+          "title": "Emergency contacts",
+          "body": "Choose emergency contacts. Mum’s neighbour, for example, can get emergency news and her latest “I’m okay” without joining the group, and cannot see medications, readings or documents."
+        },
+        {
+          "title": "Priority order",
+          "body": "Decide in which order your emergency contacts are told."
+        }
+      ],
+      "notes": [
+        "The “I’m okay” alert is optional."
       ],
       "phone": "Sample screen: missed check-in alert settings"
+    },
+    "notes": {
+      "kicker": "Night · 22:45",
+      "title": "The caregiver shared the day’s note.",
+      "body": "To share the load and get professional help, you added a caregiver to the group. You can change the caregiver’s role in Premuri. Each day she can share care notes on how Mum is doing.",
+      "features": [
+        "Care notes",
+        {
+          "title": "Permissions",
+          "body": "The admin sets the patient’s add, edit and delete permissions for medications, appointments and documents one by one. Patients and viewers can never delete a medication permanently."
+        }
+      ],
+      "phone": "Sample screen: care notes"
+    },
+    "tasks": {
+      "kicker": "Night · 23:00",
+      "title": "Shopping, outings and everyday tasks.",
+      "body": "You take on Mum’s weekly shopping, your brother takes her to meet her friends. You can create tasks for the caregiver’s everyday requests as they come up. Tasks can repeat, so everyone sees what they are responsible for and what is coming up.",
+      "features": [
+        "Assigning tasks",
+        "Repeats daily, weekly or monthly"
+      ],
+      "phone": "Sample screen: the task list"
     },
     "closing": {
       "kicker": "End of the day",
       "title": "Three homes, one care.",
-      "body": "Mum’s medication, her readings, her appointment and her night: in front of the same family, however long the road between you. Creating the care group is on the Pro plan; Mum and your brother join for free.",
+      "body": "Mum’s medications, readings, appointments and how she is doing, in front of you however far apart you live. Creating the care group is on the Pro plan; Mum and your brother join for free.",
       "features": [],
       "phone": "Sample screen: care group home"
     }
@@ -116,7 +237,12 @@
     "lateOver": "20:15 · still not logged",
     "lateAlert": "Alert goes to the person on duty first",
     "lateQuiet": "Your phone stays quiet",
-    "neighbour": "Her neighbour knows too"
+    "neighbour": "Her neighbour knows too",
+    "apptSaved": "Appointment saved",
+    "apptShared": "Appointment in the care feed",
+    "noteSaved": "Today’s note shared",
+    "taskYours": "Weekly shopping · you",
+    "taskTheirs": "Outing · your brother"
   },
   "note": "Premuri is not on the App Store yet.",
   "sample": "The story is fictional; screens are redrawn with sample data. Some features depend on the plan.",

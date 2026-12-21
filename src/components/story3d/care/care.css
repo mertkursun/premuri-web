@@ -1,0 +1,18 @@
+/* Patient care story: its opening carries the care team (roles) and a stronger scroll cue than the other stories. */
+.s3d__team {
+  display: flex; flex-direction: column; gap: 8px; max-width: 32rem; padding: 12px 14px; border-radius: 20px;
+  background: var(--glass); border: 1px solid var(--glass-edge); color: var(--on-night);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.s3d__teamtitle { font-size: 0.875rem; line-height: 1.45; font-weight: 600; color: #fff; text-wrap: pretty; }
+.s3d__team .s3d__featuredetail { font-size: 0.8125rem; }
+/* The legend reads as a line of its own, not as small print. */
+.s3d--care .s3d__hero .s3d__legend { font-size: 0.9375rem; gap: 10px; }
+.s3d--care .s3d__hero .s3d__swatch { width: 28px; height: 8px; border-radius: 4px; box-shadow: 0 0 10px var(--s3d-care); }
+.s3d--care .s3d__herofoot { align-items: center; }
+
+@media (max-width: 900px) {
+  .s3d--care .s3d__herotext { gap: 10px; }
+  .s3d__team { padding: 10px 12px; }
+  .s3d__teamtitle { font-size: 0.8125rem; }
+}

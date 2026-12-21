@@ -14,3 +14,5 @@ metadata:
 - Uygulamayla çelişen ve koordinatöre bildirilen noktalar: doğum ekranında "Doktoru ara" yok (yalnız hastane + yol tarifi); erken doz sayfası "Babaanne" değil üyenin adını yazar (telefonda "Sevim 2 saat önce verdi.").
 - Doğrulananlar: 14 tehlike işareti, 140/90 eşiği (`lib/pregnancy/thresholds.ts`), en çok 5 alıcı, doğum planında 7 soru.
 - On duraklı hikâyede ekran görüntüsü betiği `p10.mjs`; bkz. [[premuri-web-verify-setup]] ve [[premuri-cycle-five-stops]].
+
+**2026-12-21 güncelleme:** Bebek Bakımı revizyon belgesiyle 12 durağa çıktı (`tasks`, `visit`, `solids` eklendi; `dose` çıktı); listeler 13 girdili. Belgedeki iddialardan uygulamada yapısı olmayan: ek gıda "tepki/sevdi" alanı (yalnız serbest metin "Ne yedi?"); Free/Plus'ta bakıcı sayısı 2 (sen dahil), bu yüzden büyükanneye plan satırı eklendi. Ayrıntı: SITE-PLAN › "Bebek Bakımı on iki durak".

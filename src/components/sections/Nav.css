@@ -25,3 +25,14 @@
 /* Every page but the hub: the way back to the map, right after the logo. */
 .nav__back { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin-inline: 10px auto; padding: 6px 14px 6px 10px; border-radius: 999px; text-decoration: none; white-space: nowrap; font-size: 0.875rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.12); transition: background-color 0.15s; }
 @media (hover: hover) { .nav__back:hover { background: rgba(255, 255, 255, 0.2); } }
+
+/* On the map and in its stories: the way out of the map, down to the sections under it. */
+.nav__exit { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px 6px 14px; border: 0; border-radius: 999px; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.12); transition: background-color 0.15s, opacity 0.15s; }
+.nav__exit[aria-disabled="true"] { opacity: 0.5; cursor: default; }
+@media (hover: hover) { .nav__exit:not([aria-disabled="true"]):hover { background: rgba(255, 255, 255, 0.2); } }
+/* Small phones: the mark alone stands for the logo while the exit is in the bar, so its words never have to shrink or wrap. */
+@media (max-width: 480px) {
+  .nav__bar[data-exit="true"] { padding-inline-start: 12px; }
+  .nav__bar[data-exit="true"] .nav__logo .logo > span { display: none; }
+  .nav__bar[data-exit="true"] .nav__right { gap: 8px; }
+}

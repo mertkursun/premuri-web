@@ -1,12 +1,12 @@
 {
   "intro": {
-    "kicker": "The thirty-day ring",
-    "title": "Thirty days, one ring. Your health record stays with you.",
-    "lead": "Each tile is a day. Your medications, readings, lab results and appointments go onto the ring day by day. Scroll to watch the month fill up.",
+    "kicker": "Personal health",
+    "title": "“How has the last month been?”",
+    "lead": "When your doctor asks, yesterday morning comes to mind. But what about the reading from three weeks ago? Let’s go back to the start of the month.",
     "hint": "Scroll"
   },
   "legend": {
-    "thread": "Coloured tile: a day with a record"
+    "thread": "Each piece of the ring is a day. Coloured days have a record."
   },
   "features": "Features used in this moment",
   "aiTag": "AI",
@@ -16,93 +16,175 @@
     "meds": {
       "kicker": "Day 1",
       "title": "Take a photo of the box and the rest fills in.",
-      "body": "The medication’s name, strength and frequency are read from a photo of the box; AI works with your consent, and you compare with the box before saving. A new medication is checked against your list; you see a possible interaction first and ask your doctor or pharmacist to decide. A dose you don’t mark is reminded again.",
+      "body": "You take a photo of the box. If you allow it, AI copies the medication’s name, strength and frequency into the form. You compare the details with the box and confirm. When it’s time for your medication, a reminder arrives on your phone.",
       "features": [
-        "Add a medication from a photo",
-        "Medication interaction check",
-        "Dose reminders"
+        {
+          "title": "Medication interactions",
+          "body": "A new medication is checked against your list; you see a possible interaction first and ask your doctor or pharmacist to decide."
+        },
+        {
+          "title": "Dosing schedule",
+          "body": "Set up medications taken at set times, at regular intervals, as needed or in cycles, each in its own way."
+        },
+        {
+          "title": "Log with Siri",
+          "body": "On iPhone, the “I took my medication” shortcut opens Premuri. You confirm the entry with one tap."
+        }
       ],
       "phone": "Sample screen: adding a medication from a photo, and the interaction warning"
+    },
+    "stock": {
+      "kicker": "Day 5",
+      "title": "You know before your medication runs out.",
+      "body": "You’re leaving on Friday evening. A look at what’s left in Premuri shows you have two days of medication. You add a task for tomorrow: “Stop by the pharmacy before leaving.”",
+      "features": [
+        {
+          "title": "Low-stock alert",
+          "body": "Based on your records, you see a yellow mark when seven days of medication are left and a red one at three days. When you log a dose and stock is low, a notification arrives on your phone too."
+        },
+        {
+          "title": "Refill stock",
+          "body": "When you buy a new box, update what’s left with “Refill stock”."
+        }
+      ],
+      "phone": "Sample screen: stock status on the medication details"
     },
     "vitals": {
       "kicker": "Day 9",
       "title": "Your blood pressure becomes a line, day by day.",
-      "body": "You enter a reading; the trend of recent days sits on one screen. Premuri does not interpret the values. If you like, you import readings from Apple Health yourself. The 7-day home blood pressure protocol runs morning and evening sessions with reminders.",
+      "body": "You enter your reading; the trend of recent days sits on one screen. Connected to the health apps on iOS and Android, it records heart rate, blood pressure, blood sugar, temperature, SpO2, steps and weight from your phone or other devices. The history of every reading is kept.",
       "features": [
-        "Readings",
-        "Apple Health",
-        "7-day blood pressure protocol"
+        {
+          "title": "Blood pressure protocol",
+          "body": "On Pro, set morning and evening reminders for seven days of blood pressure tracking at home."
+        },
+        {
+          "title": "Bluetooth",
+          "body": "On Plus and Pro, pair a Bluetooth blood pressure monitor. When the measurement ends, the values come to your phone; you confirm them before they are saved."
+        }
       ],
-      "plan": "7-day blood pressure protocol: Pro",
+      "plan": "Blood pressure protocol: Pro · Bluetooth monitor: Plus and Pro",
+      "notes": [
+        "Premuri does not interpret the values; it only shows them."
+      ],
       "phone": "Sample screen: readings"
     },
     "lab": {
       "kicker": "Day 14",
-      "title": "A lab sheet turns into a readable summary.",
-      "body": "You upload the document; with your consent, AI turns the values into a plain summary. It is not a diagnosis and can contain errors; talk your results through with your doctor.",
+      "title": "Your lab results are in.",
+      "body": "You upload the document. If you agree, AI writes a short summary. You copy a line that puzzles you into “Questions for the doctor” on your appointment.",
       "features": [
-        "Documents",
-        "AI summary"
+        {
+          "title": "Documents",
+          "body": "Keep the documents you need, such as insurance policies, lab results, imaging and prescriptions."
+        },
+        {
+          "title": "Insurance policy",
+          "body": "The AI summary finds the policy’s end date; with “Set Reminder” you get a notification 30 days before it ends."
+        },
+        {
+          "title": "Check",
+          "body": "If your AI consent is on, it warns you when the name on an uploaded document doesn’t match yours."
+        },
+        {
+          "title": "AI",
+          "body": "Have AI summarise your insurance policies and lab results. It is especially handy for long, detailed documents such as policies."
+        }
+      ],
+      "notes": [
+        "This is not a diagnosis. The summary may contain errors. Confirm your results with your doctor."
       ],
       "phone": "Sample screen: lab result analysis"
     },
     "checkin": {
       "kicker": "Day 16",
-      "title": "One morning you didn’t say “I’m okay”. Your people found out.",
-      "body": "Turn on “I’m okay” and one tap a day notifies emergency contacts who have linked their account. With “Tell my people if I forget” on, you are asked first once the time passes; 30 minutes later your first contact is told, then the next every 15 minutes, three people at most. Saying “I’m okay”, even late, stops the follow-up.",
+      "title": "This morning you forgot to say “I’m okay”.",
+      "body": "Turn on “I’m okay” and one tap a day notifies your emergency contacts who have linked their account. You had turned on “Tell them if I forget”. Once your set time passes, Premuri asks you first. If you don’t answer, it tells your linked emergency contacts one after another.",
       "features": [
         "I’m okay",
         "Tell my people if I forget",
         "Emergency contacts"
       ],
       "plan": "Notification on every plan · SMS: Plus and Pro",
+      "notes": [
+        "Recommended for people who live alone or far from family. Things can go wrong, and every minute can matter."
+      ],
       "phone": "Sample screen: the I’m okay and “Tell my people if I forget” settings"
     },
     "sos": {
       "kicker": "Day 19, night",
-      "title": "The night you feel unwell: Call for help.",
-      "body": "Hold the button and your emergency contacts are told, with a map link if location permission is on. If you turn on fall detection, a hard fall followed by stillness while the app is open asks “Are you okay?”; with no answer in 30 seconds it sends the SOS.",
+      "title": "The night you feel unwell: Call for Help.",
+      "body": "You hold the button and your emergency contacts are told; if location access is on, a map link goes with it.",
       "features": [
-        "Call for help",
-        "Location link",
-        "Fall detection"
+        {
+          "title": "Fall detection",
+          "body": "Once you turn it on, if you stay still after a hard fall while the app is open, it asks “Are you okay?”; with no answer in 30 seconds, it sends the SOS."
+        }
       ],
       "plan": "Notification and e-mail on every plan · SMS and call: Plus and Pro",
       "phone": "Sample screen: personal home with the Call for help and I’m okay buttons"
     },
     "card": {
       "kicker": "Day 21",
-      "title": "The card in your wallet speaks for you.",
-      "body": "Your blood type, allergies, medications and who to call live on your emergency medical card. You carry its QR code; whoever scans it opens the card in a browser, and you get a notification. You choose how long the link lasts and can revoke it any time. The card can also be shown on a locked phone.",
+      "title": "Your card is ready, even with the phone locked.",
+      "body": "Your blood type, allergies, medications and who to call live on your emergency medical card. Whoever scans the QR code opens the card in a browser and you get a notification; you choose how long the link lasts and can revoke it any time. If you like, the card can be shown without unlocking.",
       "features": [
-        "Emergency medical card",
-        "QR code sharing",
-        "Showing it on a locked phone"
+        {
+          "title": "Lock Screen",
+          "body": "Turned on with a separate consent. Doctor details, the instruction note, email and ID numbers are left out of this view."
+        },
+        {
+          "title": "Show the card",
+          "body": "Reach your card with Siri or Shortcuts on iPhone, or from Quick Settings on Android."
+        },
+        {
+          "title": "Widget",
+          "body": "The home screen widget shows your next medication and the state of your day without opening the app."
+        }
       ],
-      "phone": "Sample screen: emergency medical card"
+      "plan": "Card and Lock Screen on every plan · Widget: Plus and Pro",
+      "phone": "Sample screen: emergency medical card and showing it on the Lock Screen"
     },
     "visit": {
       "kicker": "Day 24",
-      "title": "What was said at the appointment is not lost.",
-      "body": "You record the visit; AI turns what was said into a short summary. Summaries can contain errors; confirm decisions with your doctor.",
+      "title": "What was said at the appointment isn’t lost.",
+      "body": "With your doctor’s permission, you recorded the visit. When you agree, AI summarises the conversation. You open the suggested follow-up appointment and check the date. Once you confirm, it is added to your calendar.",
       "features": [
-        "Appointment recording",
-        "Visit summary"
+        {
+          "title": "Questions",
+          "body": "Add questions to your appointment whenever they come to mind. On the day, you won’t forget what to ask."
+        }
+      ],
+      "notes": [
+        "The summary may contain errors; confirm decisions with your doctor."
       ],
       "phone": "Sample screen: appointment recording and visit summary"
     },
     "closing": {
       "kicker": "Day 30",
-      "title": "Your own health, in one place.",
-      "body": "The ring is complete. Thirty days of medications, doses and readings in a status report; share it on your way to an appointment. The status report is on the Pro plan.",
+      "title": "Now it’s easy to tell how your month went.",
+      "body": "The ring is complete. Thirty days of medications, doses, readings and past appointments, all in the status report. Your policies, documents, lab results and imaging are close at hand. You can share them with your doctor.",
       "features": [
-        "Status report (PDF)"
+        {
+          "title": "Status report",
+          "body": "Add a cycle or pregnancy section to your personal status report if you like. The PDF is made on your phone. You decide who to share it with."
+        },
+        {
+          "title": "Care group",
+          "body": "You can join a care group for free. See the Patient Care page for details."
+        },
+        {
+          "title": "Baby care",
+          "body": "Track your baby’s care for free too, by creating a care group. See the Baby Care page for details."
+        }
       ],
+      "plan": "Status report: Pro",
       "phone": "Sample screen: status report"
     }
   },
   "chips": {
     "meds": "Day 1",
+    "stock": "Day 5",
     "vitals": "Day 9",
     "lab": "Day 14",
     "checkin": "Day 16",

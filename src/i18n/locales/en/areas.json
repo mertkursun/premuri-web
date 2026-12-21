@@ -32,15 +32,23 @@
   },
   "hub": {
     "kicker": "What does Premuri do?",
-    "title": "Look after yourself and the people you love, in one place.",
-    "lead": "Five areas, one app. Each has a home on the map; pick one and its story starts there.",
+    "title": "Look after yourself and the people you love, in one app.",
+    "lead": "5 needs, one app. For each need there is a home on the map where Premuri is in use. Pick one and see its story.",
     "listLabel": "Premuri's five areas",
     "seen": "Watched",
     "back": "Map",
     "backAria": "Back to the map",
     "returnTitle": "End of the story",
-    "returnLead": "Go back to the map and pick another area.",
+    "returnLead": "Skip the map for the rest of the page, or go back to it and pick another area.",
     "next": "Next: {{name}}",
-    "scrollDown": "Go to the rest of the page"
+    "scrollDown": "Go to the rest of the page",
+    "leadScroll": "5 needs, one app. For each need there is a home on the map where Premuri is in use. Pick one, or keep scrolling and the stories open in turn.",
+    "scrollStart": "Scroll to begin: {{name}}",
+    "scrollOn": "Keep scrolling: {{name}}",
+    "exit": "Skip the map",
+    "exitAria": "Skip the map and go to the rest of the page",
+    "nextStory": "Next story: {{name}}",
+    "onwardLead": "Go on to the next story, or skip the map for the rest of the page.",
+    "keepScrolling": "Keep scrolling"
   }
 }

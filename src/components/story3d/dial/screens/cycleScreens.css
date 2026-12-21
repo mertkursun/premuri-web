@@ -21,3 +21,7 @@
 .c-scan { position: relative; height: calc(var(--u) * 150); border-radius: calc(var(--u) * 20); overflow: clip; background: #14172b; }
 .c-scan__arc { position: absolute; inset: 18% 14% -60%; border-radius: 50%; background: radial-gradient(circle at 50% 30%, #8a90b4 0, #3b4064 38%, transparent 62%); }
 .c-scan__week { position: absolute; inset-block-start: calc(var(--u) * 10); inset-inline-start: calc(var(--u) * 12); color: #c9cde6; }
+/* Settings rows with a small icon box (cycle settings); the "delete" row's box is danger-toned, as in the app. */
+.c-iconrow .a-iconbox { width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 14); }
+.c-iconrow .a-iconbox svg { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.c-danger .a-iconbox { background: var(--a-danger-soft); color: var(--a-danger); }

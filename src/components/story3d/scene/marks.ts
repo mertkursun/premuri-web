@@ -26,6 +26,14 @@ export function addDayMarks(stage: Stage): void {
   icon(KEY.vitals, beside("gran"), SIZE.close, (ev) => between(ev, AT.vitals.shown, AT.vitals.saved - 0.04), badge(PAPER_COLOR, heartbeat(care)));
   icon(KEY.vitals, beside("gran"), SIZE.close, (ev) => after(ev, AT.vitals.saved), badge(care, heartbeat(PAPER_COLOR)));
 
+  /* Appointment: your sibling adds it (a "+" at their door), then it is saved. */
+  const siblingDoor = beside("sibling", 0.4, 0.6);
+  icon(KEY.appt, siblingDoor, SIZE.wide, (ev) => 1 - after(ev, AT.appt.saved - 0.02), badge(PAPER_COLOR, plus(care)));
+  icon(KEY.appt, siblingDoor, SIZE.wide, (ev) => after(ev, AT.appt.saved), badge(care, check(PAPER_COLOR)));
+
+  /* Care note: a sheet at the mother's door once the caregiver saves the day's note. */
+  icon(KEY.notes, beside("gran", 0.4, 0.6), SIZE.close, (ev) => after(ev, AT.notes.saved), sheet(PAPER_COLOR, care));
+
   /* 3. Hospital: the visit is being recorded (red dot, moving level bars), then the summary sheet is ready. */
   const clinic = beside("hospital", 0.2);
   const bars = VOICE_BARS.map((x) => group([bar({ x: x + 0.08, width: 0.08, height: 0.46, color: palette.ink })]));

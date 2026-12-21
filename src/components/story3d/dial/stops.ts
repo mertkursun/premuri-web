@@ -10,8 +10,8 @@ export type DialStop = SpecStop<DialStopId>;
 export type DialMoment = Omit<DialStop, "screen">;
 
 const stop = (id: DialStopId, isAi: boolean): DialMoment => ({ id, isAi, isNight: true });
-/** The five stops of the cycle story, on its dial. */
-export const DIAL_STOPS: readonly DialMoment[] = [stop("entry", false), stop("mode", false), stop("pattern", true), stop("partner", false), stop("ring", false)];
+/** The five stops of the cycle story, on its dial: the stage first, then the first entry, as the app sets tracking up. */
+export const DIAL_STOPS: readonly DialMoment[] = [stop("mode", false), stop("entry", false), stop("pattern", true), stop("partner", false), stop("ring", false)];
 export const DIAL_COUNT = DIAL_STOPS.length;
 /** Fractional camera key (see `cameraKey`). */
 export const dialKey = (pos: number): number => cameraKey(pos, DIAL_COUNT);

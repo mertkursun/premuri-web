@@ -40,6 +40,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-radius: 6px;
 }
 
+/* A section that is handed the focus by a script (the map's exit lands on one): it is a place to carry on from, not a control. */
+section[tabindex="-1"]:focus-visible { outline: none; }
+
 .num { font-variant-numeric: tabular-nums; }
 .serif-num { font-family: var(--font-num); font-style: italic; font-variant-numeric: tabular-nums; font-weight: 400; }
 

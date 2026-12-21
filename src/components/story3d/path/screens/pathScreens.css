@@ -12,3 +12,22 @@
 .p-box svg { width: calc(var(--u) * 15); height: calc(var(--u) * 15); }
 .p-box--on { border-color: var(--a-primary); background: var(--a-primary); }
 .p-person { display: flex; align-items: center; gap: calc(var(--u) * 10); }
+.p-field { display: block; align-self: stretch; padding: calc(var(--u) * 12) calc(var(--u) * 14); border-radius: calc(var(--u) * 14); background: var(--a-sunk); color: var(--a-muted); }
+.p-today { color: var(--a-primary); }
+.p-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 8); align-self: stretch; }
+.p-chev { flex: none; width: calc(var(--u) * 18); height: calc(var(--u) * 18); color: var(--a-muted); }
+.p-wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(var(--u) * 6); }
+.p-cell { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; border-radius: calc(var(--u) * 10); background: var(--a-sunk); color: var(--a-muted); }
+.p-cell svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); color: var(--a-primary); }
+/* A drawn stand-in for a photo: no real image is used. */
+.p-cell--photo { background: radial-gradient(ellipse 42% 30% at 58% 60%, var(--a-primary-soft) 0 96%, transparent 100%), linear-gradient(var(--a-surface), var(--a-sunk)); }
+.p-cell--now { border: calc(var(--u) * 2) dashed var(--a-primary); background: var(--a-surface); }
+.p-cell__week { position: absolute; inset-block-end: calc(var(--u) * 3); inset-inline-start: calc(var(--u) * 5); font-size: calc(var(--u) * 11); font-variant-numeric: tabular-nums; }
+.p-remind > svg { flex: none; width: calc(var(--u) * 20); height: calc(var(--u) * 20); color: var(--a-primary); }
+.p-count { display: flex; align-items: baseline; gap: calc(var(--u) * 4); }
+.p-count .app__num { font-size: calc(var(--u) * 44); font-weight: 600; font-variant-numeric: tabular-nums; }
+.p-kick { display: grid; place-items: center; align-content: center; gap: calc(var(--u) * 4); width: calc(var(--u) * 132); height: calc(var(--u) * 132); border-radius: 50%; background: var(--a-primary); color: var(--a-surface); font-weight: 600; box-shadow: 0 0 0 calc(var(--u) * 10) var(--a-primary-soft); }
+.p-kick svg { width: calc(var(--u) * 30); height: calc(var(--u) * 30); }
+.p-weave { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 5); }
+.p-bead { width: calc(var(--u) * 12); height: calc(var(--u) * 12); border-radius: 50%; background: var(--a-sunk); }
+.p-bead--on { background: var(--a-primary); }

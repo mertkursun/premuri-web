@@ -1,12 +1,12 @@
 {
   "intro": {
-    "kicker": "Otuz günlük halka",
-    "title": "Otuz gün, tek halka. Sağlığının kaydı sende.",
-    "lead": "Her karo bir gün. İlacın, ölçümün, tahlilin ve randevun gün gün halkaya işlenir. Ayın nasıl dolduğunu görmek için kaydır.",
+    "kicker": "Kişisel sağlık",
+    "title": "“Son bir ay nasıl geçti?”",
+    "lead": "Doktorun bunu sorduğunda aklına dün sabah gelir. Peki ya üç hafta önceki ölçümün? Ayın başına dönelim.",
     "hint": "Kaydır"
   },
   "legend": {
-    "thread": "Renkli karo: kayıt girilen gün"
+    "thread": "Halkadaki her parça bir gün. Renkli günlerde bir kaydın var."
   },
   "features": "Bu anda kullanılan özellikler",
   "aiTag": "Yapay zekâ",
@@ -16,93 +16,175 @@
     "meds": {
       "kicker": "1. gün",
       "title": "Kutunun fotoğrafını çek, gerisi dolsun.",
-      "body": "Kutunun fotoğrafından ilacın adı, dozu ve sıklığı okunur; yapay zekâ rızanla çalışır, kaydetmeden önce kutuyla karşılaştırırsın. Yeni ilaç listendekilerle karşılaştırılır; olası etkileşimi önce sen görür, kararı doktoruna ya da eczacına sorarsın. İşaretlemediğin doz yeniden hatırlatılır.",
+      "body": "Kutunun fotoğrafını çekiyorsun. İzin verirsen yapay zekâ ilaç adını, dozu ve kullanım sıklığını forma aktarıyor. Bilgileri kutuyla karşılaştırıp onaylıyorsun. İlaç saatin geldiğinde telefonuna hatırlatma geliyor.",
       "features": [
-        "Fotoğrafla ilaç ekleme",
-        "İlaç etkileşimi kontrolü",
-        "Doz hatırlatması"
+        {
+          "title": "İlaç Etkileşimi",
+          "body": "Yeni ilaç listendekilerle karşılaştırılır; olası etkileşimi önce sen görür, kararı doktoruna ya da eczacına sorarsın."
+        },
+        {
+          "title": "Kullanım Düzeni",
+          "body": "Belirli saatlerde, belli aralıklarla, gerektiğinde ya da döngüsel kullanılan ilaçları ayrı ayrı ayarlayabilirsin."
+        },
+        {
+          "title": "Siri ile Kayıt",
+          "body": "iPhone’da “İlacımı aldım” kestirmesi Premuri’yi açar. Kaydı bir dokunuşla sen onaylarsın."
+        }
       ],
       "phone": "Örnek ekran: fotoğrafla ilaç ekleme ve etkileşim uyarısı"
+    },
+    "stock": {
+      "kicker": "5. gün",
+      "title": "İlacın bitmeden haberin olur.",
+      "body": "Cuma akşamı yola çıkacaksın. Premuri’de kalan ilaç miktarına bakınca iki günlük ilacın olduğunu görüyorsun. Yarın için kendine bir görev ekliyorsun: “Yola çıkmadan eczaneye uğra.”",
+      "features": [
+        {
+          "title": "Stok Uyarısı",
+          "body": "Kayıtlarına göre yedi günlük ilaç kaldığında sarı, üç günlük kaldığında kırmızı işaret görürsün. Dozu kaydettiğinde stok azalmışsa telefonuna da bildirim gelir."
+        },
+        {
+          "title": "Stoğu Yenile",
+          "body": "Yeni kutuyu aldığında “Stoku yenile” ile kalan miktarı güncelleyebilirsin."
+        }
+      ],
+      "phone": "Örnek ekran: ilaç detayında stok durumu"
     },
     "vitals": {
       "kicker": "9. gün",
       "title": "Tansiyonun gün gün çizgiye dönüşür.",
-      "body": "Ölçümünü girersin; son günlerin eğilimi tek ekranda durur. Premuri değerleri yorumlamaz. İstersen ölçümlerini Apple Health'ten kendin içe aktarırsın. 7 günlük ev tansiyon protokolü sabah ve akşam ölçümlerini hatırlatmalarla yürütür.",
+      "body": "Ölçümünü girersin; son günlerin eğilimi tek ekranda durur. iOS ve Android sağlık uygulamalarına entegre olarak telefonundan veya farklı cihazlardan gelen nabız, tansiyon, kan şekeri, ateş, SpO2, adım ve kilo verilerini kaydeder. Tüm ölçümlerin geçmiş kayıtları takip edilir.",
       "features": [
-        "Ölçümler",
-        "Apple Health",
-        "7 günlük tansiyon protokolü"
+        {
+          "title": "Tansiyon protokolü",
+          "body": "Pro’da yedi günlük evde tansiyon takibi için sabah ve akşam hatırlatmaları kurabilirsin."
+        },
+        {
+          "title": "Bluetooth",
+          "body": "Plus ve Pro’da Bluetooth tansiyon aletini eşleştir. Ölçüm bitince değerler telefonuna gelir; kaydetmeden önce sen onaylarsın."
+        }
       ],
-      "plan": "7 günlük tansiyon protokolü: Pro",
+      "plan": "Tansiyon protokolü: Pro · Bluetooth tansiyon aleti: Plus ve Pro",
+      "notes": [
+        "Premuri değerleri yorumlamaz; yalnızca gösterir."
+      ],
       "phone": "Örnek ekran: ölçümler"
     },
     "lab": {
       "kicker": "14. gün",
-      "title": "Tahlil kâğıdı, okunur bir özete dönüşür.",
-      "body": "Belgeyi yüklersin; rızan varsa yapay zekâ değerleri sade bir özete çevirir. Teşhis değildir ve hata içerebilir; sonuçlarını doktorunla konuş.",
+      "title": "Tahlil sonuçların geldi.",
+      "body": "Belgeyi yüklüyorsun. Onay verirsen yapay zekâ kısa bir özet çıkarıyor. Aklına takılan bir satırı randevundaki “Doktora sorular” bölümüne yazıyorsun.",
       "features": [
-        "Belgeler",
-        "Yapay zekâ özeti"
+        {
+          "title": "Belgeler",
+          "body": "Sigorta poliçesi, tahliller, görüntülemeler ve reçeteler gibi ihtiyacın olan belgeleri saklayabilirsin."
+        },
+        {
+          "title": "Sigorta Poliçesi",
+          "body": "Yapay zekâ özeti poliçenin bitiş tarihini bulur; “Hatırlatıcı Kur” ile bitişten 30 gün önce bildirim alırsın."
+        },
+        {
+          "title": "Kontrol",
+          "body": "Yapay zekâ iznin açıksa, yüklediğin belgedeki isim seninkiyle uyuşmadığında uyarır."
+        },
+        {
+          "title": "Yapay Zekâ",
+          "body": "Sigorta poliçelerini ve tahlil sonuçlarını yapay zekâya özetletebilirsin. Özellikle poliçe gibi uzun ve detay içeren belgeler için kullanışlıdır."
+        }
+      ],
+      "notes": [
+        "Teşhis değildir. Özet hata içerebilir. Sonuçlarını doktorunla doğrula."
       ],
       "phone": "Örnek ekran: tahlil sonucu analizi"
     },
     "checkin": {
       "kicker": "16. gün",
-      "title": "Bir sabah “İyiyim” demedin. Yakınların öğrendi.",
-      "body": "“İyiyim”i açarsan günde bir dokunuş, hesabını bağlamış acil kişilerine bildirim yollar. “Unutursam haber ver” açıksa ve saat geçerse önce sana sorulur; 30 dakika sonra ilk acil kişin, ardından 15 dakika arayla sıradaki haber alır, en çok üç kişi. Geç de olsa “İyiyim” dersen takip durur.",
+      "title": "Bu sabah “İyiyim” demeyi unuttun.",
+      "body": "“İyiyim”i açarsan günde bir dokunuş, hesabını bağlamış acil kişilerine bildirim yollar. “Unutursam haber ver” uyarısını açmıştın. Belirlediğin saat geçince Premuri önce sana sorar. Yanıt vermezsen hesabını bağlamış acil kişilerine sırayla haber verir.",
       "features": [
         "İyiyim",
         "Unutursam haber ver",
         "Acil kişiler"
       ],
       "plan": "Bildirim her planda · SMS: Plus ve Pro",
+      "notes": [
+        "Uzakta ve yalnız yaşayan kullanıcılar için önerilir. İstenmeyen durumlar yaşanabilir ve her dakika hayati önem taşır."
+      ],
       "phone": "Örnek ekran: İyiyim ve “Unutursam haber ver” ayarları"
     },
     "sos": {
       "kicker": "19. gün, gece",
       "title": "Kötü hissettiğin gece: Yardım Çağır.",
-      "body": "Düğmeyi basılı tutarsın, acil kişilerine haber gider; konum iznin açıksa harita bağlantısıyla. Düşme algılamayı açarsan, uygulama açıkken sert bir düşüşten sonra hareketsiz kalırsan “İyi misin?” diye sorar; 30 saniye yanıt gelmezse SOS'u gönderir.",
+      "body": "Düğmeyi basılı tutarsın, acil kişilerine haber gider; konum iznin açıksa harita bağlantısı da bulunur.",
       "features": [
-        "Yardım Çağır",
-        "Konum bağlantısı",
-        "Düşme algılama"
+        {
+          "title": "Düşme algılama",
+          "body": "Özellik aktif edildiğinde, uygulama açıkken sert bir düşüşten sonra hareketsiz kalırsan “İyi misin?” diye sorar; 30 saniye yanıt gelmezse SOS’u gönderir."
+        }
       ],
       "plan": "Bildirim ve e-posta her planda · SMS ve arama: Plus ve Pro",
       "phone": "Örnek ekran: kişisel ana sayfa, Yardım Çağır ve İyiyim düğmeleri"
     },
     "card": {
       "kicker": "21. gün",
-      "title": "Cüzdanındaki kart senin yerine anlatır.",
-      "body": "Kan grubun, alerjilerin, ilaçların ve aranacak kişiler acil tıbbi kartında durur. QR kodunu yanında taşırsın; okutan kişi kartı tarayıcıda açar, sana bildirim gelir. Bağlantının süresini sen seçer, istediğinde iptal edersin. Kart kilitli telefonda da gösterilebilir.",
+      "title": "Kartın, telefonun kilitliyken de hazır.",
+      "body": "Kan grubun, alerjilerin, ilaçların ve aranacak kişiler acil tıbbi kartında durur. QR kodunu okutan kişi kartı tarayıcıda açar, sana bildirim gelir; bağlantının süresini sen seçer, istediğinde iptal edersin. İstersen kart, kilidi açmadan da gösterilir.",
       "features": [
-        "Acil tıbbi kart",
-        "QR kodla paylaşım",
-        "Kilitli telefonda gösterme"
+        {
+          "title": "Kilit Ekranı",
+          "body": "Ayrı izinle açılır. Doktor bilgisi, talimat notu, e-posta ve kimlik bilgileri bu görünümde yer almaz."
+        },
+        {
+          "title": "Kartı Göster",
+          "body": "iPhone’da Siri veya Kestirmeler, Android’de Hızlı Ayarlar üzerinden kartına ulaşabilirsin."
+        },
+        {
+          "title": "Widget",
+          "body": "Ana ekran widget’ı sıradaki ilacını ve günün durumunu uygulamayı açmadan gösterir."
+        }
       ],
-      "phone": "Örnek ekran: acil tıbbi kart"
+      "plan": "Kart ve kilit ekranı her planda · Widget: Plus ve Pro",
+      "phone": "Örnek ekran: acil tıbbi kart ve kilitli ekranda gösterme"
     },
     "visit": {
       "kicker": "24. gün",
-      "title": "Randevuda konuşulan kaybolmaz.",
-      "body": "Görüşmeyi kaydedersin; yapay zekâ konuşulanı kısa bir özete çevirir. Özet hata içerebilir; kararları doktorunla doğrula.",
+      "title": "Randevuda konuşulanlar kaybolmaz.",
+      "body": "Doktorunun izniyle görüşmeyi kaydettin. Onay verdiğinde yapay zekâ konuşmayı özetliyor. Önerilen kontrol randevusunu açıp tarihi gözden geçiriyorsun. Sen onaylayınca takvimine ekleniyor.",
       "features": [
-        "Randevu ses kaydı",
-        "Görüşme özeti"
+        {
+          "title": "Sorular",
+          "body": "Aklına geldikçe randevuna soru ekleyebilirsin. Randevu günü geldiğinde ne soracağını unutmaktan kurtulursun."
+        }
+      ],
+      "notes": [
+        "Özet hata içerebilir; kararları doktorunla doğrula."
       ],
       "phone": "Örnek ekran: randevu ses kaydı ve görüşme özeti"
     },
     "closing": {
       "kicker": "30. gün",
-      "title": "Kendi sağlığın, tek yerde.",
-      "body": "Halka tamamlandı. Otuz günün ilaçları, dozları ve ölçümleri durum raporunda; randevuya giderken paylaşırsın. Durum raporu Pro planında.",
+      "title": "Şimdi ayın nasıl geçtiğini anlatmak kolay.",
+      "body": "Halka tamamlandı. Otuz günün ilaçları, dozları, ölçümleri ve önceki randevuların; hepsi durum raporunda. Poliçelerin, belgelerin, tahlillerin ve tıbbi görüntülemelerin elinin altında. Doktorunla paylaşabilirsin.",
       "features": [
-        "Durum raporu (PDF)"
+        {
+          "title": "Durum Raporu",
+          "body": "İstersen kişisel durum raporuna döngü veya gebelik bölümü ekleyebilirsin. PDF telefonunda hazırlanır. Kiminle paylaşacağına sen karar verirsin."
+        },
+        {
+          "title": "Bakım Grubu",
+          "body": "Bir bakım grubuna ücretsiz dahil olabilirsin. Detay için Hasta Bakımı sayfasını ziyaret et."
+        },
+        {
+          "title": "Bebek Bakımı",
+          "body": "Bebeğinin bakımını da bakım grubu oluşturarak ücretsiz takip edebilirsin. Detay için Bebek Bakımı sayfasını ziyaret et."
+        }
       ],
+      "plan": "Durum raporu: Pro",
       "phone": "Örnek ekran: durum raporu"
     }
   },
   "chips": {
     "meds": "1. gün",
+    "stock": "5. gün",
     "vitals": "9. gün",
     "lab": "14. gün",
     "checkin": "16. gün",

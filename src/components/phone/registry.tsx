@@ -17,6 +17,7 @@ import MedPhotoScreen from "./screens/MedPhotoScreen";
 import PregnancyScreen from "./screens/PregnancyScreen";
 import ReportScreen from "./screens/ReportScreen";
 import SplashScreen from "./screens/SplashScreen";
+import StockScreen from "./screens/StockScreen";
 import BabyDoseScreen from "./screens/BabyDoseScreen";
 import BabyPrepScreen from "./screens/BabyPrepScreen";
 import VaccinesScreen from "./screens/VaccinesScreen";
@@ -26,7 +27,7 @@ import VitalsScreen from "./screens/VitalsScreen";
 export type ScreenKey =
   | "home" | "homeCare" | "vitals" | "cycle" | "pregnancy"
   | "feed" | "medPhoto" | "babyLog" | "report" | "vaccines" | "duty" | "lateDose" | "checkin" | "visit" | "splash" | "lab" | "card"
-  | "medPhotoSolo" | "visitSolo" | "reportSolo" | "checkinSolo"
+  | "medPhotoSolo" | "visitSolo" | "reportSolo" | "checkinSolo" | "stock"
   | "babyVoice" | "babyLogNight" | "babyLogMorning" | "babyLogNoon" | "growth" | "babyFever" | "babyDose" | "babyPrep";
 
 /** Single place that maps a screen key to its mock app screen. */
@@ -53,6 +54,7 @@ export const SCREENS: Record<ScreenKey, ComponentType<{ live?: boolean }>> = {
   visitSolo: (props) => <VisitScreen {...props} space="personal" />,
   reportSolo: (props) => <ReportScreen {...props} space="personal" />,
   checkinSolo: CheckinSoloScreen,
+  stock: StockScreen,
   babyVoice: BabyVoiceScreen,
   growth: GrowthScreen,
   babyFever: FeverScreen,

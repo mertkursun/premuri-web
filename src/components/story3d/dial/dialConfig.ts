@@ -6,11 +6,12 @@ import { DIAL_CHIPS } from "./chips";
 import CycleAiScreen from "./screens/CycleAiScreen";
 import CycleLogScreen from "./screens/CycleLogScreen";
 import CycleModeScreen from "./screens/CycleModeScreen";
+import CyclePrivacyScreen from "./screens/CyclePrivacyScreen";
 import PartnerScreen from "./screens/PartnerScreen";
 import { DIAL_NS, DIAL_SKY, DIAL_STOPS, MOMENT, type DialStop } from "./stops";
 
-/** Phone screen per stop. The ones that only this page shows are drawn here and ship with it; the cycle overview comes from the registry. */
-const SCREEN: Record<DialStop["id"], DialStop["screen"]> = { entry: CycleLogScreen, mode: CycleModeScreen, pattern: CycleAiScreen, partner: PartnerScreen, ring: "cycle" };
+/** Phone screen per stop. All of them are drawn here and ship with this page. */
+const SCREEN: Record<DialStop["id"], DialStop["screen"]> = { entry: CycleLogScreen, mode: CycleModeScreen, pattern: CycleAiScreen, partner: PartnerScreen, ring: CyclePrivacyScreen };
 /** three.js loads in its own chunk, only on this page. */
 const Canvas = lazy(() => import("./scene/DialCanvas"));
 

@@ -40,7 +40,11 @@ const late = (pos: number): number => eventProgress(pos, KEY.late);
 const lateAlert = (pos: number): number => stopPresence(pos, KEY.late) * between(late(pos), LATE_AT.alert, LATE_AT.call);
 const lateCall = (pos: number): number => stopPresence(pos, KEY.late) * ramp(late(pos), LATE_AT.call - 0.04, LATE_AT.call + 0.06);
 const care = (pos: number): number => 1 - QUIET * quietNight(pos);
-const news = (pos: number): number => Math.max(opening(pos), during(KEY.dose, AT.dose.taken)(pos), during(KEY.vitals, AT.vitals.saved)(pos), alert(pos), closing(pos));
+const news = (pos: number): number =>
+  Math.max(opening(pos), during(KEY.dose, AT.dose.taken)(pos), during(KEY.vitals, AT.vitals.saved)(pos), alert(pos), during(KEY.notes, AT.notes.saved)(pos), closing(pos));
+/** Your sibling's appointment and the shared tasks travel from their phone to yours and to the mother's house. */
+const apptShared = (pos: number): number => stopPresence(pos, KEY.appt) * ramp(eventProgress(pos, KEY.appt), AT.appt.shared - 0.1, AT.appt.shared);
+const tasksShared = (pos: number): number => stopPresence(pos, KEY.tasks) * ramp(eventProgress(pos, KEY.tasks), AT.tasks.yours - 0.1, AT.tasks.yours);
 
 export const THREADS: readonly ThreadSpec[] = [
   { id: "you", from: roofTop("gran"), to: HUB_YOU, ends: "you", lift: 5, radius: MAIN_RADIUS, phase: 0, opacity: care, pulse: news },
@@ -51,19 +55,24 @@ export const THREADS: readonly ThreadSpec[] = [
     pulse: (pos) => Math.max(opening(pos) * 0.7, during(KEY.duty, HOP.from)(pos), closing(pos)),
   },
   {
-    id: "summary", from: roofTop("hospital"), to: HUB_SIBLING, ends: "sibling", lift: 6.5, radius: BRANCH_RADIUS, phase: 0.1,
+    id: "summary", from: roofTop("hospital"), to: HUB_YOU, ends: "you", lift: 6.5, radius: BRANCH_RADIUS, phase: 0.1,
     opacity: (pos) => stopPresence(pos, KEY.visit) * ramp(eventProgress(pos, KEY.visit), AT.visit.summary - 0.1, AT.visit.summary),
     pulse: during(KEY.visit, AT.visit.summary),
   },
   {
-    id: "medication", from: roofTop("pharmacy"), to: HUB_SIBLING, ends: "sibling", lift: 8, radius: BRANCH_RADIUS, phase: 0.6,
+    id: "medication", from: roofTop("pharmacy"), to: HUB_YOU, ends: "you", lift: 8, radius: BRANCH_RADIUS, phase: 0.6,
     opacity: (pos) => stopPresence(pos, KEY.pharmacy) * ramp(eventProgress(pos, KEY.pharmacy), AT.pharmacy.added - 0.1, AT.pharmacy.added),
     pulse: during(KEY.pharmacy, AT.pharmacy.added),
   },
   {
     id: "call", from: HUB_SIBLING, to: roofTop("gran"), ends: "gran", lift: 7.5, radius: BRANCH_RADIUS, phase: 0.3,
-    opacity: (pos) => Math.max(stopPresence(pos, KEY.night) * ramp(night(pos), WAKE_AT.call - 0.04, WAKE_AT.call + 0.06), lateCall(pos)),
-    pulse: (pos) => Math.max(during(KEY.night, WAKE_AT.call)(pos), lateCall(pos) * (1 - ramp(late(pos), LATE_AT.taken + 0.06, LATE_AT.taken + 0.16))),
+    opacity: (pos) => Math.max(stopPresence(pos, KEY.night) * ramp(night(pos), WAKE_AT.call - 0.04, WAKE_AT.call + 0.06), lateCall(pos), apptShared(pos)),
+    pulse: (pos) => Math.max(during(KEY.night, WAKE_AT.call)(pos), lateCall(pos) * (1 - ramp(late(pos), LATE_AT.taken + 0.06, LATE_AT.taken + 0.16)), during(KEY.appt, AT.appt.shared)(pos)),
+  },
+  {
+    id: "share", from: HUB_SIBLING, to: HUB_YOU, ends: "you", lift: 4.5, radius: BRANCH_RADIUS, phase: 0.75,
+    opacity: (pos) => Math.max(apptShared(pos), tasksShared(pos)),
+    pulse: (pos) => Math.max(during(KEY.appt, AT.appt.shared)(pos), during(KEY.tasks, AT.tasks.yours)(pos)),
   },
 ];
 

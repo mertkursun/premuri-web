@@ -1,8 +1,8 @@
 {
   "intro": {
-    "kicker": "Bebek odası",
-    "title": "Bir bebek odası: önce bir gece, sonra bir yıl.",
-    "lead": "Dönencedeki her figür bir an. Gece beslenmesinden aşı kartına, ilk tartıdan büyüme eğrisine odanın nasıl değiştiğini görmek için kaydır.",
+    "kicker": "Bebek bakımı",
+    "title": "Bir bebek. Bir aile. Birlikte tutulan bir günlük.",
+    "lead": "İlk beslenmeden ilk yaş gününe, bebeğine bakan herkes aynı günlüğe kendi satırını ekliyor.",
     "hint": "Kaydır"
   },
   "legend": {
@@ -14,108 +14,181 @@
   "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Bazı özellikler plana bağlıdır.",
   "stops": {
     "feed": {
-      "kicker": "03:10",
-      "title": "Kucağın dolu; söylemen yeter.",
-      "body": "“Sol göğüs, on dakika emdi” dersin; yapay zekâ cümleyi günlük satırına çevirir, sen bakıp kaydedersin. Grubun yapay zekâ izniyle çalışır; ses kaydı da yazıya dökülen metin de saklanmaz.",
+      "kicker": "İlk gece",
+      "title": "Söylemen yeter.",
+      "body": "Bir elin bebeğinin sırtında. Diğer elinin başparmağını ise sımsıkı tutmuş. “Sol göğüs, on dakika emdi” diyorsun, Premuri söylediklerini günlük kaydına dönüştürüyor.",
       "features": [
-        "Sesle kayıt",
-        "Günlük bakım"
+        {
+          "title": "Sesle kayıt",
+          "body": "Yapay zekâ söylediğini kayıt satırlarına ayırır; sen kontrol edip kaydedersin. En çok 60 saniye, 1 yapay zekâ hakkı kullanır; ilaç kaydı sesle eklenmez."
+        },
+        {
+          "title": "Günlük bakım",
+          "body": "Emzirme, biberon, ek gıda, bez ve uyku tek dokunuşla ya da sesle günlüğe girer; satırda saati ve kaydı giren kişi görünür."
+        },
+        {
+          "title": "Gizlilik",
+          "body": "Ses kaydı da yazıya dökülen metin de saklanmaz. Sesle kayıt, grup için yapay zekâ izni verildiğinde açılır; izni Bebek bilgilerinden geri alabilirsin."
+        }
       ],
       "phone": "Örnek ekran: sesle kayıt"
     },
     "sleep": {
-      "kicker": "03:40",
-      "title": "Bezi değişti, uykusu başladı.",
-      "body": "Bezi günlüğe işlersin, uykuyu başlatırsın. Uyku sen bitirene kadar sürer; ne zamandır uyuduğu ekranda durur.",
-      "features": [
-        "Bez",
-        "Uyku"
-      ],
+      "kicker": "Bez ve uyku takibi",
+      "title": "Bezini değiştirdin ve bu kez gerçekten uyudu.",
+      "body": "Bez değişimini günlüğe ekleyip uyku sayacını başlatırsın. Uyku süresini ve geçmişini ekranda görürsünüz.",
       "phone": "Örnek ekran: günlük bakım, uyku sürüyor"
     },
     "handover": {
-      "kicker": "07:30",
-      "title": "Sabah devralan, geceyi sormadan görür.",
-      "body": "Diğer ebeveyn telefonunu açar: gece emzirmesi, bez ve uykunun kaçta başladığı, kimin kaydettiğiyle birlikte günlükte. Kimse kimseyi uyandırmaz.",
+      "kicker": "Günlük",
+      "title": "En son ne zaman emdi?",
+      "body": "Eşin telefonu açar, beslenme, bez ve uyku takibi kayıtlarını görür. Sen uykuya devam edersin.",
       "features": [
-        "Ortak günlük"
+        {
+          "title": "Günlük",
+          "body": "Beslenme, bez ve uykunun yanında ateş, ilaç dozu ve bakım notlarını da görürsün."
+        },
+        {
+          "title": "Kayıtlar",
+          "body": "Her satırda kaydı giren kişinin adını görürsün. Aynı gün neler olduğunu saat sırasıyla izleyebilirsin."
+        }
       ],
       "phone": "Örnek ekran: günlük bakım, sabah"
     },
     "grandma": {
-      "kicker": "11:00",
-      "title": "Babaanne de aynı günlüğe yazar.",
-      "body": "Gruba davet ettiğin babaanne biberonu verir ve kaydeder. Öğle arasında telefona bakan herkes aynı günü görür. Bakıcı rolündeki kaydeder; izleyici her şeyi görür ama değiştiremez. İzleyiciler her planda ücretsizdir.",
-      "features": [
-        "Bebek bakım grubu",
-        "Biberon"
-      ],
+      "kicker": "Bakım paylaşımı",
+      "title": "Büyükanne de bakıma dahil olur.",
+      "body": "Biberonu verir ve kaydeder. Öğle arasında telefona bakan herkes kaydı görür. Bakıcı rolünde kaydeder; izleyici rolünde her şeyi görür ama değiştiremez.",
+      "plan": "Bakıcı sayısı (sen dahil): Ücretsiz ve Plus 2, Pro 4; Plus ve Pro’da ek bakıcı alınabilir. İzleyiciler her planda ücretsiz.",
       "phone": "Örnek ekran: günlük bakım, öğlen"
     },
-    "fever": {
-      "kicker": "Başka bir gece",
-      "title": "Ateşi ölçersin; kayıt yerinde durur.",
-      "body": "Ölçtüğün değeri Ateş sekmesine eklersin; saatiyle ve kimin girdiğiyle günlükte görünür. Hangi işaretlerde hemen yardım istenir, onu Premuri söylemez: resmî kaynağın listesini “Kaynağı aç” bağlantısıyla gösterir. Eşik, doz ya da yorum eklemez; kararı çocuk doktorun verir.",
+    "tasks": {
+      "kicker": "Görev atama",
+      "title": "Alışveriş, ölçümler veya günlük görevler.",
+      "body": "Bez bitmek üzere, yeni mamaya geçilecek veya gıda takviyesi alınacak. Eşine görev atayabilirsin, düzenli işleriniz için tekrar seçebilirsin.",
       "features": [
-        "Ateş kaydı",
-        "Ateş ve tehlike işaretleri",
-        "Kaynağı aç"
+        {
+          "title": "Görev atama",
+          "body": "Görevi gruptan birine ya da herkese atarsın; kime ait olduğu satırda görünür. Atanmış görevi o kişi ya da yönetici tamamlar."
+        },
+        {
+          "title": "Tekrarlayan işler",
+          "body": "Görev her gün, her hafta ya da her ay yeniden gelir; istersen bir bitiş tarihi koyarsın."
+        },
+        {
+          "title": "Bakım takvimi",
+          "body": "Takvim’in Bakım takvimi bölümü görevleri, randevuları, verilen ilaçları ve bakım notlarını gün gün gösterir."
+        }
+      ],
+      "phone": "Örnek ekran: görevler"
+    },
+    "fever": {
+      "kicker": "Ateş ölçümü",
+      "title": "Ateş ölçersin ve takip edersin.",
+      "body": "Ölçüm saatiyle ve kimin girdiğiyle günlükte görünür. Ateş ve tehlike işaretlerini kaynağından öğrenirsin.",
+      "notes": [
+        "Premuri ateş için eşik, doz ya da yorum eklemez; listeyi resmî kaynaktan aktarır. Kararı çocuk doktorun verir."
       ],
       "phone": "Örnek ekran: ateş kaydı ve resmî kaynak listesi"
     },
-    "dose": {
-      "kicker": "Ertesi gün · 14:00",
-      "title": "Şurubu kim verdi?",
-      "body": "Dozu vermek üzeresin; ekran durur: “Babaanne 2 saat önce verdi.” İlacın en az kaç saat arayla verileceğini doktorunun söylediği gibi sen yazarsın; süre dolmadan Premuri kimin, ne zaman verdiğini gösterir. Karar senin; uygulama doz ya da aralık önermez.",
-      "features": [
-        "İlaçlar",
-        "Çift doz uyarısı"
-      ],
-      "phone": "Örnek ekran: erken doz uyarısı"
-    },
     "vaccine": {
-      "kicker": "3. ay",
-      "title": "Aşı kartının fotoğrafı takvime dönüşür.",
-      "body": "Kartın ya da defterin fotoğrafını çekersin; yapay zekâ, grubun izniyle aşı adlarını, tarihleri ve ölçümleri okur; sen onaylamadan hiçbir şey kaydedilmez. Takvim doğum tarihine ve ülkene göre resmî kaynaktan gelir; sıradaki doz 7 ve 1 gün önce hatırlatılır. Girdiğin aşıların listesini kreş için PDF alırsın; resmî belge değildir.",
+      "kicker": "Aşı takvimi",
+      "title": "Premuri’de bulunduğun ülkeye göre aşı takvimini takip edersin.",
+      "body": "Ayrıca özel aşıları ekleyebilirsin. İstersen manuel eklersin, istersen aşı kartının ya da defterinin fotoğrafını çekersin; yapay zekâ aşı adlarını, tarihleri ve ölçümleri okur, resmî aşı takvimi ile eşleştirme önerir. Sıradaki doz önceden hatırlatılır.",
       "features": [
-        "Karttan veya defterden ekle",
-        "Aşı takvimi",
-        "Hatırlatma",
-        "Aşı listesi (PDF)"
+        {
+          "title": "Durum Etiketleri",
+          "body": "Her doz olgusal bir etiket taşır: Bekliyor, Yaklaşıyor, Önerilen yaş geldi, Yapıldı ya da Yapılmayacak. Premuri “gecikti” demez."
+        },
+        {
+          "title": "Hatırlatma",
+          "body": "Takvimdeki sıradaki doz, önerilen günden 7 gün ve 1 gün önce gruba hatırlatılır. Elle eklenen aşılar yapılmış doz olarak kaydedilir, hatırlatma almaz."
+        },
+        {
+          "title": "Takvim Kaynağı",
+          "body": "Takvim; Türkiye, ABD, Birleşik Krallık, Almanya, Fransa, İspanya ve İtalya için resmî yayıncının belgesinden aktarılır. Ekranda kaynak, sürüm tarihi ve “Kaynağı aç” bağlantısı durur."
+        }
       ],
+      "notes": [
+        "Fotoğraftan okunanlar sen onaylamadan kaydedilmez."
+      ],
+      "plan": "Kart okuma her planda; her sayfa 1 yapay zekâ hakkı kullanır.",
       "phone": "Örnek ekran: aşılar"
     },
     "growth": {
-      "kicker": "6. ay",
-      "title": "Tartı, eğrinin üstünde bir nokta olur.",
-      "body": "Kilo, boy ve baş çevresi ölçümleri WHO büyüme eğrilerinin üstünde görünür; karttan okunanlar da burada. Eğri bilgi içindir, yorumunu çocuk doktorun yapar.",
+      "kicker": "Büyüme takibi",
+      "title": "“Acaba yıkamada mı çekti?”",
+      "body": "Daha geçenlerde kollarını iki kez kıvırdığın tulumun bugün bilekleri açıkta kalıyor. Her gün gözünün önünde büyüyünce bazen fark etmek zor oluyor. Bebeğinin boyunu, kilosunu ve baş çevresini Premuri’ye kaydet. İlk ölçümden bugüne nasıl büyüdüğünü Dünya Sağlık Örgütünün (WHO) büyüme eğrileri üzerinde takip et.",
       "features": [
-        "Büyüme",
-        "WHO büyüme eğrileri"
+        {
+          "title": "Boy ve kilo takibi",
+          "body": "Tartı ve boy ölçümlerini tarihiyle eklersin; her biri eğride bir nokta, listede bir satır olur."
+        },
+        {
+          "title": "Baş çevresi",
+          "body": "Baş çevresi kendi sekmesinde, kendi WHO eğrisiyle görünür."
+        },
+        {
+          "title": "Persentil eğrileri",
+          "body": "Her planda WHO’nun 3.–97. yüzdelik bandı ve medyanı çizilir. Beş yüzdelik çizgisi, yüzdelik sayısı ve z-skoru Plus ve Pro’da."
+        }
       ],
-      "plan": "Persentil sayıları: Plus ve Pro",
+      "notes": [
+        "Eğri bilgi içindir; yorumunu çocuk doktorun yapar."
+      ],
+      "plan": "Yüzdelik sayısı, z-skoru ve beş çizgi: Plus ve Pro",
       "phone": "Örnek ekran: büyüme"
     },
     "prep": {
-      "kicker": "9. ay",
+      "kicker": "Kontrole giderken",
       "title": "Kontrole giderken soruların hazır.",
-      "body": "“Doktora hazırlık” son kontrolden bu yana olanları tek ekrana toplar: ölçümler, ateşler, verilen ilaçlar ve aşılar. Aklına geldikçe yazdığın sorular “Sorularım”da birikir; randevuya ekler ya da paylaşırsın.",
-      "features": [
-        "Doktora hazırlık",
-        "Sorularım",
-        "Kontroller ve taramalar"
-      ],
+      "body": "“Doktora hazırlık” son kontrolden bu yana olanları tek ekranda toplar: ölçümler, ateşler, verilen ilaçlar ve aşılar. Aklına geldikçe yazdığın sorular “Sorularım”da birikir; randevuya ekler veya PDF olarak paylaşabilirsin.",
       "plan": "PDF olarak paylaşma: Pro",
       "phone": "Örnek ekran: doktora hazırlık"
     },
-    "closing": {
-      "kicker": "Bir yıl sonra",
-      "title": "Bir bebek, ona bakan herkes, tek günlük.",
-      "body": "Gece beslenmesi, sabah devri, babaannenin biberonu, aşı kartı ve ilk tartılar aynı yerde durur. Ona bakan herkes aynı günlüğe bakar. Bebeğin acil kartını dadıyla ya da kreşle paylaşırsın. Bir bebek grubunu her planda kurabilirsin.",
+    "visit": {
+      "kicker": "Kontrol",
+      "title": "Unutmaman gereken o kadar çok şey var ki.",
+      "body": "Hazırladığın tüm soruların cevapları, ek gıdaya geçiş, yeni beslenme programı, aşılar, takviyeler… Doktorun izniyle randevunun ses kaydını alabilirsin, Premuri kayıttan görüşme özetini çıkarır. Eşin ses kaydı ve özetini iş yerinde, büyükanne evinde kontrol edebilir.",
       "features": [
-        "Bebek bakım grubu",
-        "Bebek acil kartı"
+        {
+          "title": "Önerilen adımlar",
+          "body": "Özetten görev, randevu veya bakım notu önerisi çıkabilir. Formu kontrol edip onaylamadan kayıt eklenmez."
+        }
       ],
+      "notes": [
+        "Özet hata içerebilir; kararları ses kaydından veya doktorunla doğrula."
+      ],
+      "plan": "Görüşme özeti 1 yapay zekâ hakkı kullanır.",
+      "phone": "Örnek ekran: randevu, ses kaydı ve görüşme özeti"
+    },
+    "solids": {
+      "kicker": "Ek gıda",
+      "title": "Bugün sofraya bir tabak daha koydun.",
+      "body": "Bir süredir sen yemek yerken gözleri çatalında. Hatta bazen senden önce ağzını açıyor. Bugün artık onun da önünde küçük bir kâse var. Bebeğin yeni tatlarla tanışırken hangi besinleri ne zaman denediğinizi, neleri severek yediğini ve verdiği tepkileri Premuri’ye kaydet. Bu küçük keşifleri ona bakan herkesle paylaş.",
+      "features": [
+        {
+          "title": "Ek gıda günlüğü",
+          "body": "Ek gıda kaydında “Ne yedi?” alanına besini ve nasıl yediğini yazarsın; kayıt saatiyle günlüğe düşer."
+        },
+        {
+          "title": "Beslenme geçmişi",
+          "body": "Emzirme, biberon ve ek gıda kayıtları gün gün birikir; önceki günlere “Daha eski kayıtlar”dan dönersin."
+        },
+        {
+          "title": "Bakım notları",
+          "body": "Gördüğün tepkileri bakım notu olarak eklersin; not, gruptaki herkesin gördüğü günlükte saatiyle durur."
+        }
+      ],
+      "notes": [
+        "Premuri besin ya da tepki için öneri ve yorum eklemez; yazdığını olduğu gibi saklar."
+      ],
+      "phone": "Örnek ekran: günlük bakım, ek gıda"
+    },
+    "closing": {
+      "kicker": "Bir yıl",
+      "title": "Bir yıl boyunca bebeğinin bakımını paylaşırken farkında olmadan ilk yılının günlüğünü de tuttun.",
+      "body": "Aşılar, kontroller, ilk ek gıda denemeleri, endişeyle ölçülen ateşler, sabaha karşı emzirmeler, uykusuz geceler… Bugün Premuri’de geriye dönüp baktığında her kaydın ardında bir anı olduğunu fark ediyorsun. Bebeğinin senin için ne kadar değerli olduğunu biliyoruz. Bu yüzden Premuri’de ücretsiz plan dahil her planda bir bebek bakım grubu kurabilirsin.",
       "phone": "Örnek ekran: günlük bakım"
     }
   },
@@ -124,13 +197,15 @@
     "sleep": "03:40",
     "handover": "07:30",
     "grandma": "11:00",
+    "tasks": "16:00",
+    "assigned": "Yeni görev: Can",
     "fever": "Başka bir gece",
     "signs": "Resmî kaynaklardan liste",
-    "dose": "Ertesi gün · 14:00",
-    "given": "Babaanne 2 saat önce verdi",
     "vaccine": "3. ay",
     "growth": "6. ay",
-    "prep": "9. ay",
+    "prep": "Kontrolden önce",
+    "visit": "6. ay kontrolü",
+    "solids": "İlk kâse",
     "reminder": "Sıradaki doza hatırlatma"
   },
   "outro": {

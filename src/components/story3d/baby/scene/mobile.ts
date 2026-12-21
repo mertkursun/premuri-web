@@ -21,16 +21,16 @@ const SHAPES: readonly Shape[] = [
     part(GEO.disc, tint(palette.area), { at: [-0.13, 0.08, 0], scale: 0.17 }), part(GEO.disc, tint(palette.area), { at: [0.13, 0.08, 0], scale: 0.17 }),
     part(GEO.box, tint(palette.area), { at: [0, -0.06, 0], scale: [0.32, 0.32, 0.01], turn: [0, 0, QUARTER] }),
   ],
+  /* Tasks: a ticked box. */
+  (palette, tint) => [
+    part(GEO.box, tint(PAPER_COLOR), { scale: [0.46, 0.46, 0.01] }),
+    part(GEO.box, tint(palette.okay), { at: [-0.06, -0.04, 0.01], scale: [0.14, 0.06, 0.01], turn: [0, 0, -QUARTER] }),
+    part(GEO.box, tint(palette.okay), { at: [0.07, 0.03, 0.01], scale: [0.28, 0.06, 0.01], turn: [0, 0, QUARTER] }),
+  ],
   /* Fever night: a drop. */
   (palette, tint) => [
     part(GEO.disc, tint(palette.blue), { at: [0, -0.07, 0], scale: 0.2 }),
     part(GEO.box, tint(palette.blue), { at: [0, 0.07, 0], scale: [0.27, 0.27, 0.01], turn: [0, 0, QUARTER] }),
-  ],
-  /* The day after: a medicine bottle. */
-  (palette, tint) => [
-    part(GEO.box, tint(palette.lamp), { at: [0, -0.06, 0], scale: [0.32, 0.4, 0.01] }),
-    part(GEO.box, tint(PAPER_COLOR), { at: [0, -0.08, 0.01], scale: [0.32, 0.14, 0.01] }),
-    part(GEO.box, tint(palette.ink), { at: [0, 0.2, 0], scale: [0.2, 0.12, 0.01] }),
   ],
   /* Vaccine: a shield. */
   (palette, tint) => [
@@ -44,6 +44,18 @@ const SHAPES: readonly Shape[] = [
   (palette, tint) => [
     part(GEO.box, tint(PAPER_COLOR), { scale: [0.44, 0.56, 0.01] }),
     ...[0.14, 0, -0.14].map((y) => part(GEO.box, tint(palette.area), { at: [0, y, 0.01], scale: [0.28, 0.06, 0.01] })),
+  ],
+  /* The check-up: a speech bubble (the recorded visit). */
+  (palette, tint) => [
+    part(GEO.disc, tint(palette.ai), { scale: 0.27 }),
+    part(GEO.box, tint(palette.ai), { at: [-0.16, -0.2, 0], scale: [0.14, 0.14, 0.01], turn: [0, 0, QUARTER] }),
+    ...[-0.1, 0, 0.1].map((x) => part(GEO.disc, tint(PAPER_COLOR), { at: [x, 0, 0.01], scale: 0.035 })),
+  ],
+  /* The first bowl: a bowl and a spoon. */
+  (palette, tint) => [
+    part(GEO.disc, tint(palette.lamp), { at: [0, -0.04, 0], scale: [0.3, 0.18, 1] }),
+    part(GEO.box, tint(palette.lamp), { at: [0, 0.05, 0], scale: [0.6, 0.06, 0.01] }),
+    part(GEO.box, tint(palette.area), { at: [0.18, 0.2, 0.01], scale: [0.05, 0.3, 0.01], turn: [0, 0, -0.5] }),
   ],
   /* Closing: the brand ring. */
   (palette, tint) => [part(GEO.ring, tint(palette.ai), { scale: 0.27 }), part(GEO.disc, tint(palette.ai), { scale: 0.09 })],

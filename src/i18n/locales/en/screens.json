@@ -166,7 +166,7 @@
       "diaperValue": "1 time",
       "sleepValue": "Ongoing",
       "sleepOpen": "Sleep ongoing",
-      "sleepOpensub": "Since 03:40"
+      "sleepOpensub": "Since 03:40 · 20 min"
     },
     "morning": {
       "breast1": "Breastfeeding · left · 10 min",
@@ -192,6 +192,20 @@
       "bottleValue": "90 ml",
       "bottle1": "Bottle · 90 ml",
       "bottle1sub": "11:00 · Logged by Sevim"
+    },
+    "firstBowl": {
+      "breast1": "Breastfeeding · right · 12 min",
+      "breast1sub": "09:10 · Logged by Elif",
+      "breastValue": "3 times",
+      "diaperValue": "2 times",
+      "sleepValue": "1 h 40 min",
+      "solidTotal": "Solids: 1",
+      "solid1": "Solids",
+      "solid1sub": "12:30 · Logged by Elif",
+      "solid1note": "Carrot purée, three spoons. Ate it happily.",
+      "note1": "Care note",
+      "note1sub": "12:50 · Elif",
+      "note1note": "First time trying carrot; we saw no reaction."
     }
   },
   "report": {
@@ -287,6 +301,55 @@
     "next": "Push notification to Zeynep Demir",
     "note": "No calls. At most 3 SMS a day. Saying I'm Okay late still stops the ladder."
   },
+  "apptNew": {
+    "title": "New Appointment",
+    "name": "Title *",
+    "category": "Category",
+    "general": "General",
+    "checkup": "Check-up",
+    "lab": "Lab Test",
+    "location": "Location",
+    "date": "Date",
+    "dateValue": "3 Dec 2026",
+    "time": "Time",
+    "questions": "Questions for Doctor",
+    "questionsValue": "Should the evening pill move to another time?\nShe feels dizzy in the mornings.",
+    "save": "Schedule Appointment"
+  },
+  "careNotes": {
+    "title": "Care Notes",
+    "selin": "Selin Kaya",
+    "mehmet": "Mehmet Yılmaz",
+    "n1": "Good appetite at lunch, we walked for half an hour. A little tired in the evening; I took her blood pressure and logged it. I'll stop by the pharmacy tomorrow.",
+    "n1When": "Today",
+    "n2": "A quiet day. She did her exercises and her neighbour Leyla came over for tea.",
+    "n2When": "Yesterday",
+    "n3": "We went for an evening walk; her new shoes are comfortable.",
+    "n3When": "1 December 2026"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "all": "All",
+    "mine": "Assigned to me",
+    "done": "Completed",
+    "tomorrow": "Tomorrow",
+    "upcoming": "Upcoming",
+    "everyone": "Everyone",
+    "ayse": "Ayşe Yılmaz",
+    "mehmet": "Mehmet Yılmaz",
+    "selin": "Selin Kaya",
+    "pharmacy": "Pick up the prescription",
+    "pharmacyWhen": "11:00",
+    "walk": "Afternoon walk",
+    "walkWhen": "16:00",
+    "walkRepeat": "every day",
+    "shopping": "Weekly shopping",
+    "shoppingWhen": "Sat 10:00",
+    "shoppingRepeat": "every week",
+    "friends": "Take her to meet her friends",
+    "friendsWhen": "Sun 15:00",
+    "friendsRepeat": "every week"
+  },
   "visit": {
     "title": "Appointment Details",
     "name": "Cardiology check-up",
@@ -297,6 +360,7 @@
     "stop": "Stop",
     "duration": "14:32",
     "audioBy": "Recording · Ayşe recorded this",
+    "audioBySibling": "Recording · Mehmet recorded this",
     "summaryTitle": "Visit summary",
     "creating": "Creating the summary...",
     "b1": "Medication continues as it is.",
@@ -347,7 +411,27 @@
     "contacts": "Emergency contacts",
     "contactName": "Mehmet Yılmaz",
     "contactSub": "Spouse · +90 555 000 00 00",
-    "share": "Share with QR code"
+    "share": "Share with QR code",
+    "lock": "Show on Lock Screen",
+    "lockSub": "Show with Siri, without unlocking",
+    "lockOff": "Off"
+  },
+  "stock": {
+    "title": "Medication Details",
+    "name": "Ramipril",
+    "dose": "5 mg · tablet",
+    "morning": "08:00",
+    "evening": "20:00 waiting",
+    "section": "Stock",
+    "chip": "Critical stock · 2 days",
+    "left": "4 of 30 tablets left",
+    "order": "Order from pharmacy",
+    "refill": "Refill stock",
+    "recent": "Recent history",
+    "viewAll": "View All",
+    "lastDose": "Today 08:00",
+    "lastBy": "You took it",
+    "taken": "Taken"
   },
   "babyVoice": {
     "title": "Voice entry",
@@ -419,9 +503,50 @@
     "cancel": "Cancel",
     "proceed": "Save anyway"
   },
+  "babyTasks": {
+    "title": "Tasks",
+    "all": "All",
+    "mine": "Assigned to me",
+    "done": "Completed",
+    "today": "Today",
+    "upcoming": "Upcoming",
+    "t1": "Buy diapers (size 4)",
+    "t1when": "Today 18:00",
+    "t2": "Buy the new formula",
+    "t2when": "Today 19:30",
+    "t3": "Refill the vitamin D drops",
+    "t3when": "5 December",
+    "t3repeat": "every month",
+    "t4": "Weigh on the scale",
+    "t4when": "Sunday 10:00",
+    "t4repeat": "every week"
+  },
+  "babyVisit": {
+    "title": "Appointment Details",
+    "name": "6-month check-up",
+    "category": "Check-up",
+    "when": "2 March 2027 · 10:30",
+    "where": "Family health centre",
+    "timer": "08:12",
+    "stop": "Stop",
+    "duration": "11:46",
+    "audioBy": "Recording · Elif recorded this",
+    "summaryTitle": "Visit summary",
+    "creating": "Creating the summary...",
+    "empty": "Create a short summary from the recording.",
+    "b1": "Solids can start this week; new foods to be tried one at a time.",
+    "b2": "Vitamin D drops continue.",
+    "b3": "Next vaccines and the 9-month check-up discussed.",
+    "disclaimer": "The summary may contain errors; confirm decisions with your doctor.",
+    "steps": "Suggested steps",
+    "s1": "Buy a high chair",
+    "s1sub": "Task",
+    "s2": "Try new foods one at a time",
+    "s2sub": "Care note"
+  },
   "babyPrep": {
     "title": "Doctor visit prep",
-    "period": "Last checkup: 6-month check-up · 2 March 2027 – 2 June 2027",
+    "period": "Last checkup: 4-month check-up · 2 January 2027 – 1 March 2027",
     "sections": {
       "measurements": "Measurements",
       "fever": "Temperature records",
@@ -429,13 +554,13 @@
       "vaccines": "Vaccines entered"
     },
     "values": {
-      "measurements": "8.6 kg · 71 cm · 12 May",
-      "fever": "1 record · 37.9 °C · 12 May",
-      "medications": "Syrup · 2 times · last 13 May",
-      "vaccines": "Hepatitis B vaccine, dose 3 · 2 March"
+      "measurements": "7.1 kg · 65 cm · 15 February",
+      "fever": "1 record · 37.8 °C · 8 February",
+      "medications": "Syrup · 2 times · last 9 February",
+      "vaccines": "Pneumococcal vaccine, dose 2 · 2 January"
     },
     "questions": "My questions",
-    "q1": "In what order should we start solids?",
+    "q1": "When and how should we start solids?",
     "q2": "What do you suggest for the night wakings?",
     "toAppointment": "Add to appointment",
     "pdf": "Share as PDF",

@@ -1,9 +1,30 @@
 {
   "intro": {
     "kicker": "Üç ev, bir gün",
-    "title": "Ayrı şehirlerdesiniz. Annenin bakımı tek yerde.",
-    "lead": "Annen kıyıdaki evinde, kardeşin tepedeki kasabada, sen şehirdesin. Günün nasıl geçtiğini görmek için kaydır.",
-    "hint": "Kaydır"
+    "title": "Ayrı şehirlerdesiniz ama Premuri ile yan yana gibi.",
+    "lead": "Annen kıyıdaki evinde, kardeşin tepedeki kasabada, sen ise şehirdesin. Günün nasıl geçtiğini görmek için kaydır.",
+    "team": "Bir bakım grubunda yönetici dahil 4 bakıcıya kadar yer var; izleyici ve hasta üyeler için sınır yok. Her rolün yetkisi ayrı:",
+    "rolesLabel": "Bakım grubundaki roller",
+    "roles": [
+      {
+        "title": "Yönetici",
+        "body": "Grubu kurar; üyeleri, davetleri ve izinleri yönetir."
+      },
+      {
+        "title": "Bakıcı",
+        "body": "İlaç, randevu ve görev ekler; doz kaydeder."
+      },
+      {
+        "title": "İzleyici",
+        "body": "Kayıtları salt okunur görür; değişiklik yapamaz. Uzaktaki akraba için."
+      },
+      {
+        "title": "Hasta",
+        "body": "Sade ekrandan dozunu ve “İyiyim”ini kaydeder."
+      }
+    ],
+    "hint": "Kaydır",
+    "cta": "Kaydır, gün başlasın"
   },
   "legend": {
     "thread": "Parlayan iplik: annenin bakımı"
@@ -12,82 +33,182 @@
   "stops": {
     "dose": {
       "kicker": "Sabah · 08:30",
-      "title": "Annen ilacını aldı, haberin oldu.",
-      "body": "Hatırlatma zamanında çaldı, annen dozunu kendi kaydetti. Onun telefonunda sade bir ekran var: “İyiyim”, ilaçları ve randevuları. Sen kilometrelerce uzakta, bakım akışında gördün; kardeşin de.",
+      "title": "Annen ilacını aldı, haberiniz oldu.",
+      "body": "Premuri ilacı hatırlattı, annen dozunu kendi kaydetti. Sen ve kardeşin kilometrelerce uzakta, bakım akışında gördünüz. Onun telefonunda ise sade bir ekran var: sıradaki ilacı ve, izin verdiysen, randevuları.",
       "features": [
-        "Doz hatırlatıcıları",
-        "Sade hasta ekranı",
-        "Bakım akışı"
+        {
+          "title": "Sade ekran",
+          "body": "Annen büyük düğmelerle dozunu kaydedebilir, “İyiyim” bildirimi yapabilir ve bugün kimin nöbetçi olduğunu görebilir."
+        },
+        {
+          "title": "İlaç bilgileri",
+          "body": "Eklenen ilaçların detay bilgileri sağlık veri tabanından görüntülenir."
+        },
+        {
+          "title": "Kullanım talimatı",
+          "body": "İlaç kutusunu kaybettiysen endişelenmene gerek yok. Kullanım talimatı ilaç ekranında görülür."
+        },
+        {
+          "title": "Doz kilidi",
+          "body": "Aynı ilaç 30 dakika boyunca yeniden verildi olarak işaretlenemez. Kalan süre ekranda görünür."
+        },
+        {
+          "title": "Arşiv",
+          "body": "Artık kullanılmayan ilaçlar arşivde saklanabilir. Eski kullanım bilgileri saklanır; tekrar kullanmak gerekirse yeniden aktif edilebilir."
+        }
       ],
       "phone": "Örnek ekran: bakım akışında bugünün kayıtları"
     },
     "vitals": {
       "kicker": "Sabah · 09:15",
       "title": "Tansiyonunu ölçtü, ikiniz de gördünüz.",
-      "body": "Ölçüm kaydedildi ve bakım akışına düştü. Premuri değerleri yorumlamaz; yalnızca gösterir ve eğilimini çizer.",
+      "body": "Ölçüm kaydedildi ve bakım akışına düştü. Manuel ölçümler dışında, iOS ve Android sağlık uygulamalarına entegre olarak telefondan veya farklı cihazlardan gelen nabız, tansiyon, kan şekeri, ateş, SpO2, adım ve kilo verilerini kaydeder. Tüm ölçümlerin geçmiş kayıtları takip edilir.",
       "features": [
         "Ölçümler",
         "Bluetooth tansiyon aleti"
       ],
+      "notes": [
+        "Premuri değerleri yorumlamaz; yalnızca gösterir ve eğilimini çizer."
+      ],
       "phone": "Örnek ekran: ölçümler ve son yedi tansiyon kaydı"
+    },
+    "appt": {
+      "kicker": "Sabah · 10:00",
+      "title": "Annenin doktor kontrolü geldi.",
+      "body": "Bugünün nöbeti kardeşinde olduğu için randevuyu o aldı. Aldığı randevu bakım akışına ve bakım takvimine düştü; annen de sen de gördünüz.",
+      "features": [
+        {
+          "title": "Hastaneye yol tarifi",
+          "body": "Randevunun yerini aramadan seçersen, randevu ekranından hastaneye yol tarifi tek dokunuşla açılır."
+        },
+        {
+          "title": "Doktora sorulacaklar",
+          "body": "Aklına gelen soruları randevunun “Doktora Sorular” alanına yazarsın; görüşmede liste herkesin elinin altında olur."
+        }
+      ],
+      "phone": "Örnek ekran: yeni randevu formu"
     },
     "visit": {
       "kicker": "Öğleden sonra · 14:00",
-      "title": "Görüşmeyi kaydettin, özeti Premuri yazdı.",
-      "body": "Annen kontrol için şehre geldi; randevuya sen girdin ve görüşmeyi kaydettin. Premuri kayıttan görüşme özetini çıkardı; gelemeyen kardeşin kendi telefonundan okudu. Özet hata içerebilir; kararları doktorunla doğrula.",
+      "title": "Kardeşin görüşmeyi kaydetti, özeti Premuri yazdı.",
+      "body": "Annen kontrol için şehre gitti; randevuya gittiler, annenin ve doktorun izniyle kardeşin görüşmeyi kaydetti. Premuri kayıttan görüşme özetini çıkarır; ses kaydı ve özetini işteyken telefonundan kontrol edersin. Herkese ayrı bilgi verme zahmetinden kurtarır, hiçbir şey unutulmaz ve aylar sonra bile görülebilir.",
       "features": [
-        "Randevu ses kaydı",
-        "Görüşme özeti",
-        "Önerilen adımlar"
+        {
+          "title": "Önerilen adımlar",
+          "body": "Özetten görev, randevu veya bakım notu önerisi çıkabilir. Formu kontrol edip onaylamadan kayıt eklenmez."
+        },
+        {
+          "title": "Bakım takvimi",
+          "body": "İlaç saatlerini, görevleri ve randevuları gün gün görürsün. İstersen cihazının takvimiyle eşitleyebilirsin."
+        }
+      ],
+      "notes": [
+        "Özet hata içerebilir; kararları doktorunla doğrula."
       ],
       "phone": "Örnek ekran: randevu detayında ses kaydı ve görüşme özeti"
     },
     "pharmacy": {
       "kicker": "İkindi · 15:20",
-      "title": "Kutunun fotoğrafı yetti.",
-      "body": "Çıkışta eczaneye uğradınız. Yeni ilacın kutusunu çektin; ad ve doz forma doldu. Kaydetmeden önce Premuri olası bir etkileşimi haber verdi, eczacıya sordunuz.",
+      "title": "Yeni ilaç: kutunun fotoğrafı yeterli.",
+      "body": "Çıkışta eczaneye uğradılar. Yeni ilaç, kutusunun fotoğrafından eklenir. Kaydetmeden önce Premuri olası bir etkileşimi haber verir. Sen telefonundan ilaç bilgilerini, kullanım talimatını ve doz bilgilerini görebilirsin.",
       "features": [
-        "Fotoğrafla ilaç ekleme",
-        "İlaç etkileşimi kontrolü"
+        {
+          "title": "Stok takibi",
+          "body": "İlaçların günlük doz bilgilerine göre stok takibi yapılır. Kritik seviye uyarısı verilir."
+        },
+        {
+          "title": "Yakındaki eczaneler",
+          "body": "Stok azalınca “Eczaneden iste” ile yakındaki eczaneleri ve nöbetçi eczaneleri haritada açarsın."
+        }
       ],
       "phone": "Örnek ekran: fotoğrafla ilaç ekleme ve etkileşim uyarısı"
     },
     "duty": {
       "kicker": "Akşam · 19:00",
-      "title": "Bu gece nöbet kardeşinde.",
-      "body": "Annen evine döndü. Nöbet çizelgesinde bu gecenin sırası kardeşinde; o da kendi telefonundan görüyor. Bakım yükü ekranı kimin ne kadar üstlendiğini gösterir; denge bozulursa nöbetleri yeniden dağıtmayı önerir.",
+      "title": "Bugünün nöbeti kardeşinde.",
+      "body": "Annen evine döndü. Nöbet çizelgesinde kendi sıranı görebilirsin. Bakım yükü ekranı kimin ne kadar üstlendiğini gösterir; denge bozulursa nöbetleri yeniden dağıtmayı önerir.",
       "features": [
-        "Nöbet çizelgesi",
-        "Bakım yükü"
+        {
+          "title": "Nöbet çizelgesi",
+          "body": "Nöbet çizelgesi opsiyoneldir. Nöbetler hafta hafta planlanır; “Haftayı kopyala” ile sonraki haftaya taşınır, yaklaşık üç ay ilerisine kadar atanabilir."
+        },
+        {
+          "title": "Bakım yükü",
+          "body": "Her bakım verenin bu hafta tamamladığı görevlerden ve verdiği dozlardan 100 üzerinden bir puan üretir; 70 ve üstünde uyarı çıkar. Bu, bakımın dengeli kalmasına yardım eder."
+        }
       ],
       "phone": "Örnek ekran: haftalık nöbet çizelgesi"
     },
     "late": {
       "kicker": "Akşam · 20:15",
-      "title": "Akşam dozu gecikti. Önce nöbetçi duydu.",
-      "body": "20:00 dozu işaretlenmedi. 15 dakika sonra bildirim önce bugünün nöbetçisine, kardeşine gitti; içinde ilaç adı yazmaz. Kardeşin aradı, annen dozunu alıp kaydetti; senin telefonun hiç çalmadı. Doz yine kaydedilmezse bildirim bütün ekibe gider.",
+      "title": "Akşam dozu gecikti, önce nöbetçi duyar.",
+      "body": "20:00 dozu işaretlenmedi. 15 dakika sonra bildirim önce bugünün nöbetçisine, kardeşine gider. Kardeşin aradı, annen dozunu alıp kaydetti; senin telefonun hiç çalmadı.",
       "features": [
-        "Geciken doz bildirimi",
-        "Nöbet çizelgesi"
+        {
+          "title": "Geciken doz",
+          "body": "Belirlenen süre içerisinde doz kaydedilmediyse bildirim bakım grubundaki herkese gider."
+        },
+        {
+          "title": "Alınmayan doz",
+          "body": "Bir doz bilerek alınmadığında bunu ayrıca kaydedebilirsin. Durum raporunda kaçırılan dozlardan ayrı görünür."
+        },
+        {
+          "title": "Bildirim gizliliği",
+          "body": "Üçüncü şahısların detay görmesini engellemek adına bildirimlerde ilaç adı yazmaz."
+        }
       ],
       "phone": "Örnek ekran: nöbetçinin bildirimlerinde geciken doz"
     },
     "night": {
       "kicker": "Gece · 22:30",
       "title": "“İyiyim” gelmedi. İkiniz de haberdar oldunuz.",
-      "body": "Annenin günlük “İyiyim”i son saate kadar gelmedi; senin telefonun da kardeşininki de çaldı. Kardeşin “Ben ilgileniyorum”a bastı, takip durdu; aradı, annen uyuyakalmış; uyanınca “İyiyim”e bastı. Kimse ilgilenmeseydi sıra acil kişilerdeydi: önce SMS, gece değilse otomatik arama. Komşusu gibi bir acil kişi, gruba girmeden bu haberleri alır.",
+      "body": "Annenin günlük “İyiyim” bildirimi son saate kadar gelmedi; sana ve kardeşine uyarı geldi. Kardeşin “Ben ilgileniyorum”a bastı, takip durdu; aradı, annen uyuyakalmış. Kimse ilgilenmeseydi sıra acil kişilerdeydi: önce SMS, gece değilse otomatik arama. Belirlenen acil kişiler, gruba girmese de bu haberleri alır.",
       "features": [
-        "Günlük “İyiyim” bildirimi",
-        "Kademeli takip",
-        "“Ben ilgileniyorum”",
-        "Haber alan acil kişi"
+        {
+          "title": "Acil tıbbi kart",
+          "body": "İlaçlar, alerjiler ve aranacak kişiler acil tıbbi kartında."
+        },
+        {
+          "title": "Acil kişiler",
+          "body": "Acil kişileri belirleyebilirsin. Mesela annenin komşusu gruba katılmadan acil haberleri ve son “İyiyim” durumlarını alabilir. İlaçları, ölçümleri ve belgeleri göremez."
+        },
+        {
+          "title": "Öncelik sırası",
+          "body": "Acil kişilerini hangi sırayla haberdar etmek istediğini belirleyebilirsin."
+        }
+      ],
+      "notes": [
+        "“İyiyim” uyarısı opsiyoneldir."
       ],
       "phone": "Örnek ekran: eksik check-in uyarı ayarları"
+    },
+    "notes": {
+      "kicker": "Gece · 22:45",
+      "title": "Bakıcı günün notunu paylaştı.",
+      "body": "Bakım yükünüzü paylaşmak ve profesyonel bakım desteği almak için gruba bir bakıcı eklediniz. Bakıcının Premuri’deki rolünü düzenleyebilirsiniz. Her gün genel durum ve gelişmelerle ilgili bilgilendirici bakım notları paylaşabilir.",
+      "features": [
+        "Bakım notları",
+        {
+          "title": "İzinler",
+          "body": "Yönetici, hastanın ilaç, randevu ve belgelerdeki ekleme, düzenleme ve silme izinlerini ayrı ayrı belirler. Hasta ve izleyiciler ilaçları kalıcı olarak silemez."
+        }
+      ],
+      "phone": "Örnek ekran: bakım notları"
+    },
+    "tasks": {
+      "kicker": "Gece · 23:00",
+      "title": "Alışveriş, etkinlikler veya günlük görevler.",
+      "body": "Annenin haftalık alışverişini sen, arkadaş buluşmalarına götürmeyi kardeşin üstleniyor. Bakıcıdan spontane günlük talepler için görev oluşturabilirsiniz. Tekrarlayan görevler oluşturuyorsunuz, böylece herkes kendi sorumluluğunu ve yaklaşan işlerini görebiliyor.",
+      "features": [
+        "Görev atama",
+        "Günlük, haftalık, aylık tekrar"
+      ],
+      "phone": "Örnek ekran: görev listesi"
     },
     "closing": {
       "kicker": "Gün bitti",
       "title": "Üç ev, tek bakım.",
-      "body": "Annenin ilacı, ölçümü, randevusu ve gecesi; aranızdaki yol ne kadar uzun olursa olsun aynı ailenin gözü önünde. Bakım grubunu kurmak Pro planında; annen ve kardeşin ücretsiz katılır.",
+      "body": "Annenin ilaçları, ölçümleri, randevuları ve durumu; aranızdaki mesafe ne kadar uzak olursa olsun gözünüzün önünde. Bakım grubunu kurmak Pro planında; annen ve kardeşin ücretsiz katılır.",
       "features": [],
       "phone": "Örnek ekran: bakım grubu ana sayfası"
     }
@@ -116,7 +237,12 @@
     "lateOver": "20:15 · doz hâlâ kayıtsız",
     "lateAlert": "Bildirim önce nöbetçiye",
     "lateQuiet": "Senin telefonun sessiz",
-    "neighbour": "Komşusu da haberdar"
+    "neighbour": "Komşusu da haberdar",
+    "apptSaved": "Randevu kaydedildi",
+    "apptShared": "Randevu bakım akışında",
+    "noteSaved": "Günün notu paylaşıldı",
+    "taskYours": "Haftalık alışveriş · sen",
+    "taskTheirs": "Buluşma · kardeşin"
   },
   "note": "Premuri henüz App Store'da yayında değil.",
   "sample": "Hikâye kurgusaldır; ekranlar örnek verilerle yeniden çizilmiştir. Bazı özellikler plana bağlıdır.",

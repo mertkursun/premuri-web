@@ -18,7 +18,7 @@ const isPlaying = (stop: PathStop, index: number, pos: number): boolean => event
 
 /**
  * Scroll version of the pregnancy story. Like the care story it has no scene of its own: its forty stones are on the live map behind
- * the page and the map's camera walks them from here. The last section pulls the camera back from the baby home's door to the hub.
+ * the page and the map's camera walks them from here. The last section pulls the camera back from the hospital's door to the hub.
  */
 export default function PathScroll() {
   const { t } = useTranslation(PREGNANCY_NS);

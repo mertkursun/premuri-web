@@ -32,15 +32,23 @@
   },
   "hub": {
     "kicker": "Premuri ne yapar?",
-    "title": "Kendine de sevdiklerine de tek yerden bak.",
-    "lead": "Beş alan, tek uygulama. Haritada her alanın bir evi var; birini seç, hikâyesi o evde başlar.",
+    "title": "Kendine de sevdiklerine de tek uygulamadan bak.",
+    "lead": "5 ihtiyaç, tek uygulama. Haritada her ihtiyaç için Premuri kullanılan bir ev var. Birini seç ve hikâyesini gör.",
     "listLabel": "Premuri'nin beş alanı",
     "seen": "İzlendi",
     "back": "Harita",
     "backAria": "Haritaya dön",
     "returnTitle": "Hikâye bitti",
-    "returnLead": "Haritaya dönüp bir başka alanı seçebilirsin.",
+    "returnLead": "Haritadan çıkıp sayfanın devamına inebilir ya da haritaya dönüp bir başka alanı seçebilirsin.",
     "next": "Sıradaki: {{name}}",
-    "scrollDown": "Sayfanın devamına in"
+    "scrollDown": "Sayfanın devamına in",
+    "leadScroll": "5 ihtiyaç, tek uygulama. Haritada her ihtiyaç için Premuri kullanılan bir ev var. Birini seç ya da kaydır, hikâyeler sırayla açılsın.",
+    "scrollStart": "Kaydırarak başla: {{name}}",
+    "scrollOn": "Kaydırmaya devam et: {{name}}",
+    "exit": "Haritadan çık",
+    "exitAria": "Haritadan çık, sayfanın devamına in",
+    "nextStory": "Sıradaki hikâye: {{name}}",
+    "onwardLead": "Sıradaki hikâyeye geçebilir ya da haritadan çıkıp sayfanın devamına inebilirsin.",
+    "keepScrolling": "Kaydırmaya devam et"
   }
 }

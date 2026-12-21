@@ -3,13 +3,14 @@ import Hero from "./Hero";
 import Placeholder from "./Placeholder";
 import StaticMap from "./StaticMap";
 import StopPanel from "./StopPanel";
+import "./care/care.css";
 import { STOPS } from "./stops";
 
 /** Reduced-motion and no-WebGL version: the same hero and stops as a plain vertical page with a static map per stop. */
 export default function StoryStatic() {
   const hero = useRef<HTMLDivElement>(null);
   return (
-    <div className="s3d s3d--static" id="story">
+    <div className="s3d s3d--static s3d--care" id="story">
       <header className="s3d__intro" ref={hero}>
         <Placeholder stage={hero} isHidden={false} />
         <div className="s3d__dawn" aria-hidden="true"><span className="s3d__sun" /></div>

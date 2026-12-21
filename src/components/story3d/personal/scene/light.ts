@@ -14,7 +14,7 @@ const NIGHT = key("#3a417c", "#12142b", 1.0, "#7d8fe0", 0.5);
 const CLOSING = key("#5a5fa8", "#1a1c3a", 1.35, "#9aa6f0", 0.7);
 
 /** Light per camera key: day, the SOS night, a morning, then the closing night. */
-const LIGHT_KEYS: readonly LightKey[] = [DAY, DAY, DAY, DAY, DAY, NIGHT, DAY, DAY, CLOSING];
+const LIGHT_KEYS: readonly LightKey[] = [DAY, DAY, DAY, DAY, DAY, DAY, NIGHT, DAY, DAY, CLOSING];
 
 /** How dark it is (0 day, 1 the SOS night) at a story position; lit windows and glows follow it. */
 export function darkness(pos: number): number {

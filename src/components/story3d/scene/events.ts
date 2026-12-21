@@ -21,8 +21,14 @@ export const after = (value: number, from: number): number => ramp(value, from, 
 export const AT = {
   dose: { taken: 0.3 },
   vitals: { shown: 0.08, saved: 0.38 },
+  /* The appointment is saved at your sibling's, then reaches the feed you and your mother read. */
+  appt: { saved: 0.3, shared: 0.46 },
   visit: { recording: 0.06, summary: 0.56 },
   pharmacy: { framed: 0.08, flash: 0.22, added: 0.34, warned: 0.62 },
+  /* The caregiver's note of the day is saved at the mother's house and travels to both phones. */
+  notes: { saved: 0.3 },
+  /* The week's tasks are shared out: yours, then your sibling's. */
+  tasks: { yours: 0.24, theirs: 0.44 },
 } as const;
 
 /** The late evening dose (0..1 of its stop): due and open, the alert reaches the person on duty, they call, the dose is logged. */

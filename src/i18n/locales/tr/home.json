@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Premuri · Kendine de sevdiklerine de tek yerden bak",
+    "title": "Premuri · Kendine de sevdiklerine de tek uygulamadan bak",
     "description": "Kişisel sağlık bakımı, hasta bakım grubu, bebek bakım grubu, döngü takibi ve gebelik takibi tek uygulamada. İlaçlar, ölçümler, randevular ve günlükler ailenle aynı yerde. Yakında App Store'da."
   },
   "take": {
@@ -96,7 +96,7 @@
     },
     "track": {
       "title": "İzleme yok",
-      "body": "Uygulamalar arası izleme yapılmaz; analitik ya da çökme raporlama SDK'sı yoktur."
+      "body": "Uygulamalar arası izleme yapılmaz; üçüncü taraf analitik SDK'sı yoktur. Kullanım ölçümü yalnız iznin varsa ve sağlık verisi olmadan yapılır; çökme raporları kimliğinle eşleştirilmez."
     },
     "consent": {
       "title": "Sağlık verisi açık rızayla",

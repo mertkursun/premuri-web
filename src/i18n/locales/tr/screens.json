@@ -166,7 +166,7 @@
       "diaperValue": "1 kez",
       "sleepValue": "Sürüyor",
       "sleepOpen": "Uyku sürüyor",
-      "sleepOpensub": "03:40'tan beri"
+      "sleepOpensub": "03:40'tan beri · 20 dk"
     },
     "morning": {
       "breast1": "Emzirme · sol · 10 dk",
@@ -192,6 +192,20 @@
       "bottleValue": "90 ml",
       "bottle1": "Biberon · 90 ml",
       "bottle1sub": "11:00 · Sevim kaydetti"
+    },
+    "firstBowl": {
+      "breast1": "Emzirme · sağ · 12 dk",
+      "breast1sub": "09:10 · Elif kaydetti",
+      "breastValue": "3 kez",
+      "diaperValue": "2 kez",
+      "sleepValue": "1 sa 40 dk",
+      "solidTotal": "Ek gıda: 1",
+      "solid1": "Ek gıda",
+      "solid1sub": "12:30 · Elif kaydetti",
+      "solid1note": "Havuç püresi, üç kaşık. Severek yedi.",
+      "note1": "Bakım notu",
+      "note1sub": "12:50 · Elif",
+      "note1note": "Havucu ilk kez denedi; bir tepki görmedik."
     }
   },
   "report": {
@@ -287,6 +301,55 @@
     "next": "Zeynep Demir kişisine anlık bildirim",
     "note": "Arama yapılmaz. Günde en çok 3 SMS gider. Geç de olsa İyiyim dersen merdiven durur."
   },
+  "apptNew": {
+    "title": "Yeni Randevu",
+    "name": "Başlık *",
+    "category": "Kategori",
+    "general": "Genel",
+    "checkup": "Kontrol",
+    "lab": "Laboratuvar",
+    "location": "Konum",
+    "date": "Tarih",
+    "dateValue": "3 Ara 2026",
+    "time": "Saat",
+    "questions": "Doktora Sorular",
+    "questionsValue": "Akşam ilacının saati değişmeli mi?\nSabahları baş dönmesi oluyor.",
+    "save": "Randevu Oluştur"
+  },
+  "careNotes": {
+    "title": "Bakım Notları",
+    "selin": "Selin Kaya",
+    "mehmet": "Mehmet Yılmaz",
+    "n1": "Öğlen iştahı iyiydi, yarım saat yürüdük. Akşam biraz yorgundu; tansiyonunu ölçüp kaydettim. Yarın eczaneye uğrayacağım.",
+    "n1When": "Bugün",
+    "n2": "Gün sakin geçti. Egzersizlerini yaptı, komşusu Leyla Hanım çaya geldi.",
+    "n2When": "Dün",
+    "n3": "Akşam birlikte yürüdük; yeni ayakkabıları rahat geliyor.",
+    "n3When": "1 Aralık 2026"
+  },
+  "tasks": {
+    "title": "Görevler",
+    "all": "Hepsi",
+    "mine": "Bana atanan",
+    "done": "Tamamlanan",
+    "tomorrow": "Yarın",
+    "upcoming": "Yaklaşan",
+    "everyone": "Herkes",
+    "ayse": "Ayşe Yılmaz",
+    "mehmet": "Mehmet Yılmaz",
+    "selin": "Selin Kaya",
+    "pharmacy": "Eczaneden reçeteli ilacı al",
+    "pharmacyWhen": "11:00",
+    "walk": "Öğleden sonra yürüyüş",
+    "walkWhen": "16:00",
+    "walkRepeat": "her gün",
+    "shopping": "Haftalık alışveriş",
+    "shoppingWhen": "Cmt 10:00",
+    "shoppingRepeat": "her hafta",
+    "friends": "Arkadaş buluşmasına götür",
+    "friendsWhen": "Paz 15:00",
+    "friendsRepeat": "her hafta"
+  },
   "visit": {
     "title": "Randevu Detayı",
     "name": "Kardiyoloji kontrolü",
@@ -297,6 +360,7 @@
     "stop": "Durdur",
     "duration": "14:32",
     "audioBy": "Ses kaydı · Ayşe kaydetti",
+    "audioBySibling": "Ses kaydı · Mehmet kaydetti",
     "summaryTitle": "Görüşme özeti",
     "creating": "Özet hazırlanıyor...",
     "b1": "İlaçlara aynı şekilde devam edilecek.",
@@ -347,7 +411,27 @@
     "contacts": "Acil durum kişileri",
     "contactName": "Mehmet Yılmaz",
     "contactSub": "Eş · +90 555 000 00 00",
-    "share": "QR kodla paylaş"
+    "share": "QR kodla paylaş",
+    "lock": "Kilitli ekranda göster",
+    "lockSub": "Siri ile, kilidi açmadan göster",
+    "lockOff": "Kapalı"
+  },
+  "stock": {
+    "title": "İlaç Detayı",
+    "name": "Ramipril",
+    "dose": "5 mg · tablet",
+    "morning": "08:00",
+    "evening": "20:00 bekliyor",
+    "section": "Stok",
+    "chip": "Stok kritik · 2 gün",
+    "left": "30 tabletten 4 kaldı",
+    "order": "Eczaneden iste",
+    "refill": "Stoku yenile",
+    "recent": "Son geçmiş",
+    "viewAll": "Tümünü Gör",
+    "lastDose": "Bugün 08:00",
+    "lastBy": "Aldın",
+    "taken": "Alındı"
   },
   "babyVoice": {
     "title": "Sesle kayıt",
@@ -419,9 +503,50 @@
     "cancel": "Vazgeç",
     "proceed": "Yine de kaydet"
   },
+  "babyTasks": {
+    "title": "Görevler",
+    "all": "Hepsi",
+    "mine": "Bana atanan",
+    "done": "Tamamlanan",
+    "today": "Bugün",
+    "upcoming": "Yaklaşan",
+    "t1": "Bez al (4 numara)",
+    "t1when": "Bugün 18:00",
+    "t2": "Yeni mamayı al",
+    "t2when": "Bugün 19:30",
+    "t3": "D vitamini damlasını yenile",
+    "t3when": "5 Aralık",
+    "t3repeat": "her ay",
+    "t4": "Tartıda kiloyu ölç",
+    "t4when": "Pazar 10:00",
+    "t4repeat": "her hafta"
+  },
+  "babyVisit": {
+    "title": "Randevu Detayı",
+    "name": "6. ay kontrolü",
+    "category": "Kontrol",
+    "when": "2 Mart 2027 · 10:30",
+    "where": "Aile Sağlığı Merkezi",
+    "timer": "08:12",
+    "stop": "Durdur",
+    "duration": "11:46",
+    "audioBy": "Ses kaydı · Elif kaydetti",
+    "summaryTitle": "Görüşme özeti",
+    "creating": "Özet hazırlanıyor...",
+    "empty": "Kayıttan kısa bir özet oluşturun.",
+    "b1": "Ek gıdaya bu hafta başlanabilir; yeni besinler birer birer denenecek.",
+    "b2": "D vitamini damlasına devam edilecek.",
+    "b3": "Sıradaki aşılar ve 9. ay kontrolü konuşuldu.",
+    "disclaimer": "Özet hata içerebilir; kararları doktorunla doğrula.",
+    "steps": "Önerilen adımlar",
+    "s1": "Mama sandalyesi al",
+    "s1sub": "Görev",
+    "s2": "Yeni besinleri birer birer dene",
+    "s2sub": "Bakım notu"
+  },
   "babyPrep": {
     "title": "Doktora hazırlık",
-    "period": "Son kontrol: 6. ay kontrolü · 2 Mart 2027 – 2 Haziran 2027",
+    "period": "Son kontrol: 4. ay kontrolü · 2 Ocak 2027 – 1 Mart 2027",
     "sections": {
       "measurements": "Ölçümler",
       "fever": "Ateş kayıtları",
@@ -429,13 +554,13 @@
       "vaccines": "Girilen aşılar"
     },
     "values": {
-      "measurements": "8,6 kg · 71 cm · 12 Mayıs",
-      "fever": "1 kayıt · 37,9 °C · 12 Mayıs",
-      "medications": "Şurup · 2 kez · son 13 Mayıs",
-      "vaccines": "Hepatit B aşısı, 3. doz · 2 Mart"
+      "measurements": "7,1 kg · 65 cm · 15 Şubat",
+      "fever": "1 kayıt · 37,8 °C · 8 Şubat",
+      "medications": "Şurup · 2 kez · son 9 Şubat",
+      "vaccines": "Pnömokok aşısı, 2. doz · 2 Ocak"
     },
     "questions": "Sorularım",
-    "q1": "Ek gıdada sırayı nasıl kuralım?",
+    "q1": "Ek gıdaya ne zaman ve nasıl başlayalım?",
     "q2": "Gece uyanmaları için ne önerirsiniz?",
     "toAppointment": "Randevuya ekle",
     "pdf": "PDF olarak paylaş",

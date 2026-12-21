@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "../../router/Link";
 import AppPhone from "../phone/AppPhone";
 import StoreBadge from "../ui/StoreBadge";
+import FeaturePills, { type StopFeature } from "./FeaturePills";
 import type { SpecStop } from "./storyConfig";
 
 interface StopPanelProps {
@@ -27,7 +28,9 @@ interface StopPanelProps {
 export default function StopPanel({ stop, isOn, isLive = isOn, ns = "story3d", tag, isEnding = false, link, isNear = true }: StopPanelProps) {
   const { t } = useTranslation(ns);
   const base = `stops.${stop.id}`;
-  const features = t(`${base}.features`, { returnObjects: true }) as string[];
+  const features = t(`${base}.features`, { returnObjects: true, defaultValue: [] }) as StopFeature[];
+  /* Small print under the stop, each line starting with "*" (e.g. "the summary may contain errors"). */
+  const notes = t(`${base}.notes`, { returnObjects: true, defaultValue: [] }) as string[];
   const isClosing = stop.id === "closing";
   /* Which plan the stop's feature needs, where it is plan-bound. */
   const plan = t(`${base}.plan`, { defaultValue: "" });
@@ -39,13 +42,10 @@ export default function StopPanel({ stop, isOn, isLive = isOn, ns = "story3d", t
         <p className="eyebrow s3d__kicker">{t(`${base}.kicker`)}{tag ? <span className="s3d__tag">{tag}</span> : null}</p>
         <h2 id={`s3d-${stop.id}`} className="s3d__title">{t(`${base}.title`)}</h2>
         <p className="s3d__body">{t(`${base}.body`)}</p>
-        {features.length > 0 ? (
-          <ul className="s3d__features" aria-label={t("features")}>
-            {features.map((feature) => <li key={feature}>{feature}</li>)}
-          </ul>
-        ) : null}
+        {Array.isArray(features) && features.length > 0 ? <FeaturePills features={features} label={t("features")} /> : null}
         {plan ? <p className="s3d__plan">{plan}</p> : null}
         {aiNote ? <p className="s3d__ainote">{aiNote}</p> : null}
+        {Array.isArray(notes) ? notes.map((note) => <p key={note} className="s3d__footnote">* {note}</p>) : null}
         {link ? <Link to={link} className="s3d__link">{t(`${base}.link`)}<ArrowRight size={16} aria-hidden="true" /></Link> : null}
         {isClosing || isEnding ? (
           <div className="s3d__cta">

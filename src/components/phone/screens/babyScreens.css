@@ -1,0 +1,8 @@
+/* Baby story screens drawn from the app code (see docs/SCREEN-PARITY.md › Bebek bakım hikâyesi). */
+.t-task { align-items: flex-start; }
+.t-task .a-iconbox { margin-block-start: calc(var(--u) * 2); }
+.t-task__meta { display: flex; flex-wrap: wrap; column-gap: calc(var(--u) * 10); }
+.t-task__all { background: var(--a-sunk); color: var(--a-muted); }
+.t-task__all svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
+.t-steps { display: flex; flex-direction: column; }
+.t-note-line { display: block; color: var(--a-text); font-size: calc(var(--u) * 14); line-height: 1.35; }

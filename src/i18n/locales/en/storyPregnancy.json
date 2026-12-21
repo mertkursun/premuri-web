@@ -1,8 +1,8 @@
 {
   "intro": {
-    "kicker": "The Forty-Stone Path",
-    "title": "Forty weeks, forty stones, eight questions.",
-    "lead": "Forty stones lead out of the pregnancy home's door, one for each week. A stone lights up when its week comes; the larger stones are check-up weeks. As you scroll, the path stops at eight questions and ends at the door of the baby home.",
+    "kicker": "Pregnancy",
+    "title": "Forty weeks, a path of forty stones.",
+    "lead": "Each stone stands for a week. Stones lit in yellow are the weeks behind you; the large ones are check-up weeks in a sample schedule. Along the way we stop at certain weeks to show you pregnancy tracking.",
     "hint": "Scroll"
   },
   "legend": {
@@ -14,107 +14,242 @@
   "noteShort": "For information only; not medical advice.",
   "sample": "The story is fictional; the screens are redrawn with sample data. Where a feature depends on a plan, the stop says so.",
   "stops": {
-    "week": {
-      "kicker": "Week 8",
-      "title": "What is happening this week?",
-      "body": "Every week a new card opens: your baby's size that week, a comparison with a fruit and a short note on development. The large stones on the path are check-up weeks: the calendar follows your country, and you tick off what is done. Your doctor's schedule always takes priority.",
+    "start": {
+      "kicker": "Week 5 · Where the journey begins",
+      "title": "Two lines. A thousand thoughts.",
+      "body": "A little excitement, a little surprise, maybe a little worry… Start pregnancy tracking by entering the first day of your last period, your due date or your ultrasound details. Take the first step towards the day you meet your baby.",
       "features": [
-        "Week by week",
-        "Check-up calendar"
+        {
+          "title": "Due date",
+          "body": "Worked out from your last period or your ultrasound date; you can also enter the date your doctor gave you. You can correct it later."
+        },
+        {
+          "title": "Pregnancy week",
+          "body": "Your week and day move on by themselves every day; the home screen shows how many days are left until the birth."
+        },
+        {
+          "title": "Personal space",
+          "body": "Pregnancy tracking opens only in your personal space. Your data is stored in the EU, and nobody can see it unless you turn sharing on."
+        }
       ],
-      "phone": "Sample screen: week by week"
+      "phone": "Sample screen: working out your week"
+    },
+    "week": {
+      "kicker": "Week 8 · Weekly development",
+      "title": "What is happening this week?",
+      "body": "Every week a new card opens: your baby's size that week, a comparison with a fruit and a short note on development. Each week, discover your baby's approximate size and weight and what is changing as they grow.",
+      "features": [
+        "Week-by-week development"
+      ],
+      "phone": "Sample screen: week-by-week development"
+    },
+    "checkups": {
+      "kicker": "Week 12 · Check-up schedule",
+      "title": "Check-ups, doctor's appointments, questions you don't want to forget…",
+      "body": "Look through the check-up schedule for your country, tick off the check-ups you've had and link the upcoming ones to your appointments. Add what you want to ask your doctor as it comes to mind.",
+      "features": [
+        {
+          "title": "Check-up schedule",
+          "body": "Turkey, the United Kingdom and Germany get a country-specific schedule; every other country gets an international one."
+        },
+        {
+          "title": "Appointment",
+          "body": "Link a check-up to your appointment and tick it off once it's done."
+        }
+      ],
+      "notes": [
+        "Follow your doctor's guidance on check-up dates."
+      ],
+      "phone": "Sample screen: check-up schedule"
     },
     "food": {
-      "kicker": "Week 12",
-      "title": "Can I eat this?",
-      "body": "The food list only shows what needs attention; no mark ever says “you can eat it”. You can ask AI about an unlisted food and about your medications: the note has not been reviewed by a doctor, and your doctor decides. It asks for its own explicit consent.",
+      "kicker": "Week 14 · Food check",
+      "title": "Looking at the menu? Take a look at Premuri too.",
+      "body": "In Premuri you can browse the foods that need care during pregnancy and ask AI about the ones you can't find on the list.",
       "features": [
-        "Can I eat this?",
-        "Review my medications"
+        {
+          "title": "Food guide",
+          "body": "67 foods that need care, each with one of four marks: avoid, limit, well cooked or pasteurised, ask your doctor. Each shows its sources; no mark ever says “safe to eat”."
+        },
+        {
+          "title": "Offline access",
+          "body": "The list comes inside the app, so you can search it without an internet connection, and your searches stay on your device. Asking AI needs a connection."
+        }
       ],
       "plan": "AI note: Plus and Pro",
+      "notes": [
+        "The list is for information only. A food not being on the list does not mean it is safe. AI can make mistakes. Ask your doctor."
+      ],
       "phone": "Sample screen: food list and AI note"
     },
+    "photo": {
+      "kicker": "Week 18 · Photo diary",
+      "title": "In the mirror, you may not notice it day to day.",
+      "body": "But look at a photo from a few weeks ago and you'll see the change. Stand in front of the same mirror every week. Take a photo. Keep, week by week, how you change as your baby grows. Let it be a memory you can look at together one day.",
+      "features": [
+        {
+          "title": "Weekly reminder",
+          "body": "Your phone reminds you on the day and at the time you choose; a week that already has its photo is skipped. The notification only says “You have a reminder”."
+        },
+        {
+          "title": "Location privacy",
+          "body": "Location and device details are removed from the photo before it is uploaded. Only you can see your photos."
+        }
+      ],
+      "phone": "Sample screen: belly photos"
+    },
     "scan": {
-      "kicker": "Week 20",
-      "title": "What does the ultrasound say?",
-      "body": "You take a photo of the printout; AI fills in its written measurements as a draft, and you compare them with the photo and confirm. The values are not interpreted; you talk about what they mean with your doctor. It asks for its own explicit consent. Your belly photos collect week by week and are never sent to AI.",
+      "kicker": "Week 20 · Ultrasound",
+      "title": "The measurements on your ultrasound printout",
+      "body": "Add a photo of the printout to your ultrasound album. If you allow it, AI copies the measurements written on the photo into the form, and they are saved once you confirm. Your belly photos build up week by week and are never sent to AI.",
       "features": [
         "Ultrasound album",
-        "Read values from the photo",
-        "Belly photos"
+        "Read values from a photo"
       ],
-      "plan": "Reading from the photo: Plus and Pro",
-      "phone": "Sample screen: ultrasound details"
+      "plan": "Reading from a photo: Plus and Pro",
+      "phone": "Sample screen: ultrasound detail"
+    },
+    "kicks": {
+      "kicker": "Week 28 · Baby's movements",
+      "title": "Someone's in there. And quite a busy someone.",
+      "body": "Sometimes a little kick, sometimes a turn, sometimes a stretch from one side of your belly to the other. You're starting to know your baby's own way of moving. If your doctor has suggested tracking movements, start Premuri's kick counter. Tap the screen each time you feel your baby move, and Premuri records how long it took to feel 10 movements.",
+      "features": [
+        {
+          "title": "Kick counter",
+          "body": "Record the kicks, turns and other movements you feel with a single tap each."
+        },
+        {
+          "title": "Time tracking",
+          "body": "Follow how long it takes, from the first movement, to reach 10."
+        },
+        {
+          "title": "Offline entries",
+          "body": "With no internet connection, your entries wait on your device and sync once you're back online."
+        }
+      ],
+      "notes": [
+        "This number is not a medical safety threshold."
+      ],
+      "phone": "Sample screen: kick counter"
     },
     "call": {
-      "kicker": "Week 30",
-      "title": "When should I call?",
-      "body": "The danger signs are on one screen: 14 signs such as bleeding, a severe headache or your baby moving less; below them, the emergency number, your doctor and SOS. If your blood pressure reads high, you see the “call your doctor” alert. The kick counter keeps how many minutes ten movements take. The app does not diagnose.",
+      "kicker": "Week 30 · Danger signs",
+      "title": "It matters to know in advance which symptoms to take seriously.",
+      "body": "Premuri brings together on one screen the 14 danger signs to watch for during pregnancy. If you have any of them, get medical help without waiting.",
       "features": [
-        "Danger signs",
-        "Blood pressure alert",
-        "Kick counter",
-        "Pregnancy line on the emergency card"
+        {
+          "title": "14 danger signs",
+          "body": "Learn in advance the symptoms that may need urgent care during pregnancy. The list is based on the CDC “Hear Her” urgent warning signs, ACOG and WHO."
+        },
+        {
+          "title": "Call your doctor",
+          "body": "Reach your saved doctor's phone number from the same screen."
+        },
+        {
+          "title": "Emergency help",
+          "body": "Call the emergency number of the country you're in directly."
+        },
+        {
+          "title": "SOS",
+          "body": "Send an emergency alert to the people you've chosen. If you've allowed it and your location can be found, a link to your location goes with it."
+        }
+      ],
+      "notes": [
+        "Premuri does not diagnose and does not replace emergency medical services."
       ],
       "phone": "Sample screen: danger signs"
     },
+    "mind": {
+      "kicker": "Week 33 · Mental health",
+      "title": "You don't have to wake up with the same excitement every day.",
+      "body": "Some days you may feel happy, some days anxious, and some days just tired. Take a few minutes for yourself. Note how you feel today. Notice how your feelings change over time. How you feel matters too.",
+      "features": [
+        {
+          "title": "Mood tracking",
+          "body": "Each day you tick the moods that fit from six, and how you slept; you see your last four weeks at a glance."
+        },
+        {
+          "title": "Personal journal",
+          "body": "Add your own note of up to 500 characters to the day's entry. Your entries are open to you alone."
+        },
+        {
+          "title": "Support resources",
+          "body": "Support lines for your country, a row to call your doctor and nine mood questions in one place. Your answers are not saved, and the questions do not diagnose."
+        }
+      ],
+      "phone": "Sample screen: symptoms and mood"
+    },
     "bag": {
-      "kicker": "Week 34",
-      "title": "Is my bag ready?",
-      "body": "The hospital bag comes with a ready-made list; you add items of your own. In the birth plan you mark your seven preferences and share it with your doctor as a PDF: a list of preferences, not medical advice. The names you like collect only on your phone.",
+      "kicker": "Week 35 · Hospital bag",
+      "title": "As the day gets closer, the stress and the excitement grow. You don't want to forget a thing.",
+      "body": "The hospital bag comes with a ready-made list, and you can add your own items. In the birth plan you tick your preferences and can share them with your doctor as a PDF.",
       "features": [
         "Hospital bag",
-        "Birth plan (PDF)",
-        "Name list"
+        "Birth plan (PDF)"
       ],
       "phone": "Sample screen: hospital bag"
     },
-    "counters": {
-      "kicker": "Week 38",
-      "title": "Is this a contraction?",
-      "body": "The app cannot tell you that; the timer keeps the length and the gap. When contractions become regular it tells you to call your doctor or your hospital; if your doctor gave you a different time, you follow that. You tap “Tell my people”; nothing is sent by itself.",
-      "features": [
-        "Contraction timer",
-        "Tell my people"
-      ],
-      "plan": "Notification on every plan · SMS: Plus and Pro",
-      "phone": "Sample screen: contraction timer"
-    },
     "labor": {
-      "kicker": "Week 40",
-      "title": "Labor has started; who will know?",
-      "body": "You hold the “Labor has started” button for 2 seconds and confirm: the people you chose, five at most, are told. The message says only your name and what happened; no week, no measurement. If you switched it on, your hospital's name and location are added. On the same screen you call your hospital and open directions.",
+      "kicker": "Week 40 · Labor has started",
+      "title": "The moment you've waited months for is here.",
+      "body": "Your bag is packed. Your hospital is set. The last thing you want to do now is call everyone one by one. Hold the “Labor has started” button for two seconds and let up to five people you've chosen know.",
       "features": [
-        "Labor has started",
-        "Hospital and directions"
+        {
+          "title": "Labor alert",
+          "body": "Before it goes, you see who gets it and what the message says. The message only gives your name and that labor has started; no week, no measurements."
+        },
+        {
+          "title": "Hospital location",
+          "body": "If you've turned it on, the hospital's name and location go with the news; turn it off and they are not sent."
+        },
+        {
+          "title": "Directions",
+          "body": "Once the news has gone, call your hospital or open directions from the same screen."
+        }
       ],
       "plan": "Notification on every plan · SMS: Plus and Pro",
       "phone": "Sample screen: labor has started"
     },
     "closing": {
       "kicker": "After the birth",
-      "title": "What happens next?",
-      "body": "The path ends at the baby home's door, and your record stays. When you set up a baby care group you can, if you want, bring the week of birth and the names you liked into the form; nothing else moves by itself. If you want, a postpartum card opens. Your pregnancy, your record.",
+      "title": "Everyone asks about the baby. But how are you?",
+      "body": "While you keep track of your baby's feeds, sleep and check-ups, it can be easy to put your own needs off, but how you eat and rest still affects your baby. That's why your health still matters as much as your baby's.",
       "features": [
-        "Pregnancy tracking",
-        "Fill from my pregnancy record",
-        "Postpartum"
+        {
+          "title": "After-birth tracking",
+          "body": "If you like, follow your first 12 weeks after the birth: your week, danger signs, mood questions and support options in one place. Your birth date is kept on your phone only."
+        },
+        {
+          "title": "6-week check-up",
+          "body": "Shown on screen between weeks 4 and 8 after the birth; you create your appointment and tick it off once it's done."
+        },
+        {
+          "title": "Danger signs",
+          "body": "15 signs to watch for in the weeks after the birth, on one screen; call your doctor or the emergency line from the same place."
+        },
+        {
+          "title": "Baby care group",
+          "body": "Set up a baby care group to keep track of your baby's health in Premuri too. If you like, carry your baby's week of birth and your favourite names over from your pregnancy record into the form. On the free plan you can invite your partner as the second caregiver; people you invite join for free."
+        }
       ],
-      "phone": "Sample screen: pregnancy"
+      "phone": "Sample screen: after the birth"
     }
   },
   "chips": {
+    "start": "Week 5",
     "week": "Week 8",
-    "food": "Week 12",
+    "checkups": "Week 12",
+    "food": "Week 14",
+    "photo": "Week 18",
     "scan": "Week 20",
+    "kicks": "Week 28",
     "call": "Week 30",
-    "bag": "Week 34",
-    "counters": "Week 38",
+    "mind": "Week 33",
+    "bag": "Week 35",
     "labor": "Week 40",
     "closing": "After the birth",
-    "told": "They have been told",
-    "checkup": "Large stone: a check-up week"
+    "told": "News sent",
+    "checkup": "Large stone: next check-up"
   },
   "outro": {
     "eyebrow": "End of the story",
@@ -194,6 +329,125 @@
       "callHospital": "Call the hospital",
       "directions": "Directions",
       "closeLater": "When your baby is born you can close tracking in settings."
+    },
+    "dating": {
+      "title": "How should we work out your week?",
+      "methods": {
+        "lmp": {
+          "title": "My last period",
+          "desc": "If you know its first day"
+        },
+        "edd": {
+          "title": "The due date my doctor gave me",
+          "desc": "If your doctor told you a date"
+        },
+        "ultrasound": {
+          "title": "Ultrasound date",
+          "desc": "The date your doctor corrected"
+        }
+      },
+      "dateLabel": "First day of your last period",
+      "date": "3 November",
+      "today": "Today: 5 weeks 2 days",
+      "edd": "Due date 10 August (estimated)",
+      "storage": "Your data is stored in the EU and nobody else can see it unless you turn sharing on.",
+      "continue": "Continue"
+    },
+    "checkups": {
+      "title": "Checkup schedule",
+      "intro": "Your doctor's schedule always comes first.",
+      "today": "Today · 12 weeks",
+      "rows": {
+        "visit1": {
+          "title": "Antenatal visit 1",
+          "weeks": "Weeks 0–13"
+        },
+        "nt": {
+          "title": "First-trimester screening scan",
+          "weeks": "Weeks 11–14"
+        },
+        "afp": {
+          "title": "AFP blood test",
+          "weeks": "Weeks 16–20"
+        },
+        "visit2": {
+          "title": "Antenatal visit 2",
+          "weeks": "Weeks 18–24"
+        }
+      },
+      "states": {
+        "done": "Done",
+        "planned": "Appointment set",
+        "soon": "In 4 weeks",
+        "later": "In 6 weeks"
+      },
+      "source": "Source: Turkish Ministry of Health, Antenatal Care Management Guide"
+    },
+    "belly": {
+      "title": "Belly photos",
+      "tabs": {
+        "weeks": "Weeks",
+        "compare": "Compare"
+      },
+      "summary": "Weeks with a photo: 9/15",
+      "reminder": "Weekly reminder",
+      "reminderValue": "Sunday 10:00",
+      "add": "Add this week's photo",
+      "privacy": "Your photos are kept in a private space only you can open. No photo is ever sent to AI."
+    },
+    "kicks": {
+      "title": "Kick counter",
+      "count": "7",
+      "target": "/ 10",
+      "elapsed": "For 18 minutes",
+      "button": "Movement",
+      "hint": "Tap the button at every movement.",
+      "finish": "Finish",
+      "result": "10 movements in 26 min",
+      "newCount": "New count",
+      "offline": "Your entries are kept on your phone and sync when you are back online.",
+      "pattern": "The aim is to learn your baby's own pattern. Every baby is different; there is no single right number.",
+      "history": "Earlier counts",
+      "earlier": "10 movements · 31 min",
+      "earlierWhen": "Yesterday"
+    },
+    "mood": {
+      "title": "Symptoms and mood",
+      "weave": "Last 4 weeks",
+      "weaveCount": "20 days logged in 28",
+      "today": "How are you today?",
+      "moods": {
+        "calm": "Calm",
+        "happy": "Happy",
+        "anxious": "Anxious",
+        "low": "Low",
+        "irritable": "Irritable",
+        "overwhelmed": "Overwhelmed"
+      },
+      "noteLabel": "Note (optional)",
+      "note": "The evening walk did me good.",
+      "mental": "Your mental health",
+      "check": "Mood questions",
+      "checkSub": "9 questions · about 2 minutes",
+      "support": "Support options",
+      "supportSub": "If you'd like to talk"
+    },
+    "postpartum": {
+      "title": "After the birth",
+      "week": "Week 5 after the birth",
+      "days": "31 days since the birth",
+      "check": "6-week checkup",
+      "now": "Now",
+      "window": "Between weeks 4 and 8",
+      "checkBody": "At your checkup after the birth you talk with your doctor about your recovery and how you feel.",
+      "tools": {
+        "danger": "Danger signs",
+        "mood": "Mood questions",
+        "support": "Support options"
+      },
+      "emergencyLead": "If this is an emergency",
+      "callEmergency": "Call emergency: 112",
+      "privacy": "Your birth date is kept on this phone only."
     }
   }
 }

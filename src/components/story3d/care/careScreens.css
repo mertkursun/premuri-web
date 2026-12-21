@@ -1,0 +1,31 @@
+/* Care story screens: form fields, care note cards and task rows, in the app kit's units (--u) and tokens. */
+.c-field { display: flex; flex-direction: column; gap: calc(var(--u) * 6); min-width: 0; }
+.c-field__label { font-size: calc(var(--u) * 14); font-weight: 600; color: var(--a-muted); }
+.c-field__box {
+  display: flex; align-items: center; gap: calc(var(--u) * 8); min-height: calc(var(--u) * 50); padding: calc(var(--u) * 10) calc(var(--u) * 14);
+  border-radius: calc(var(--u) * 16); background: var(--a-surface); border: 1px solid var(--a-border); font-size: calc(var(--u) * 16); line-height: 1.35;
+}
+.c-field__box svg { width: calc(var(--u) * 18); height: calc(var(--u) * 18); color: var(--a-primary); }
+.c-field__box--tall { align-items: flex-start; min-height: calc(var(--u) * 84); white-space: pre-line; }
+.c-pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 10); }
+.c-save {
+  display: grid; place-items: center; height: calc(var(--u) * 54); border-radius: calc(var(--u) * 18); background: var(--a-primary); color: var(--a-on-primary);
+  font-weight: 600; box-shadow: 0 calc(var(--u) * 8) calc(var(--u) * 18) var(--a-glow); transition: scale 0.15s ease-out;
+}
+.c-save.is-live { animation: c-press 0.5s ease-out 0.4s both; }
+@keyframes c-press { 40% { scale: 0.96; } }
+
+.c-note { display: flex; flex-direction: column; gap: calc(var(--u) * 10); }
+.c-note__text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: calc(var(--u) * 16); line-height: 1.4; }
+
+.c-section { margin: 0; font-size: calc(var(--u) * 15); font-weight: 600; color: var(--a-muted); padding-inline: calc(var(--u) * 4); }
+.c-tasks { padding: calc(var(--u) * 4) 0; }
+.c-task { display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 10) calc(var(--u) * 16); }
+.c-task + .c-task { border-block-start: 1px solid var(--a-border); }
+.c-task__tile { flex: none; display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 12); background: var(--a-primary-soft); color: var(--a-primary); }
+.c-task__tile svg, .c-task__all svg { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.c-task__all { flex: none; display: grid; place-items: center; width: calc(var(--u) * 32); height: calc(var(--u) * 32); border-radius: 50%; background: var(--a-sunk); color: var(--a-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .c-save.is-live { animation: none; }
+}

@@ -5,15 +5,17 @@ import StoryEnd from "../hub/StoryEnd";
 import { useWorld } from "../hub/worldContext";
 import Story3D from "../story3d/Story3D";
 import { STORY_LOADERS } from "./loaders";
+import { useStoryTopExit } from "./useStoryTopExit";
 
 const PersonalStory = lazy(STORY_LOADERS.personal);
 const BabyStory = lazy(STORY_LOADERS.baby);
 const DialStory = lazy(STORY_LOADERS.dial);
 const PathStory = lazy(STORY_LOADERS.pregnancy);
 
-/** The open story, in place of the hub and the home sections: the page is the story until it ends or is left (Esc, Back, "Harita"). */
+/** The open story, in place of the hub and the home sections: the page is the story until it ends or is left (Esc, Back, scrolling up at its top, the map's exit in the nav). */
 export default function StoryView({ area }: { area: AreaId }) {
   const { isLive } = useWorld();
+  useStoryTopExit(isLive);
   useEffect(() => {
     const onKey = (event: KeyboardEvent): void => {
       if (event.key === "Escape") closeStory();
