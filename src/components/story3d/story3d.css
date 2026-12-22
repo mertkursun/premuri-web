@@ -106,7 +106,7 @@
 
 .s3d__legend { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 600; color: var(--on-night); }
 .s3d__swatch { width: 22px; height: 6px; border-radius: 3px; background: var(--s3d-care); box-shadow: 0 0 8px var(--s3d-care); flex: none; }
-.s3d__hero 
+
 /* Very narrow screens: the phone frame goes, so the panel stays short and the scene keeps its room. */
 @media (max-width: 359px) {
   .s3d__panel { padding: 14px 16px; grid-template-columns: minmax(0, 1fr); }
@@ -149,8 +149,6 @@
 .s3d--static .s3d__stop { padding-block: 16px; border-radius: var(--radius-card); background: #f6f8ff; }
 .s3d--static .s3d__stop--night { background: var(--sky-night); }
 .s3d--static .s3d__panel { position: static; margin: 0; max-width: none; opacity: 1; translate: none; transition: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: #0a0d20; }
-
-
 
 /* Deep links into a story: the anchor sits where the camera has settled on its stop. */
 .s3d__stop--anchored { position: relative; }
