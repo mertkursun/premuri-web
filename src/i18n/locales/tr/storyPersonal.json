@@ -40,7 +40,7 @@
       "features": [
         {
           "title": "Stok Uyarısı",
-          "body": "Kayıtlarına göre yedi günlük ilaç kaldığında sarı, üç günlük kaldığında kırmızı işaret görürsün. Dozu kaydettiğinde stok azalmışsa telefonuna da bildirim gelir."
+          "body": "Kayıtlarına göre yedi günlük ilaç kaldığında sarı, üç günlük kaldığında kırmızı işaret görürsün. Stok azaldığında telefonuna bildirim gelir; durumu uygulama içinde de görürsün."
         },
         {
           "title": "Stoğu Yenile",
@@ -80,7 +80,7 @@
         },
         {
           "title": "Sigorta Poliçesi",
-          "body": "Yapay zekâ özeti poliçenin bitiş tarihini bulur; “Hatırlatıcı Kur” ile bitişten 30 gün önce bildirim alırsın."
+          "body": "Yapay zekâ özeti poliçenin bitiş tarihini bulur; “Hatırlatıcı Kur” ile bitişten 1 ay önce bildirim alırsın."
         },
         {
           "title": "Kontrol",
@@ -88,7 +88,7 @@
         },
         {
           "title": "Yapay Zekâ",
-          "body": "Sigorta poliçelerini ve tahlil sonuçlarını yapay zekâya özetletebilirsin. Özellikle poliçe gibi uzun ve detay içeren belgeler için kullanışlıdır."
+          "body": "Tüm belgelerini yapay zekâya özetletebilirsin. Özellikle poliçe ve sözleşme gibi uzun ve detay içeren belgeler için kullanışlıdır."
         }
       ],
       "notes": [

@@ -9,6 +9,12 @@ export function jumpToTop(): void {
   window.scrollTo(0, 0);
 }
 
+/** Glides the page to `top`: through Lenis when it runs (a native smooth scroll would fight it), natively otherwise. */
+export function scrollPageTo(top: number, isInstant: boolean): void {
+  if (active) return void active.scrollTo(top, { immediate: isInstant, force: true });
+  window.scrollTo({ top, behavior: isInstant ? "auto" : "smooth" });
+}
+
 /** Lenis smooth scroll on pointer devices; off for reduced motion and touch. */
 export function useSmoothScroll(): void {
   const isReduced = useReducedMotion();

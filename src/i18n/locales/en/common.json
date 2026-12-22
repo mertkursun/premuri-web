@@ -1,10 +1,18 @@
 {
-  "nav": { "home": "Premuri home", "language": "Language", "skip": "Skip to content" },
+  "nav": {
+    "home": "Premuri home",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
   "store": {
     "download": "Download on the",
     "soon": "Coming soon to",
     "aria": "Download Premuri on the App Store",
-    "soonAria": "Premuri is coming soon to the App Store"
+    "soonAria": "Premuri is coming soon to the App Store",
+    "playAria": "Get Premuri on Google Play",
+    "playSoonAria": "Premuri is coming soon to Google Play",
+    "playDownload": "Get it on",
+    "group": "App stores"
   },
   "footer": {
     "label": "Footer links",
@@ -16,7 +24,11 @@
     "deleteAccount": "Delete account",
     "disclaimer": "Premuri is not a medical device and does not replace diagnosis, treatment or emergency medical help. In an emergency, call your local emergency number (112 in Türkiye and the EU, 911 in the US)."
   },
-  "notFound": { "title": "This page isn't on the ring", "body": "The page you're looking for may have moved or never existed.", "back": "Back to home" },
+  "notFound": {
+    "title": "This page isn't on the ring",
+    "body": "The page you're looking for may have moved or never existed.",
+    "back": "Back to home"
+  },
   "updated": "Last updated",
   "toc": "On this page"
 }

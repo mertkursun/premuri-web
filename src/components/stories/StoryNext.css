@@ -1,0 +1,22 @@
+/* The story's "next stop" button: a round dark button fixed at the bottom right; on the opening, a centred pill that says "scroll". */
+.storynext {
+  position: fixed; z-index: 40; inset-block-end: max(20px, env(safe-area-inset-bottom)); inset-inline-end: 20px;
+  display: grid; place-items: center; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--ink); color: var(--lamp); cursor: pointer;
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--ink) 28%, transparent);
+  opacity: 0; scale: 0.85; pointer-events: none; transition: opacity 0.25s ease-out, scale 0.25s ease-out;
+}
+.storynext[data-on="true"] { opacity: 1; scale: 1; pointer-events: auto; }
+.storynext:active { scale: 0.94; }
+.storynext--opening {
+  inset-inline: 50% auto; translate: -50% 0; width: auto; height: auto; min-height: 52px; display: inline-flex; align-items: center; gap: 12px;
+  padding: 6px 6px 6px 22px; border-radius: var(--radius-pill); color: #fff; white-space: nowrap;
+  font: inherit; font-size: 1rem; font-weight: 650; line-height: 1.2;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--lamp) 28%, transparent), 0 12px 30px color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.storynext__icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--lamp); color: var(--ink); }
+.storynext:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .storynext[data-on="true"] svg { animation: storynext-nudge 1.6s var(--ease-in-out) infinite; }
+}
+@keyframes storynext-nudge { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 3px; } }

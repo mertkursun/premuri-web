@@ -9,7 +9,7 @@ import { walk } from "../walk";
 /**
  * The forty stepping stones of the pregnancy story, on the live map. They are part of the map's scene but belong to the story: they
  * rise out of the ground one after the other as the story comes on (door first) and sink again as it leaves. A stone is lit once its
- * week has come; check-up weeks are larger and ringed (they swell at the check-up stop); a lamp stands on the current week; the last stones
+ * week has come; check-up weeks are larger (they swell at the check-up stop); the stops' weeks are ringed; a lamp stands on the current week; the last stones
  * beat while labour is on, unevenly at first, then evenly.
  */
 const SIZE = { stone: 0.66, checkup: 1, thick: 0.16, light: 0.4, ring: 0.62 } as const;
@@ -54,10 +54,10 @@ function beatOf(time: number, order: number, regular: number): number {
 export function addStonePath(stage: Stage): void {
   const area = token("--area-pregnancy", stage.palette.thread);
   const [unlit, lit, mixed] = [new Color(STONE_COLOR), new Color(area), new Color()];
-  const checkups = STONES.filter((stone) => stone.isCheckup);
+  const stops = STONES.filter((stone) => stone.isStop);
   const bodies = instanced(GEO.post, new MeshLambertMaterial({ flatShading: true }), WEEKS);
   const lights = instanced(GEO.disc, new MeshBasicMaterial({ color: stage.palette.lamp, toneMapped: false }), WEEKS);
-  const rings = instanced(GEO.ring, new MeshBasicMaterial({ color: area, toneMapped: false }), checkups.length);
+  const rings = instanced(GEO.ring, new MeshBasicMaterial({ color: area, toneMapped: false }), stops.length);
   const halo = glow(stage.palette.lamp, 0.9);
   const lampRing = part(GEO.ring, halo, { turn: [FLAT, 0, 0], scale: LAMP.ring });
   const lamp = group([part(GEO.orb, glow(stage.palette.lamp), { at: [0, LAMP.rise, 0], scale: LAMP.size }), part(GEO.post, glow(stage.palette.lamp), { at: [0, LAMP.rise / 2, 0], scale: [0.04, LAMP.rise, 0.04] }), lampRing]);
@@ -92,8 +92,9 @@ export function addStonePath(stage: Stage): void {
       setAt(bodies, index, [x, top, z], width, SIZE.thick, false);
       bodies.setColorAt(index, mixed.copy(unlit).lerp(lit, Math.max(shine, beat * 0.6)));
       setAt(lights, index, [x, top + SIZE.thick / 2 + 0.012, z], width * SIZE.light * Math.max(shine, beat), 1, true);
-      if (stone.isCheckup) {
-        setAt(rings, ring, [x, top + 0.02, z], width * SIZE.ring, 1, true);
+      if (stone.isStop) {
+        /* Sized for a check-up stone, so a small stop stone still gets a clear ring. */
+        setAt(rings, ring, [x, top + 0.02, z], Math.max(width, SIZE.checkup * up) * SIZE.ring, 1, true);
         ring += 1;
       }
     });

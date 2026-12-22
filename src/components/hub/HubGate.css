@@ -1,6 +1,11 @@
 /* The arrow at the foot of the hub (wide screens): the way down, and the scroll gate's answer. */
-.hubgate {
+.hubgate__bar {
   position: absolute; inset-block-start: calc(100svh - 76px); inset-inline-start: 50%; translate: -50% 0; z-index: 1;
+  display: flex; align-items: center; gap: 10px; max-width: calc(100% - 2 * var(--gutter));
+  transition: opacity 0.3s var(--ease-out);
+}
+.hubgate {
+  position: relative; flex: none;
   display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border-radius: 50%; cursor: pointer;
   background: var(--glass); color: var(--on-night); border: 1px solid transparent;
   box-shadow: 0 0 0 1px var(--glass-edge), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent);
@@ -15,12 +20,23 @@
 .hubgate__icon { display: grid; place-items: center; }
 .hubgate__ring { position: absolute; inset: -1px; border-radius: inherit; border: 2px solid var(--lamp); pointer-events: none; opacity: 0; }
 /* A story is offered: the arrow becomes a pill that says where the scroll leads. */
-.hubgate[data-offer="true"] { display: inline-flex; align-items: center; gap: 6px; width: auto; max-width: calc(100% - 2 * var(--gutter)); padding-inline: 12px 20px; border-radius: var(--radius-pill); white-space: nowrap; }
+.hubgate[data-offer="true"] { display: inline-flex; align-items: center; gap: 6px; width: auto; padding-inline: 12px 20px; border-radius: var(--radius-pill); white-space: nowrap; }
 .hubgate__text { font-size: 0.875rem; font-weight: 650; line-height: 1.3; }
 /* While the camera is away or a story is being entered, the arrow steps back with the hub's words. */
-.hub[data-busy="true"] .hubgate, .hub[data-entering="true"] .hubgate { opacity: 0; pointer-events: none; }
+.hub[data-busy="true"] .hubgate__bar, .hub[data-entering="true"] .hubgate__bar { opacity: 0; pointer-events: none; }
+/* Beside the offer: past the map, to the rest of the page. Quieter than the offer, so the story stays the way in. */
+.hubskip {
+  display: inline-flex; align-items: center; gap: 8px; height: 48px; padding-inline: 18px 16px; border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 0.875rem; font-weight: 600; line-height: 1.3; color: var(--ink);
+  background: color-mix(in srgb, #fff 72%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background-color 0.2s var(--ease-out), scale 0.15s ease-out;
+}
+.hubskip:active { scale: 0.96; }
+.hubskip:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (hover: hover) { .hubskip:hover { background: #fff; } }
 @media (hover: hover) { .hubgate:hover { box-shadow: 0 0 0 2px color-mix(in oklab, var(--lamp) 70%, transparent), 0 10px 26px color-mix(in srgb, var(--ink) 16%, transparent); } }
-@media (max-width: 900px) { .hubgate { display: none; } }
+@media (max-width: 900px) { .hubgate__bar { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
   .hubgate[data-state="rest"] .hubgate__icon { animation: hubgate-idle 2.4s var(--ease-in-out) infinite; }
   .hubgate__icon[data-beat="true"] { animation: hubgate-dip 0.45s var(--ease-out) both; }

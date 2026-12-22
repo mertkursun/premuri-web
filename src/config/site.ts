@@ -3,6 +3,9 @@
 /** Empty until the app is live on the App Store; then the badge becomes a real link. */
 export const APP_STORE_URL = "";
 
+/** Empty until the app is live on Google Play; then the badge becomes a real link. */
+export const GOOGLE_PLAY_URL = "";
+
 export const SITE_URL = "https://premuri.app";
 
 export const APPLE_EULA_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";

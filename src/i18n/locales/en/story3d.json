@@ -23,8 +23,7 @@
         "body": "Logs her doses and her “I’m okay” from a simple screen."
       }
     ],
-    "hint": "Scroll",
-    "cta": "Scroll to start the day"
+    "hint": "Scroll"
   },
   "legend": {
     "thread": "The glowing thread: Mum’s care"
@@ -75,7 +74,7 @@
     "appt": {
       "kicker": "Morning · 10:00",
       "title": "Mum’s check-up is due.",
-      "body": "Your brother is on duty today, so he booked it. The appointment landed in the care feed and the care calendar, where Mum and you both saw it.",
+      "body": "Your brother is on duty today, so he booked it. The appointment reached Mum and you as a notification, and landed in the care feed and the care calendar too.",
       "features": [
         {
           "title": "Directions to the hospital",
@@ -134,7 +133,7 @@
         },
         {
           "title": "Care load",
-          "body": "Gives each caregiver a score out of 100 from the tasks they completed and the doses they gave this week, with a warning at 70 and above. It helps keep the care balanced."
+          "body": "Looks at medication, appointments, measurements, tasks and shifts, and gives each caregiver a score out of 100, with a warning at 70 and above. It helps keep the care balanced."
         }
       ],
       "phone": "Sample screen: the weekly duty roster"

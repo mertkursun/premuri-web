@@ -8,7 +8,11 @@
     "download": "İndir",
     "soon": "Yakında",
     "aria": "Premuri'yi App Store'dan indir",
-    "soonAria": "Premuri yakında App Store'da"
+    "soonAria": "Premuri yakında App Store'da",
+    "playAria": "Premuri'yi Google Play'den indir",
+    "playSoonAria": "Premuri yakında Google Play'de",
+    "playDownload": "Şuradan alın",
+    "group": "Uygulama mağazaları"
   },
   "footer": {
     "label": "Alt bilgi bağlantıları",

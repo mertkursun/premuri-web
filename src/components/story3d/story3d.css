@@ -99,16 +99,14 @@
 .s3d__herokicker { color: color-mix(in oklab, var(--halo-2) 62%, var(--ink)); }
 .s3d__headline { font-size: clamp(2rem, 8.6vw, 2.75rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; }
 .s3d__sub { font-size: 1rem; line-height: 1.5; color: var(--ink-soft); max-width: 30em; }
-.s3d__herofoot { position: absolute; inset-inline: var(--s3d-edge); inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; pointer-events: auto; }
-.s3d__hero .s3d__legend, .s3d__hero .s3d__hint { color: var(--ink); }
+/* Phones: the legend sits above the centred scroll button (StoryNext: 52px high, 20px off the bottom). */
+.s3d__herofoot { position: absolute; inset-inline: var(--s3d-edge); inset-block-end: calc(86px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; pointer-events: auto; }
+.s3d__hero .s3d__legend { color: var(--ink); }
 .s3d__hero .s3d__swatch { box-shadow: none; }
 
 .s3d__legend { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 600; color: var(--on-night); }
 .s3d__swatch { width: 22px; height: 6px; border-radius: 3px; background: var(--s3d-care); box-shadow: 0 0 8px var(--s3d-care); flex: none; }
-.s3d__hint { display: inline-flex; align-items: center; gap: 10px; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-night-soft); }
-.s3d__hintline { width: 36px; height: 2px; border-radius: 2px; background: currentColor; transform-origin: left; animation: s3d-hint 1.8s var(--ease-in-out) infinite; }
-@keyframes s3d-hint { 0%, 100% { transform: scaleX(0.35); } 50% { transform: scaleX(1); } }
-
+.s3d__hero 
 /* Very narrow screens: the phone frame goes, so the panel stays short and the scene keeps its room. */
 @media (max-width: 359px) {
   .s3d__panel { padding: 14px 16px; grid-template-columns: minmax(0, 1fr); }
@@ -153,9 +151,6 @@
 .s3d--static .s3d__panel { position: static; margin: 0; max-width: none; opacity: 1; translate: none; transition: none; -webkit-backdrop-filter: none; backdrop-filter: none; background: #0a0d20; }
 
 
-@media (prefers-reduced-motion: reduce) {
-  .s3d__hintline { animation: none; }
-}
 
 /* Deep links into a story: the anchor sits where the camera has settled on its stop. */
 .s3d__stop--anchored { position: relative; }

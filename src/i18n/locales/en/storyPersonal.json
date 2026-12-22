@@ -40,7 +40,7 @@
       "features": [
         {
           "title": "Low-stock alert",
-          "body": "Based on your records, you see a yellow mark when seven days of medication are left and a red one at three days. When you log a dose and stock is low, a notification arrives on your phone too."
+          "body": "Based on your records, you see a yellow mark when seven days of medication are left and a red one at three days. When stock runs low you get a notification, and you can see it in the app as well."
         },
         {
           "title": "Refill stock",
@@ -80,7 +80,7 @@
         },
         {
           "title": "Insurance policy",
-          "body": "The AI summary finds the policy’s end date; with “Set Reminder” you get a notification 30 days before it ends."
+          "body": "The AI summary finds the policy’s end date; with “Set Reminder” you get a notification a month before it ends."
         },
         {
           "title": "Check",
@@ -88,7 +88,7 @@
         },
         {
           "title": "AI",
-          "body": "Have AI summarise your insurance policies and lab results. It is especially handy for long, detailed documents such as policies."
+          "body": "Have AI summarise any of your documents. It is especially handy for long, detailed documents such as policies and contracts."
         }
       ],
       "notes": [

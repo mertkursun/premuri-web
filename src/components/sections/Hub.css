@@ -110,7 +110,7 @@
 }
 /* Desktop: the five rows stay one under the other, a little more compact, so the list and the badge fit the first screen. */
 @media (min-width: 901px) {
-  .hub__list { width: min(100%, 30rem); gap: 6px; }
+  .hub__list { width: min(100%, 23.75rem); gap: 6px; }
   .hub__entry { min-height: 0; gap: 10px; padding: 6px 14px 6px 12px; }
   .hub__icon { width: 36px; height: 38px; padding-block-end: 7px; }
   .hub__words strong { font-size: 0.9375rem; }

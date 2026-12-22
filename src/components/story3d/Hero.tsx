@@ -3,15 +3,14 @@ import { useTranslation } from "react-i18next";
 import StoreBadge from "../ui/StoreBadge";
 import FeaturePills, { type StopFeature } from "./FeaturePills";
 import Legend from "./Legend";
-import ScrollCue from "./ScrollCue";
 
-/** The opening: headline straight on the sky (no card), one sentence, the store badge, then the thread legend and a scroll cue. */
+/** The opening: headline straight on the sky (no card), one sentence, the store badge, then the thread legend (the scroll button is StoryNext). */
 /** While it is visible the text stays put instead of scrolling away: it follows the page for at most this many pixels. */
 const PIN_LIMIT_PX = 420;
 
 interface HeroProps {
   isOn: boolean;
-  /** Scroll version: shows the scroll cue and pins the text until the first stop's panel takes over. */
+  /** Scroll version: pins the text until the first stop's panel takes over. */
   isPinned: boolean;
   /** i18n namespace holding `intro.*` and `legend.thread`. */
   ns?: string;
@@ -21,10 +20,9 @@ export default function Hero({ isOn, isPinned, ns = "story3d" }: HeroProps) {
   const { t } = useTranslation(ns);
   const { scrollY } = useScroll();
   const pin = useTransform(scrollY, (value) => (isPinned ? Math.min(value, PIN_LIMIT_PX) : 0));
-  /* Optional per story: who can be in the team (with tappable roles) and a scroll cue that is also a button. */
+  /* Optional per story: who can be in the team (with tappable roles). */
   const team = t("intro.team", { defaultValue: "" });
   const roles = t("intro.roles", { returnObjects: true, defaultValue: [] }) as StopFeature[];
-  const cue = t("intro.cta", { defaultValue: "" });
   return (
     <motion.div className="s3d__hero" data-on={isOn} style={{ y: pin }}>
       <div className="s3d__herotext">
@@ -41,8 +39,6 @@ export default function Hero({ isOn, isPinned, ns = "story3d" }: HeroProps) {
       </div>
       <div className="s3d__herofoot">
         <Legend ns={ns} />
-        {isPinned && cue ? <ScrollCue label={cue} /> : null}
-        {isPinned && !cue ? <p className="s3d__hint" aria-hidden="true">{t("intro.hint")}<span className="s3d__hintline" /></p> : null}
       </div>
     </motion.div>
   );

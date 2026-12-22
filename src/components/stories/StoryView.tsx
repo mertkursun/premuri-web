@@ -5,6 +5,7 @@ import StoryEnd from "../hub/StoryEnd";
 import { useWorld } from "../hub/worldContext";
 import Story3D from "../story3d/Story3D";
 import { STORY_LOADERS } from "./loaders";
+import StoryNext from "./StoryNext";
 import { useStoryTopExit } from "./useStoryTopExit";
 
 const PersonalStory = lazy(STORY_LOADERS.personal);
@@ -27,13 +28,14 @@ export default function StoryView({ area }: { area: AreaId }) {
     return (
       <>
         <Story3D />
-        {isLive ? null : <StoryEnd area="care" />}
+        {isLive ? <StoryNext /> : <StoryEnd area="care" />}
       </>
     );
   }
   return (
     <Suspense fallback={null}>
       {area === "personal" ? <PersonalStory /> : area === "baby" ? <BabyStory /> : area === "pregnancy" ? <PathStory /> : <DialStory />}
+      {isLive ? <StoryNext /> : null}
     </Suspense>
   );
 }

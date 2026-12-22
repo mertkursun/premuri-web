@@ -12,7 +12,7 @@
 .s3d--dial .s3d__hero, .s3d--dial .s3d__headline { color: #fff; }
 .s3d--dial .s3d__herokicker { color: var(--lamp); }
 .s3d--dial .s3d__sub { color: var(--on-night); }
-.s3d--dial .s3d__hero .s3d__legend, .s3d--dial .s3d__hero .s3d__hint { color: var(--on-night); }
+.s3d--dial .s3d__hero .s3d__legend { color: var(--on-night); }
 .s3d--dial .s3d__swatch { background: linear-gradient(90deg, var(--halo-1), var(--halo-2), var(--halo-3)); box-shadow: none; }
 .s3d--static.s3d--dial { background: var(--sky-night); }
 .s3d--static.s3d--dial .s3d__intro { background: var(--sky-night); }

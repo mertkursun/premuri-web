@@ -12,17 +12,14 @@ import Logo from "../ui/Logo";
 import "./Nav.css";
 
 const SCROLLED_AFTER = 24;
-/** Id of the first section under the map, and how far up the viewport it must come before the visitor counts as past the map. */
-const AFTER_MAP_ID = "more";
-const PAST_MAP_AT = 0.5;
 const LOGO_TEXT_SIZE = 26;
 const LOGO_MARK_SIZE = 32;
 
 type ViewTransitionDocument = Document & { startViewTransition?: (update: () => void) => unknown };
 
 /**
- * Floating glass nav: logo (to the map hub) and the TR/EN toggle; on every other page also a way back to the map. On the home page,
- * while the visitor is on the map or in one of its stories, also the way out of the map: down to the sections under it.
+ * Floating glass nav: logo (to the map hub) and the TR/EN toggle; on every other page also a way back to the map. While one of the
+ * map's stories is open, also the way out of the map: down to the sections under it.
  * Tightens on scroll and draws page progress on the home page.
  */
 export default function Nav({ hasStory }: { hasStory: boolean }) {
@@ -33,15 +30,12 @@ export default function Nav({ hasStory }: { hasStory: boolean }) {
   const isReduced = useReducedMotion();
   const [isScrolled, setIsScrolled] = useState(false);
   const { scrollY, scrollYProgress } = useScroll();
-  const [isPastMap, setIsPastMap] = useState(false);
   const isExitLocked = useExitLocked();
   useMotionValueEvent(scrollY, "change", (y) => {
     setIsScrolled(y > SCROLLED_AFTER);
-    /* Measured on the hub only: while a story is open the sections under the map are folded away. */
-    const after = hasStory ? null : document.getElementById(AFTER_MAP_ID);
-    if (after) setIsPastMap(after.getBoundingClientRect().top < window.innerHeight * PAST_MAP_AT);
   });
-  const hasExit = isHome && (hasStory || !isPastMap);
+  /* Only inside a story: on the hub the page simply scrolls on to the sections under the map. */
+  const hasExit = isHome && hasStory;
 
   /** Cross-fades the whole page when the language flips (View Transitions); plain swap elsewhere. */
   const switchLang = (lang: Lang) => {

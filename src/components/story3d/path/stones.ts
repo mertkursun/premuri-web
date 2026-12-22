@@ -65,10 +65,12 @@ export function pathPoint(share: number): Vec3 {
   return [x, surfaceY(x, z), z];
 }
 
-export interface Stone { week: number; at: Vec3; isCheckup: boolean }
+/** Weeks the story stops on: they carry the ring, so every stop's marker stands on a ringed stone. */
+const STOP_WEEKS: readonly number[] = WEEK_AT.slice(1);
+export interface Stone { week: number; at: Vec3; isCheckup: boolean; isStop: boolean }
 /** Where a (fractional) week is on the path: week 1 at the first door, week 40 at the last. */
 export const weekPoint = (week: number): Vec3 => pathPoint((week - 1) / (WEEKS - 1));
-export const STONES: readonly Stone[] = Array.from({ length: WEEKS }, (_, index) => ({ week: index + 1, at: weekPoint(index + 1), isCheckup: CHECKUP_WEEKS.includes(index + 1) }));
+export const STONES: readonly Stone[] = Array.from({ length: WEEKS }, (_, index) => ({ week: index + 1, at: weekPoint(index + 1), isCheckup: CHECKUP_WEEKS.includes(index + 1), isStop: STOP_WEEKS.includes(index + 1) }));
 /** Distance from a ground point to the nearest stone (trees keep off the path). */
 export const stoneDistance = (x: number, z: number): number => STONES.reduce((nearest, { at }) => Math.min(nearest, Math.hypot(at[0] - x, at[2] - z)), Infinity);
 

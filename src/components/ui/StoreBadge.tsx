@@ -1,34 +1,56 @@
-import { Apple } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { APP_STORE_URL } from "../../config/site";
+import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../../config/site";
+import { AppleLogo, GooglePlayLogo } from "./StoreLogos";
 import "./StoreBadge.css";
 
-interface StoreBadgeProps {
-  tone?: "dark" | "light";
-  /** Icon-only (mobile nav). */
-  isCompact?: boolean;
+type Tone = "dark" | "light";
+type Platform = "apple" | "google";
+
+interface BadgeProps {
+  tone: Tone;
+  platform: Platform;
 }
 
-/** App Store button; while APP_STORE_URL is empty it is a "coming soon" badge, not a link. */
-export default function StoreBadge({ tone = "dark", isCompact = false }: StoreBadgeProps) {
+const LOGO_SIZE = 26;
+
+/** One store button; while its URL is empty it is a "coming soon" badge, not a link. */
+function Badge({ tone, platform }: BadgeProps) {
   const { t } = useTranslation();
-  const isLive = APP_STORE_URL !== "";
+  const isApple = platform === "apple";
+  const url = isApple ? APP_STORE_URL : GOOGLE_PLAY_URL;
+  const isLive = url !== "";
+  const small = isLive ? t(isApple ? "store.download" : "store.playDownload") : t("store.soon");
+  const label = isApple
+    ? t(isLive ? "store.aria" : "store.soonAria")
+    : t(isLive ? "store.playAria" : "store.playSoonAria");
   const content = (
     <>
-      <Apple size={isCompact ? 20 : 26} aria-hidden="true" fill="currentColor" strokeWidth={0} />
-      {isCompact ? null : (
-        <span className="store__text">
-          <span className="store__small">{isLive ? t("store.download") : t("store.soon")}</span>
-          <span className="store__big">App Store</span>
-        </span>
-      )}
+      {isApple ? <AppleLogo size={LOGO_SIZE} /> : <GooglePlayLogo size={LOGO_SIZE - 2} />}
+      <span className="store__text">
+        <span className="store__small">{small}</span>
+        <span className="store__big">{isApple ? "App Store" : "Google Play"}</span>
+      </span>
     </>
   );
-  const label = isLive ? t("store.aria") : t("store.soonAria");
-  const cls = `store store--${tone}${isCompact ? " store--compact" : ""}`;
+  const cls = `store store--${tone}`;
   return isLive ? (
-    <a className={cls} href={APP_STORE_URL} aria-label={label}>{content}</a>
+    <a className={cls} href={url} aria-label={label}>{content}</a>
   ) : (
     <span className={`${cls} store--soon`} role="img" aria-label={label}>{content}</span>
+  );
+}
+
+interface StoreBadgeProps {
+  tone?: Tone;
+}
+
+/** App Store + Google Play buttons side by side. */
+export default function StoreBadge({ tone = "dark" }: StoreBadgeProps) {
+  const { t } = useTranslation();
+  return (
+    <span className="stores" role="group" aria-label={t("store.group")}>
+      <Badge tone={tone} platform="apple" />
+      <Badge tone={tone} platform="google" />
+    </span>
   );
 }

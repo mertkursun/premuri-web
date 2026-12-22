@@ -5,8 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
  * absorbed and the arrow answers (one or two beats); the arrow is then lit and the next gesture scrolls as usual. Keys, touch, the
  * scrollbar and focus are never held, and nothing is held for longer than `maxMs`.
  *
- * With `onPass` the lit gate leads somewhere else than down the page (into a story): the next gesture is absorbed too and handed to
- * `onPass`. It answers whether it took the gesture; if it did, the page stays put until the hub is replaced or `onPass` is withdrawn.
+ * With `onPass` the gate leads somewhere else than down the page (into a story): the first gesture is absorbed and handed straight
+ * to `onPass` (no arming beat); if `onPass` only arrives after the gate is lit, the next gesture is handed to it. It answers whether it took the gesture; if it did, the page stays put until the hub is replaced or `onPass` is withdrawn.
  */
 const GATE = {
   /** The page counts as at its top within this many pixels. */
@@ -61,6 +61,15 @@ export function useScrollGate(isEnabled: boolean, isReturning: boolean, onPass: 
         return;
       }
       if (event.deltaY <= 0 || gate.phase === "armed" || gate.phase === "passed") return;
+      if (gate.phase === "rest" && pass.current) {
+        /* The gate leads into a story: the very first gesture goes there. Refused (the hub is busy): absorbed, the next one asks again. */
+        absorb(event);
+        if (pass.current()) {
+          gate.phase = "passed";
+          setState("armed");
+        }
+        return;
+      }
       if (gate.phase === "rest") {
         Object.assign(gate, { phase: "arming", startedAt: time, lastAt: time, beats: 1 });
         setState("arming");

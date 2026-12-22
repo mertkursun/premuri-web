@@ -23,10 +23,10 @@ export default function PathMap({ stop, viewBox: given, className = "" }: PathMa
   const viewBox = [bounds.minX - PAD, -bounds.maxY - PAD, bounds.maxX - bounds.minX + PAD * 2, bounds.maxY - bounds.minY + PAD * 2].map((n) => n.toFixed(2)).join(" ");
   return (
     <StaticMap stop={null} isBare viewBox={given ?? viewBox} className={`pathmap ${className}`}>
-      {STONES.map(({ week, at, isCheckup }) => {
+      {STONES.map(({ week, at, isCheckup, isStop }) => {
         const [x, y] = toPlane(at);
         const radius = isCheckup ? RADIUS.checkup : RADIUS.stone;
-        return <ellipse key={week} fill={STONE_COLOR} cx={x} cy={-y} rx={radius} ry={radius * RADIUS.squash} className={week <= WEEK_AT[key] ? "pathmap__stone is-lit" : "pathmap__stone"} data-checkup={isCheckup} />;
+        return <ellipse key={week} fill={STONE_COLOR} cx={x} cy={-y} rx={radius} ry={radius * RADIUS.squash} className={week <= WEEK_AT[key] ? "pathmap__stone is-lit" : "pathmap__stone"} data-stop={isStop} />;
       })}
     </StaticMap>
   );

@@ -23,8 +23,7 @@
         "body": "Sade ekrandan dozunu ve “İyiyim”ini kaydeder."
       }
     ],
-    "hint": "Kaydır",
-    "cta": "Kaydır, gün başlasın"
+    "hint": "Kaydır"
   },
   "legend": {
     "thread": "Parlayan iplik: annenin bakımı"
@@ -75,7 +74,7 @@
     "appt": {
       "kicker": "Sabah · 10:00",
       "title": "Annenin doktor kontrolü geldi.",
-      "body": "Bugünün nöbeti kardeşinde olduğu için randevuyu o aldı. Aldığı randevu bakım akışına ve bakım takvimine düştü; annen de sen de gördünüz.",
+      "body": "Bugünün nöbeti kardeşinde olduğu için randevuyu o aldı. Aldığı randevu annene ve sana bildirim olarak geldi; bakım akışına ve bakım takvimine de düştü.",
       "features": [
         {
           "title": "Hastaneye yol tarifi",
@@ -134,7 +133,7 @@
         },
         {
           "title": "Bakım yükü",
-          "body": "Her bakım verenin bu hafta tamamladığı görevlerden ve verdiği dozlardan 100 üzerinden bir puan üretir; 70 ve üstünde uyarı çıkar. Bu, bakımın dengeli kalmasına yardım eder."
+          "body": "İlaç, randevu, ölçüm, görev ve nöbetleri analiz eder; her bakım veren için 100 üzerinden bir puan üretir, 70 ve üstünde uyarı çıkar. Bu, bakımın dengeli kalmasına yardım eder."
         }
       ],
       "phone": "Örnek ekran: haftalık nöbet çizelgesi"

@@ -103,10 +103,13 @@ export default function Hub() {
   const shown = active ?? (offer && usesGate && gate.state !== "rest" ? offer : null);
   const offered = offer ?? next;
   const offerName = offer && usesGate ? t(`items.${offer}.short`) : null;
-  const goDown = (): void => {
-    if (offer && usesGate) return void start(offer);
+  const goRest = (): void => {
     gate.open();
     document.getElementById(REST_ID)?.scrollIntoView({ behavior: isReduced ? "auto" : "smooth", block: "start" });
+  };
+  const goDown = (): void => {
+    if (offer && usesGate) return void start(offer);
+    goRest();
   };
 
   /* The live map draws the pointers itself; it is told what to point at. */
@@ -176,7 +179,7 @@ export default function Hub() {
         <div className="hub__badge"><StoreBadge tone="dark" /></div>
         {footArea && isLive && !usesGate ? <HubOnward area={footArea} isOn={offer !== null} isReturning={back !== null} onPass={onPass} onOpen={() => start(footArea.id)} /> : null}
       </div>
-      <HubGate state={gate.state} beat={gate.beat} label={offerName ? t(back === null && gate.state === "rest" ? "hub.scrollStart" : "hub.scrollOn", { name: offerName }) : null} onGo={goDown} />
+      <HubGate state={gate.state} beat={gate.beat} label={offerName ? t(back === null && gate.state === "rest" ? "hub.scrollStart" : "hub.scrollOn", { name: offerName }) : null} onGo={goDown} onSkip={goRest} />
     </section>
   );
 }
