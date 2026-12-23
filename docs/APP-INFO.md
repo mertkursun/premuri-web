@@ -97,10 +97,10 @@ Fiyat yazma; fiyatlar App Store'da gösterilir.
 |---|---|---|---|
 | Kişisel alan | Var | Var | Var |
 | Başkasının grubuna katılmak | Ücretsiz | Ücretsiz | Ücretsiz |
-| Bebek bakım grubu kurmak | 1 grup | 1 grup | Var |
-| Yetişkin (hasta) bakım grubu kurmak | Yok | Yok | Var |
-| Kurulabilen grup sayısı | 1 | 1 | 2 |
-| Grup başına bakıcı (yönetici dahil) | 2 | 2 | 4 |
+| Bebek bakım grubu kurmak | Yok | Yok | 1 grup |
+| Yetişkin (hasta) bakım grubu kurmak | Yok | Yok | 1 grup |
+| Kurulabilen grup sayısı | 0 | 0 | 2 (1 bebek + 1 yetişkin) |
+| Grup başına bakıcı (yönetici dahil) | Grup kurulamaz | Grup kurulamaz | 4 |
 | İzleyici ve hasta üyeler | Sınırsız, ücretsiz | Sınırsız, ücretsiz | Sınırsız, ücretsiz |
 | Yapay zekâ kullanımı | Ayda 3 | Ayda 30 | Sınırsız |
 | SOS: bildirim ve e-posta | Var | Var | Var |
@@ -108,7 +108,9 @@ Fiyat yazma; fiyatlar App Store'da gösterilir.
 | Ana ekran widget'ı | Yok | Var | Var |
 | Durum raporu (PDF) | Yok | Yok | Var |
 
-- Ek bakıcı (Plus ve Pro) ve ek grup (Pro) aylık eklenti olarak alınabilir.
+- Bakım grubu kurmak (bebek ya da yetişkin) her zaman Pro gerektirir. Ücretsiz ve Plus planlarında grup kurulamaz; kişisel alan ve başkasının grubuna katılmak her planda ücretsizdir.
+- Ek bakıcı ve ek grup yalnız Pro'da aylık eklenti olarak alınabilir.
+- Sahibi Pro'da olmayan mevcut gruplar 72 saat sonra salt okunur olur: okuma, SOS, gruptan ayrılma ve grubu silme açık kalır; hiçbir şey silinmez.
 - Ücretsiz ve Plus kullanıcıları ek yapay zekâ paketi satın alabilir.
 - Pro aylık planda, uygunsa ücretsiz deneme sunulabilir. Deneme süresini metne sayı olarak yazma.
 - Abonelikler otomatik yenilenir ve App Store ayarlarından istenildiği an iptal edilir.

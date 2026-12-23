@@ -59,7 +59,7 @@
       "kicker": "Bakım paylaşımı",
       "title": "Büyükanne de bakıma dahil olur.",
       "body": "Biberonu verir ve kaydeder. Öğle arasında telefona bakan herkes kaydı görür. Bakıcı rolünde kaydeder; izleyici rolünde her şeyi görür ama değiştiremez.",
-      "plan": "Bakıcı sayısı (sen dahil): Ücretsiz ve Plus 2, Pro 4; Plus ve Pro’da ek bakıcı alınabilir. İzleyiciler her planda ücretsiz.",
+      "plan": "Bebek bakım grubu Pro planında kurulur: sen dahil 4 bakıcı; ek bakıcı eklentisiyle daha fazlası. Büyükanne ücretsiz katılır; izleyiciler için sınır yok.",
       "phone": "Örnek ekran: günlük bakım, öğlen"
     },
     "tasks": {
@@ -112,7 +112,7 @@
       "notes": [
         "Fotoğraftan okunanlar sen onaylamadan kaydedilmez."
       ],
-      "plan": "Kart okuma her planda; her sayfa 1 yapay zekâ hakkı kullanır.",
+      "plan": "Kart okuma yapay zekâ kullanır; Pro’da yapay zekâ kullanımı sınırsızdır.",
       "phone": "Örnek ekran: aşılar"
     },
     "growth": {
@@ -130,13 +130,13 @@
         },
         {
           "title": "Persentil eğrileri",
-          "body": "Her planda WHO’nun 3.–97. yüzdelik bandı ve medyanı çizilir. Beş yüzdelik çizgisi, yüzdelik sayısı ve z-skoru Plus ve Pro’da."
+          "body": "WHO’nun 3.–97. yüzdelik bandı ve medyanı çizilir. Beş yüzdelik çizgisini, yüzdelik sayısını ve z-skorunu da görürsün."
         }
       ],
       "notes": [
         "Eğri bilgi içindir; yorumunu çocuk doktorun yapar."
       ],
-      "plan": "Yüzdelik sayısı, z-skoru ve beş çizgi: Plus ve Pro",
+      "plan": "Yüzdelik sayısı, z-skoru ve beş çizgi Pro’ya dahil",
       "phone": "Örnek ekran: büyüme"
     },
     "prep": {
@@ -188,7 +188,7 @@
     "closing": {
       "kicker": "Bir yıl",
       "title": "Bir yıl boyunca bebeğinizin bakımını paylaşırken farkında olmadan ilk yılının günlüğünü de tuttunuz.",
-      "body": "Aşılar, kontroller, ilk ek gıda denemeleri, endişeyle ölçülen ateşler, sabaha karşı emzirmeler, uykusuz geceler… Bugün Premuri’de geriye dönüp baktığında her kaydın ardında bir anı olduğunu fark ediyorsun. Bebeğinin senin için ne kadar değerli olduğunu biliyoruz. Bu yüzden Premuri’de ücretsiz plan dahil her planda bir bebek bakım grubu kurabilirsin.",
+      "body": "Aşılar, kontroller, ilk ek gıda denemeleri, endişeyle ölçülen ateşler, sabaha karşı emzirmeler, uykusuz geceler… Bugün Premuri’de geriye dönüp baktığında her kaydın ardında bir anı olduğunu fark ediyorsun. Bebeğinin senin için ne kadar değerli olduğunu biliyoruz. Bebek bakım grubunu Pro planıyla kurarsın; partnerin, büyükanne ve bakımı paylaştığın herkes gruba ücretsiz katılır.",
       "phone": "Örnek ekran: günlük bakım"
     }
   },

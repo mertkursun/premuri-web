@@ -106,16 +106,15 @@
   "pricing": {
     "eyebrow": "Planlar",
     "title": "Önce ücretsiz başla, ihtiyaç büyüdükçe genişlet.",
-    "lead": "Fiyatlar App Store'da gösterilir. Başkasının grubuna katılmak her planda ücretsizdir.",
+    "lead": "Fiyatlar App Store'da gösterilir. Bakım grubu kurmak Pro planındadır; başkasının grubuna katılmak her planda ücretsizdir.",
     "free": {
       "name": "Ücretsiz",
-      "for": "Kendin ya da küçük bir ekip için.",
+      "for": "Kendi sağlığın ve katıldığın gruplar için.",
       "items": [
         "Kişisel alan; başkasının bakım grubuna ücretsiz katılım",
         "İlaç, görev, randevu ve ölçüm takibi",
         "SOS: ekibe bildirim ve e-posta, izin varsa konum bağlantısıyla; kendi hattınızdan SMS",
-        "Ayda 3 yapay zekâ özeti",
-        "Bir bebek grubu kurma"
+        "Ayda 3 yapay zekâ özeti"
       ]
     },
     "plus": {
@@ -126,19 +125,18 @@
         "SOS için otomatik arama ve SMS",
         "Bluetooth tansiyon aleti",
         "Ana ekran widget'ı ve ayda 30 yapay zekâ özeti",
-        "Döngüde ayrıntılı geçmiş ve partner paylaşımı",
-        "Ek bakıcı eklentisi"
+        "Döngüde ayrıntılı geçmiş ve partner paylaşımı"
       ]
     },
     "pro": {
       "name": "Pro",
-      "for": "Birden çok grup ve geniş ekip için.",
+      "for": "Bakım grubu kurmak ve geniş bir ekip için.",
       "items": [
         "Plus'taki her şey",
         "Sınırsız yapay zekâ özeti",
         "Doktora götürülecek durum raporu (PDF)",
-        "Yetişkin bakım grubu, 2 grup ve 4 bakıcı",
-        "Ek grup eklentisi",
+        "1 bebek ve 1 yetişkin bakım grubu kurma; grup başına 4 bakıcı",
+        "Ek grup ve ek bakıcı eklentileri",
         "Döngü için yapay zekâ özeti"
       ]
     },

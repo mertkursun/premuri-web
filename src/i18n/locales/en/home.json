@@ -106,16 +106,15 @@
   "pricing": {
     "eyebrow": "Plans",
     "title": "Start free, expand as the need grows.",
-    "lead": "Prices are shown in the App Store. Joining someone else's group is free on every plan.",
+    "lead": "Prices are shown in the App Store. Creating a care group is on the Pro plan; joining someone else's group is free on every plan.",
     "free": {
       "name": "Free",
-      "for": "For yourself or a small team.",
+      "for": "For your own health and the groups you join.",
       "items": [
         "Personal space; join anyone's care group for free",
         "Medication, task, appointment and measurement tracking",
         "SOS: notification and email to the team, with a location link when allowed; SMS from your own line",
-        "3 AI summaries per month",
-        "Create one baby group"
+        "3 AI summaries per month"
       ]
     },
     "plus": {
@@ -126,19 +125,18 @@
         "Automatic calls and SMS for SOS",
         "Bluetooth blood pressure monitor",
         "Home screen widget and 30 AI summaries per month",
-        "Detailed cycle history and partner sharing",
-        "Extra caregiver add-on"
+        "Detailed cycle history and partner sharing"
       ]
     },
     "pro": {
       "name": "Pro",
-      "for": "For several groups and a wider team.",
+      "for": "For creating care groups with a wider team.",
       "items": [
         "Everything in Plus",
         "Unlimited AI summaries",
         "A status report (PDF) to take to the doctor",
-        "Adult care group, 2 groups and 4 caregivers",
-        "Extra group add-on",
+        "Create 1 baby and 1 adult care group; 4 caregivers per group",
+        "Extra group and extra caregiver add-ons",
         "AI summary for cycle tracking"
       ]
     },

@@ -33,7 +33,7 @@ Kullanıcı teknik biri değildir ve çoğu zaman stres altındadır. Sadelik ve
 
 - **Kendim için:** kişisel alan açılır. Tek kişiliktir, başkası göremez.
 - **Yaşlı ya da hasta bir yakınım için:** yetişkin bakım grubu kurulur (Pro plan gerekir).
-- **Bebeğim için:** bebek bakım grubu kurulur (her planda bir tane kurulabilir).
+- **Bebeğim için:** bebek bakım grubu kurulur (Pro plan gerekir).
 - **Bir bakım grubuna davet edildim:** 6 karakterlik davet koduyla gruba katılınır.
 - **Acil durum davetim var:** yalnız acil haberleri alan "bildirim hesabı" açılır (bkz. 2.5).
 
@@ -168,10 +168,10 @@ Bebek grubu ayrı bir uygulama ya da mod değildir; bir grup türüdür. Roller 
 - Aşı kartının ya da kontrol defterinin fotoğrafından aşılar, tarihler ve ölçümler okunur (en çok 4 sayfa). Onaylanmadan hiçbir şey kaydedilmez; satırlar işaretsiz gelir. Doktorun serbest notu okunmaz. Fotoğraf yalnız kullanıcı isterse kayıtlara eklenir
 - Ülke ya da yayıncı değişirse eski kayıtlar silinmez; "Önceki takvimden kayıtlar" altında durur ve yeni takvimdeki dozlarla eşleştirilebilir
 - Kontrol takvimi: yapılan işaretlenir, sonuç etiketi ve defter sayfası fotoğrafı eklenebilir, randevuya bağlanabilir
-- Aşı listesi kreş için PDF alınabilir (her planda; yalnız yapılmış aşılar; "resmî belge değildir" notuyla)
+- Aşı listesi kreş için PDF alınabilir (yalnız yapılmış aşılar; "resmî belge değildir" notuyla)
 
 **Büyüme ve ateş**
-- Kilo, boy ve baş çevresi WHO büyüme eğrilerinin üstünde gösterilir. Temel grafik her plandadır; sayısal yüzdelik ve ayrıntılı çizgiler Plus ve Pro'dadır
+- Kilo, boy ve baş çevresi WHO büyüme eğrilerinin üstünde gösterilir. Sayısal yüzdelik ve ayrıntılı çizgiler de grafikte görünür (bebek grubu Pro ile kurulduğu için dahildir)
 - Yorum, renk anlamı ya da uyarı yoktur; prematüre bebekte yalnız doğum haftası bilgisi gösterilir
 - Birimler ülkeye göre gelir (ABD'de imperial, diğerlerinde metrik)
 - Ateş kaydı; hangi işaretlerde yardım isteneceği için resmî kaynağın listesi gösterilir (NHS alıntısı; diğer kaynaklar bağlantıyla)
@@ -553,7 +553,7 @@ Yalnız kişisel alanda, ayrı açık rızayla açılır. Profilde "Gebelik taki
 
 ### 6.3 Kota
 
-- Aylık hak grubun planına göredir: Ücretsiz 3, Plus 30, Pro sınırsız. Bir grubun planı, grup sahibinin planıdır
+- Aylık hak plana göredir: Ücretsiz 3, Plus 30, Pro sınırsız. Kişisel alanda kullanıcının kendi planına, grupta grup sahibinin planına bakılır (grup kurmak Pro gerektirir)
 - Önce grubun aylık hakkı kullanılır. Bitince, işlemi yapan kişinin kendi ek yapay zekâ paketi varsa ondan düşer. Grup sahibinin ek paketi başkası için harcanmaz
 - İşlem başarısız olursa hak iade edilir
 - Bazı özelliklerin ayrıca günlük sınırı vardır (örneğin gebelik ilaç notu ve yiyecek sorusu günde 20, bebek kart okuma günde 20, ultrason okuma günde 10, sesle kayıt günde 30)
@@ -578,12 +578,12 @@ Fiyat yazma; fiyatlar mağazadan gelir ve uygulamada mağazanın gösterdiği bi
 |---|---|---|---|
 | Kişisel alan | Var | Var | Var |
 | Başkasının grubuna katılmak | Ücretsiz, sınırsız | Ücretsiz, sınırsız | Ücretsiz, sınırsız |
-| Bebek bakım grubu kurmak | 1 grup | 1 grup | Var |
-| Yetişkin (hasta) bakım grubu kurmak | Yok | Yok | Var |
-| Kurulabilen grup sayısı | 1 (yalnız bebek) | 1 (yalnız bebek) | 2 (yetişkin ya da bebek) |
-| Grup başına bakıcı (yönetici dahil) | 2 | 2 | 4 |
+| Bebek bakım grubu kurmak | Yok | Yok | 1 grup |
+| Yetişkin (hasta) bakım grubu kurmak | Yok | Yok | 1 grup |
+| Kurulabilen grup sayısı | 0 | 0 | 2 (1 bebek + 1 yetişkin) |
+| Grup başına bakıcı (yönetici dahil) | Grup kurulamaz | Grup kurulamaz | 4 |
 | İzleyici ve hasta üyeler | Sınırsız, ücretsiz | Sınırsız, ücretsiz | Sınırsız, ücretsiz |
-| "Ek bakıcı" eklentisi | Yok | Var (en çok 10) | Var (en çok 10) |
+| "Ek bakıcı" eklentisi | Yok | Yok | Var (en çok 10) |
 | "Ek grup" eklentisi | Yok | Yok | Var (en çok 10) |
 | Yapay zekâ kullanımı | Ayda 3 | Ayda 30 | Sınırsız |
 | Ek yapay zekâ paketi | Alınabilir | Alınabilir | Satılmaz (gerekmez) |
@@ -606,23 +606,24 @@ Fiyat yazma; fiyatlar mağazadan gelir ve uygulamada mağazanın gösterdiği bi
 | Gebelik: yapay zekâ (ilaç notu, ultrason okuma, yiyecek sorusu) | Yok | Var | Var |
 | Gebelik: ultrason albümü | 12 fotoğraf | Sınırsız | Sınırsız |
 | Gebelik: karın fotoğrafları | 45 | 45 | 45 |
-| Bebek: takvim, kayıt, hatırlatma, ateş, kart, aşı listesi PDF'i | Var | Var | Var |
-| Bebek: aşı kartı okuma | Var (yapay zekâ hakkıyla) | Var | Var |
-| Bebek: büyüme grafiğinde sayısal yüzdelik ve ayrıntı | Yok | Var | Var |
+| Bebek: takvim, kayıt, hatırlatma, ateş, kart, aşı listesi PDF'i | Grup kurulamaz | Grup kurulamaz | Var |
+| Bebek: aşı kartı okuma | Grup kurulamaz | Grup kurulamaz | Var |
+| Bebek: büyüme grafiğinde sayısal yüzdelik ve ayrıntı | Grup kurulamaz | Grup kurulamaz | Var |
 | Nöbet çizelgesi, bakım akışı, Siri, kilit ekranı acil kartı | Var | Var | Var |
 
 ### 7.2 Temel kurallar
 
 - Bir grubun planı, grubun sahibinin etkin aboneliğidir. Üyeler ayrıca ödeme yapmaz
-- Yönetici (sahip) bakıcı sayısına dahildir: Plus'ta sahip ve 1 bakıcı, Pro'da sahip ve 3 bakıcı
-- Bebek grubu ve yetişkin grubu aynı kotadan sayılır
+- Bakım grubu kurmak (bebek ya da yetişkin) her zaman Pro gerektirir. Ücretsiz ve Plus planlarında grup kurulamaz
+- Pro tam olarak 1 bebek grubu ve 1 yetişkin grubu içerir; fazlası "Ek grup" eklentisiyle alınır
+- Yönetici (sahip) bakıcı sayısına dahildir: Pro'da sahip ve 3 bakıcı
 - Widget için kullanıcının kendi planına bakılır, grubun planına değil
 - SOS, bildirimler, mevcut üyeler ve gruba katılma hiçbir zaman plana bağlı değildir
-- Ücretsiz ya da Plus kullanıcı kurulumda "Yetişkin" grubu seçerse Pro tanıtım ekranı açılır. Bebek kartında hiçbir planda kilit ya da Pro rozeti görünmez
+- Ücretsiz ya da Plus kullanıcı kurulumda "Yetişkin" ya da "Bebek" grubu seçerse Pro tanıtım ekranı açılır
 
 ### 7.3 Eklentiler (aylık, otomatik yenilenen)
 
-- **Ek bakıcı:** seçilen tek bir gruba 1 bakıcı koltuğu ekler. Plus ve Pro'da alınır. En çok 10 adet. Koltuk bir gruba atanır, başka gruba taşınabilir; atanmamış koltuk hiçbir yerde sayılmaz
+- **Ek bakıcı:** seçilen tek bir gruba 1 bakıcı koltuğu ekler. Yalnız Pro'da alınır. En çok 10 adet. Koltuk bir gruba atanır, başka gruba taşınabilir; atanmamış koltuk hiçbir yerde sayılmaz
 - **Ek grup:** sahip olunabilen grup sayısını 1 artırır (yetişkin ya da bebek). Yalnız Pro'da alınır. En çok 10 adet
 - Eklentiyi grup sahibi satın alır; her biri ayrı ayrı iptal edilebilir
 - Eklentiler ekranında her birim, bağlı olduğu grup ve durumu listelenir
@@ -659,11 +660,11 @@ Fiyat yazma; fiyatlar mağazadan gelir ve uygulamada mağazanın gösterdiği bi
 - **Hiçbir şey silinmez.** Hiçbir üye gruptan çıkarılmaz
 - Ücretli abonelik bittiğinde ya da plan küçüldüğünde, yeni planın kapsamadığı gruplar için **72 saatlik geçiş süresi** başlar. Bu sürede her şey eskisi gibi çalışır ve sahibe geri sayım gösterilir
 - 72 saat sonunda kapsam dışı grupta **yalnız yeni kayıt yazma kilitlenir**. Okuma, SOS, gruptan ayrılma ve grubu silme açık kalır. Doz kaydı ve doz reddi de açık kalır
-- Kapsam dışı sayılanlar: ücretsiz ya da Plus'a düşen sahibin yetişkin grubu, kotayı aşan grupları ve bakıcı sayısı yeni sınırı aşan gruplar
-- Ücretsiz planın tek bebek grubu askıya alınmaz; ama bakıcı sayısı sınırı (2) aşıyorsa aynı süre sonunda o grup da kilitlenir
-- Kilit, sahip bir bakıcıyı izleyiciye çevirince, çıkarınca ya da planı yükseltince **anında** açılır
+- Kapsam dışı sayılanlar: sahibi Pro'da olmayan (ücretsiz ya da Plus'a düşen) her grup, bebek grubu da yetişkin grubu da; ayrıca Pro'da kotayı aşan gruplar ve bakıcı sayısı sınırı aşan gruplar
+- Ücretsiz ve Plus planları hiçbir grubu kapsamaz; bebek grubu için istisna yoktur
+- Kilit, sahip Pro'ya geçince **anında** açılır; bakıcı sınırı yüzünden kilitlenen Pro grubunda sahip bir bakıcıyı izleyiciye çevirince ya da çıkarınca da açılır
 - Ek grup ya da Ek bakıcı eklentisi biterse yalnız o eklentiye bağlı grup etkilenir
-- Plan kuralları değiştiği için (abonelik düşmeden) var olan hiçbir grup kilitlenmez; yalnız yeni grup ya da yeni bakıcı ekleme engellenir
+- Kural değişikliği (2026-12-23): sahibi Pro'da olmayan mevcut gruplara da aynı 72 saat tanınır, sonra salt okunur olurlar. Hiçbir şey silinmez
 - Döngü ve gebelikte plan düşünce veri kalır; yalnız ücretli özelliklere giriş ve SMS gönderimi durur. Ultrason albümündeki hiçbir fotoğraf gizlenmez
 
 ## 8. Gizlilik ve veri

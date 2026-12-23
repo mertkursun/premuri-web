@@ -59,7 +59,7 @@
       "kicker": "Sharing the care",
       "title": "Grandma joins the care too.",
       "body": "She gives the bottle and logs it. Anyone who checks their phone over lunch sees the entry. As a caregiver she logs; as a viewer she sees everything but cannot change it.",
-      "plan": "Caregivers (you included): 2 on Free and Plus, 4 on Pro; extra caregivers on Plus and Pro. Viewers are free on every plan.",
+      "plan": "A baby care group is created on the Pro plan: 4 caregivers, you included, and more with the extra caregiver add-on. Grandma joins for free; viewers are unlimited.",
       "phone": "Sample screen: daily care, noon"
     },
     "tasks": {
@@ -112,7 +112,7 @@
       "notes": [
         "Nothing read from a photo is saved until you confirm it."
       ],
-      "plan": "Card reading on every plan; each page uses 1 AI credit.",
+      "plan": "Card reading uses AI; AI use is unlimited on Pro.",
       "phone": "Sample screen: vaccines"
     },
     "growth": {
@@ -130,13 +130,13 @@
         },
         {
           "title": "Percentile curves",
-          "body": "Every plan draws WHO’s 3rd–97th percentile band and the median. The five percentile lines, the percentile number and the z-score are on Plus and Pro."
+          "body": "WHO’s 3rd–97th percentile band and the median are drawn. You also see the five percentile lines, the percentile number and the z-score."
         }
       ],
       "notes": [
         "The curve is for information; your paediatrician interprets it."
       ],
-      "plan": "Percentile number, z-score and five lines: Plus and Pro",
+      "plan": "Percentile number, z-score and five lines are included in Pro",
       "phone": "Sample screen: growth"
     },
     "prep": {
@@ -188,7 +188,7 @@
     "closing": {
       "kicker": "One year",
       "title": "Sharing your baby’s care for a year, you kept the diary of their first year without noticing.",
-      "body": "Vaccines, check-ups, the first spoons of solids, temperatures taken with worry, feeds before dawn, sleepless nights… Looking back in Premuri today, you notice a memory behind every entry. We know how precious your baby is to you. That is why every plan, the free one included, lets you set up a baby care group.",
+      "body": "Vaccines, check-ups, the first spoons of solids, temperatures taken with worry, feeds before dawn, sleepless nights… Looking back in Premuri today, you notice a memory behind every entry. We know how precious your baby is to you. You set up the baby care group with the Pro plan; your partner, grandma and everyone you share the care with join it for free.",
       "phone": "Sample screen: daily care"
     }
   },
