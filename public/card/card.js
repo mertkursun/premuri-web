@@ -30,6 +30,7 @@
       loading: "Loading the card…",
       notice: "This information was entered by the family. It is not a medical record.",
       birthYear: "Born {{year}}",
+      birthDate: "Born {{date}}",
       bloodType: "Blood type {{type}}",
       allergies: "Allergies",
       conditions: "Conditions",
@@ -67,6 +68,7 @@
       loading: "Karte wird geladen…",
       notice: "Diese Angaben wurden von der Familie eingetragen. Sie sind keine ärztliche Akte.",
       birthYear: "Geboren {{year}}",
+      birthDate: "Geboren am {{date}}",
       bloodType: "Blutgruppe {{type}}",
       allergies: "Allergien",
       conditions: "Erkrankungen",
@@ -105,6 +107,7 @@
       loading: "Chargement de la carte…",
       notice: "Ces informations ont été saisies par la famille. Ce n'est pas un dossier médical.",
       birthYear: "Né(e) en {{year}}",
+      birthDate: "Né(e) le {{date}}",
       bloodType: "Groupe sanguin {{type}}",
       allergies: "Allergies",
       conditions: "Maladies",
@@ -142,6 +145,7 @@
       loading: "Cargando la tarjeta…",
       notice: "Esta información la ha introducido la familia. No es un historial médico.",
       birthYear: "Nacido/a en {{year}}",
+      birthDate: "Nacido/a el {{date}}",
       bloodType: "Grupo sanguíneo {{type}}",
       allergies: "Alergias",
       conditions: "Enfermedades",
@@ -180,6 +184,7 @@
       notice:
         "Queste informazioni sono state inserite dalla famiglia. Non sono una cartella clinica.",
       birthYear: "Nato/a nel {{year}}",
+      birthDate: "Nato/a il {{date}}",
       bloodType: "Gruppo sanguigno {{type}}",
       allergies: "Allergie",
       conditions: "Patologie",
@@ -217,6 +222,7 @@
       loading: "Kart yükleniyor…",
       notice: "Bu bilgiler aile tarafından girilmiştir; tıbbi kayıt değildir.",
       birthYear: "Doğum yılı {{year}}",
+      birthDate: "Doğum tarihi {{date}}",
       bloodType: "Kan grubu {{type}}",
       allergies: "Alerjiler",
       conditions: "Kronik hastalıklar",
@@ -378,6 +384,10 @@
     );
   }
 
+  function isIsoDay(value) {
+    return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+  }
+
   /** Builds the card DOM (textContent only) into `container`. */
   function renderCard(doc, container, card, t, lang) {
     container.replaceChildren();
@@ -385,7 +395,10 @@
     if (card.patientName) container.appendChild(el(doc, "h1", "patient", card.patientName));
 
     let facts = [];
-    if (card.birthYear) facts.push(t("birthYear", { year: card.birthYear }));
+    // A personal space's card carries the full date of birth; any other card only the year.
+    let birthDate = isIsoDay(card.birthDate) ? formatDate(card.birthDate + "T12:00:00", lang) : "";
+    if (birthDate) facts.push(t("birthDate", { date: birthDate }));
+    else if (card.birthYear) facts.push(t("birthYear", { year: card.birthYear }));
     if (card.bloodType) facts.push(t("bloodType", { type: card.bloodType }));
     if (facts.length) container.appendChild(el(doc, "p", "facts", facts.join(" · ")));
 
