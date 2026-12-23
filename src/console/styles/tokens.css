@@ -1,0 +1,85 @@
+/* Console tokens (docs/console-tokens.json). Every console value lives on .pc; the site's variables are not used,
+   except --ease-out / --ease-in-out (same values, DESIGN-CONSOLE §0). */
+.pc {
+  --pc-background: #F2F0FA;
+  --pc-surface: #FFFFFF;
+  --pc-surface-sunk: #E9E5F6;
+  --pc-row-hover: #F6F4FC;
+  --pc-row-selected: #E6E0FF;
+  --pc-text: #14172B;
+  --pc-muted: #565B78;
+  --pc-border: #DEDAEE;
+  --pc-border-strong: #7E7B9C;
+  --pc-primary: #5A44D4;
+  --pc-primary-hover: #4A36C0;
+  --pc-on-primary: #FFFFFF;
+  --pc-primary-soft: #E6E0FF;
+  --pc-success: #0F6E5C;
+  --pc-success-soft: #DDF3EC;
+  --pc-warning: #8A5A00;
+  --pc-warning-soft: #FBEFD2;
+  --pc-danger: #B0213F;
+  --pc-danger-soft: #FBE0E6;
+  --pc-focus: #5A44D4;
+  --pc-rail: #14172B;
+  --pc-rail-text: #EEF0FA;
+  --pc-rail-muted: #A0A7C2;
+  --pc-rail-active: #262650;
+  --pc-rail-accent: #B7A8FF;
+  --pc-rail-raised: #1C2443;
+  --pc-rail-line: #262B48;
+  --pc-rail-focus: #B7A8FF;
+  --pc-scrim: rgba(20, 23, 43, 0.55);
+  --pc-highlight: transparent;
+  --pc-halo-1: #7FA2FF;
+  --pc-halo-2: #B7A8FF;
+  --pc-halo-3: #F1A7D6;
+  --pc-shadow-card: 0 1px 2px rgba(60, 40, 140, 0.06), 0 6px 16px rgba(60, 40, 140, 0.07);
+  --pc-shadow-popover: 0 4px 8px rgba(20, 23, 43, 0.08), 0 16px 32px rgba(20, 23, 43, 0.14);
+  --pc-shadow-dialog: 0 8px 16px rgba(20, 23, 43, 0.1), 0 32px 64px rgba(20, 23, 43, 0.22);
+
+  --pc-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --pc-font-door: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --pc-radius-chip: 8px;
+  --pc-radius-control: 10px;
+  --pc-radius-tile: 12px;
+  --pc-radius-card: 16px;
+  --pc-radius-panel: 20px;
+  --pc-ease-out: var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
+  --pc-quick: 150ms;
+  --pc-rail-w: 248px;
+  --pc-topbar-h: 72px;
+  --pc-control-h: 40px;
+  color-scheme: light;
+}
+
+.pc[data-theme="dark"] {
+  --pc-background: #0B0F1E;
+  --pc-surface: #131A30;
+  --pc-surface-sunk: #1B2340;
+  --pc-row-hover: #18203A;
+  --pc-row-selected: #262650;
+  --pc-text: #EEF0FA;
+  --pc-muted: #A0A7C2;
+  --pc-border: #232B4A;
+  --pc-border-strong: #5D6688;
+  --pc-primary: #B7A8FF;
+  --pc-primary-hover: #A595F5;
+  --pc-on-primary: #12102A;
+  --pc-primary-soft: #262650;
+  --pc-success: #5ED3B4;
+  --pc-success-soft: #12302C;
+  --pc-warning: #F2C14E;
+  --pc-warning-soft: #33290F;
+  --pc-danger: #FF6B7D;
+  --pc-danger-soft: #3B1722;
+  --pc-focus: #B7A8FF;
+  --pc-rail: #0F1427;
+  --pc-rail-line: #1E2642;
+  --pc-scrim: rgba(3, 4, 10, 0.7);
+  --pc-highlight: rgba(255, 255, 255, 0.06);
+  --pc-shadow-card: none;
+  --pc-shadow-popover: 0 16px 32px rgba(0, 0, 0, 0.5);
+  --pc-shadow-dialog: 0 32px 64px rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}

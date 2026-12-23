@@ -1,5 +1,5 @@
 import { useReducedMotion } from "motion/react";
-import { lazy, Suspense, useCallback, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import WorldStage from "./components/hub/WorldStage";
 import { WorldContext } from "./components/hub/worldContext";
@@ -15,15 +15,37 @@ import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { usePath, useRedirect, useScrollReset, useStory } from "./router/history";
+import { isConsolePath, panelRedirect } from "./console/routes/paths";
 
 const LegalRoute = lazy(() => import("./pages/LegalRoute"));
+/* The enterprise console (/console/*) is its own chunk: the marketing pages never download it (DESIGN-CONSOLE §0). */
+const ConsoleRoot = lazy(() => import("./console/ConsoleRoot"));
 
 const LEGAL_PATHS: readonly string[] = [ROUTES.privacy, ROUTES.terms, ROUTES.kvkk, ROUTES.support, ROUTES.deleteAccount];
 const isArea = (value: string | null): value is AreaId => value !== null && (HUB_ORDER as readonly string[]).includes(value);
 
+/** /panel and /panel/* → /console (same as render.yaml); /console/* → the console; everything else → the site. */
 export default function App() {
-  const { t } = useTranslation();
   const path = usePath();
+  const panelTarget = panelRedirect(path);
+  useLayoutEffect(() => {
+    if (!panelTarget) return;
+    window.history.replaceState({}, "", `${panelTarget}${window.location.search}${window.location.hash}`);
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  }, [panelTarget]);
+  if (panelTarget) return null;
+  if (isConsolePath(path)) {
+    return (
+      <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+        <ConsoleRoot />
+      </Suspense>
+    );
+  }
+  return <SiteApp path={path} />;
+}
+
+function SiteApp({ path }: { path: string }) {
+  const { t } = useTranslation();
   const isHome = path === ROUTES.home;
   /* A story is a state of the home page: it has no address of its own. */
   const opened = useStory();
