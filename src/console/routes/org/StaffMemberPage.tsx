@@ -1,0 +1,79 @@
+import { ArrowLeft, Users } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { AssignmentList } from "../../components/staff/AssignmentList";
+import { FamilySeats } from "../../components/staff/FamilySeats";
+import { OffboardDialog } from "../../components/staff/OffboardDialog";
+import { RoleSelect } from "../../components/staff/RoleSelect";
+import { StepCard } from "../../components/staff/StepCard";
+import { StaffActivity } from "../../components/staff/StaffActivity";
+import { Avatar } from "../../components/ui/Avatar";
+import { Button } from "../../components/ui/Button";
+import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { useStaff } from "../../hooks/orgQueries";
+import { useNow } from "../../hooks/useNow";
+import { useOrgScope } from "../../hooks/useOrgScope";
+import { useStaffNames } from "../../hooks/useStaffNames";
+import { canOffboard } from "../../lib/staffModel";
+import type { StaffMember } from "../../types/org";
+import { PATHS } from "../paths";
+import { ConsoleLink } from "../Redirect";
+
+/** `/console/staff/:memberId` (E36, owner and manager). */
+export function StaffMemberPage({ memberId }: { memberId: string }) {
+  const { t } = useTranslation("console");
+  const { orgId, format } = useOrgScope();
+  const staff = useStaff(orgId);
+  const names = useStaffNames();
+  const now = useNow();
+  if (!staff.data) return staff.error ? <LoadError error={staff.error} onRetry={() => void staff.refetch()} /> : <SkeletonRows />;
+  const member = staff.data.find((item) => item.memberId === memberId);
+  const back = (
+    <ConsoleLink className="pc-link" to={PATHS.staff}>
+      <ArrowLeft size={16} aria-hidden="true" />
+      {t("staffDetail.back")}
+    </ConsoleLink>
+  );
+  if (!member) return <EmptyState icon={Users} title={t("staffDetail.notFound")} body={t("staffDetail.notFoundBody")} action={back} />;
+  const name = names.label(member);
+  return (
+    <div className="pc-stack">
+      {back}
+      <header className="pc-person">
+        <Avatar id={member.userId} name={name} />
+        <div>
+          <h2 className="pc-title">{name}</h2>
+          <p className="pc-caption pc-num">
+            {member.offboardedAt ? t("staffDetail.leftOn", { date: format.date(member.offboardedAt) }) : t("staffDetail.joinedOn", { date: format.date(member.joinedAt) })}
+          </p>
+        </div>
+      </header>
+      <div className="pc-grid">
+        <section className="pc-card pc-block pc-col-4" aria-labelledby="role-title">
+          <h2 className="pc-subtitle" id="role-title">{t("staffDetail.roleTitle")}</h2>
+          <RoleSelect key={member.role} member={member} name={name} />
+        </section>
+        <AssignmentList member={member} name={name} />
+        {member.status === "active" ? <StepCard member={member} name={name} /> : null}
+        <FamilySeats member={member} name={name} />
+        <StaffActivity member={member} now={now} />
+        {member.status === "active" ? <DangerZone member={member} name={name} /> : null}
+      </div>
+    </div>
+  );
+}
+
+function DangerZone({ member, name }: { member: StaffMember; name: string }) {
+  const { t } = useTranslation("console");
+  const { role, userId } = useOrgScope();
+  const [isOpen, setIsOpen] = useState(false);
+  const isAllowed = canOffboard(role, member, userId);
+  return (
+    <section className="pc-card pc-block pc-col-12 pc-danger" aria-labelledby="danger-title">
+      <h2 className="pc-subtitle" id="danger-title">{t("offboard.zone")}</h2>
+      <p>{t(isAllowed ? "offboard.zoneBody" : member.userId === userId ? "offboard.self" : "offboard.ownerOnly")}</p>
+      {isAllowed ? <Button variant="danger-outline" onClick={() => setIsOpen(true)}>{t("offboard.confirm")}</Button> : null}
+      {isOpen ? <OffboardDialog member={member} name={name} onClose={() => setIsOpen(false)} /> : null}
+    </section>
+  );
+}

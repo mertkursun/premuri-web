@@ -4,19 +4,55 @@
  * exclusion-constraint code 23P01. Each code has a message under `console:errors.org.<CODE>`.
  */
 export const ORG_ERROR_CODES = [
+  "CODE_GENERATION_FAILED",
+  "EMAIL_NOT_CONFIGURED",
+  "EMAIL_SEND_FAILED",
+  "EXPORT_LOG_FAILED",
+  "INVALID_INPUT",
+  "INVALID_REASON",
+  "INVALID_ROLE",
+  "MFA_REQUIRED",
+  "NOT_ALLOWED",
+  "NOT_AUTHENTICATED",
+  "NOT_FOUND",
   "ORG_AI_DISABLED",
+  "ORG_AUDIT_FAILED",
+  "ORG_CONSENT_EXISTS",
   "ORG_CONSENT_REQUIRED",
+  "ORG_CONSENT_SUBJECT_INVALID",
+  "ORG_CONTRACT_INACTIVE",
+  "ORG_CORRECTION_IMMUTABLE",
   "ORG_DPA_REQUIRED",
+  "ORG_DPA_VERSION_INVALID",
   "ORG_GROUP_ADMIN_STAFF_ONLY",
   "ORG_GROUP_MANAGED",
   "ORG_ID_IMMUTABLE",
+  "ORG_INVITE_CONFLICT",
+  "ORG_INVITE_DAILY_LIMIT",
   "ORG_INVITE_EMAIL_MISMATCH",
+  "ORG_INVITE_NOT_PENDING",
   "ORG_LAST_OWNER",
+  "ORG_MEMBER_INACTIVE",
+  "ORG_MEMBER_IN_GROUP",
+  "ORG_MEMBER_NOT_FOUND",
+  "ORG_NAME_INVALID",
+  "ORG_BUSY",
+  "ORG_PERSON_PROTECTED",
+  "ORG_SEAT_CONSENT_SUBJECT",
   "ORG_SEAT_LIMIT",
+  "ORG_SHIFT_CANCELLED",
+  "ORG_SHIFT_CANCEL_ONLY",
   "ORG_SHIFT_CAREGIVER_NOT_ASSIGNED",
   "ORG_SHIFT_OUT_OF_RANGE",
   "ORG_SHIFT_OVERLAP",
   "ORG_STAFF_MANAGED",
+  "ORG_STEP_HOLD_OPEN",
+  "ORG_STEP_NOT_ENROLLED",
+  "ORG_STEP_NOT_PENDING",
+  "ORG_STEP_RESET_RECENT",
+  "ORG_STEP_SELF_CONFIRM",
+  "ORG_TIMEZONE_INVALID",
+  "PATIENT_EXISTS",
   "INVALID_CODE",
   "EXPIRED",
   "USED",
@@ -36,6 +72,9 @@ export interface OrgError {
 
 const EXCLUSION_VIOLATION = "23P01";
 const RAISE_EXCEPTION = "P0001";
+/** org_require_role() raises its two messages with 42501 (20270110000010); nothing else is read from that class. */
+const INSUFFICIENT_PRIVILEGE = "42501";
+const PRIVILEGE_CODES: readonly KnownOrgErrorCode[] = ["NOT_ALLOWED", "NOT_AUTHENTICATED"];
 
 const isKnown = (value: string): value is KnownOrgErrorCode => (ORG_ERROR_CODES as readonly string[]).includes(value);
 
@@ -45,6 +84,9 @@ function readField(error: unknown, field: "code" | "message"): string | null {
   return typeof value === "string" ? value : null;
 }
 
+/** An error this client raises itself, in the same shape as a mapped server error. */
+export const orgError = (code: KnownOrgErrorCode): OrgError => ({ code, messageKey: `errors.org.${code}`, dbCode: null });
+
 /** Maps a PostgREST / RPC error (or anything thrown) to a known enterprise code. Never throws. */
 export function toOrgError(error: unknown): OrgError {
   const dbCode = readField(error, "code");
@@ -52,5 +94,6 @@ export function toOrgError(error: unknown): OrgError {
   let code: OrgErrorCode = "UNKNOWN";
   if (dbCode === EXCLUSION_VIOLATION) code = "ORG_SHIFT_OVERLAP";
   else if (dbCode === RAISE_EXCEPTION && isKnown(message)) code = message;
+  else if (dbCode === INSUFFICIENT_PRIVILEGE) code = PRIVILEGE_CODES.find((known) => known === message) ?? "UNKNOWN";
   return { code, messageKey: code === "UNKNOWN" ? "errors.generic" : `errors.org.${code}`, dbCode };
 }

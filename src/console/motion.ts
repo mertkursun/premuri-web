@@ -56,3 +56,35 @@ export const railItem: Variants = {
   hidden: { opacity: 0 },
   shown: { opacity: 1, transition: { duration: DUR.quick, ease: EASE_OUT } },
 };
+
+/** §13.7 an alert that was let into the list, and §13.8 one that leaves it. */
+export const feedRow: Variants = {
+  hidden: { opacity: 0, y: -DIST.enter },
+  shown: { opacity: 1, y: 0, transition: { duration: DUR.enter, ease: EASE_OUT } },
+  gone: { opacity: 0, transition: { duration: DUR.exit, ease: EASE_OUT } },
+};
+/** §13.6 a number that changed. */
+export const numberRoll: Variants = {
+  hidden: { opacity: 0, y: DIST.page },
+  shown: { opacity: 1, y: 0, transition: { duration: DUR.base, ease: EASE_OUT } },
+  gone: { opacity: 0, y: -DIST.page, transition: { duration: DUR.exit, ease: EASE_OUT } },
+};
+/** §13.10 toast: from below, out the same way. */
+export const toastEnter: Variants = {
+  hidden: { opacity: 0, y: DIST.enter },
+  shown: { opacity: 1, y: 0, transition: { duration: DUR.enter, ease: EASE_OUT } },
+  gone: { opacity: 0, y: DIST.enter, transition: { duration: DUR.exit, ease: EASE_OUT } },
+};
+/** §13.10 the permanent side panel only fades when its content changes. */
+/** §13.10 sheets: 24 px from their edge, quicker out than in. */
+export const drawerEnd: Variants = {
+  hidden: { opacity: 0, x: DIST.sheet },
+  shown: { opacity: 1, x: 0, transition: { duration: DUR.enter, ease: EASE_OUT } },
+  gone: { opacity: 0, x: DIST.sheet, transition: { duration: DUR.exit, ease: EASE_OUT } },
+};
+export const drawerTop: Variants = {
+  hidden: { opacity: 0, y: -DIST.sheet },
+  shown: { opacity: 1, y: 0, transition: { duration: DUR.enter, ease: EASE_OUT } },
+  gone: { opacity: 0, y: -DIST.sheet, transition: { duration: DUR.exit, ease: EASE_OUT } },
+};
+export const panelFade: Variants = { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: DUR.quick, ease: EASE_OUT } } };

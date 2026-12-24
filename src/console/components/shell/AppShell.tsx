@@ -1,15 +1,24 @@
+import { Menu } from "lucide-react";
 import { motion } from "motion/react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/authContext";
 import { useOrg } from "../../auth/orgContext";
+import { useMedia } from "../../../hooks/useMedia";
+import { useLiveAlerts } from "../../hooks/liveContext";
 import { usePageMeta } from "../../hooks/usePageMeta";
+import { countByStatus } from "../../lib/alertsModel";
+import { DRAWER_MENU } from "../../lib/breakpoints";
 import { pageEnter } from "../../motion";
 import { useConsoleLocation } from "../../routes/location";
 import { isConsoleRole } from "../../types/org";
+import { Drawer } from "../ui/Drawer";
 import { Preferences } from "../ui/Preferences";
+import { FlashToast } from "../ui/FlashToast";
+import { LiveStatus } from "../ui/LiveStatus";
 import { RailNav } from "./RailNav";
 import { RecoveryBanner } from "./RecoveryBanner";
+import { ShortcutsHelp } from "./ShortcutsHelp";
 
 interface AppShellProps {
   title: string;
@@ -17,27 +26,50 @@ interface AppShellProps {
   children: ReactNode;
 }
 
-/** Rail + top bar + content (DESIGN-CONSOLE §7 AppShell). Only the content area moves on a page change (§13.4). */
+/** Rail + top bar + content (DESIGN-CONSOLE §7 AppShell); below 1024 px the rail is a drawer behind the menu button. Only the content area moves on a page change (§13.4). */
 export function AppShell({ title, onSignOut, children }: AppShellProps) {
   const { t } = useTranslation("console");
   const { email } = useAuth();
   const { selected } = useOrg();
-  const { path } = useConsoleLocation();
+  const { path, href } = useConsoleLocation();
+  const isNarrow = useMedia(DRAWER_MENU);
+  /* The address and organization the menu was opened on: any change of them closes it. */
+  const [menuAt, setMenuAt] = useState<string | null>(null);
+  const place = `${selected?.orgId} ${href}`;
+  const isMenuOpen = isNarrow && menuAt === place;
+  const closeMenu = () => setMenuAt(null);
   const orgName = selected?.orgName;
-  const headingRef = usePageMeta(orgName ? `${title} · ${orgName}` : title);
+  const openAlerts = countByStatus(useLiveAlerts().alerts ?? [], "open");
+  const pageTitle = orgName ? `${title} · ${orgName}` : title;
+  const headingRef = usePageMeta(openAlerts > 0 ? `(${openAlerts}) ${pageTitle}` : pageTitle, { focusKey: path });
   if (!selected || !isConsoleRole(selected.role)) return null;
+  const rail = { role: selected.role, openAlerts, email, onSignOut };
   return (
     <div className="pc-shell">
       <a className="pc-skip" href="#pc-main">
         {t("common.skip")}
       </a>
-      <RailNav role={selected.role} email={email} onSignOut={onSignOut} />
+      {isNarrow ? (
+        <Drawer side="top" isOpen={isMenuOpen} label={t("shell.menu")} onClose={closeMenu}>
+          <RailNav {...rail} onClose={closeMenu} />
+        </Drawer>
+      ) : (
+        <RailNav {...rail} />
+      )}
       <div className="pc-shell__body">
         <header className="pc-topbar">
-          <h1 className="pc-topbar__title" ref={headingRef} tabIndex={-1}>
+          {isNarrow ? (
+            <button type="button" className="pc-icon-btn" aria-label={t("shell.menu")} aria-haspopup="dialog" aria-expanded={isMenuOpen} onClick={() => setMenuAt(place)}>
+              <Menu size={20} aria-hidden="true" />
+            </button>
+          ) : null}
+          <h1 id="pc-title" className="pc-topbar__title" ref={headingRef} tabIndex={-1}>
             {title}
           </h1>
-          <Preferences />
+          <div className="pc-topbar__end">
+            <LiveStatus />
+            <Preferences />
+          </div>
         </header>
         <main className="pc-shell__main" id="pc-main">
           <RecoveryBanner />
@@ -45,6 +77,8 @@ export function AppShell({ title, onSignOut, children }: AppShellProps) {
             {children}
           </motion.div>
         </main>
+        <FlashToast />
+        <ShortcutsHelp />
       </div>
     </div>
   );

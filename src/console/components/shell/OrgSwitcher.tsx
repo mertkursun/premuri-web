@@ -30,6 +30,8 @@ export function OrgSwitcher() {
     listRef.current?.querySelector<HTMLButtonElement>("button[aria-current='true'], button")?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
+      /* Inside the menu drawer the same key would also close the drawer. */
+      event.preventDefault();
       setIsOpen(false);
       triggerRef.current?.focus();
     };

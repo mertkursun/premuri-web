@@ -1,0 +1,73 @@
+/* Visits, reports, usage and the audit log (DESIGN-CONSOLE §8.12, §8.14, §8.15, §8.17). */
+.pc-fields-row { align-items: flex-end; }
+.pc-fields-row > .pc-field { flex: 0 1 176px; min-width: 150px; }
+.pc-fields-row .pc-field__input { width: 100%; min-width: 0; text-overflow: ellipsis; }
+.pc-fields-row .pc-field__frame { min-height: 40px; }
+.pc-fields-row .pc-field__input { height: 38px; font-size: 0.9375rem; }
+@media (max-width: 560px) { .pc-fields-row > .pc-field { flex: 1 1 130px; min-width: 130px; } }
+@media (max-width: 1360px) {
+  .pc-visits .pc-table :is(th, td) { padding-inline: 7px; }
+  .pc-visits .pc-table tr > :first-child { padding-inline-start: 16px; }
+  .pc-visits__carer { display: block; max-width: 140px; white-space: normal; }
+}
+/* The correct button stays in view while a wide table scrolls. */
+.pc-visits .pc-table tr > :last-child { position: sticky; inset-inline-end: 0; background: var(--pc-surface); }
+.pc-visits .pc-table thead tr > :last-child { z-index: 2; }
+@media (hover: hover) { .pc-visits .pc-table tbody tr:hover > :last-child { background: var(--pc-row-hover); } }
+.pc-visits .pc-table tbody tr:focus-within > :last-child { background: var(--pc-row-hover); }
+.pc-usage-months .pc-table-scroll { min-height: 0; }
+.pc-push { margin-inline-end: auto; }
+.pc-push-end { margin-inline-start: auto; }
+.pc-nowrap { flex-wrap: nowrap; }
+.pc-stack-tight { display: grid; gap: 4px; padding-block: 6px; }
+.pc-sunk { padding: 12px 14px; border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); }
+.pc-toast__action { min-height: 32px; padding: 0 10px; border: 1px solid currentColor; border-radius: 8px; background: transparent; color: inherit; font: 600 0.875rem/1 var(--pc-font); white-space: nowrap; }
+.pc-toast p { flex: 1; }
+.pc-toast :focus-visible { outline-color: currentColor; }
+.pc-icon-btn--sm { width: 32px; height: 32px; }
+
+/* Report preview; the same block is what the browser prints */
+.pc-col-12 { grid-column: 1 / -1; }
+.pc-report { display: grid; gap: 20px; padding: 24px; }
+.pc-report__org { color: var(--pc-primary); font-weight: 600; }
+.pc-report__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px 32px; }
+.pc-report__facts { margin-top: 8px !important; }
+.pc-report__facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--pc-border); }
+.pc-report__facts dt { color: var(--pc-muted); }
+.pc-report__facts dd { font-weight: 600; white-space: nowrap; }
+
+/* The organization summary on paper, shown when its PDF could not be made. */
+.pc-report__scroll { overflow-x: auto; }
+.pc-report__table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
+.pc-report__table :is(th, td) { padding: 6px 8px; border-bottom: 1px solid var(--pc-border); text-align: start; vertical-align: top; }
+.pc-report__table thead th { color: var(--pc-muted); font-weight: 600; }
+
+@media print {
+  .pc:has(.pc-report) { background: none; --pc-text: #000; --pc-muted: #444; --pc-border: #bbb; --pc-primary: #000; color: #000; }
+  .pc:has(.pc-report) :is(.pc-rail, .pc-topbar, .pc-skip, .pc-toasts, .pc-noprint, .pc-shell__banner) { display: none !important; }
+  .pc:has(.pc-report) .pc-shell__main { padding: 0; }
+  .pc-report { border: 0; box-shadow: none; background: none; }
+  .pc:has([data-printing]) .pc-report:not([data-printing]) { display: none; }
+  .pc-report__scroll { overflow: visible; }
+  .pc-report__table { font-size: 0.6875rem; }
+  .pc-report__table tr { break-inside: avoid; }
+}
+
+/* Usage */
+.pc-usage { display: flex; flex-wrap: wrap; gap: 16px 40px; }
+.pc-usage dt { color: var(--pc-muted); font-size: 0.875rem; }
+.pc-usage dd { font-size: 1.0625rem; font-weight: 500; line-height: 1.6; }
+.pc-usage .pc-usage__total { font-size: 1.375rem; font-weight: 600; line-height: 1.27; }
+
+/* Audit log */
+.pc-chain { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 32px; font-size: 0.875rem; }
+.pc-chain > svg { flex: none; }
+.pc-chain--ok > svg { color: var(--pc-success); }
+.pc-chain--broken { padding: 14px 16px; border-radius: var(--pc-radius-tile); background: var(--pc-danger-solid); color: var(--pc-on-danger); font-size: 0.9375rem; }
+.pc-chain--broken p { flex: 1 1 320px; font-weight: 600; }
+.pc-chain--broken :focus-visible { outline-color: currentColor; }
+.pc-audit-action { display: inline-flex; vertical-align: middle; align-items: center; gap: 8px; }
+.pc-audit-action svg { flex: none; color: var(--pc-muted); }
+.pc-table tr[data-broken] > * { background: var(--pc-danger-soft); }
+.pc-table .pc-audit-detail > td { height: auto; padding-block: 12px; background: var(--pc-surface-sunk); white-space: normal; }
+.pc-audit-detail .pc-facts { max-width: 640px; }

@@ -1,4 +1,5 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { sessionFetch } from "./inFlight";
 
 /** Thrown when the build carries no Supabase URL or anon key (VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY). */
 export class ConsoleConfigError extends Error {
@@ -21,6 +22,7 @@ export function getSupabase(): SupabaseClient {
   const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
   if (typeof url !== "string" || url === "" || typeof anonKey !== "string" || anonKey === "") throw new ConsoleConfigError();
   client = createClient(url, anonKey, {
+    global: { fetch: sessionFetch },
     auth: {
       storage: window.sessionStorage,
       storageKey: "pc.auth",

@@ -3,7 +3,7 @@ import { motion, type HTMLMotionProps } from "motion/react";
 import type { ReactNode } from "react";
 import { DUR, EASE_OUT } from "../../motion";
 
-export type ButtonVariant = "primary" | "soft" | "outline" | "ghost";
+export type ButtonVariant = "primary" | "soft" | "outline" | "ghost" | "danger" | "danger-outline";
 
 interface ButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
   variant?: ButtonVariant;

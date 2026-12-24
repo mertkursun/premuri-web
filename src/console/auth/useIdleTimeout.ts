@@ -26,7 +26,8 @@ export interface IdleState {
 
 /**
  * Tracks input on the page and calls `onTimeout` once after `timeoutMs` of silence. Wall-clock based, so a sleeping laptop
- * or a background tab that throttles timers still signs out on its first tick after waking. While the warning shows, only
+ * or a background tab that throttles timers still signs out after waking: every input, focus and visibility change looks at
+ * the clock before it counts as activity, because it can arrive before the first timer. While the warning shows, only
  * `keepAlive` (the dialog's button) extends the session: moving the mouse over the dialog does not.
  */
 export function useIdleTimeout({ isEnabled, onTimeout, timeoutMs = IDLE_TIMEOUT_MS, warningMs = IDLE_WARNING_MS }: IdleOptions): IdleState {
@@ -41,11 +42,30 @@ export function useIdleTimeout({ isEnabled, onTimeout, timeoutMs = IDLE_TIMEOUT_
     onTimeoutRef.current = onTimeout;
   }, [onTimeout]);
 
+  /** Compares the clock with the last activity; true once the session has run out (`onTimeout` is called one time). */
+  const check = useCallback((): boolean => {
+    const left = timeoutMs - (Date.now() - lastActivity.current);
+    if (left <= 0) {
+      if (hasFired.current) return true;
+      hasFired.current = true;
+      onTimeoutRef.current();
+      return true;
+    }
+    const shouldWarn = left <= warningMs;
+    if (shouldWarn !== isWarningRef.current) {
+      isWarningRef.current = shouldWarn;
+      setIsWarning(shouldWarn);
+    }
+    if (shouldWarn) setSecondsLeft(Math.ceil(left / 1000));
+    return false;
+  }, [timeoutMs, warningMs]);
+
   const keepAlive = useCallback(() => {
+    if (check()) return;
     lastActivity.current = Date.now();
     isWarningRef.current = false;
     setIsWarning(false);
-  }, []);
+  }, [check]);
 
   useEffect(() => {
     if (!isEnabled) return undefined;
@@ -54,34 +74,23 @@ export function useIdleTimeout({ isEnabled, onTimeout, timeoutMs = IDLE_TIMEOUT_
     let lastMark = 0;
     const mark = () => {
       const now = Date.now();
-      if (isWarningRef.current || now - lastMark < ACTIVITY_THROTTLE_MS) return;
+      if (now - lastMark < ACTIVITY_THROTTLE_MS) return;
       lastMark = now;
+      if (check() || isWarningRef.current) return;
       lastActivity.current = now;
     };
-    const tick = () => {
-      const left = timeoutMs - (Date.now() - lastActivity.current);
-      if (left <= 0) {
-        if (hasFired.current) return;
-        hasFired.current = true;
-        onTimeoutRef.current();
-        return;
-      }
-      const shouldWarn = left <= warningMs;
-      if (shouldWarn !== isWarningRef.current) {
-        isWarningRef.current = shouldWarn;
-        setIsWarning(shouldWarn);
-      }
-      if (shouldWarn) setSecondsLeft(Math.ceil(left / 1000));
-    };
+    const tick = () => void check();
     ACTIVITY_EVENTS.forEach((name) => window.addEventListener(name, mark, { passive: true, capture: true }));
     document.addEventListener("visibilitychange", tick);
+    window.addEventListener("focus", tick);
     const timer = window.setInterval(tick, CHECK_INTERVAL_MS);
     return () => {
       ACTIVITY_EVENTS.forEach((name) => window.removeEventListener(name, mark, { capture: true }));
       document.removeEventListener("visibilitychange", tick);
+      window.removeEventListener("focus", tick);
       window.clearInterval(timer);
     };
-  }, [isEnabled, timeoutMs, warningMs]);
+  }, [isEnabled, check]);
 
   return { isWarning, secondsLeft, keepAlive };
 }

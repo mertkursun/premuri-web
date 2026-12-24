@@ -20,6 +20,14 @@
   --pc-warning-soft: #FBEFD2;
   --pc-danger: #B0213F;
   --pc-danger-soft: #FBE0E6;
+  --pc-danger-solid: #B0213F;
+  --pc-on-danger: #FFFFFF;
+  --pc-emergency: #C81E3A;
+  --pc-on-emergency: #FFFFFF;
+  --pc-badge: #14172B;
+  --pc-on-badge: #EEF0FA;
+  --pc-ring: #7A5CF0;
+  --pc-ring-track: rgba(86, 91, 120, 0.16);
   --pc-focus: #5A44D4;
   --pc-rail: #14172B;
   --pc-rail-text: #EEF0FA;
@@ -29,6 +37,20 @@
   --pc-rail-raised: #1C2443;
   --pc-rail-line: #262B48;
   --pc-rail-focus: #B7A8FF;
+  --pc-panel: #14172B;
+  --pc-panel-inner: #1C2443;
+  --pc-panel-line: #262D4D;
+  --pc-panel-text: #EEF0FA;
+  --pc-panel-muted: #A0A7C2;
+  --pc-panel-success: #5ED3B4;
+  --pc-panel-warning: #F2C14E;
+  --pc-panel-track: rgba(160, 167, 194, 0.18);
+  --pc-person-0: #86D4EE;
+  --pc-person-1: #7FA2FF;
+  --pc-person-2: #B7A8FF;
+  --pc-person-3: #F1A7D6;
+  --pc-on-person: #12102A;
+  --pc-row-h: 56px;
   --pc-scrim: rgba(20, 23, 43, 0.55);
   --pc-highlight: transparent;
   --pc-halo-1: #7FA2FF;
@@ -53,6 +75,9 @@
   color-scheme: light;
 }
 
+/* Settings › Appearance › density; the row windowing reads the same two numbers (DataTable.tsx). */
+.pc[data-density="compact"] { --pc-row-h: 44px; }
+
 .pc[data-theme="dark"] {
   --pc-background: #0B0F1E;
   --pc-surface: #131A30;
@@ -73,6 +98,14 @@
   --pc-warning-soft: #33290F;
   --pc-danger: #FF6B7D;
   --pc-danger-soft: #3B1722;
+  --pc-danger-solid: #9E1B3C;
+  --pc-on-danger: #FFFFFF;
+  --pc-emergency: #C81E3A;
+  --pc-on-emergency: #FFFFFF;
+  --pc-badge: #EEF0FA;
+  --pc-on-badge: #0B0F1E;
+  --pc-ring: #B7A8FF;
+  --pc-ring-track: rgba(160, 167, 194, 0.18);
   --pc-focus: #B7A8FF;
   --pc-rail: #0F1427;
   --pc-rail-line: #1E2642;

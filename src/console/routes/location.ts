@@ -25,9 +25,16 @@ export function useConsoleLocation(): ConsoleLocation {
   return { path, query: new URLSearchParams(index === -1 ? "" : href.slice(index)), href };
 }
 
+/** Asked before every in-console navigation; false keeps the page (unsaved settings). */
+let leaveGuard: (() => boolean) | null = null;
+export function setLeaveGuard(guard: (() => boolean) | null): void {
+  leaveGuard = guard;
+}
+
 export function goTo(to: string, options: { replace?: boolean } = {}): void {
   const current = window.location.pathname + window.location.search;
   if (to === current) return;
+  if (leaveGuard && !leaveGuard()) return;
   if (options.replace) window.history.replaceState({}, "", to);
   else window.history.pushState({}, "", to);
   window.dispatchEvent(new PopStateEvent("popstate"));

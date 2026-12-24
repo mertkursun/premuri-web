@@ -1,7 +1,10 @@
-import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useCallback, useState } from "react";
+import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../auth/authContext";
 import { useOrg } from "../auth/orgContext";
+import { purgeSession } from "../auth/purge";
 import { RequireAal2 } from "../auth/RequireAal2";
 import { RequireOrgRole } from "../auth/RequireOrgRole";
 import { useIdleTimeout } from "../auth/useIdleTimeout";
@@ -12,8 +15,8 @@ import { Notice } from "../components/ui/Notice";
 import { signOut } from "../services/auth";
 import { goTo, useConsoleLocation } from "./location";
 import { rememberEmail } from "./login/emailMemory";
-import { ComingSoonPage } from "./org/ComingSoonPage";
 import { ForbiddenPage } from "./org/ForbiddenPage";
+import { LiveAlertsProvider, OrgPage } from "./org/OrgPages";
 import { PATHS, withQuery } from "./paths";
 
 /** Every signed-in console page: aal2 → chosen organization + role → shell; idle sign-out after 30 minutes. */
@@ -25,14 +28,20 @@ export function OrgArea() {
   const page = pageFor(path);
   const title = t(`menu.items.${page.titleKey}`);
 
+  const queryClient = useQueryClient();
+  const [isEnding, setIsEnding] = useState(false);
+
   const end = useCallback(
     async (reason: "timeout" | "signout") => {
       if (reason === "timeout") rememberEmail(email);
       else org.clearOrg();
+      /* The pages leave the screen first: a mounted page would read its data again right after the purge. */
+      flushSync(() => setIsEnding(true));
+      purgeSession(queryClient);
       await signOut();
       goTo(withQuery(PATHS.login, { reason, next: reason === "timeout" ? href : null }), { replace: true });
     },
-    [email, href, org],
+    [email, href, org, queryClient],
   );
   const idle = useIdleTimeout({ isEnabled: status === "signedIn" && currentAal === "aal2", onTimeout: () => void end("timeout") });
   const failed = (
@@ -43,12 +52,15 @@ export function OrgArea() {
     </div>
   );
 
+  if (isEnding && status === "signedIn") return null;
   return (
     <RequireAal2>
       <RequireOrgRole roles={page.roles} failed={failed} forbidden={<AppShell title={title} onSignOut={() => void end("signout")}><ForbiddenPage allowed={page.roles} /></AppShell>}>
-        <AppShell title={title} onSignOut={() => void end("signout")}>
-          <ComingSoonPage pageTitle={title} icon={page.icon} isHome={path === PATHS.home} />
-        </AppShell>
+        <LiveAlertsProvider key={org.selectedOrgId}>
+          <AppShell title={title} onSignOut={() => void end("signout")}>
+            <OrgPage path={path} title={title} icon={page.icon} />
+          </AppShell>
+        </LiveAlertsProvider>
       </RequireOrgRole>
       <IdleDialog isOpen={idle.isWarning} secondsLeft={idle.secondsLeft} onKeep={idle.keepAlive} onSignOut={() => void end("signout")} />
     </RequireAal2>

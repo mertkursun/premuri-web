@@ -1,0 +1,70 @@
+import { UserRound } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useConsents, usePatients, useStaffLinks } from "../../hooks/orgQueries";
+import { useOrgScope } from "../../hooks/useOrgScope";
+import { useStaffNames } from "../../hooks/useStaffNames";
+import { filterManage, isWaiting, toManageRows, type ConsentLabel, type ManageRow } from "../../lib/manageModel";
+import { PATHS } from "../../routes/paths";
+import { ConsoleLink } from "../../routes/Redirect";
+import { DataTable, type Column } from "../ui/DataTable";
+import { SearchField } from "../ui/SearchField";
+import { EmptyState, LoadError, SkeletonRows } from "../ui/states";
+import { Tag, type TagTone } from "../ui/Tag";
+import { NewPatientLink } from "./NewPatientLink";
+
+const CONSENT_TONE: Record<ConsentLabel, TagTone> = { granted: "success", attested: "success", pending: "primary", none: "primary", declined: "warning", revoked: "neutral" };
+
+/** The register of patient groups, and with `onlyWaiting` the consent list. Reads no clinical data and writes no audit row. */
+export function ManageView({ onlyWaiting }: { onlyWaiting: boolean }) {
+  const { t } = useTranslation("console");
+  const { orgId, format } = useOrgScope();
+  const names = useStaffNames();
+  const patients = usePatients(orgId);
+  const consents = useConsents(orgId);
+  const links = useStaffLinks(orgId);
+  const [query, setQuery] = useState("");
+  const [showClosed, setShowClosed] = useState(false);
+  const all = useMemo(() => (patients.data && consents.data && links.data ? toManageRows(patients.data, consents.data, links.data) : null), [patients.data, consents.data, links.data]);
+  const error = patients.error ?? consents.error ?? links.error;
+
+  if (!all && error) return <LoadError error={error} onRetry={() => [patients, consents, links].forEach((read) => void read.refetch())} />;
+  if (!all) return <SkeletonRows />;
+  if (all.length === 0) return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<NewPatientLink />} />;
+
+  const rows = filterManage(all, { query, onlyWaiting, showClosed });
+  const columns: Column<ManageRow>[] = [
+    {
+      id: "patient",
+      header: t("overview.col.patient"),
+      isRowHeader: true,
+      render: ({ patient }) => (patient.groupId ? <ConsoleLink className="pc-row-link" to={`${PATHS.patients}/${patient.groupId}`}>{patient.displayName}</ConsoleLink> : patient.displayName),
+    },
+    { id: "ref", header: t("manage.ref"), render: ({ patient }) => patient.externalRef ?? t("common.none") },
+    { id: "address", header: t("manage.address"), render: ({ patient }) => <span className="pc-cell-clip" title={patient.addressLine ?? undefined}>{patient.addressLine ?? t("common.none")}</span> },
+    { id: "consent", header: t("manage.consent"), render: (row) => <Tag tone={CONSENT_TONE[row.consent]}>{t(`consent.label.${row.consent}`)}</Tag> },
+    { id: "lead", header: t("manage.lead"), render: (row) => (row.leadIds.length > 0 ? row.leadIds.map(names.byMember).join(", ") : t("common.none")) },
+    { id: "staff", header: t("manage.staff"), render: (row) => <span className="pc-num">{format.number(row.staffCount)}</span> },
+    { id: "created", header: t("manage.created"), render: ({ patient }) => <span className="pc-num">{format.date(patient.createdAt)}</span> },
+    { id: "status", header: t("manage.status"), render: ({ patient }) => t(`manage.state.${patient.status}`) },
+  ];
+  return (
+    <section className="pc-card pc-panel" aria-label={t(onlyWaiting ? "manage.consentTitle" : "manage.title")}>
+      <div className="pc-panel__bar">
+        <SearchField id="manage-search" label={t("manage.search")} value={query} onChange={setQuery} />
+        <span className="pc-check">
+          <input id="manage-closed" type="checkbox" checked={showClosed} onChange={(event) => setShowClosed(event.target.checked)} />
+          <label htmlFor="manage-closed">{t("manage.showClosed")}</label>
+        </span>
+        <p className="pc-caption pc-num" role="status">{t("manage.count", { count: rows.length })}</p>
+      </div>
+      {rows.length > 0 ? (
+        <DataTable caption={t("manage.title")} columns={columns} rows={rows} rowKey={(row) => row.patient.id} />
+      ) : query.trim() ? (
+        <EmptyState icon={UserRound} title={t("manage.noMatch", { query: query.trim() })} action={<button type="button" className="pc-link" onClick={() => setQuery("")}>{t("org.clearSearch")}</button>} />
+      ) : (
+        <EmptyState icon={UserRound} tone="success" title={t(onlyWaiting && !all.some(isWaiting) ? "manage.noneWaiting" : "manage.noneActive")} />
+      )}
+    </section>
+  );
+}

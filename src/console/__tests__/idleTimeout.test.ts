@@ -41,4 +41,47 @@ describe("useIdleTimeout", () => {
     act(() => vi.advanceTimersByTime(IDLE_TIMEOUT_MS * 2));
     expect(onTimeout).not.toHaveBeenCalled();
   });
+
+  /* A sleeping computer runs no timers: only the clock moves on. */
+  const sleep = (ms: number) => vi.setSystemTime(Date.now() + ms);
+
+  it.each(["pointermove", "keydown", "pointerdown", "scroll"])("signs out when a %s comes before the timer after waking", (name) => {
+    const onTimeout = vi.fn();
+    renderHook(() => useIdleTimeout({ isEnabled: true, onTimeout }));
+    sleep(IDLE_TIMEOUT_MS + 1000);
+    act(() => void window.dispatchEvent(new Event(name)));
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+    act(() => vi.advanceTimersByTime(5000));
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+  });
+
+  it("signs out on focus and on visibilitychange after waking", () => {
+    for (const [target, name] of [[window, "focus"], [document, "visibilitychange"]] as const) {
+      const onTimeout = vi.fn();
+      const hook = renderHook(() => useIdleTimeout({ isEnabled: true, onTimeout }));
+      sleep(IDLE_TIMEOUT_MS);
+      act(() => void target.dispatchEvent(new Event(name)));
+      expect(onTimeout).toHaveBeenCalledTimes(1);
+      hook.unmount();
+    }
+  });
+
+  it("does not let the dialog's button revive a session that ran out while asleep", () => {
+    const onTimeout = vi.fn();
+    const { result } = renderHook(() => useIdleTimeout({ isEnabled: true, onTimeout }));
+    act(() => vi.advanceTimersByTime(IDLE_TIMEOUT_MS - 30_000));
+    expect(result.current.isWarning).toBe(true);
+    sleep(60_000);
+    act(() => result.current.keepAlive());
+    expect(onTimeout).toHaveBeenCalledTimes(1);
+  });
+
+  it("warns instead of quietly extending when input comes in the last minute after waking", () => {
+    const onTimeout = vi.fn();
+    const { result } = renderHook(() => useIdleTimeout({ isEnabled: true, onTimeout }));
+    sleep(IDLE_TIMEOUT_MS - 30_000);
+    act(() => void window.dispatchEvent(new Event("pointermove")));
+    expect(result.current.isWarning).toBe(true);
+    expect(onTimeout).not.toHaveBeenCalled();
+  });
 });

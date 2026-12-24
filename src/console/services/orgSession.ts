@@ -1,3 +1,4 @@
+import { done, run } from "./call";
 import { ORG_ROLES, type OrgMembership, type OrgRole, type OrgStatus } from "../types/org";
 import { toOrgError, type OrgError } from "./errors";
 import { getSupabase } from "./supabase";
@@ -69,11 +70,4 @@ export async function fetchOrgRole(orgId: string): Promise<OrgResult<OrgRole | n
 }
 
 /** Records the confidentiality pledge for the caller's membership in one organization. */
-export async function acknowledgeConfidentiality(orgId: string): Promise<OrgResult<true>> {
-  try {
-    const { error } = await getSupabase().rpc(RPC.ackConfidentiality, { p_org_id: orgId });
-    return error ? { ok: false, error: toOrgError(error) } : { ok: true, data: true };
-  } catch (error: unknown) {
-    return { ok: false, error: toOrgError(error) };
-  }
-}
+export const acknowledgeConfidentiality = (orgId: string): Promise<OrgResult<true>> => run(() => getSupabase().rpc(RPC.ackConfidentiality, { p_org_id: orgId }), done);

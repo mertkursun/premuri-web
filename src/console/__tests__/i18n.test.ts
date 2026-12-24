@@ -11,6 +11,8 @@ function keys(tree: Tree, prefix = ""): string[] {
 /** Every console component's source, read by Vite at test time (tests excluded). */
 const SOURCES = import.meta.glob<string>(["../**/*.tsx", "!./**"], { query: "?raw", import: "default", eager: true });
 
+const CODE = { ...SOURCES, ...import.meta.glob<string>(["../**/*.ts", "!./**"], { query: "?raw", import: "default", eager: true }) };
+
 describe("console i18n", () => {
   it("has the same keys in Turkish and English", () => {
     expect(keys(en as Tree).sort()).toEqual(keys(tr as Tree).sort());
@@ -25,6 +27,13 @@ describe("console i18n", () => {
   it("uses Turkish characters, not ASCII stand-ins, in common words", () => {
     const text = JSON.stringify(tr);
     for (const ascii of ["Giris", "Sifre", "Kurulus", "Cikis", "Guvenlik", "Dogrula"]) expect(text).not.toContain(ascii);
+  });
+
+  it("defines every key a component or hook asks for by name", () => {
+    const known = new Set(keys(tr as Tree).map((key) => key.replace(/_(one|other)$/, "")));
+    const asked = Object.values(CODE).flatMap((raw) => [...raw.matchAll(/\bt\("([A-Za-z_][\w.-]*)"/g)].map((match) => match[1] ?? ""));
+    expect(asked.length).toBeGreaterThan(200);
+    expect([...new Set(asked)].filter((key) => !known.has(key))).toEqual([]);
   });
 
   it("keeps user-facing text out of the components", () => {

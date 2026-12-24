@@ -61,9 +61,12 @@ services:
       - path: /*
         name: Strict-Transport-Security
         value: max-age=31536000; includeSubDomains
+      # 'wasm-unsafe-eval' lets the console's PDF reports compile their WebAssembly layout engine; it does not allow eval().
+      # Keep one rule for the whole site: of two matching rules with the same name Render sends only one, and which one
+      # differs from path to path (measured on premuri.app, December 2026). Check: npm run check:pdf-csp
       - path: /*
         name: Content-Security-Policy
-        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://usodennqvqbxtjrtwocb.supabase.co wss://usodennqvqbxtjrtwocb.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+        value: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://usodennqvqbxtjrtwocb.supabase.co wss://usodennqvqbxtjrtwocb.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
       # Private token pages (/card, /ack): the token lives in the URL fragment; never cache or index.
       - path: /card/*
         name: Cache-Control

@@ -31,3 +31,254 @@ export const isConsoleRole = (role: OrgRole): role is ConsoleRole => (CONSOLE_RO
 /** A membership that may use the console right now. */
 export const isConsoleMembership = (m: OrgMembership): boolean =>
   m.status === "active" && m.orgStatus !== "terminated" && isConsoleRole(m.role);
+
+/* ── Console rows (ENTERPRISE-PRD §6.1; shapes from migrations 20270110000003–…13) ── */
+
+export const CONSENT_STATUSES = ["pending", "granted", "declined", "revoked"] as const;
+export type ConsentStatus = (typeof CONSENT_STATUSES)[number];
+export const CONSENT_METHODS = ["in_app", "written_attestation"] as const;
+export type ConsentMethod = (typeof CONSENT_METHODS)[number];
+export const CONSENT_SUBJECTS = ["patient", "legal_representative"] as const;
+export type ConsentSubject = (typeof CONSENT_SUBJECTS)[number];
+export const PATIENT_STATUSES = ["pending_consent", "active", "detached", "archived"] as const;
+export type PatientStatus = (typeof PATIENT_STATUSES)[number];
+export const ALERT_KINDS = ["sos", "checkin_missed", "visit_missed", "dose_late", "stock_low"] as const;
+export type OrgAlertKind = (typeof ALERT_KINDS)[number];
+export const ALERT_STATUSES = ["open", "acknowledged", "resolved"] as const;
+export type OrgAlertStatus = (typeof ALERT_STATUSES)[number];
+export const VISIT_STATUSES = ["open", "completed", "auto_closed", "voided"] as const;
+export type VisitStatus = (typeof VISIT_STATUSES)[number];
+export const SHIFT_STATUSES = ["scheduled", "cancelled"] as const;
+export type ShiftStatus = (typeof SHIFT_STATUSES)[number];
+export const DOSE_STATUSES = ["given", "declined", "late", "pending"] as const;
+export type DoseStatus = (typeof DOSE_STATUSES)[number];
+/** Group roles staff can hold (`org_assign_staff`). */
+export const STAFF_GROUP_ROLES = ["caregiver", "admin"] as const;
+export type StaffGroupRole = (typeof STAFF_GROUP_ROLES)[number];
+/** Roles of a family invite code (`org_create_family_invite`). */
+export const FAMILY_ROLES = ["viewer", "caregiver", "patient"] as const;
+export type FamilyRole = (typeof FAMILY_ROLES)[number];
+export const GROUP_ROLES = ["admin", "caregiver", "viewer", "patient"] as const;
+export type GroupRole = (typeof GROUP_ROLES)[number];
+/** Roles an invite can carry (`org_member_invites.role`). */
+export const INVITE_ROLES = ["caregiver", "coordinator", "manager"] as const;
+export type InviteRole = (typeof INVITE_ROLES)[number];
+
+/** One row of `console_group_overview`. Metrics are null when the console may not read the group. */
+export interface GroupOverviewRow {
+  groupId: string;
+  orgPatientId: string;
+  patientDisplayName: string;
+  externalRef: string | null;
+  patientStatus: PatientStatus;
+  consentStatus: ConsentStatus | null;
+  hasAccess: boolean;
+  priority: number;
+  dosesPlanned: number | null;
+  dosesGiven: number | null;
+  dosesDeclined: number | null;
+  dosesLate: number | null;
+  lastCheckinAt: string | null;
+  hasOpenSos: boolean;
+  hasActiveEscalation: boolean;
+  lowStockCount: number;
+  openVisitCaregiver: string | null;
+  nextShiftAt: string | null;
+  oldestEventAt: string | null;
+}
+
+export interface OrgAlert {
+  id: string;
+  groupId: string | null;
+  patientName: string | null;
+  externalRef: string | null;
+  addressLine: string | null;
+  kind: OrgAlertKind;
+  status: OrgAlertStatus;
+  occurredAt: string;
+  acknowledgedBy: string | null;
+  acknowledgedAt: string | null;
+  resolvedBy: string | null;
+  resolvedAt: string | null;
+}
+
+export interface OrgPatient {
+  id: string;
+  groupId: string | null;
+  displayName: string;
+  externalRef: string | null;
+  addressLine: string | null;
+  hasGeo: boolean;
+  status: PatientStatus;
+  createdAt: string;
+}
+
+export interface GroupConsent {
+  id: string;
+  groupId: string | null;
+  status: ConsentStatus;
+  method: ConsentMethod;
+  subject: ConsentSubject;
+  subjectUserId: string | null;
+  subjectName: string | null;
+  attestedBy: string | null;
+  documentRef: string | null;
+  signedOn: string | null;
+  requestedAt: string;
+  grantedAt: string | null;
+  revokedAt: string | null;
+}
+
+export interface GroupDose { medicationId: string; name: string; time: string; status: DoseStatus }
+export interface GroupCheckinDay { date: string; checkedInAt: string | null }
+export interface GroupAlert { id: string; kind: OrgAlertKind; status: OrgAlertStatus; occurredAt: string; acknowledgedAt: string | null }
+export interface GroupTeamMember { userId: string; name: string | null; role: GroupRole; isStaff: boolean; orgMemberId: string | null }
+export interface GroupShift { id: string; /** Null after the account was deleted. */ caregiverUserId: string | null; startsAt: string; endsAt: string; status: ShiftStatus }
+export interface GroupVisit {
+  id: string;
+  caregiverName: string;
+  checkInAt: string;
+  checkOutAt: string | null;
+  status: VisitStatus;
+  isOffline: boolean;
+  isCorrected: boolean;
+  checkInDistanceM: number | null;
+  shiftId: string | null;
+}
+
+/** `console_group_detail`: every call writes one `view_group` audit row. */
+export interface GroupDetail {
+  groupId: string;
+  doses: GroupDose[];
+  checkins: GroupCheckinDay[];
+  openAlerts: GroupAlert[];
+  team: GroupTeamMember[];
+  shifts: GroupShift[];
+  visits: GroupVisit[];
+}
+
+export interface StaffMember {
+  memberId: string;
+  userId: string;
+  role: OrgRole;
+  status: OrgMemberStatus;
+  joinedAt: string;
+  offboardedAt: string | null;
+  /** Null when the server gives the console no readable name for this person. */
+  name: string | null;
+  /** Active staff only, and only for owners and managers. */
+  email: string | null;
+  lastVisitAt: string | null;
+}
+
+/** A staff row of a patient group (`care_group_members` with `org_member_id`). */
+export interface StaffLink { groupId: string; memberId: string; role: StaffGroupRole; joinedAt: string | null }
+/** Group and carer are null once that group left the organization or that account was deleted; the shift stays on record. */
+export interface StaffShift { id: string; groupId: string | null; orgPatientId: string | null; caregiverUserId: string | null; startsAt: string; endsAt: string }
+export interface StaffVisit { id: string; patientName: string | null; checkInAt: string; checkOutAt: string | null; status: VisitStatus }
+export interface PendingInvite { id: string; email: string; role: InviteRole; expiresAt: string }
+export interface OffboardImpact { groups: number; futureShifts: number; openVisits: number; /** Null when the person's address is not known here. */ pendingInvites: number | null }
+/** A family place (no employment behind it) that a member already had; it stays until someone removes it. */
+export const FAMILY_SEAT_ROLES = ["viewer", "caregiver"] as const;
+export interface FamilySeat { seatId: string; memberId: string; groupId: string; patientName: string | null; role: (typeof FAMILY_SEAT_ROLES)[number]; joinedAt: string; /** This person's approval carries the organization's access. */ isConsentSubject: boolean }
+export interface SeatUsage { limit: number; used: number }
+/** Someone of the family who may be asked for consent (`org_consent_candidates`). */
+export const CANDIDATE_ROLES = ["patient", "viewer", "caregiver"] as const;
+export interface ConsentCandidate { userId: string; name: string | null; role: (typeof CANDIDATE_ROLES)[number] }
+export interface InviteSummary { created: number; skippedExisting: number; skippedInvalid: number; failed: number }
+
+/* ── Shifts, visits, reports, usage, audit, settings (E37–E42; migrations 20270110000006–…13) ── */
+
+/** `caregiverName` is the name at the time of planning; `orgPatientId` outlives the group. */
+export interface OrgShift extends StaffShift { caregiverName: string | null; note: string | null }
+/** A shift that can still be planned with: both the group and the account exist. */
+export type LiveShift = OrgShift & { groupId: string; caregiverUserId: string };
+export const isLiveShift = (shift: OrgShift): shift is LiveShift => shift.groupId !== null && shift.caregiverUserId !== null;
+/** The columns a console user may write on `org_shifts`. */
+export interface ShiftInput { groupId: string; caregiverUserId: string; startsAt: string; endsAt: string; note: string | null }
+
+export const LOCATION_STATUSES = ["not_requested", "ok", "unavailable"] as const;
+export type LocationStatus = (typeof LOCATION_STATUSES)[number];
+export interface OrgVisit {
+  id: string;
+  groupId: string | null;
+  patientName: string | null;
+  caregiverUserId: string | null;
+  caregiverName: string;
+  shiftId: string | null;
+  checkInAt: string;
+  checkOutAt: string | null;
+  /** When the row reached the server; a correction may go back 7 days from here. */
+  createdAt: string | null;
+  status: VisitStatus;
+  isOffline: boolean;
+  isCorrected: boolean;
+  distanceInM: number | null;
+  distanceOutM: number | null;
+  locationIn: LocationStatus;
+  locationOut: LocationStatus;
+}
+export interface VisitCorrection { id: string; visitId: string; correctedBy: string | null; reason: string; correctedAt: string; oldIn: string | null; oldOut: string | null }
+/** `org_correct_visit(p_patch)`: only the keys that change. */
+export interface VisitPatch { check_in_at?: string; check_out_at?: string; status?: "completed" | "voided" }
+
+/** One patient month, counted by the server (`console_report_data`, `console_org_summary`). */
+export interface MonthReport {
+  groupId: string;
+  patientName: string;
+  externalRef: string | null;
+  dosesPlanned: number;
+  dosesGiven: number;
+  dosesDeclined: number;
+  dosesMissed: number;
+  checkinDays: number;
+  sosCount: number;
+  escalationCount: number;
+  visitCount: number;
+  visitMinutes: number;
+  shiftsPlanned: number;
+  shiftsWithVisit: number;
+}
+
+export interface UsageMonth { month: string; patientMonths: number; seatMonths: number; currency: string; patientUnit: number; seatUnit: number; total: number }
+export interface OrgContract { planCode: string; startsOn: string; endsOn: string | null }
+
+export const AUDIT_ACTIONS = [
+  "view_dashboard", "view_group", "view_alert", "export_pdf", "export_csv", "ack_alert", "resolve_alert", "group_open_mobile", "patient_create", "patient_update",
+  "consent_request", "consent_grant", "consent_decline", "consent_attest",
+  "consent_revoke", "group_detach", "group_archive", "family_invite", "family_seat_remove", "family_person_remove", "group_purge", "staff_invite", "staff_invite_cancel", "staff_join", "staff_assign", "staff_unassign", "staff_role_change", "staff_offboard",
+  "shift_change", "visit_correct", "settings_change", "audit_export", "owner_missing", "owner_appoint",
+  "view_mobile", "staff_step_enroll", "staff_step_reset", "staff_step_confirm",
+] as const;
+export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+export interface AuditEntry {
+  id: number;
+  actorUserId: string | null;
+  actorRole: string;
+  /** Null for an action this console version does not know; `rawAction` then carries the server's word. */
+  action: AuditAction | null;
+  rawAction: string;
+  orgPatientId: string | null;
+  occurredAt: string;
+  detail: Readonly<Record<string, string>>;
+}
+export interface ChainResult { isOk: boolean; checked: number; firstBadId: number | null }
+
+export const LOCATION_MODES = ["off", "distance"] as const;
+export type LocationMode = (typeof LOCATION_MODES)[number];
+export interface OrgSettings {
+  name: string;
+  legalName: string;
+  timezone: string;
+  controllerEmail: string | null;
+  locationMode: LocationMode;
+  isAiEnabled: boolean;
+  dpaVersion: string | null;
+  dpaAcceptedAt: string | null;
+  dpaAcceptedBy: string | null;
+}
+/** Owner-writable columns of `organizations`. */
+export interface OrgSettingsPatch { name?: string; legal_name?: string; timezone?: string; controller_contact_email?: string; visit_location_mode?: LocationMode; ai_enabled?: boolean; dpa_version?: string }
+export const RETENTION_KEYS = ["visit_retention_months", "shift_retention_months", "alert_retention_months", "audit_retention_months", "consent_retention_months", "usage_retention_months", "invite_retention_days", "terminated_purge_days"] as const;
+export type RetentionKey = (typeof RETENTION_KEYS)[number];
+export interface OrgPolicy { dpaVersion: string; retention: Readonly<Partial<Record<RetentionKey, number>>> }

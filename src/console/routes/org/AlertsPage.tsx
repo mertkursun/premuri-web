@@ -1,0 +1,131 @@
+import { BellRing, Siren } from "lucide-react";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { AlertDetail } from "../../components/alerts/AlertDetail";
+import { AlertFeed } from "../../components/alerts/AlertFeed";
+import { NotifyButton } from "../../components/alerts/NotifyButton";
+import { DetailPanel } from "../../components/ui/DetailPanel";
+import { Button } from "../../components/ui/Button";
+import { Notice } from "../../components/ui/Notice";
+import { Segment } from "../../components/ui/Segment";
+import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { useLiveAlerts } from "../../hooks/liveContext";
+import { useResolvedToday } from "../../hooks/orgQueries";
+import { useAlertActions } from "../../hooks/useAlertActions";
+import { useNow } from "../../hooks/useNow";
+import { useOrgScope } from "../../hooks/useOrgScope";
+import { useStaffNames } from "../../hooks/useStaffNames";
+import { countByStatus, unseenAlerts, visibleAlerts } from "../../lib/alertsModel";
+import { kindOfAlert } from "../../lib/overviewModel";
+import { ALERT_KINDS, type OrgAlert, type OrgAlertKind, type OrgAlertStatus } from "../../types/org";
+import { goTo, useConsoleLocation } from "../location";
+import { PATHS, withQuery } from "../paths";
+
+const NONE: ReadonlySet<string> = new Set();
+/** The row that opens an alert; null once the alert has moved to another list. */
+const openerOf = (id: string | undefined): HTMLElement | null => (id ? document.querySelector<HTMLElement>(`[data-alert="${CSS.escape(id)}"]`) : null);
+const idsOf = (alerts: readonly OrgAlert[]): ReadonlySet<string> => new Set(alerts.map((alert) => alert.id));
+const select = (id: string | null) => goTo(withQuery(PATHS.alerts, { id }), { replace: true });
+
+/** Which alerts the list already holds. New ones wait behind the banner until "Show" (DESIGN-CONSOLE §13.7). */
+function useKnownAlerts(alerts: readonly OrgAlert[] | undefined) {
+  const [known, setKnown] = useState<ReadonlySet<string> | null>(null);
+  const [fresh, setFresh] = useState<ReadonlySet<string>>(NONE);
+  if (known === null && alerts) setKnown(idsOf(alerts));
+  const unseen = alerts && known ? unseenAlerts(alerts, known) : [];
+  const show = () => {
+    setFresh(idsOf(unseen));
+    setKnown(new Set([...(known ?? []), ...unseen.map((alert) => alert.id)]));
+  };
+  return { known: known ?? NONE, fresh, unseen, show };
+}
+
+/** `/console/alerts` (E32). */
+export function AlertsPage() {
+  const { t } = useTranslation("console");
+  const { orgId, timeZone, userId, format } = useOrgScope();
+  const { query } = useConsoleLocation();
+  const live = useLiveAlerts();
+  const [status, setStatus] = useState<OrgAlertStatus>("open");
+  const [kind, setKind] = useState<OrgAlertKind | null>(null);
+  const resolved = useResolvedToday(orgId, timeZone, true);
+  const actions = useAlertActions(orgId, userId);
+  const names = useStaffNames();
+  const now = useNow();
+  const { known, fresh, unseen, show } = useKnownAlerts(live.alerts);
+  const alerts = useMemo(() => [...(live.alerts ?? []).filter((alert) => alert.status !== "resolved"), ...(resolved.data ?? [])], [live.alerts, resolved.data]);
+  const shown = visibleAlerts(alerts, { status, kind }, known);
+  const selected = alerts.find((alert) => alert.id === query.get("id")) ?? null;
+  const source = status === "resolved" ? { data: resolved.data, error: resolved.error, refetch: () => void resolved.refetch() } : { data: live.alerts, error: live.error, refetch: live.refetch };
+
+  return (
+    <div className="pc-stack">
+      <div className="pc-pagebar">
+        <Segment
+          label={t("alerts.segment")}
+          value={status}
+          options={[
+            { value: "open", label: t("alerts.open"), count: live.alerts && countByStatus(live.alerts, "open") },
+            { value: "acknowledged", label: t("alerts.acknowledged"), count: live.alerts && countByStatus(live.alerts, "acknowledged") },
+            { value: "resolved", label: t("alerts.resolved"), count: resolved.data?.length },
+          ]}
+          onChange={setStatus}
+        />
+        <NotifyButton />
+      </div>
+      <KindFilter value={kind} onChange={setKind} />
+      {live.recovered === null ? null : (
+        <Notice tone="success" action={<button type="button" className="pc-link" onClick={live.dismissRecovered}>{t("common.close")}</button>}>
+          {t("live.recovered", { count: live.recovered })}
+        </Notice>
+      )}
+      <div className="pc-split" data-open={selected !== null || undefined}>
+        <section className="pc-card pc-panel" aria-label={t(`alerts.${status}`)}>
+          <div role="status">{unseen.length > 0 ? <NewItems count={unseen.length} onShow={() => { setStatus("open"); setKind(null); show(); }} /> : null}</div>
+          {source.data && source.error ? <Notice tone="error" icon="offline">{t("alerts.stale")}</Notice> : null}
+          {!source.data && source.error ? (
+            <LoadError error={source.error} onRetry={source.refetch} />
+          ) : !source.data ? (
+            <SkeletonRows />
+          ) : shown.length === 0 ? (
+            <EmptyState icon={Siren} tone={kind ? "plain" : "success"} title={kind ? t("alerts.noMatch", { kind: t(`overview.kpi.${kindOfAlert(kind)}`) }) : t(`alerts.empty.${status}`)} action={kind ? <Button variant="soft" size="sm" onClick={() => setKind(null)}>{t("overview.clearFilters")}</Button> : undefined} />
+          ) : (
+            <AlertFeed key={`${status}-${kind}`} alerts={shown} selectedId={selected?.id ?? null} newIds={fresh} actions={actions} format={format} now={now} nameOf={names.byUser} onSelect={select} />
+          )}
+        </section>
+        <DetailPanel isOpen={selected !== null} label={t("alerts.detail")} onClose={() => select(null)} returnFocus={() => openerOf(selected?.id)}>
+          {(close) => (selected ? <AlertDetail key={selected.id} alert={selected} actions={actions} now={now} nameOf={names.byUser} onClose={close} /> : null)}
+        </DetailPanel>
+      </div>
+    </div>
+  );
+}
+
+function NewItems({ count, onShow }: { count: number; onShow: () => void }) {
+  const { t } = useTranslation("console");
+  return (
+    <div className="pc-newitems">
+      <BellRing size={18} aria-hidden="true" />
+      <p className="pc-num">{t("alerts.arrived", { count })}</p>
+      <Button variant="outline" size="sm" onClick={onShow}>
+        {t("alerts.show")}
+      </Button>
+    </div>
+  );
+}
+
+function KindFilter({ value, onChange }: { value: OrgAlertKind | null; onChange: (kind: OrgAlertKind | null) => void }) {
+  const { t } = useTranslation("console");
+  return (
+    <div className="pc-filters" role="group" aria-label={t("alerts.kinds")}>
+      <button type="button" className="pc-filter" aria-pressed={value === null} onClick={() => onChange(null)}>
+        {t("alerts.allKinds")}
+      </button>
+      {ALERT_KINDS.map((kind) => (
+        <button key={kind} type="button" className="pc-filter" aria-pressed={value === kind} onClick={() => onChange(value === kind ? null : kind)}>
+          {t(`overview.kpi.${kindOfAlert(kind)}`)}
+        </button>
+      ))}
+    </div>
+  );
+}

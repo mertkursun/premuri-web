@@ -1,0 +1,59 @@
+import { lazy, Suspense, type ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+import { LiveAlertsContext } from "../../hooks/liveContext";
+import { useSosNotifications } from "../../hooks/useAlertNotifications";
+import { useOrgAlertsRealtime } from "../../hooks/useOrgAlertsRealtime";
+import { useOrgScope } from "../../hooks/useOrgScope";
+import { PATHS } from "../paths";
+import { Redirect } from "../Redirect";
+import { SkeletonRows } from "../../components/ui/states";
+import { AlertsPage } from "./AlertsPage";
+import { ComingSoonPage } from "./ComingSoonPage";
+import { NewPatientPage } from "./NewPatientPage";
+import { OverviewPage } from "./OverviewPage";
+import { PatientPage } from "./PatientPage";
+import { StaffMemberPage } from "./StaffMemberPage";
+import { StaffPage } from "./StaffPage";
+
+/* Screens that are not part of the daily watch load when they are first opened. */
+const SchedulePage = lazy(() => import("./SchedulePage").then((module) => ({ default: module.SchedulePage })));
+const VisitsPage = lazy(() => import("./VisitsPage").then((module) => ({ default: module.VisitsPage })));
+const ReportsPage = lazy(() => import("./ReportsPage").then((module) => ({ default: module.ReportsPage })));
+const AuditPage = lazy(() => import("./AuditPage").then((module) => ({ default: module.AuditPage })));
+const BillingPage = lazy(() => import("./BillingPage").then((module) => ({ default: module.BillingPage })));
+const SettingsPage = lazy(() => import("./SettingsPage").then((module) => ({ default: module.SettingsPage })));
+const LAZY_PAGES: Readonly<Record<string, () => ReactNode>> = {
+  [PATHS.schedule]: () => <SchedulePage />,
+  [PATHS.visits]: () => <VisitsPage />,
+  [PATHS.reports]: () => <ReportsPage />,
+  [PATHS.audit]: () => <AuditPage />,
+  [PATHS.billing]: () => <BillingPage />,
+  [PATHS.settings]: () => <SettingsPage />,
+};
+
+/** One live connection for the whole console session of an organization; pages, rail badge and tab title read it. */
+export function LiveAlertsProvider({ children }: { children: ReactNode }) {
+  const { orgId } = useOrgScope();
+  const live = useOrgAlertsRealtime(orgId);
+  useSosNotifications(live.alerts);
+  return <LiveAlertsContext value={live}>{children}</LiveAlertsContext>;
+}
+
+const idUnder = (path: string, base: string): string | null => (path.startsWith(`${base}/`) ? decodeURIComponent(path.slice(base.length + 1)) : null);
+
+/** The page of a console path; an address without a page keeps the placeholder. */
+export function OrgPage({ path, title, icon }: { path: string; title: string; icon: LucideIcon }) {
+  if (path === PATHS.home) return <OverviewPage />;
+  if (path === PATHS.alerts) return <AlertsPage />;
+  /* The list of care groups is a view of the overview (DESIGN-CONSOLE §8.6). */
+  if (path === PATHS.patients) return <Redirect to={`${PATHS.home}?view=manage`} />;
+  if (path === PATHS.patientsNew) return <NewPatientPage />;
+  if (path === PATHS.staff) return <StaffPage />;
+  const lazyPage = LAZY_PAGES[path];
+  if (lazyPage) return <Suspense fallback={<SkeletonRows />}>{lazyPage()}</Suspense>;
+  const groupId = idUnder(path, PATHS.patients);
+  if (groupId) return <PatientPage key={groupId} groupId={groupId} />;
+  const memberId = idUnder(path, PATHS.staff);
+  if (memberId) return <StaffMemberPage key={memberId} memberId={memberId} />;
+  return <ComingSoonPage pageTitle={title} icon={icon} isHome={false} />;
+}

@@ -1,9 +1,10 @@
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { fetchMyMemberships } from "../services/orgSession";
 import type { OrgMembership } from "../types/org";
 import { useAuth } from "./authContext";
 import { membershipsKey, OrgContext, type OrgState } from "./orgContext";
+import { purgeOrg } from "./purge";
 
 const SELECTED_KEY = "pc.org";
 /* Only an id, so that the next login can list it first ("Son kullanılan"); no names or roles are stored. */
@@ -32,6 +33,7 @@ export function OrgProvider({ children }: { children: ReactNode }) {
   const [selectedId, setSelectedId] = useState<string | null>(() => readStorage(window.sessionStorage, SELECTED_KEY));
   const [lastUsedOrgId, setLastUsedOrgId] = useState<string | null>(() => readStorage(window.localStorage, LAST_USED_KEY));
 
+  const queryClient = useQueryClient();
   const query = useQuery({
     queryKey: membershipsKey(userId, currentAal),
     enabled: status === "signedIn" && userId !== null,
@@ -44,11 +46,12 @@ export function OrgProvider({ children }: { children: ReactNode }) {
   });
 
   const selectOrg = useCallback((orgId: string) => {
+    if (selectedId !== null && selectedId !== orgId) purgeOrg(queryClient, selectedId);
     setSelectedId(orgId);
     setLastUsedOrgId(orgId);
     writeStorage(window.sessionStorage, SELECTED_KEY, orgId);
     writeStorage(window.localStorage, LAST_USED_KEY, orgId);
-  }, []);
+  }, [queryClient, selectedId]);
 
   const clearOrg = useCallback(() => {
     setSelectedId(null);

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { AuthProvider } from "./auth/AuthProvider";
 import { OrgProvider } from "./auth/OrgProvider";
 import { ThemeContext } from "./hooks/themeContext";
+import { useDisplayPreferences } from "./hooks/preferences";
 import { useTheme } from "./hooks/useTheme";
 import { registerConsoleNs } from "./i18n/ns";
 import { BASE_TRANSITION } from "./motion";
@@ -15,6 +16,11 @@ import "./styles/tokens.css";
 import "./styles/console.css";
 import "./styles/auth.css";
 import "./styles/shell.css";
+import "./styles/data.css";
+import "./styles/screens.css";
+import "./styles/schedule.css";
+import "./styles/records.css";
+import "./styles/settings.css";
 
 registerConsoleNs();
 
@@ -28,16 +34,19 @@ export default function ConsoleRoot() {
   const [queryClient] = useState(
     () => new QueryClient({ defaultOptions: { queries: { staleTime: STALE_MS, retry: 1, refetchOnWindowFocus: false } } }),
   );
-  const { theme, toggle } = useTheme();
-  const themeState = useMemo(() => ({ theme, toggle }), [theme, toggle]);
+  const { theme, choice, choose, toggle } = useTheme();
+  const themeState = useMemo(() => ({ theme, choice, choose, toggle }), [theme, choice, choose, toggle]);
+  const { density } = useDisplayPreferences();
   const { path } = useConsoleLocation();
   return (
     <QueryClientProvider client={queryClient}>
+      {/* Console addresses hold patient ids. The site's header rule is not reliable per path on Render, and index.html is shared. */}
+      <meta name="referrer" content="no-referrer" />
       <ThemeContext value={themeState}>
         <MotionConfig reducedMotion="user" transition={BASE_TRANSITION}>
           <AuthProvider>
             <OrgProvider>
-              <div className="pc" data-theme={theme}>
+              <div className="pc" data-theme={theme} data-density={density}>
                 <LayoutGroup id="pc">{isLoginPath(path) ? <LoginArea path={path} /> : <OrgArea />}</LayoutGroup>
               </div>
             </OrgProvider>

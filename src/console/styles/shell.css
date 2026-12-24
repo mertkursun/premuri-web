@@ -66,7 +66,7 @@
   min-height: var(--pc-topbar-h); padding: 0 32px;
   background: var(--pc-surface); border-bottom: 1px solid var(--pc-border);
 }
-.pc-topbar__title { margin: 0; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
+.pc-topbar__title { flex: 1; min-width: 0; margin: 0; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
 .pc-shell__main { flex: 1; width: 100%; max-width: 1600px; padding: 24px 32px; scroll-padding-top: var(--pc-topbar-h); }
 .pc-shell__banner { margin-bottom: 16px; }
 
@@ -75,17 +75,38 @@
 @media (min-width: 1024px) and (max-width: 1279px) {
   .pc-rail { flex-basis: 72px; width: 72px; padding-inline: 12px; }
   .pc-rail .pc-wordmark, .pc-rail__heading, .pc-switch__name, .pc-switch__trigger > svg, .pc-rail__email { display: none; }
-  .pc-rail__item > span:not(.pc-rail__indicator), .pc-rail__signout > span {
+  .pc-rail__item > span:not(.pc-rail__indicator, .pc-rail__badge), .pc-rail__signout > span {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
   .pc-rail__item, .pc-rail__signout { justify-content: center; padding: 0; }
+  .pc-rail__item .pc-rail__badge { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
   .pc-switch__trigger, .pc-switch--static { justify-content: center; padding: 6px; min-height: 52px; }
   .pc-switch__menu { inset-inline: 0 auto; width: 280px; }
 }
 @media (max-width: 1279px) {
   .pc-topbar, .pc-shell__main { padding-inline: 20px; }
 }
-@media (max-width: 1023px) {
-  .pc-shell { flex-direction: column; }
-  .pc-rail { position: static; width: auto; height: auto; flex: none; }
+/* < 1024: the rail lives in a drawer behind the menu button. */
+.pc-topbar > .pc-icon-btn { flex: none; }
+.pc-rail__brand { display: flex; align-items: center; gap: 8px; }
+.pc-rail__close { margin-inline-start: auto; color: var(--pc-rail-text); border-color: var(--pc-rail-line); background: transparent; }
+.pc-drawer .pc-rail { position: static; width: auto; height: auto; border: 0; overflow: visible; }
+
+/* Phones and strong zoom: status and preferences move to a second line instead of pushing the page wider. */
+@media (max-width: 560px) {
+  .pc-topbar { flex-wrap: wrap; gap: 4px 12px; padding-block: 8px; }
+  .pc-topbar__title { font-size: 1.25rem; }
+  .pc-topbar__end { flex: 1 0 100%; justify-content: space-between; }
 }
+
+/* Drawers (§13.10): modal sheets on the top layer. */
+.pc-drawer {
+  position: fixed; margin: 0; padding: 0; max-width: none; max-height: none; border: 0; overflow: hidden;
+  background: var(--pc-surface); color: var(--pc-text); box-shadow: var(--pc-shadow-dialog);
+}
+.pc-drawer::backdrop { background: var(--pc-scrim); }
+.pc-drawer__body { max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain; }
+.pc-drawer--top { inset: 0 0 auto; width: 100%; background: var(--pc-rail); }
+.pc-drawer--end { inset-block: 0; inset-inline: auto 0; width: min(440px, 100%); height: 100dvh; }
+.pc-drawer--end .pc-card { border: 0; border-radius: 0; box-shadow: none; }
+@media (forced-colors: active) { .pc-drawer { border: 1px solid CanvasText; } }

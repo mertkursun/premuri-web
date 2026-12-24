@@ -53,7 +53,7 @@
 .pc-step__lead { margin: 0; color: var(--pc-muted); }
 .pc-step__links { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: flex-start; }
 .pc-step__sales { display: grid; gap: 6px; padding-top: 20px; border-top: 1px solid var(--pc-border); font-size: 0.9375rem; }
-.pc-form { display: grid; gap: 16px; }
+.pc-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .pc-form__forgot { justify-self: start; }
 .pc-legal { display: flex; gap: 16px; flex-wrap: wrap; }
 .pc-rule { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 0.875rem; color: var(--pc-muted); }
@@ -63,7 +63,7 @@
 .pc-details[open] > summary { margin-bottom: 12px; }
 
 /* OTP: one input, six drawn cells (56 × 64, radius 12, 28/34 600 tabular) */
-.pc-otp { display: grid; gap: 6px; }
+.pc-otp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
 .pc-otp__box { position: relative; width: max-content; max-width: 100%; }
 .pc-otp__input {
   position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0;
@@ -71,11 +71,12 @@
 }
 .pc-otp__cells { display: flex; gap: 8px; pointer-events: none; }
 .pc-otp__cell {
-  display: grid; place-items: center; width: 56px; height: 64px;
+  display: grid; place-items: center; flex: 0 1 56px; min-width: 0; height: 64px;
   border: 1px solid var(--pc-border-strong); border-radius: 12px; background: var(--pc-surface);
   font-size: 1.75rem; line-height: 1.21; font-weight: 600; font-variant-numeric: tabular-nums;
 }
 .pc-otp__cell.is-group { margin-inline-start: 12px; }
+@media (max-width: 420px) { .pc-otp__cells { gap: 4px; } }
 .pc-otp__cell.is-caret { border: 2px solid var(--pc-focus); }
 .pc-otp--error .pc-otp__cell { border-color: var(--pc-danger); }
 @media (prefers-reduced-motion: no-preference) {
@@ -129,7 +130,7 @@
   border-radius: 10px; background: var(--pc-surface-sunk); font-weight: 600; font-size: 0.875rem;
 }
 .pc-org__text { display: grid; flex: 1; min-width: 0; }
-.pc-org__name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-org__name { font-weight: 600; overflow-wrap: anywhere; }
 .pc-org__state { display: inline-flex; gap: 6px; align-items: center; font-size: 0.875rem; color: var(--pc-muted); white-space: nowrap; }
 .pc-org__chevron { flex: none; color: var(--pc-muted); }
 
