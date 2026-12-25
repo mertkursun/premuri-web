@@ -57,3 +57,18 @@ export const fetchSettingsChanges = (orgId: string): Promise<OrgResult<SettingsC
     () => getSupabase().from("org_access_log").select(COLUMNS).eq("org_id", orgId).eq("action", "settings_change").order("id", { ascending: false }).limit(LAST_CHANGES),
     (data) => (Array.isArray(data) ? list(data, parseAudit).map((entry) => ({ fields: (entry.detail.fields ?? "").split(", "), actorUserId: entry.actorUserId, occurredAt: entry.occurredAt })) : null),
   );
+
+const HISTORY_ROWS = 50;
+const ASSIGNMENT_ACTIONS: readonly AuditAction[] = ["staff_assign", "staff_unassign"];
+/** Whose history: a person's seats (the `member_id` of the audit detail) or a patient's staff. */
+export type AssignmentScope = { memberId: string } | { orgPatientId: string };
+
+/** The newest assign and remove rows of one person or one patient (owner and manager; a plain read of the log). */
+export const fetchAssignmentHistory = (orgId: string, scope: AssignmentScope): Promise<OrgResult<AuditEntry[]>> =>
+  run(
+    () => {
+      const query = getSupabase().from("org_access_log").select(COLUMNS).eq("org_id", orgId).in("action", [...ASSIGNMENT_ACTIONS]);
+      return ("memberId" in scope ? query.eq("detail->>member_id", scope.memberId) : query.eq("org_patient_id", scope.orgPatientId)).order("id", { ascending: false }).limit(HISTORY_ROWS);
+    },
+    (data) => (Array.isArray(data) ? list(data, parseAudit) : null),
+  );

@@ -225,6 +225,8 @@
       "schedule": "Vardiya planı",
       "visits": "Ziyaretler",
       "staff": "Personel",
+      "teams": "Ekipler",
+      "staffAssign": "Toplu atama",
       "consent": "Rıza",
       "reports": "Raporlar",
       "audit": "Denetim kaydı",
@@ -271,6 +273,10 @@
       "ORG_STEP_NOT_PENDING": "Bu kişi artık onay beklemiyor. Bir iş arkadaşınız onaylamış olabilir.",
       "ORG_STEP_RESET_RECENT": "Bu kişinin güvenlik kodu kısa süre önce sıfırlandı. Güvenlik için konsol rolü sıfırlamadan sonra yaklaşık bir saat verilemez. Yaklaşık bir saat sonra yeniden deneyin.",
       "ORG_STEP_SELF_CONFIRM": "Kendi telefonunuzu onaylayamazsınız. Başka bir koordinatör, yönetici ya da kurum sahibi onaylamalı.",
+      "ORG_TEAM_ARCHIVED": "Bu ekip arşivde. Önce arşivden geri alın.",
+      "ORG_TEAM_LIMIT": "Kurum en çok 200 ekip kurabilir. Yeni ekip için önce bir ekibi kaldırmak üzere destekle iletişime geçin.",
+      "ORG_TEAM_NAME_TAKEN": "Bu adla bir ekip var. Başka bir ad seçin.",
+      "TEAM_TOO_LARGE": "Bu ekip tek seferde işlenemeyecek kadar büyük. Toplu atama ekranında parça parça atayın.",
       "ORG_TIMEZONE_INVALID": "Bu saat dilimi tanınmıyor. Listeden başka bir saat dilimi seçin.",
       "ORG_NAME_INVALID": "Kurum adında bağlantı, e-posta ya da internet adresi olamaz. Yalnız adı yazın.",
       "ORG_MEMBER_NOT_FOUND": "Bu kurumda etkin üyeliğiniz bulunamadı. Kurum yöneticinize başvurun.",
@@ -1511,5 +1517,248 @@
     "note": "Yalnız kurumdaki kayıt değişir. Mobil uygulamada görünen grup adı bu değişiklikle değişmez. Hangi alanların değiştiği denetim kaydına yazılır; değerler yazılmaz.",
     "save": "Kaydet",
     "done": "Hasta kaydı güncellendi."
+  },
+  "scope": {
+    "label": "Liste süzgeçleri",
+    "team": "Ekip",
+    "allTeams": "Tüm ekipler",
+    "area": "Bölge / birim",
+    "allAreas": "Tüm bölgeler",
+    "note": "Süzgeç yalnız listeyi daraltır; yetki vermez ve almaz.",
+    "noMatch": "Bu süzgece uyan kayıt yok.",
+    "clear": "Süzgeçleri temizle"
+  },
+  "history": {
+    "title": "Atama geçmişi",
+    "emptyPerson": "Bu kişi için kayıtlı atama ya da kaldırma yok.",
+    "emptyPatient": "Bu hasta için kayıtlı atama ya da kaldırma yok.",
+    "assigned": "Atandı",
+    "removed": "Atama kaldırıldı",
+    "by": "{{name}} · {{date}}"
+  },
+  "bulk": {
+    "steps": {
+      "label": "Toplu atama adımları",
+      "done": "tamamlandı",
+      "select": "Seç",
+      "preview": "Önizle",
+      "result": "Sonuç"
+    },
+    "mode": {
+      "label": "İşlem",
+      "assign": "Ata",
+      "unassign": "Atamayı kaldır"
+    },
+    "title": {
+      "select": {
+        "assign": "Personel ve hasta seçin",
+        "unassign": "Ataması kaldırılacak personel ve hastaları seçin"
+      },
+      "preview": {
+        "assign": "Atama önizlemesi",
+        "unassign": "Atama kaldırma önizlemesi"
+      },
+      "result": {
+        "assign": "Atama sonucu",
+        "unassign": "Atama kaldırma sonucu"
+      }
+    },
+    "staff": {
+      "title": "Personel",
+      "search": "Personel ara",
+      "all_one": "Listelenen {{count}} kişinin tümü",
+      "all_other": "Listelenen {{count}} kişinin tümü",
+      "empty": "Atanabilecek personel yok. Aktif personel olduğunda burada listelenir.",
+      "noMatch": "Bu aramaya ve süzgece uyan personel yok."
+    },
+    "patients": {
+      "title": "Hastalar",
+      "search": "Hasta ya da kurum no ara",
+      "all_one": "Listelenen {{count}} hastadan seçilebilen {{open}} hasta",
+      "all_other": "Listelenen {{count}} hastadan seçilebilen {{open}} hasta",
+      "empty": "Atanabilecek hasta yok. Rızası etkin hasta olduğunda burada listelenir.",
+      "noMatch": "Bu aramaya ve süzgece uyan hasta yok."
+    },
+    "selected_one": "{{count}} seçili",
+    "selected_other": "{{count}} seçili",
+    "staffMeta_one": "{{count}} hasta",
+    "staffMeta_other": "{{count}} hasta",
+    "seats": "{{current}} / {{limit}} personel",
+    "noConsent": "Rıza yok · atanamaz",
+    "clearFilters": "Süzgeçleri temizle",
+    "truncated_one": "Yalnız ilk {{count}} hasta listeleniyor. Listede olmayan hastayı kendi sayfasından atayabilirsiniz.",
+    "truncated_other": "Yalnız ilk {{count}} hasta listeleniyor. Listede olmayan hastayı kendi sayfasından atayabilirsiniz.",
+    "summary": "{{members}} personel × {{patients}} hasta = {{pairs}} çift · en çok {{max}}",
+    "role": "Grup rolü: {{role}}",
+    "clear": "Seçimi temizle",
+    "problem": {
+      "empty": "Önce en az bir personel ve bir hasta seçin.",
+      "tooMany": "En çok {{max}} çift seçebilirsiniz; şu an {{pairs}}. Seçimi daraltın ya da iki işlemde yapın."
+    },
+    "col": {
+      "member": "Personel",
+      "patient": "Hasta",
+      "reason": "Neden",
+      "help": "Ne yapabilirsiniz"
+    },
+    "reason": {
+      "ORG_CONSENT_REQUIRED": {
+        "label": "Rıza yok",
+        "help": "Rıza gelince yeniden atayın."
+      },
+      "PLAN_LIMIT_CAREGIVERS": {
+        "label": "Personel tavanı dolu",
+        "help": "Bu hastada personel tavanı dolu. Önce bir kişiyi çıkarın.",
+        "helpCounted": "Bu hastada {{current}} / {{limit}} personel var. Önce bir kişiyi çıkarın."
+      },
+      "ORG_MEMBER_IN_GROUP": {
+        "label": "Zaten grupta",
+        "help": "Kişi bu grupta başka bir rolle bulunuyor."
+      },
+      "ORG_BUSY": {
+        "label": "Kayıt meşguldü",
+        "help": "Aynı anda başka bir işlem sürüyordu. Yeniden deneyin."
+      },
+      "OTHER": {
+        "label": "Atanamadı",
+        "help": "Bu çift atanamadı. Yeniden deneyin; sürerse destekle paylaşın."
+      }
+    },
+    "preview": {
+      "open": "Önizle",
+      "back": "Seçime dön",
+      "skipped": "Atlanacak",
+      "skippedCaption": "Atlanacak çiftler",
+      "unassignNote": "{{removed}} atama kaldırılacak · {{shifts}} gelecek vardiya iptal edilecek. Kişiler bu hastaların verisine erişemez.",
+      "assign": {
+        "done": "Atanacak",
+        "unchanged": "Zaten atanmış",
+        "confirm_one": "{{count}} atamayı yap",
+        "confirm_other": "{{count}} atamayı yap",
+        "pending": "Atanıyor…",
+        "nothing": "Atanacak çift yok. Seçime dönüp değiştirin."
+      },
+      "unassign": {
+        "done": "Kaldırılacak",
+        "unchanged": "Atanmamış",
+        "confirm_one": "{{count}} atamayı kaldır",
+        "confirm_other": "{{count}} atamayı kaldır",
+        "pending": "Kaldırılıyor…",
+        "nothing": "Kaldırılacak atama yok. Seçime dönüp değiştirin."
+      }
+    },
+    "result": {
+      "skipped": "Atlandı",
+      "shifts": "İptal edilen vardiya",
+      "skippedCaption": "Atlanan çiftler",
+      "lossNote": "Bu sonuç sayfadan ayrılınca kaybolur. İhtiyacınız varsa dosyayı indirin.",
+      "retryBusy_one": "Meşgul olan {{count}} çifti yeniden dene",
+      "retryBusy_other": "Meşgul olan {{count}} çifti yeniden dene",
+      "export": "Atlananları indir (CSV)",
+      "fileName": "toplu-atama-atlananlar",
+      "again": "Yeni toplu atama",
+      "back": "Personele dön",
+      "assign": {
+        "done": "Atandı",
+        "unchanged": "Zaten atanmıştı",
+        "all": "{{total}} çiftin tümü atandı.",
+        "partial": "{{total}} çiftten {{processed}} çift işlendi, {{skipped}} çift atlandı. Atlanan çiftlerde hiçbir şey değişmedi.",
+        "none": "{{total}} çiftin hiçbiri atanamadı. Hiçbir şey değişmedi."
+      },
+      "unassign": {
+        "done": "Kaldırıldı",
+        "unchanged": "Atanmamıştı",
+        "all": "{{total}} çiftin tümü işlendi.",
+        "partial": "{{total}} çiftten {{processed}} çift işlendi, {{skipped}} çift atlandı. Atlanan çiftlerde hiçbir şey değişmedi.",
+        "none": "{{total}} çiftin hiçbirinde atama kaldırılamadı. Hiçbir şey değişmedi."
+      }
+    },
+    "lost": {
+      "assign": "Sonuç alınamadı. Bazı atamalar yapılmış olabilir; yeniden önizleyin.",
+      "unassign": "Sonuç alınamadı. Bazı atamalar kaldırılmış olabilir; yeniden önizleyin.",
+      "again": "Yeniden önizle"
+    }
+  },
+  "teams": {
+    "create": "Ekip oluştur",
+    "note": "Ekip kendiliğinden atama yapmaz; atama “Ekibi uygula” ile yapılır.",
+    "segment": "Ekip listesi",
+    "active": "Etkin",
+    "archived": "Arşiv",
+    "captionActive": "Etkin ekipler",
+    "captionArchived": "Arşivdeki ekipler",
+    "noneActive": "Etkin ekip yok",
+    "noneArchived": "Arşivde ekip yok",
+    "pickOne": "Ayrıntı için bir ekip seçin.",
+    "detail": "Ekip ayrıntısı",
+    "emptyTitle": "Henüz ekip yok",
+    "emptyBody": "Ekip, birlikte çalışan personeli ve baktıkları hastaları bir araya getirir. Bir ekip kurun, sonra tek işlemle atayın.",
+    "emptyBodyReader": "Ekip, birlikte çalışan personeli ve baktıkları hastaları bir araya getirir. Ekipleri kurum sahibi ve yöneticiler kurar.",
+    "col": {
+      "name": "Ekip",
+      "staff": "Personel",
+      "patients": "Hasta",
+      "actions": "İşlem"
+    },
+    "rename": "Yeniden adlandır",
+    "archive": "Arşivle",
+    "restore": "Geri al",
+    "restoreLabel": "{{name}} ekibini geri al",
+    "closePanel": "Ayrıntıyı kapat",
+    "archivedNote": "Bu ekip arşivde. Süzgeçlerde ve toplu atamada görünmez; yapılmış atamalar değişmedi.",
+    "staffTitle_one": "Personel · {{count}}",
+    "staffTitle_other": "Personel · {{count}}",
+    "editStaff": "Personeli düzenle",
+    "noStaff": "Bu ekipte henüz personel yok.",
+    "patientsTitle_one": "Hastalar · {{count}}",
+    "patientsTitle_other": "Hastalar · {{count}}",
+    "editPatients": "Hastaları düzenle",
+    "noPatients": "Bu ekipte henüz hasta yok.",
+    "memberGap": "{{assigned}} / {{total}}",
+    "memberGapLabel": "{{total}} hastadan {{assigned}} hastaya atanmış",
+    "pairs": "{{members}} × {{patients}} = {{pairs}} çift",
+    "apply": "Ekibi uygula",
+    "applyTitle": "{{name}} ekibini uygula",
+    "applyEmpty": {
+      "patients": "Bu ekipte henüz hasta yok. Önce hasta ekleyin.",
+      "members": "Bu ekipte henüz personel yok. Önce personel ekleyin."
+    },
+    "gap_one": "{{n}} çift henüz atanmadı.",
+    "gap_other": "{{n}} çift henüz atanmadı.",
+    "gapNone": "Tüm çiftler atanmış",
+    "gapBlocked_one": "{{n}} çift şu an atanamıyor. Nedeni “Ekibi uygula” önizlemesinde yazar.",
+    "gapBlocked_other": "{{n}} çift şu an atanamıyor. Nedeni “Ekibi uygula” önizlemesinde yazar.",
+    "tooLarge": "Bu ekip tek seferde önizlenemeyecek kadar büyük.",
+    "openInBulk": "Toplu atamada aç",
+    "archiveTitle": "'{{name}}' ekibi arşivlensin mi?",
+    "archiveBody": "Yapılmış atamalar değişmez. Ekip süzgeçlerden ve toplu atamadan kalkar.",
+    "archiveConfirm": "Ekibi arşivle",
+    "dialog": {
+      "createTitle": "Ekip oluştur",
+      "renameTitle": "Ekibi yeniden adlandır",
+      "name": "Ekip adı",
+      "nameHint": "En çok {{max}} karakter.",
+      "nameMissing": "Ekibe bir ad verin.",
+      "nameTaken": "Bu adla bir ekip var. Başka bir ad seçin.",
+      "create": "Ekibi oluştur",
+      "rename": "Adı kaydet"
+    },
+    "pick": {
+      "staffTitle": "{{name}} · personeli düzenle",
+      "patientsTitle": "{{name}} · hastaları düzenle",
+      "all_one": "Listelenen {{count}} kaydın tümü",
+      "all_other": "Listelenen {{count}} kaydın tümü",
+      "noMatch": "Bu aramaya uyan kayıt yok.",
+      "noPatients": "Ekibe eklenebilecek hasta yok.",
+      "save": "Değişiklikleri kaydet"
+    },
+    "flash": {
+      "created": "{{name}} ekibi oluşturuldu.",
+      "renamed": "Ekibin adı {{name}} oldu.",
+      "archived": "{{name}} ekibi arşivlendi.",
+      "restored": "{{name}} ekibi geri alındı.",
+      "staff": "{{name}} ekibinin personeli güncellendi.",
+      "patients": "{{name}} ekibinin hastaları güncellendi."
+    }
   }
 }

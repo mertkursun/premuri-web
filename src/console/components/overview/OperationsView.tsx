@@ -6,18 +6,22 @@ import { useAlertActions } from "../../hooks/useAlertActions";
 import { useGroupOverview } from "../../hooks/useGroupOverview";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
+import { useScope, type Scope } from "../../hooks/useScope";
 import { countKinds, countProblems, filterRows, parseFilter, sortRows, toPanelRows, type OverviewFilter, type OverviewSort, type SortState } from "../../lib/overviewModel";
 import { goTo, useConsoleLocation } from "../../routes/location";
 import { PATHS, withQuery } from "../../routes/paths";
 import { Button } from "../ui/Button";
 import { Notice } from "../ui/Notice";
+import { ScopeBar } from "../ui/ScopeBar";
 import { Segment } from "../ui/Segment";
 import { EmptyState, LoadError, LoadingState } from "../ui/states";
 import { KpiStrip } from "./KpiStrip";
 import { NewPatientLink } from "./NewPatientLink";
 import { OverviewTable } from "./OverviewTable";
 
-const setFilter = (filter: OverviewFilter | null) => goTo(withQuery(PATHS.home, { f: filter }), { replace: true });
+/** The team and area filter stays in the address when the counter filter changes. */
+const kept = (key: string): string | null => new URLSearchParams(window.location.search).get(key);
+const setFilter = (filter: OverviewFilter | null) => goTo(withQuery(PATHS.home, { f: filter, team: kept("team"), area: kept("area") }), { replace: true });
 
 /** Today's operation: counters, then every group in priority order (E31). */
 export function OperationsView() {
@@ -30,11 +34,15 @@ export function OperationsView() {
   const actions = useAlertActions(orgId, userId);
   const [sort, setSort] = useState<SortState<OverviewSort> | null>(null);
   const now = useNow();
-  const rows = useMemo(() => (overview.data ? toPanelRows(overview.data.rows, live.alerts ?? []) : null), [overview.data, live.alerts]);
+  const scope = useScope();
+  const { matchesPatient } = scope;
+  const all = useMemo(() => (overview.data ? toPanelRows(overview.data.rows, live.alerts ?? []) : null), [overview.data, live.alerts]);
+  /* Counters and table speak about the same patients: the ones the team and area filter lets through. */
+  const rows = useMemo(() => all?.filter((row) => matchesPatient(row.orgPatientId)) ?? null, [all, matchesPatient]);
   const counts = useMemo(() => (rows ? countKinds(rows) : null), [rows]);
 
-  if (!rows && overview.error) return <LoadError error={overview.error} onRetry={() => void overview.refetch()} />;
-  if (rows?.length === 0) return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<NewPatientLink />} />;
+  if (!all && overview.error) return <LoadError error={overview.error} onRetry={() => void overview.refetch()} />;
+  if (all?.length === 0) return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<NewPatientLink />} />;
 
   const shown = rows ? sortRows(filterRows(rows, filter), sort) : [];
   const segment = filter === null ? "all" : filter === "problems" || filter === "consent" ? filter : null;
@@ -61,16 +69,19 @@ export function OperationsView() {
               {t("overview.resetSort")}
             </Button>
           ) : null}
+          <ScopeBar id="overview-scope" scope={scope} />
         </div>
-        {!rows ? <LoadingState /> : shown.length > 0 ? <OverviewTable rows={shown} sort={sort} onSort={setSort} actions={actions} format={format} now={now} /> : <NothingShown filter={filter} checkedAt={checkedAt} />}
+        {!rows ? <LoadingState /> : shown.length > 0 ? <OverviewTable rows={shown} sort={sort} onSort={setSort} actions={actions} format={format} now={now} /> : <NothingShown filter={filter} checkedAt={checkedAt} scope={rows?.length === 0 ? scope : null} />}
         {rows && shown.length > 0 ? <p className="pc-panel__foot pc-num">{t("overview.foot", { shown: shown.length, total: rows.length, time: checkedAt })}</p> : null}
       </section>
     </div>
   );
 }
 
-function NothingShown({ filter, checkedAt }: { filter: OverviewFilter | null; checkedAt: string }) {
+function NothingShown({ filter, checkedAt, scope }: { filter: OverviewFilter | null; checkedAt: string; scope: Scope | null }) {
   const { t } = useTranslation("console");
+  /* Nobody passes the team and area filter: that filter is the way out, whatever the counter filter says. */
+  if (scope) return <EmptyState icon={SearchX} title={t("scope.noMatch")} action={<Button variant="soft" size="sm" onClick={scope.clear}>{t("scope.clear")}</Button>} />;
   if (filter === "problems") return <EmptyState icon={Check} tone="success" title={t("overview.noProblems", { time: checkedAt })} />;
   const name = filter && t(filter === "consent" ? "overview.consent" : `overview.kpi.${filter}`);
   return (

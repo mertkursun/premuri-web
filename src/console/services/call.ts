@@ -12,6 +12,16 @@ export const num = (value: unknown): number | null => (typeof value === "number"
 export const numeric = (value: unknown): number | null => (typeof value === "string" && value.trim() !== "" ? num(Number(value)) : num(value));
 export const oneOf = <T extends string>(allowed: readonly T[], value: unknown): T | null => allowed.find((item) => item === value) ?? null;
 
+/** An answer with a field nobody agreed on is refused, never read around. */
+export const hasOnly = (row: Row, allowed: readonly string[]): boolean => Object.keys(row).every((key) => allowed.includes(key));
+
+/** Parses every element; one that does not fit fails the whole list (null). */
+export function strict<T>(value: unknown, parse: (row: Row) => T | null): T[] | null {
+  if (!Array.isArray(value)) return null;
+  const parsed = value.map((item) => (isRow(item) ? parse(item) : null));
+  return parsed.every((item): item is T => item !== null) ? parsed : null;
+}
+
 /** Parses every element; an element that does not fit is dropped, never guessed. */
 export const list = <T>(value: unknown, parse: (row: Row) => T | null): T[] =>
   Array.isArray(value) ? value.flatMap((item) => (isRow(item) ? (parse(item) ?? []) : []) as T[]) : [];

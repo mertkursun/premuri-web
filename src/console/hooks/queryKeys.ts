@@ -14,6 +14,13 @@ export const keys = {
   groupDetail: (orgId: string, groupId: string) => ["pc", "org", orgId, "detail", groupId] as const,
   staff: (orgId: string) => ["pc", "org", orgId, "staff"] as const,
   staffLinks: (orgId: string) => ["pc", "org", orgId, "staffLinks"] as const,
+  teams: (orgId: string) => ["pc", "org", orgId, "teams"] as const,
+  /** The preview of "apply the team": what is still missing. */
+  teamGap: (orgId: string, teamId: string) => ["pc", "org", orgId, "teams", "gap", teamId] as const,
+  areas: (orgId: string) => ["pc", "org", orgId, "areas"] as const,
+  assignCandidates: (orgId: string) => ["pc", "org", orgId, "assignCandidates"] as const,
+  groupDetails: (orgId: string) => ["pc", "org", orgId, "detail"] as const,
+  assignmentHistory: (orgId: string, scope: string) => ["pc", "org", orgId, "audit", "assignments", scope] as const,
   steps: (orgId: string) => ["pc", "org", orgId, "steps"] as const,
   recentJoins: (orgId: string, memberId: string) => ["pc", "org", orgId, "recentJoins", memberId] as const,
   familySeats: (orgId: string) => ["pc", "org", orgId, "familySeats"] as const,

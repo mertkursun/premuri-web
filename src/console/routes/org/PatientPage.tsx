@@ -8,10 +8,11 @@ import { DosePanel } from "../../components/patient/DosePanel";
 import { EditPatientDialog } from "../../components/patient/EditPatientDialog";
 import { FamilyInvitePanel } from "../../components/patient/FamilyInvitePanel";
 import { TeamCard } from "../../components/patient/TeamCard";
+import { AssignmentHistory } from "../../components/staff/AssignmentHistory";
 import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
-import { useGroupConsents, useGroupDetail, usePatient } from "../../hooks/orgQueries";
+import { useGroupConsents, useGroupDetail, usePatient, usePatientAreas } from "../../hooks/orgQueries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useStaffNames } from "../../hooks/useStaffNames";
@@ -27,6 +28,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
   const { orgId } = useOrgScope();
   const patient = usePatient(orgId, groupId);
   const consents = useGroupConsents(orgId, groupId);
+  const areas = usePatientAreas(orgId);
   const [isEditing, setIsEditing] = useState(false);
   const error = patient.error ?? consents.error;
   if ((!patient.data || !consents.data) && error) return <LoadError error={error} onRetry={() => [patient, consents].forEach((read) => void read.refetch())} />;
@@ -49,7 +51,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
       <header className="pc-pagebar">
         <div>
           <h2 className="pc-title">{record.displayName}</h2>
-          <p className="pc-caption">{[record.externalRef, record.addressLine].filter(Boolean).join(" · ") || t("detail.noAddress")}</p>
+          <p className="pc-caption">{[record.externalRef, areas.data?.find((row) => row.orgPatientId === record.id)?.areaLabel, record.addressLine].filter(Boolean).join(" · ") || t("detail.noAddress")}</p>
         </div>
         {hasAccess || canEdit ? (
           <div className="pc-actions">
@@ -76,6 +78,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
       </header>
       {isEditing ? <EditPatientDialog patient={record} groupId={groupId} onClose={() => setIsEditing(false)} /> : null}
       {hasAccess ? <WithConsent patient={record} groupId={groupId} consent={consent} /> : <WithoutConsent patient={record} groupId={groupId} consent={consent} />}
+      <AssignmentHistory scope={{ orgPatientId: record.id }} />
     </div>
   );
 }

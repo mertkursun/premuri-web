@@ -11,6 +11,7 @@ import {
   Siren,
   UserRound,
   Users,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 import { PATHS } from "../../routes/paths";
@@ -40,6 +41,7 @@ export const MENU: readonly MenuItem[] = [
   { id: "schedule", labelKey: "schedule", href: PATHS.schedule, icon: CalendarDays, section: "operations", roles: ALL },
   { id: "visits", labelKey: "visits", href: PATHS.visits, icon: ClipboardCheck, section: "operations", roles: ALL },
   { id: "staff", labelKey: "staff", href: PATHS.staff, icon: Users, section: "management", roles: OWNER_MANAGER },
+  { id: "teams", labelKey: "teams", href: PATHS.teams, icon: UsersRound, section: "management", roles: ALL },
   { id: "consent", labelKey: "consent", href: `${PATHS.home}?view=consent`, icon: Shield, section: "management", roles: ALL },
   { id: "reports", labelKey: "reports", href: PATHS.reports, icon: ChartColumn, section: "management", roles: ALL },
   { id: "audit", labelKey: "audit", href: PATHS.audit, icon: ScrollText, section: "management", roles: OWNER_MANAGER },
@@ -64,6 +66,8 @@ export const PAGES: readonly PageAccess[] = [
   { match: (p) => p === PATHS.patientsNew, roles: ALL, titleKey: "patientsNew", icon: UserRound },
   { match: under(PATHS.patients), roles: ALL, titleKey: "patientDetail", icon: UserRound },
   { match: under(PATHS.alerts), roles: ALL, titleKey: "alerts", icon: Siren },
+  { match: (p) => p === PATHS.staffAssign, roles: OWNER_MANAGER, titleKey: "staffAssign", icon: Users },
+  { match: under(PATHS.teams), roles: ALL, titleKey: "teams", icon: UsersRound },
   { match: under(PATHS.staff), roles: OWNER_MANAGER, titleKey: "staff", icon: Users },
   { match: under(PATHS.schedule), roles: ALL, titleKey: "schedule", icon: CalendarDays },
   { match: under(PATHS.visits), roles: ALL, titleKey: "visits", icon: ClipboardCheck },

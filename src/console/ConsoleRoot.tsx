@@ -21,6 +21,7 @@ import "./styles/screens.css";
 import "./styles/schedule.css";
 import "./styles/records.css";
 import "./styles/settings.css";
+import "./styles/teams.css";
 
 registerConsoleNs();
 

@@ -225,6 +225,8 @@
       "schedule": "Schedule",
       "visits": "Visits",
       "staff": "Staff",
+      "teams": "Teams",
+      "staffAssign": "Bulk assignment",
       "consent": "Consent",
       "reports": "Reports",
       "audit": "Audit log",
@@ -271,6 +273,10 @@
       "ORG_STEP_NOT_PENDING": "This person is no longer waiting for confirmation. A colleague may have confirmed them.",
       "ORG_STEP_RESET_RECENT": "This person's security code was reset recently. For safety, a console role can't be given for about an hour after a reset. Try again in about an hour.",
       "ORG_STEP_SELF_CONFIRM": "You can't confirm your own phone. Another coordinator, manager or owner must do it.",
+      "ORG_TEAM_ARCHIVED": "This team is archived. Restore it first.",
+      "ORG_TEAM_LIMIT": "An organization can have at most 200 teams. Contact support to remove a team before adding a new one.",
+      "ORG_TEAM_NAME_TAKEN": "A team with this name already exists. Choose another name.",
+      "TEAM_TOO_LARGE": "This team is too large to process in one go. Assign it in parts on the bulk assignment screen.",
       "ORG_TIMEZONE_INVALID": "This time zone is not recognized. Choose another one from the list.",
       "ORG_NAME_INVALID": "The organization name can't hold a link, an e-mail address or a web address. Enter the name only.",
       "ORG_MEMBER_NOT_FOUND": "You have no active membership in this organization. Contact your manager.",
@@ -1511,5 +1517,248 @@
     "note": "Only the organization's record changes. The group name shown in the mobile app doesn't change with this edit. The audit log records which fields changed, never their values.",
     "save": "Save",
     "done": "The patient record was updated."
+  },
+  "scope": {
+    "label": "List filters",
+    "team": "Team",
+    "allTeams": "All teams",
+    "area": "Area / unit",
+    "allAreas": "All areas",
+    "note": "A filter only narrows the list; it grants and removes no access.",
+    "noMatch": "Nothing matches this filter.",
+    "clear": "Clear filters"
+  },
+  "history": {
+    "title": "Assignment history",
+    "emptyPerson": "No assignment or removal is recorded for this person.",
+    "emptyPatient": "No assignment or removal is recorded for this patient.",
+    "assigned": "Assigned",
+    "removed": "Assignment removed",
+    "by": "{{name}} · {{date}}"
+  },
+  "bulk": {
+    "steps": {
+      "label": "Bulk assignment steps",
+      "done": "done",
+      "select": "Select",
+      "preview": "Preview",
+      "result": "Result"
+    },
+    "mode": {
+      "label": "Action",
+      "assign": "Assign",
+      "unassign": "Remove assignment"
+    },
+    "title": {
+      "select": {
+        "assign": "Select staff and patients",
+        "unassign": "Select the staff and patients to remove assignments from"
+      },
+      "preview": {
+        "assign": "Assignment preview",
+        "unassign": "Removal preview"
+      },
+      "result": {
+        "assign": "Assignment result",
+        "unassign": "Removal result"
+      }
+    },
+    "staff": {
+      "title": "Staff",
+      "search": "Search staff",
+      "all_one": "The {{count}} person listed",
+      "all_other": "All {{count}} people listed",
+      "empty": "No staff can be assigned. Active staff are listed here.",
+      "noMatch": "No staff match this search and filter."
+    },
+    "patients": {
+      "title": "Patients",
+      "search": "Search by patient or organization no.",
+      "all_one": "{{open}} selectable of the {{count}} patient listed",
+      "all_other": "{{open}} selectable of the {{count}} patients listed",
+      "empty": "No patients can be assigned. Patients with active consent are listed here.",
+      "noMatch": "No patients match this search and filter."
+    },
+    "selected_one": "{{count}} selected",
+    "selected_other": "{{count}} selected",
+    "staffMeta_one": "{{count}} patient",
+    "staffMeta_other": "{{count}} patients",
+    "seats": "{{current}} / {{limit}} staff",
+    "noConsent": "No consent · cannot be assigned",
+    "clearFilters": "Clear filters",
+    "truncated_one": "Only the first {{count}} patient is listed. Assign a patient that is not listed from its own page.",
+    "truncated_other": "Only the first {{count}} patients are listed. Assign a patient that is not listed from its own page.",
+    "summary": "{{members}} staff × {{patients}} patients = {{pairs}} pairs · at most {{max}}",
+    "role": "Group role: {{role}}",
+    "clear": "Clear selection",
+    "problem": {
+      "empty": "Select at least one staff member and one patient first.",
+      "tooMany": "You can select at most {{max}} pairs; you have {{pairs}}. Narrow the selection or do it in two runs."
+    },
+    "col": {
+      "member": "Staff",
+      "patient": "Patient",
+      "reason": "Reason",
+      "help": "What you can do"
+    },
+    "reason": {
+      "ORG_CONSENT_REQUIRED": {
+        "label": "No consent",
+        "help": "Assign again once consent is given."
+      },
+      "PLAN_LIMIT_CAREGIVERS": {
+        "label": "Staff limit reached",
+        "help": "This patient's staff limit is reached. Remove a person first.",
+        "helpCounted": "This patient has {{current}} / {{limit}} staff. Remove a person first."
+      },
+      "ORG_MEMBER_IN_GROUP": {
+        "label": "Already in the group",
+        "help": "The person is in this group with another role."
+      },
+      "ORG_BUSY": {
+        "label": "Record was busy",
+        "help": "Another operation was running at the same time. Try again."
+      },
+      "OTHER": {
+        "label": "Not assigned",
+        "help": "This pair could not be assigned. Try again; if it continues, share it with support."
+      }
+    },
+    "preview": {
+      "open": "Preview",
+      "back": "Back to selection",
+      "skipped": "To be skipped",
+      "skippedCaption": "Pairs to be skipped",
+      "unassignNote": "{{removed}} assignments will be removed · {{shifts}} upcoming shifts will be cancelled. These people will lose access to these patients' data.",
+      "assign": {
+        "done": "To be assigned",
+        "unchanged": "Already assigned",
+        "confirm_one": "Make {{count}} assignment",
+        "confirm_other": "Make {{count}} assignments",
+        "pending": "Assigning…",
+        "nothing": "There is no pair to assign. Go back and change the selection."
+      },
+      "unassign": {
+        "done": "To be removed",
+        "unchanged": "Not assigned",
+        "confirm_one": "Remove {{count}} assignment",
+        "confirm_other": "Remove {{count}} assignments",
+        "pending": "Removing…",
+        "nothing": "There is no assignment to remove. Go back and change the selection."
+      }
+    },
+    "result": {
+      "skipped": "Skipped",
+      "shifts": "Shifts cancelled",
+      "skippedCaption": "Skipped pairs",
+      "lossNote": "This result is lost when you leave the page. Download the file if you need it.",
+      "retryBusy_one": "Retry the {{count}} busy pair",
+      "retryBusy_other": "Retry the {{count}} busy pairs",
+      "export": "Download skipped (CSV)",
+      "fileName": "bulk-assignment-skipped",
+      "again": "New bulk assignment",
+      "back": "Back to staff",
+      "assign": {
+        "done": "Assigned",
+        "unchanged": "Was already assigned",
+        "all": "All {{total}} pairs were assigned.",
+        "partial": "{{processed}} of {{total}} pairs were processed, {{skipped}} were skipped. Nothing changed for the skipped pairs.",
+        "none": "None of the {{total}} pairs could be assigned. Nothing changed."
+      },
+      "unassign": {
+        "done": "Removed",
+        "unchanged": "Was not assigned",
+        "all": "All {{total}} pairs were processed.",
+        "partial": "{{processed}} of {{total}} pairs were processed, {{skipped}} were skipped. Nothing changed for the skipped pairs.",
+        "none": "No assignment could be removed for any of the {{total}} pairs. Nothing changed."
+      }
+    },
+    "lost": {
+      "assign": "The result did not arrive. Some assignments may have been made; preview again.",
+      "unassign": "The result did not arrive. Some assignments may have been removed; preview again.",
+      "again": "Preview again"
+    }
+  },
+  "teams": {
+    "create": "Create team",
+    "note": "A team does not assign by itself; assignments are made with “Apply team”.",
+    "segment": "Team list",
+    "active": "Active",
+    "archived": "Archive",
+    "captionActive": "Active teams",
+    "captionArchived": "Archived teams",
+    "noneActive": "No active team",
+    "noneArchived": "No archived team",
+    "pickOne": "Select a team to see its details.",
+    "detail": "Team details",
+    "emptyTitle": "No teams yet",
+    "emptyBody": "A team brings together the staff who work together and the patients they care for. Create a team, then assign it in one step.",
+    "emptyBodyReader": "A team brings together the staff who work together and the patients they care for. Teams are created by the owner and managers.",
+    "col": {
+      "name": "Team",
+      "staff": "Staff",
+      "patients": "Patients",
+      "actions": "Action"
+    },
+    "rename": "Rename",
+    "archive": "Archive",
+    "restore": "Restore",
+    "restoreLabel": "Restore the {{name}} team",
+    "closePanel": "Close details",
+    "archivedNote": "This team is archived. It is hidden from filters and bulk assignment; assignments already made did not change.",
+    "staffTitle_one": "Staff · {{count}}",
+    "staffTitle_other": "Staff · {{count}}",
+    "editStaff": "Edit staff",
+    "noStaff": "This team has no staff yet.",
+    "patientsTitle_one": "Patients · {{count}}",
+    "patientsTitle_other": "Patients · {{count}}",
+    "editPatients": "Edit patients",
+    "noPatients": "This team has no patients yet.",
+    "memberGap": "{{assigned}} / {{total}}",
+    "memberGapLabel": "Assigned to {{assigned}} of {{total}} patients",
+    "pairs": "{{members}} × {{patients}} = {{pairs}} pairs",
+    "apply": "Apply team",
+    "applyTitle": "Apply the {{name}} team",
+    "applyEmpty": {
+      "patients": "This team has no patients yet. Add patients first.",
+      "members": "This team has no staff yet. Add staff first."
+    },
+    "gap_one": "{{n}} pair is not assigned yet.",
+    "gap_other": "{{n}} pairs are not assigned yet.",
+    "gapNone": "All pairs assigned",
+    "gapBlocked_one": "{{n}} pair cannot be assigned right now. The “Apply team” preview says why.",
+    "gapBlocked_other": "{{n}} pairs cannot be assigned right now. The “Apply team” preview says why.",
+    "tooLarge": "This team is too large to preview in one go.",
+    "openInBulk": "Open in bulk assignment",
+    "archiveTitle": "Archive the '{{name}}' team?",
+    "archiveBody": "Assignments already made do not change. The team is removed from filters and bulk assignment.",
+    "archiveConfirm": "Archive team",
+    "dialog": {
+      "createTitle": "Create team",
+      "renameTitle": "Rename team",
+      "name": "Team name",
+      "nameHint": "At most {{max}} characters.",
+      "nameMissing": "Give the team a name.",
+      "nameTaken": "A team with this name already exists. Choose another name.",
+      "create": "Create team",
+      "rename": "Save name"
+    },
+    "pick": {
+      "staffTitle": "{{name}} · edit staff",
+      "patientsTitle": "{{name}} · edit patients",
+      "all_one": "The {{count}} record listed",
+      "all_other": "All {{count}} records listed",
+      "noMatch": "Nothing matches this search.",
+      "noPatients": "No patients can be added to the team.",
+      "save": "Save changes"
+    },
+    "flash": {
+      "created": "The {{name}} team was created.",
+      "renamed": "The team is now called {{name}}.",
+      "archived": "The {{name}} team was archived.",
+      "restored": "The {{name}} team was restored.",
+      "staff": "Staff of the {{name}} team were updated.",
+      "patients": "Patients of the {{name}} team were updated."
+    }
   }
 }

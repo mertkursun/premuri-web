@@ -22,6 +22,8 @@ const ReportsPage = lazy(() => import("./ReportsPage").then((module) => ({ defau
 const AuditPage = lazy(() => import("./AuditPage").then((module) => ({ default: module.AuditPage })));
 const BillingPage = lazy(() => import("./BillingPage").then((module) => ({ default: module.BillingPage })));
 const SettingsPage = lazy(() => import("./SettingsPage").then((module) => ({ default: module.SettingsPage })));
+const BulkAssignPage = lazy(() => import("./BulkAssignPage").then((module) => ({ default: module.BulkAssignPage })));
+const TeamsPage = lazy(() => import("./TeamsPage").then((module) => ({ default: module.TeamsPage })));
 const LAZY_PAGES: Readonly<Record<string, () => ReactNode>> = {
   [PATHS.schedule]: () => <SchedulePage />,
   [PATHS.visits]: () => <VisitsPage />,
@@ -29,6 +31,8 @@ const LAZY_PAGES: Readonly<Record<string, () => ReactNode>> = {
   [PATHS.audit]: () => <AuditPage />,
   [PATHS.billing]: () => <BillingPage />,
   [PATHS.settings]: () => <SettingsPage />,
+  [PATHS.staffAssign]: () => <BulkAssignPage />,
+  [PATHS.teams]: () => <TeamsPage />,
 };
 
 /** One live connection for the whole console session of an organization; pages, rail badge and tab title read it. */

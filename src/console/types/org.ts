@@ -187,6 +187,34 @@ export const CANDIDATE_ROLES = ["patient", "viewer", "caregiver"] as const;
 export interface ConsentCandidate { userId: string; name: string | null; role: (typeof CANDIDATE_ROLES)[number] }
 export interface InviteSummary { created: number; skippedExisting: number; skippedInvalid: number; failed: number }
 
+/* ── Teams, areas and bulk assignment (gap plan G04–G06; migrations 20270120000001–…03) ── */
+
+/** A named set of staff and patients. A team has no kind and derives no assignment by itself. */
+export interface OrgTeam { id: string; name: string; isArchived: boolean; memberIds: string[]; patientIds: string[] }
+/** "Bölge / birim" of a patient (`org_patients.area_label`): shown and filtered on, not edited here. */
+export interface PatientArea { orgPatientId: string; groupId: string | null; areaLabel: string | null }
+/** One patient of the bulk screen (`console_assign_candidates`). `caregiverCount` is null without a granted consent. */
+export interface AssignCandidate {
+  orgPatientId: string;
+  groupId: string;
+  displayName: string;
+  externalRef: string | null;
+  areaLabel: string | null;
+  status: "pending_consent" | "active";
+  hasConsent: boolean;
+  caregiverCount: number | null;
+  caregiverLimit: number | null;
+  teamIds: string[];
+}
+export interface AssignCandidates { candidates: AssignCandidate[]; isTruncated: boolean }
+export interface BulkPair { memberId: string; groupId: string }
+/** A pair the server left alone, with its code; `limit` / `current` come with PLAN_LIMIT_CAREGIVERS only. */
+export interface BulkSkip extends BulkPair { code: string; limit: number | null; current: number | null }
+/** `org_bulk_assign` and `org_apply_team`. `toAssign` is filled by the dry run only. */
+export interface BulkAssignResult { isDryRun: boolean; assigned: number; already: number; toAssign: BulkPair[]; skipped: BulkSkip[] }
+/** `org_bulk_unassign`. In a dry run the numbers say what would happen. */
+export interface BulkUnassignResult { isDryRun: boolean; removed: number; notAssigned: number; shiftsCancelled: number; skipped: BulkSkip[] }
+
 /* ── Shifts, visits, reports, usage, audit, settings (E37–E42; migrations 20270110000006–…13) ── */
 
 /** `caregiverName` is the name at the time of planning; `orgPatientId` outlives the group. */

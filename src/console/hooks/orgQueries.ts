@@ -2,13 +2,16 @@ import { useQuery } from "@tanstack/react-query";
 import { localDay, startOfDay, weekRange } from "../lib/format";
 import { canManageStaff } from "../lib/staffModel";
 import { fetchResolvedAlerts } from "../services/alerts";
+import { fetchAssignmentHistory, type AssignmentScope } from "../services/audit";
+import { applyTeam, fetchAssignCandidates } from "../services/bulkAssign";
 import { orThrow } from "../services/call";
 import { fetchFamilySeats } from "../services/familySeats";
 import type { OrgError } from "../services/errors";
 import { fetchGroupDetail } from "../services/groupDetail";
 import { fetchConsents, fetchGroupConsents, fetchPatientByGroup, fetchPatients, fetchStaffLinks } from "../services/patients";
+import { fetchPatientAreas, fetchTeams } from "../services/teams";
 import { fetchLastVisits, fetchPendingInvites, fetchScheduledShifts, fetchSeatUsage, fetchStaff } from "../services/staff";
-import type { GroupConsent, GroupDetail, OrgAlert, OrgPatient, PendingInvite, SeatUsage, FamilySeat, StaffLink, StaffMember, StaffShift, StaffVisit } from "../types/org";
+import type { AssignCandidates, AuditEntry, BulkAssignResult, OrgTeam, PatientArea, GroupConsent, GroupDetail, OrgAlert, OrgPatient, PendingInvite, SeatUsage, FamilySeat, StaffLink, StaffMember, StaffShift, StaffVisit } from "../types/org";
 import { keys } from "./queryKeys";
 import { useNow } from "./useNow";
 import { useOrgScope } from "./useOrgScope";
@@ -53,3 +56,15 @@ export const useWeekShifts = (orgId: string, timeZone: string) => {
 };
 export const useLastVisits = (orgId: string, userId: string) =>
   useQuery<StaffVisit[], OrgError>({ queryKey: keys.lastVisits(orgId, userId), queryFn: () => orThrow(fetchLastVisits(orgId, userId)) });
+
+/** Teams and areas feed filters on screens that work without them: no retry, and a failed read simply shows no filter. */
+export const useTeams = (orgId: string) => useQuery<OrgTeam[], OrgError>({ queryKey: keys.teams(orgId), queryFn: () => orThrow(fetchTeams(orgId)), retry: false });
+export const usePatientAreas = (orgId: string) => useQuery<PatientArea[], OrgError>({ queryKey: keys.areas(orgId), queryFn: () => orThrow(fetchPatientAreas(orgId)), retry: false });
+/** One audit row per read, so nothing repeats it on its own. */
+export const useAssignCandidates = (orgId: string) =>
+  useQuery<AssignCandidates, OrgError>({ queryKey: keys.assignCandidates(orgId), queryFn: () => orThrow(fetchAssignCandidates(orgId)), retry: false, refetchOnWindowFocus: false });
+/** The server's preview of "apply the team" (owner and manager): which pairs are still missing. Writes nothing. */
+export const useTeamGap = (orgId: string, teamId: string | null, isEnabled: boolean) =>
+  useQuery<BulkAssignResult, OrgError>({ queryKey: keys.teamGap(orgId, teamId ?? ""), queryFn: () => orThrow(applyTeam(teamId ?? "", true)), enabled: isEnabled && teamId !== null, retry: false });
+export const useAssignmentHistory = (orgId: string, scope: AssignmentScope, isEnabled: boolean) =>
+  useQuery<AuditEntry[], OrgError>({ queryKey: keys.assignmentHistory(orgId, "memberId" in scope ? `m:${scope.memberId}` : `p:${scope.orgPatientId}`), queryFn: () => orThrow(fetchAssignmentHistory(orgId, scope)), enabled: isEnabled, retry: false });

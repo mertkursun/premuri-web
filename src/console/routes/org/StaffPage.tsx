@@ -8,16 +8,20 @@ import { SeatMeter } from "../../components/staff/SeatMeter";
 import { StepWaiting } from "../../components/staff/StepWaiting";
 import { StaffTable } from "../../components/staff/StaffTable";
 import { Button } from "../../components/ui/Button";
+import { ScopeBar } from "../../components/ui/ScopeBar";
 import { SearchField } from "../../components/ui/SearchField";
 import { Segment } from "../../components/ui/Segment";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { useFamilySeats, useInvites, useSeatUsage, useStaff, useStaffLinks, useWeekShifts } from "../../hooks/orgQueries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
+import { useScope } from "../../hooks/useScope";
 import { useStepStatus } from "../../hooks/useStepStatus";
 import { useStaffNames } from "../../hooks/useStaffNames";
 import { matches } from "../../lib/format";
 import { usedSeats } from "../../lib/staffModel";
+import { PATHS } from "../paths";
+import { ConsoleLink } from "../Redirect";
 
 type Tab = "active" | "invites" | "offboarded";
 
@@ -37,6 +41,8 @@ export function StaffPage() {
   const steps = useStepStatus(orgId);
   const names = useStaffNames();
   const now = useNow();
+  const scope = useScope();
+  const isScoped = tab === "active" && scope.isFiltering;
   const read = tab === "invites" ? invites : staff;
   const used = seats.data?.used ?? usedSeats(staff.data ?? []);
   const limit = seats.data?.limit ?? null;
@@ -45,8 +51,9 @@ export function StaffPage() {
   const body = () => {
     if (!read.data) return read.error ? <LoadError error={read.error} onRetry={() => void read.refetch()} /> : <LoadingState />;
     if (tab === "invites") return <PendingInvites invites={(invites.data ?? []).filter((invite) => matches(query, invite.email))} format={format} now={now} />;
-    const members = (staff.data ?? []).filter((member) => member.status === tab && (matches(query, names.label(member)) || matches(query, member.email ?? "")));
+    const members = (staff.data ?? []).filter((member) => member.status === tab && (!isScoped || scope.matchesMember(member.memberId)) && (matches(query, names.label(member)) || matches(query, member.email ?? "")));
     if (members.length > 0) return <StaffTable members={members} links={links.data} shifts={shifts.data} familySeats={familySeats.data} steps={steps.data} isOffboarded={tab === "offboarded"} labelOf={names.label} format={format} now={now} />;
+    if (isScoped && !query.trim()) return <EmptyState icon={Users} title={t("scope.noMatch")} action={<button type="button" className="pc-link" onClick={scope.clear}>{t("scope.clear")}</button>} />;
     if (query.trim()) return <EmptyState icon={Users} title={t("staff.noMatch", { query: query.trim() })} action={<button type="button" className="pc-link" onClick={() => setQuery("")}>{t("org.clearSearch")}</button>} />;
     return <EmptyState icon={Users} title={t(tab === "active" ? "staff.empty" : "staff.emptyLeft")} body={tab === "active" ? t("staff.emptyBody") : undefined} />;
   };
@@ -56,10 +63,13 @@ export function StaffPage() {
       <StepWaiting />
       <div className="pc-pagebar">
         {staff.data ? <SeatMeter used={used} limit={limit} /> : <span />}
-        <Button onClick={() => setIsInviting(true)}>
-          <UserPlus size={16} aria-hidden="true" />
-          {t("staff.invite")}
-        </Button>
+        <div className="pc-actions">
+          <ConsoleLink className="pc-btn pc-btn--outline pc-btn--md" to={PATHS.staffAssign}>{t("menu.items.staffAssign")}</ConsoleLink>
+          <Button onClick={() => setIsInviting(true)}>
+            <UserPlus size={16} aria-hidden="true" />
+            {t("staff.invite")}
+          </Button>
+        </div>
       </div>
       {tab === "invites" || !staff.data ? null : <FamilyNotice seats={familySeats} members={staff.data.filter((member) => member.status === tab)} />}
       <section className="pc-card pc-panel" aria-label={t("menu.items.staff")}>
@@ -75,6 +85,7 @@ export function StaffPage() {
             onChange={setTab}
           />
           <SearchField id="staff-search" label={t(tab === "invites" ? "staff.searchEmail" : "staff.search")} value={query} onChange={setQuery} />
+          {tab === "active" ? <ScopeBar id="staff-scope" scope={scope} hasAreas={false} /> : null}
         </div>
         {body()}
       </section>

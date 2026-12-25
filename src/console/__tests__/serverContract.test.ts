@@ -20,6 +20,7 @@ const NOT_FOR_CONSOLE: Record<string, readonly string[]> = {
   "medical card link (mobile)": ["MEDICAL_CARD_CONSENT_REQUIRED", "MEDICAL_CARD_INVALID_TTL", "MEDICAL_CARD_LINK_LIMIT"],
   "org_appoint_owner (service role)": ["ORG_HAS_OWNER", "ORG_OWNER_ACCOUNT_NOT_FOUND"],
   "emergency contact quick start (mobile, service role)": ["MISSING_KEY"],
+  "duty roster of a family group (mobile; 20270119000001 copies the old trigger body)": ["DUTY_DATE_OUT_OF_RANGE", "DUTY_NOT_AVAILABLE_SOLO", "DUTY_ROLE_NOT_ALLOWED"],
   "faults of the server itself": ["ORG_AUDIT_DETAIL_INVALID", "ORG_AUDIT_IMMUTABLE", "ORG_GROUP_INVALID"],
 };
 

@@ -1,6 +1,7 @@
 import { ArrowLeft, Users } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { AssignmentHistory } from "../../components/staff/AssignmentHistory";
 import { AssignmentList } from "../../components/staff/AssignmentList";
 import { ConsoleStepReset } from "../../components/staff/ConsoleStepReset";
 import { FamilySeats } from "../../components/staff/FamilySeats";
@@ -59,6 +60,7 @@ export function StaffMemberPage({ memberId }: { memberId: string }) {
         <ConsoleStepReset member={member} name={name} />
         <FamilySeats member={member} name={name} />
         <StaffActivity member={member} now={now} />
+        <AssignmentHistory scope={{ memberId: member.memberId }} />
         {member.status === "active" ? <DangerZone member={member} name={name} /> : null}
       </div>
     </div>
