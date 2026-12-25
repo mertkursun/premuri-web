@@ -3,6 +3,7 @@ import {
   ShieldCheck, Siren, Smartphone, UserCog, Users, UsersRound, EyeOff, CalendarClock, type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import DemoLink from "../components/enterprise/DemoLink";
 import LeadForm from "../components/enterprise/LeadForm";
 import Reveal from "../components/ui/Reveal";
 import SplitText from "../components/ui/SplitText";
@@ -68,7 +69,10 @@ export default function EnterprisePage() {
         <p className="eyebrow ent__eyebrow">{t("hero.eyebrow")}</p>
         <SplitText as="h1" when="load" className="ent__h1" text={t("hero.title")} />
         <Reveal as="p" index={3} className="ent__herolead">{t("hero.lead")}</Reveal>
-        <Reveal index={4}><a className="ent__cta" href={`#${LEAD_ID}`}>{t("hero.cta")}</a></Reveal>
+        <Reveal index={4} className="ent__actions">
+          <a className="ent__cta" href={`#${LEAD_ID}`}>{t("hero.cta")}</a>
+          <DemoLink variant="button" />
+        </Reveal>
       </header>
       <section className="ent__section" aria-labelledby="ent-audience">
         <div className="wrap">
@@ -80,6 +84,7 @@ export default function EnterprisePage() {
         <div className="wrap">
           <Head section="console" hasLead />
           <Cards section="console.items" items={CONSOLE} columns={3} />
+          <DemoLink variant="note" />
         </div>
       </section>
       <section className="ent__section" aria-labelledby="ent-mobile">

@@ -34,13 +34,17 @@ export function OrgArea() {
 
   const end = useCallback(
     async (reason: "timeout" | "signout") => {
-      if (reason === "timeout") rememberEmail(email);
+      /* A demo visitor has no address to come back with, and the next person in this tab must not find the demo chosen. */
+      const isDemo = org.selected?.isDemo === true;
+      if (reason === "timeout" && !isDemo) rememberEmail(email);
       else org.clearOrg();
       /* The pages leave the screen first: a mounted page would read its data again right after the purge. */
       flushSync(() => setIsEnding(true));
       purgeSession(queryClient);
-      await signOut();
-      goTo(withQuery(PATHS.login, { reason, next: reason === "timeout" ? href : null }), { replace: true });
+      /* This tab only: every demo visitor shares one account, and a wider sign-out would end the others' sessions. */
+      await signOut("local");
+      /* After a demo the login page says that the demo ended and offers it again; "signed out" or `next` would mislead. */
+      goTo(isDemo ? PATHS.login : withQuery(PATHS.login, { reason, next: reason === "timeout" ? href : null }), { replace: true });
     },
     [email, href, org, queryClient],
   );

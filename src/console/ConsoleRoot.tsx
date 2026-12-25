@@ -9,9 +9,10 @@ import { useTheme } from "./hooks/useTheme";
 import { registerConsoleNs } from "./i18n/ns";
 import { BASE_TRANSITION } from "./motion";
 import { useConsoleLocation } from "./routes/location";
+import { DemoEntryPage } from "./routes/DemoEntryPage";
 import { LoginArea } from "./routes/LoginArea";
 import { OrgArea } from "./routes/OrgArea";
-import { isLoginPath } from "./routes/paths";
+import { DEMO_ENTRY_PATH, isLoginPath } from "./routes/paths";
 import "./styles/tokens.css";
 import "./styles/console.css";
 import "./styles/auth.css";
@@ -50,7 +51,7 @@ export default function ConsoleRoot() {
           <AuthProvider>
             <OrgProvider>
               <div className="pc" data-theme={theme} data-density={density}>
-                <LayoutGroup id="pc">{isLoginPath(path) ? <LoginArea path={path} /> : <OrgArea />}</LayoutGroup>
+                <LayoutGroup id="pc">{path === DEMO_ENTRY_PATH ? <DemoEntryPage /> : isLoginPath(path) ? <LoginArea path={path} /> : <OrgArea />}</LayoutGroup>
               </div>
             </OrgProvider>
           </AuthProvider>

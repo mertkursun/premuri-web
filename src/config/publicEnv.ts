@@ -17,3 +17,11 @@ export function edgeFunctionUrl(name: string): string | null {
   const base = readSupabaseUrl();
   return base ? `${base}/functions/v1/${name}` : null;
 }
+
+/**
+ * Whether the site draws the "open the console demo" links: `VITE_ORG_DEMO_ENTRY` exactly `true`. Only the links depend on
+ * it; the server's own switch decides whether the demo opens.
+ */
+export function isDemoEntryEnabled(): boolean {
+  return import.meta.env.VITE_ORG_DEMO_ENTRY === "true";
+}

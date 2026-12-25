@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ConsoleConfigError, getSupabase } from "../services/supabase";
 import { AuthContext, SIGNED_OUT, type Aal, type AuthState } from "./authContext";
 import { purgeSession } from "./purge";
+import { useDemoExpiry } from "./useDemoExpiry";
 
 interface Snapshot {
   status: AuthState["status"];
@@ -76,6 +77,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
     return () => data.subscription.unsubscribe();
   }, [apply, noteUser, queryClient]);
+
+  useDemoExpiry(snapshot.session);
 
   const value = useMemo<AuthState>(
     () => ({

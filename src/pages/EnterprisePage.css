@@ -9,6 +9,20 @@
   background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; transition: scale 0.15s ease-out;
 }
 .ent__cta:active { scale: 0.96; }
+.ent__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+.ent__actions .ent__cta { margin-top: 0; }
+/* The demo door: outlined beside the filled request button, so the page keeps one primary action. */
+.ent__demo {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 12px 28px; border-radius: var(--radius-pill);
+  border: 1px solid var(--on-night-soft); color: var(--on-night); font-weight: 600; text-decoration: none;
+  transition-property: scale, border-color; transition-duration: 0.15s; transition-timing-function: ease-out;
+}
+.ent__demo:active { scale: 0.96; }
+.ent__demonote { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; color: var(--on-night-soft); font-size: 0.9688rem; line-height: 1.5; }
+.ent__demonote a { color: var(--on-night); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: from-font; }
+@media (hover: hover) {
+  .ent__demo:hover { border-color: var(--on-night); }
+}
 .ent__section { padding-block: 88px; border-top: 1px solid var(--line-night); scroll-margin-top: var(--nav-h); }
 .ent__title { font-size: clamp(1.75rem, 3.6vw, 2.75rem); margin: 14px 0 16px; max-width: 18em; }
 .ent__lead { color: var(--on-night-soft); font-size: 1.0625rem; max-width: 40em; }

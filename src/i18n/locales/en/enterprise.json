@@ -9,6 +9,10 @@
     "lead": "For home-care companies, care homes and nursing homes: a web console for the organisation, a mobile app for carers and families.",
     "cta": "Get in touch"
   },
+  "demo": {
+    "cta": "Open the console demo",
+    "note": "Runs on sample data. No sign-up needed; changes are not saved."
+  },
   "audience": {
     "eyebrow": "Who it is for",
     "title": "One patient group for each person you care for",

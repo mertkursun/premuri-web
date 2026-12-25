@@ -1374,6 +1374,7 @@
     "security": {
       "title": "Güvenlik",
       "lead": "Kendi hesabınıza aittir; her panel kullanıcısı kendi iki adımlı doğrulamasını ve yedek kodlarını buradan görür.",
+      "demoLead": "Demo, ortak bir ziyaretçi hesabıyla açılır; bu hesabın şifresi, iki adımlı doğrulaması ve yedek kodları buradan yönetilmez.",
       "twoStep": "İki adımlı doğrulama",
       "twoStepOn": "Açık · doğrulama uygulaması",
       "twoStepOff": "Kurulu değil",
@@ -2226,5 +2227,21 @@
       "cleared": "{{name}} için iş telefonu silindi.",
       "unchanged": "İş telefonu zaten bu numara."
     }
+  },
+  "demoEntry": {
+    "title": "Panel demosu",
+    "lead": "Örnek verilerle çalışır. Kayıt gerekmez; değişiklikler kaydedilmez.",
+    "loading": "Demo hazırlanıyor…",
+    "tooMany": "Kısa sürede çok fazla deneme yapıldı. Biraz sonra yeniden deneyin.",
+    "unavailable": "Demo şu anda açılamıyor. Birkaç dakika sonra yeniden deneyin ya da teklif formunu doldurun.",
+    "disabled": "Demo şu anda kapalı. Size özel bir sunum için teklif formunu doldurun.",
+    "signedIn": "Bu tarayıcıda açık bir panel oturumu var. Demoyu açmak için önce çıkış yapın.",
+    "toConsole": "Panele dön",
+    "ended": "Demo oturumu sona erdi.",
+    "endedLead": "Demo oturumları kısa sürelidir. Demoyu yeniden açabilir ya da kurumsal sayfadan bilgi isteyebilirsiniz.",
+    "reopen": "Demoyu yeniden aç",
+    "signIn": "Kurum hesabıyla giriş yap",
+    "retry": "Yeniden dene",
+    "back": "Kurumsal sayfaya dön"
   }
 }

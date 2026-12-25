@@ -1374,6 +1374,7 @@
     "security": {
       "title": "Security",
       "lead": "This is about your own account; every console user sees their own two-step verification and backup codes here.",
+      "demoLead": "The demo opens with a shared visitor account; its password, two-step verification and backup codes aren't managed here.",
       "twoStep": "Two-step verification",
       "twoStepOn": "On · authenticator app",
       "twoStepOff": "Not set up",
@@ -2226,5 +2227,21 @@
       "cleared": "Work phone cleared for {{name}}.",
       "unchanged": "The work phone is already this number."
     }
+  },
+  "demoEntry": {
+    "title": "Console demo",
+    "lead": "Runs on sample data. No sign-up needed; changes are not saved.",
+    "loading": "Preparing the demo…",
+    "tooMany": "Too many attempts in a short time. Please try again later.",
+    "unavailable": "The demo can't be opened right now. Try again in a few minutes or fill in the request form.",
+    "disabled": "The demo is closed at the moment. Fill in the request form for a guided tour.",
+    "signedIn": "A console session is open in this browser. Sign out first to open the demo.",
+    "toConsole": "Back to the console",
+    "ended": "The demo session has ended.",
+    "endedLead": "Demo sessions are short. You can open the demo again or ask for information on the organizations page.",
+    "reopen": "Open the demo again",
+    "signIn": "Sign in with an organization account",
+    "retry": "Try again",
+    "back": "Back to the organizations page"
   }
 }

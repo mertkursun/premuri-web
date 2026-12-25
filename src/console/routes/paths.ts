@@ -27,6 +27,15 @@ export const PATHS = {
   billing: `${CONSOLE_BASE}/billing`,
 } as const;
 
+/**
+ * The public demo door (DESIGN-DEMO-ENTRY §6). Not one of `PATHS`: it is neither a login step nor a page of the shell, and no
+ * role "opens" it.
+ */
+export const DEMO_ENTRY_PATH = `${CONSOLE_BASE}/demo`;
+
+/** The site's page for organisations in the visitor's language (`/kurumsal` and `/enterprise` are the same page). */
+export const enterpriseHref = (language: string): string => (language.startsWith("tr") ? "/kurumsal" : "/enterprise");
+
 export const isConsolePath = (path: string): boolean => path === CONSOLE_BASE || path.startsWith(`${CONSOLE_BASE}/`);
 export const isLoginPath = (path: string): boolean => path === PATHS.login || path.startsWith(`${PATHS.login}/`);
 
@@ -39,13 +48,13 @@ export function panelRedirect(path: string): string | null {
 
 /**
  * The `next` parameter, accepted only as an in-console path (no open redirect): it must start with /console, must not
- * be a login step and must not carry a scheme, a protocol-relative prefix or a backslash.
+ * be a login step or the demo door and must not carry a scheme, a protocol-relative prefix or a backslash.
  */
 export function safeNext(raw: string | null | undefined): string {
   if (!raw) return PATHS.home;
   const isPlain = raw.startsWith("/") && !raw.startsWith("//") && !raw.includes("\\") && !raw.includes(":");
   const path = raw.split(/[?#]/)[0] ?? "";
-  if (!isPlain || !isConsolePath(path) || isLoginPath(path)) return PATHS.home;
+  if (!isPlain || !isConsolePath(path) || isLoginPath(path) || path === DEMO_ENTRY_PATH) return PATHS.home;
   return raw;
 }
 

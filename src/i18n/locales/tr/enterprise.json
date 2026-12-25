@@ -9,6 +9,10 @@
     "lead": "Evde bakım firmaları, bakım evleri ve huzurevleri için: kurum için web yönetim paneli, bakıcılar ve aileler için mobil uygulama.",
     "cta": "Bilgi isteyin"
   },
+  "demo": {
+    "cta": "Panel demosunu aç",
+    "note": "Örnek verilerle çalışır. Kayıt gerekmez; değişiklikler kaydedilmez."
+  },
   "audience": {
     "eyebrow": "Kimler için",
     "title": "Baktığınız her kişi için bir hasta grubu",

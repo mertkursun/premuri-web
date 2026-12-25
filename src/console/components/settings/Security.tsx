@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../auth/authContext";
+import { useOrg } from "../../auth/orgContext";
 import { keys } from "../../hooks/queryKeys";
 import { clearRecoveryUse } from "../../routes/login/recoveryNotice";
 import { PATHS } from "../../routes/paths";
@@ -32,8 +33,24 @@ async function readStatus(): Promise<SecurityStatus> {
 /** The project may not have backup codes switched on; that and an unknown refusal read the same to the user. */
 const isUnavailable = (failure: AuthFailure): boolean => failure === "recovery_unavailable" || failure === "unknown";
 
-/** The signed-in person's own account: second step, backup codes, password. Every console role has it. */
+/**
+ * The signed-in person's own account: second step, backup codes, password. Every console role has it. In a demo organisation
+ * the account is the shared visitor account: nothing of it is read, shown or offered for change.
+ */
 export function SecuritySection() {
+  const { t } = useTranslation("console");
+  const isDemo = useOrg().selected?.isDemo === true;
+  if (isDemo) {
+    return (
+      <SettingsCard id="settings-security" title={t("settings.security.title")} lead={t("settings.security.demoLead")}>
+        <Notice tone="info">{t("errors.org.ORG_DEMO_READ_ONLY")}</Notice>
+      </SettingsCard>
+    );
+  }
+  return <AccountSecurity />;
+}
+
+function AccountSecurity() {
   const { t } = useTranslation("console");
   const { userId } = useAuth();
   const status = useQuery<SecurityStatus>({ queryKey: keys.security(userId), queryFn: readStatus, staleTime: 0, gcTime: 0 });
