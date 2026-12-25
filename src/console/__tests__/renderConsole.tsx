@@ -6,7 +6,7 @@ import { AuthContext, SIGNED_OUT } from "../auth/authContext";
 import { EMPTY_ORG_STATE, OrgContext } from "../auth/orgContext";
 import { registerConsoleNs } from "../i18n/ns";
 import { OrgArea } from "../routes/OrgArea";
-import type { ConsoleRole } from "../types/org";
+import type { ConsoleRole, OrgMembership } from "../types/org";
 import { membership } from "./fixtures";
 
 registerConsoleNs();
@@ -38,10 +38,10 @@ HTMLDialogElement.prototype.close = function close() {
 
 
 /** The signed-in console at a path: guards, shell, live connection and page, as `ConsoleRoot` mounts them. */
-export async function renderConsole(path: string, role: ConsoleRole = "owner") {
+export async function renderConsole(path: string, role: ConsoleRole = "owner", org: Partial<OrgMembership> = {}) {
   await i18n.changeLanguage("tr");
   window.history.replaceState({}, "", path);
-  const selected = membership({ role });
+  const selected = membership({ ...org, role });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const view = render(
     <QueryClientProvider client={client}>

@@ -1,3 +1,4 @@
+import { isLogoPath } from "../lib/logoModel";
 import { done, run } from "./call";
 import { ORG_ROLES, type OrgMembership, type OrgRole, type OrgStatus } from "../types/org";
 import { toOrgError, type OrgError } from "./errors";
@@ -18,6 +19,15 @@ export type OrgResult<T> = { ok: true; data: T } | { ok: false; error: OrgError 
 const ORG_STATUSES: readonly OrgStatus[] = ["active", "grace", "terminated"];
 const isRole = (v: unknown): v is OrgRole => typeof v === "string" && (ORG_ROLES as readonly string[]).includes(v);
 const str = (v: unknown): string | null => (typeof v === "string" && v !== "" ? v : null);
+const instant = (v: unknown): string | null => (typeof v === "string" && !Number.isNaN(Date.parse(v)) ? v : null);
+
+const ORG_COLUMNS = "name, timezone, status";
+/** `logo_path` (20270120000014), `is_demo` and `demo_resets_at` (20270120000013). */
+const ORG_COLUMNS_NOW = `${ORG_COLUMNS}, logo_path, is_demo, demo_resets_at`;
+const membershipColumns = (org: string): string => `id, org_id, role, status, confidentiality_ack_at, organizations(${org})`;
+/** PostgreSQL's "undefined column": the two migrations are not applied yet, so no organisation is a demo or has a logo. */
+const UNDEFINED_COLUMN = "42703";
+const codeOf = (error: unknown): unknown => (typeof error === "object" && error !== null ? (error as Record<string, unknown>).code : null);
 
 /** Validates one row of the membership query; a row that does not fit is dropped, never guessed. */
 export function parseMembership(row: unknown): OrgMembership | null {
@@ -31,6 +41,8 @@ export function parseMembership(row: unknown): OrgMembership | null {
   if (!memberId || !orgId || !orgName || !isRole(r.role)) return null;
   if (r.status !== "active" && r.status !== "offboarded") return null;
   const orgStatus = ORG_STATUSES.find((s) => s === org?.status) ?? "active";
+  /* Only an explicit `true` makes a demo; a logo name outside this organisation's folder is no logo. */
+  const isDemo = org?.is_demo === true;
   return {
     memberId,
     orgId,
@@ -40,16 +52,18 @@ export function parseMembership(row: unknown): OrgMembership | null {
     role: r.role,
     status: r.status,
     confidentialityAckAt: str(r.confidentiality_ack_at),
+    isDemo,
+    demoResetsAt: isDemo ? instant(org?.demo_resets_at) : null,
+    logoPath: isLogoPath(orgId, org?.logo_path) ? org.logo_path : null,
   };
 }
 
 /** The signed-in user's own `org_members` rows (RLS: own row always; console rows of the org with aal2). */
 export async function fetchMyMemberships(userId: string): Promise<OrgResult<OrgMembership[]>> {
   try {
-    const { data, error } = await getSupabase()
-      .from("org_members")
-      .select("id, org_id, role, status, confidentiality_ack_at, organizations(name, timezone, status)")
-      .eq("user_id", userId);
+    const read = (org: string) => getSupabase().from("org_members").select(membershipColumns(org)).eq("user_id", userId);
+    let { data, error } = await read(ORG_COLUMNS_NOW);
+    if (error && codeOf(error) === UNDEFINED_COLUMN) ({ data, error } = await read(ORG_COLUMNS));
     if (error) return { ok: false, error: toOrgError(error) };
     const rows = Array.isArray(data) ? data : [];
     return { ok: true, data: rows.map(parseMembership).filter((m): m is OrgMembership => m !== null) };

@@ -23,6 +23,8 @@ export function createFake() {
     /** Table writes, in order; `onWrite` may throw a DbError or answer with false (row security hid the row). */
     writes: [] as { table: string; kind: "insert" | "update"; values: Row; ids: unknown[] }[],
     onWrite: (() => undefined) as (table: string, values: Row) => void | false,
+    /** Storage calls land in `calls` as `storage.upload` / `storage.remove`; this answers them (an error object refuses, a throw is a lost connection). */
+    onStorage: (() => null) as (kind: "upload" | "remove", path: string) => unknown,
     channel: null as null | { filter: Row; change: () => void; status: (value: string) => void },
     removed: 0,
   };
@@ -114,6 +116,20 @@ export function createFake() {
         state.calls.push({ name, args: options.body });
         return state.invoke(name, options.body);
       },
+    },
+    storage: {
+      from: (bucket: string) => ({
+        upload: async (path: string, file: { type: string; size: number }, options?: { contentType?: string; upsert?: boolean }) => {
+          state.calls.push({ name: "storage.upload", args: { bucket, path, type: file.type, size: file.size, contentType: options?.contentType, upsert: options?.upsert } });
+          const error = state.onStorage("upload", path);
+          return { data: error ? null : { path }, error };
+        },
+        remove: async (paths: string[]) => {
+          state.calls.push({ name: "storage.remove", args: { bucket, paths } });
+          const error = state.onStorage("remove", paths[0] ?? "");
+          return { data: error ? null : [], error };
+        },
+      }),
     },
     channel: () => {
       const channel = {

@@ -69,6 +69,10 @@
 .pc-topbar__title { flex: 1; min-width: 0; margin: 0; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
 .pc-shell__main { flex: 1; width: 100%; max-width: 1600px; padding: 24px 32px; scroll-padding-top: var(--pc-topbar-h); }
 .pc-shell__banner { margin-bottom: 16px; }
+/* Demo organization (§14.13 G63): never closed, on every page. */
+.pc-demo { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); color: var(--pc-text); }
+.pc-demo__icon { flex: none; margin-top: 1px; color: var(--pc-primary); }
+.pc-demo__text { display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0; min-width: 0; line-height: 1.5; text-wrap: pretty; }
 
 @media (max-width: 1439px) { .pc-topbar, .pc-shell__main { padding-inline: 24px; } }
 /* 1024–1279: 72 px icon rail; labels stay in the DOM (accessible name) and show as the native tooltip. */

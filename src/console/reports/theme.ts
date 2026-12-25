@@ -8,6 +8,10 @@ export const styles = StyleSheet.create({
   /* No lineHeight here: react-pdf then drops the fixed footer with its page number. */
   page: { paddingTop: 40, paddingBottom: 56, paddingHorizontal: 40, fontFamily: FONT, fontSize: 10, color: COLOR.text },
   org: { color: COLOR.primary, fontWeight: 600, marginBottom: 6 },
+  /* Logo on the left, at most 32 pt high, the name beside it (DESIGN-CONSOLE §14.13 G57). */
+  brand: { flexDirection: "row", alignItems: "center", marginBottom: 6 },
+  brandLogo: { height: 32, maxWidth: 160, objectFit: "contain", objectPositionX: 0, marginRight: 8 },
+  brandName: { color: COLOR.primary, fontWeight: 600 },
   title: { fontSize: 20, fontWeight: 600, lineHeight: 1.25 },
   meta: { color: COLOR.muted, marginTop: 4, marginBottom: 20 },
   group: { marginBottom: 16 },

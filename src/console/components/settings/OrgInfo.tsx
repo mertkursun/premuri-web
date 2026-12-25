@@ -7,12 +7,13 @@ import type { OrgSettings } from "../../types/org";
 import { Button } from "../ui/Button";
 import { OrgErrorNotice } from "../ui/states";
 import { TextField } from "../ui/TextField";
+import { LogoUpload } from "./LogoUpload";
 import { SettingsCard } from "./SettingsCard";
 
 export interface SectionProps { settings: OrgSettings; isOwner: boolean; onDirty: (section: string, isDirty: boolean) => void }
 
 const FIELDS = ["name", "legalName", "email"] as const;
-const COLUMNS = ["name", "legal_name", "controller_contact_email"] as const;
+const COLUMNS = ["name", "legal_name", "controller_contact_email", "logo_path"] as const;
 
 export function OrgInfo({ settings, isOwner, onDirty }: SectionProps) {
   const { t } = useTranslation("console");
@@ -29,6 +30,7 @@ export function OrgInfo({ settings, isOwner, onDirty }: SectionProps) {
         <dl className="pc-facts">
           {FIELDS.map((field) => <div key={field}><dt>{t(`settings.org.${field}`)}</dt><dd>{toOrgInfo(settings)[field] || t("common.none")}</dd></div>)}
         </dl>
+        <LogoUpload canEdit={false} />
       </SettingsCard>
     );
   }
@@ -69,6 +71,7 @@ export function OrgInfo({ settings, isOwner, onDirty }: SectionProps) {
         {error ? <OrgErrorNotice error={error} /> : null}
         <div className="pc-actions"><Button type="submit" disabled={!isDirty} isLoading={isPending}>{t("settings.save")}</Button></div>
       </form>
+      <LogoUpload canEdit />
     </SettingsCard>
   );
 }

@@ -24,6 +24,12 @@ export interface OrgMembership {
   role: OrgRole;
   status: OrgMemberStatus;
   confidentialityAckAt: string | null;
+  /** A demo organisation: sample data, every write is refused with ORG_DEMO_READ_ONLY (gap plan G63). */
+  isDemo: boolean;
+  /** When the demo data is reset next; null = no reset planned (and always null outside a demo). */
+  demoResetsAt: string | null;
+  /** Object name of the logo in the `org-logos` bucket; null = no logo (gap plan G57). */
+  logoPath: string | null;
 }
 
 export const isConsoleRole = (role: OrgRole): role is ConsoleRole => (CONSOLE_ROLES as readonly string[]).includes(role);

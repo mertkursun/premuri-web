@@ -1,11 +1,11 @@
 import { Document, Page, Text, View } from "@react-pdf/renderer";
-import { PageFooter } from "./PatientMonthlyPdf";
+import { OrgHeader, PageFooter } from "./PatientMonthlyPdf";
 import { styles } from "./theme";
 
-export interface OrgPdfProps { orgName: string; title: string; meta: string; header: readonly string[]; lines: readonly (readonly string[])[]; note: string; footer: string; locale: string }
+export interface OrgPdfProps { orgName: string; title: string; meta: string; header: readonly string[]; lines: readonly (readonly string[])[]; note: string; footer: string; locale: string; logoUrl?: string | null }
 
 /** One landscape line per patient; the header row repeats on every page. */
-export function OrgSummaryPdf({ orgName, title, meta, header, lines, note, footer, locale }: OrgPdfProps) {
+export function OrgSummaryPdf({ orgName, title, meta, header, lines, note, footer, locale, logoUrl }: OrgPdfProps) {
   const cell = (text: string, index: number) => (
     <Text key={index} style={index === 0 ? styles.nameCell : styles.cell}>
       {text}
@@ -14,7 +14,7 @@ export function OrgSummaryPdf({ orgName, title, meta, header, lines, note, foote
   return (
     <Document title={`${title} · ${orgName}`} author={orgName} language={locale}>
       <Page size="A4" orientation="landscape" style={styles.page}>
-        <Text style={styles.org}>{orgName}</Text>
+        <OrgHeader orgName={orgName} logoUrl={logoUrl} />
         <Text style={styles.title}>{title}</Text>
         <Text style={styles.meta}>{meta}</Text>
         <View style={styles.headRow} fixed>

@@ -9,6 +9,7 @@ import * as familySeats from "../../services/familySeats";
 import * as groupDetail from "../../services/groupDetail";
 import * as invites from "../../services/invites";
 import * as notifications from "../../services/notifications";
+import * as orgLogo from "../../services/orgLogo";
 import * as orgSession from "../../services/orgSession";
 import * as orgSettings from "../../services/orgSettings";
 import * as bulkAssign from "../../services/bulkAssign";
@@ -85,6 +86,7 @@ const SERVICES: Record<string, Calls> = {
     fetchPolicy: () => orgSettings.fetchPolicy(),
     updateSettings: () =>
       orgSettings.updateSettings("org-1", { name: "Name", timezone: "Europe/Istanbul" }),
+    removeLogo: () => orgLogo.removeLogo("org-1"),
   },
   patients: {
     fetchGroupOverview: () => overview.fetchGroupOverview("org-1"),

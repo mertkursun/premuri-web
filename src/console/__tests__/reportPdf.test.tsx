@@ -41,6 +41,19 @@ describe("report PDFs", () => {
     expect(pdf).toMatch(/\/Lang \(tr\)/);
   });
 
+  it("puts the logo in the header only when the organization has one", async () => {
+    /* A 1 × 1 PNG with transparency: the picture and its mask are both image objects. */
+    const logoUrl = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";
+    const patient = { ...common, patient: "Hatice Yıldırım", meta: "Kasım 2026", groups: [] };
+    const summary = { ...common, meta: "Kasım 2026 · 1 hasta", header: ["Hasta"], lines: [["Şükrü Öztürk"]] };
+    const images = (bytes: Uint8Array) => (asText(bytes).match(/\/Subtype \/Image\b/g) ?? []).length;
+    expect(images(await renderToBuffer(<PatientMonthlyPdf {...patient} logoUrl={logoUrl} />))).toBeGreaterThan(0);
+    expect(images(await renderToBuffer(<OrgSummaryPdf {...summary} logoUrl={logoUrl} />))).toBeGreaterThan(0);
+    expect(images(await renderToBuffer(<PatientMonthlyPdf {...patient} />))).toBe(0);
+    expect(images(await renderToBuffer(<PatientMonthlyPdf {...patient} logoUrl={null} />))).toBe(0);
+    expect(images(await renderToBuffer(<OrgSummaryPdf {...summary} />))).toBe(0);
+  });
+
   it("breaks a long organization summary over pages", async () => {
     const lines = Array.from({ length: 80 }, (_, i) => [`Şükrü Öztürk ${i}`, "SE-1", "180"]);
     const pdf = asText(await renderToBuffer(<OrgSummaryPdf {...common} meta="Kasım 2026 · 80 hasta" header={["Hasta", "Kurum no", "Planlanan"]} lines={lines} />));

@@ -57,5 +57,17 @@
         "id"
       ]
     ]
+  ],
+  "removeLogo": [
+    [
+      [
+        "rpc",
+        "org_set_logo",
+        {
+          "p_org_id": "org-1",
+          "p_path": null
+        }
+      ]
+    ]
   ]
 }

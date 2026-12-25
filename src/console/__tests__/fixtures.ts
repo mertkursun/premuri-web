@@ -10,6 +10,9 @@ export function membership(overrides: Partial<OrgMembership> = {}): OrgMembershi
     role: "owner",
     status: "active",
     confidentialityAckAt: "2026-12-01T09:00:00Z",
+    isDemo: false,
+    demoResetsAt: null,
+    logoPath: null,
     ...overrides,
   };
 }

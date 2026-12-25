@@ -7,7 +7,7 @@
       ],
       [
         "select",
-        "id, org_id, role, status, confidentiality_ack_at, organizations(name, timezone, status)"
+        "id, org_id, role, status, confidentiality_ack_at, organizations(name, timezone, status, logo_path, is_demo, demo_resets_at)"
       ],
       [
         "eq",

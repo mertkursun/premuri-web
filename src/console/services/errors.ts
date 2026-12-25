@@ -79,6 +79,9 @@ export const ORG_ERROR_CODES = [
   "INVALID_CODE",
   "EXPIRED",
   "USED",
+  "ORG_DEMO_READ_ONLY",
+  "ORG_LOGO_NOT_FOUND",
+  "ORG_LOGO_PATH_INVALID",
 ] as const;
 
 export type KnownOrgErrorCode = (typeof ORG_ERROR_CODES)[number];

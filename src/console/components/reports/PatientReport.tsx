@@ -2,6 +2,7 @@ import { Download, FileText, Printer } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrgAction } from "../../hooks/useOrgAction";
+import { useLogoForPdf } from "../../hooks/useOrgLogo";
 import type { ReportWordsState } from "../../hooks/useReportWords";
 import { downloadBlob, fileSlug } from "../../lib/download";
 import { printReport } from "../../lib/print";
@@ -73,6 +74,7 @@ export function PatientReport({ patients, openGroups, initialGroup, words, child
 function Preview({ made: { report, month }, words }: { made: Made; words: ReportWordsState }) {
   const { t } = useTranslation("console");
   const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
+  const logoForPdf = useLogoForPdf();
   const paper = useRef<HTMLElement>(null);
   const print = () => printReport(paper.current);
   const download = async () => {
@@ -80,7 +82,7 @@ function Preview({ made: { report, month }, words }: { made: Made; words: Report
     setState("busy");
     try {
       const { patientPdf } = await import("../../reports/renderPdf");
-      downloadBlob(`${fileSlug(t("reports.title"))}-${fileSlug(report.patientName)}-${month.slice(0, 7)}.pdf`, await patientPdf(words.patientPdf(report, month)));
+      downloadBlob(`${fileSlug(t("reports.title"))}-${fileSlug(report.patientName)}-${month.slice(0, 7)}.pdf`, await patientPdf({ ...words.patientPdf(report, month), logoUrl: await logoForPdf() }));
       setState("idle");
     } catch {
       setState("failed");

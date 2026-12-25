@@ -17,6 +17,7 @@ import { Preferences } from "../ui/Preferences";
 import { FlashToast } from "../ui/FlashToast";
 import { LiveStatus } from "../ui/LiveStatus";
 import { NotifyCenter } from "../notify/NotifyCenter";
+import { DemoBanner } from "./DemoBanner";
 import { RailNav } from "./RailNav";
 import { RecoveryBanner } from "./RecoveryBanner";
 import { ShortcutsHelp } from "./ShortcutsHelp";
@@ -41,7 +42,9 @@ export function AppShell({ title, onSignOut, children }: AppShellProps) {
   const closeMenu = () => setMenuAt(null);
   const orgName = selected?.orgName;
   const openAlerts = countByStatus(useLiveAlerts().alerts ?? [], "open");
-  const pageTitle = orgName ? `${title} · ${orgName}` : title;
+  const namedTitle = orgName ? `${title} · ${orgName}` : title;
+  /* A demo organization is marked in the tab too: "Demo · …" (§14.13 G63). */
+  const pageTitle = selected?.isDemo ? `${t("shell.demo.mark")} · ${namedTitle}` : namedTitle;
   const headingRef = usePageMeta(openAlerts > 0 ? `(${openAlerts}) ${pageTitle}` : pageTitle, { focusKey: path });
   if (!selected || !isConsoleRole(selected.role)) return null;
   const rail = { role: selected.role, openAlerts, email, onSignOut };
@@ -74,6 +77,7 @@ export function AppShell({ title, onSignOut, children }: AppShellProps) {
           </div>
         </header>
         <main className="pc-shell__main" id="pc-main">
+          <DemoBanner />
           <RecoveryBanner />
           <motion.div key={path} variants={pageEnter} initial="hidden" animate="shown">
             {children}

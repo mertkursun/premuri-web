@@ -214,6 +214,12 @@
     "openAlerts_other": "{{count}} open alerts",
     "menu": "Menu",
     "closeMenu": "Close menu",
+    "demo": {
+      "title": "Demo organization",
+      "mark": "Demo",
+      "body": "The people and records here are samples. Changes aren't saved.",
+      "resets": "Next reset: {{time}}."
+    },
     "collapseRail": "Collapse menu",
     "expandRail": "Expand menu"
   },
@@ -303,6 +309,9 @@
       "INVALID_CODE": "The invitation code is invalid. Check the code and enter it again.",
       "EXPIRED": "The invitation has expired. Ask your organization's administrator for a new one.",
       "USED": "This invitation was already used. Ask your organization's administrator for a new one.",
+      "ORG_DEMO_READ_ONLY": "Changes aren't saved in the demo organization.",
+      "ORG_LOGO_NOT_FOUND": "The uploaded file wasn't found. Upload the logo again.",
+      "ORG_LOGO_PATH_INVALID": "Unable to save the logo. Upload the file again.",
       "CODE_GENERATION_FAILED": "Unable to create an invite code. Try again.",
       "INVALID_INPUT": "One of the values wasn't accepted. Check the fields and try again.",
       "INVALID_ROLE": "This role can't be given here. Choose another role.",
@@ -1390,6 +1399,26 @@
       "legalName": "Legal name",
       "email": "Data controller contact",
       "emailHint": "Families send personal data requests to this address.",
+      "logo": {
+        "title": "Organization logo",
+        "hint": "PNG or JPEG, up to {{size}} KB, at least {{width}} px wide. Shown in the header of the status report and organization summary PDFs.",
+        "upload": "Upload logo",
+        "replace": "Replace logo",
+        "remove": "Remove logo",
+        "file": "Logo file",
+        "none": "No logo",
+        "unavailable": "The logo can't be shown right now.",
+        "uploaded": "Logo uploaded.",
+        "removed": "Logo removed.",
+        "removeTitle": "Remove the organization logo?",
+        "removeBody": "Report headers will show the organization name alone. You can upload a new logo at any time.",
+        "error": {
+          "type": "This file type isn't accepted. Choose a PNG or JPEG file.",
+          "size": "The file is larger than {{size}} KB. Choose a smaller file.",
+          "small": "The image is narrower than {{width}} px. Choose an image at least {{width}} px wide.",
+          "unreadable": "The image couldn't be read. Choose another PNG or JPEG file."
+        }
+      },
       "error": {
         "length": "Enter at least 2 characters.",
         "email": "Enter a valid email address.",

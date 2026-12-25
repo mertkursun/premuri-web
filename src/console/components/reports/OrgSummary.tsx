@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { showFlash } from "../../hooks/flash";
 import { useOrgAction } from "../../hooks/useOrgAction";
+import { useLogoForPdf } from "../../hooks/useOrgLogo";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import type { ReportWordsState } from "../../hooks/useReportWords";
 import { toCsv, type CsvSeparator } from "../../lib/csv";
@@ -21,6 +22,7 @@ import { OrgSummaryPrint } from "./OrgSummaryPrint";
 export function OrgSummary({ words }: { words: ReportWordsState }) {
   const { t } = useTranslation("console");
   const { orgId } = useOrgScope();
+  const logoForPdf = useLogoForPdf();
   const months = reportMonths(words.today);
   const [month, setMonth] = useState(months[1] ?? "");
   const [isCsvOpen, setIsCsvOpen] = useState(false);
@@ -45,7 +47,7 @@ export function OrgSummary({ words }: { words: ReportWordsState }) {
     else if (result.ok) {
       try {
         const { orgPdf } = await import("../../reports/renderPdf");
-        downloadBlob(fileName("pdf"), await orgPdf(words.orgPdf(result.data, month)));
+        downloadBlob(fileName("pdf"), await orgPdf({ ...words.orgPdf(result.data, month), logoUrl: await logoForPdf() }));
         showFlash(t("csv.done"));
       } catch {
         setUnmade({ rows: result.data, month });

@@ -214,6 +214,12 @@
     "openAlerts_other": "{{count}} açık uyarı",
     "menu": "Menü",
     "closeMenu": "Menüyü kapat",
+    "demo": {
+      "title": "Demo kurumu",
+      "mark": "Demo",
+      "body": "Buradaki kişiler ve kayıtlar örnektir. Değişiklikler kaydedilmez.",
+      "resets": "Sonraki sıfırlama: {{time}}."
+    },
     "collapseRail": "Menüyü daralt",
     "expandRail": "Menüyü genişlet"
   },
@@ -303,6 +309,9 @@
       "INVALID_CODE": "Davet kodu geçersiz. Kodu kontrol edip yeniden girin.",
       "EXPIRED": "Davetin süresi dolmuş. Kurum yöneticinizden yeni bir davet isteyin.",
       "USED": "Bu davet daha önce kullanılmış. Kurum yöneticinizden yeni bir davet isteyin.",
+      "ORG_DEMO_READ_ONLY": "Demo kurumunda değişiklik kaydedilmez.",
+      "ORG_LOGO_NOT_FOUND": "Yüklenen dosya bulunamadı. Logoyu yeniden yükleyin.",
+      "ORG_LOGO_PATH_INVALID": "Logo kaydedilemedi. Dosyayı yeniden yükleyin.",
       "CODE_GENERATION_FAILED": "Davet kodu oluşturulamadı. Yeniden deneyin.",
       "INVALID_INPUT": "Girilen bilgilerden biri kabul edilmedi. Alanları kontrol edip yeniden deneyin.",
       "INVALID_ROLE": "Bu rol burada verilemez. Başka bir rol seçin.",
@@ -1390,6 +1399,26 @@
       "legalName": "Ticari unvan",
       "email": "Veri sorumlusu iletişim adresi",
       "emailHint": "Aileler kişisel veri başvurularını bu adrese yapar.",
+      "logo": {
+        "title": "Kurum logosu",
+        "hint": "PNG ya da JPEG, en çok {{size}} KB, en az {{width}} px genişlik. Durum raporu ve kurum özeti PDF'lerinin başlığında görünür.",
+        "upload": "Logo yükle",
+        "replace": "Logoyu değiştir",
+        "remove": "Logoyu kaldır",
+        "file": "Logo dosyası",
+        "none": "Logo yok",
+        "unavailable": "Logo şu an gösterilemiyor.",
+        "uploaded": "Logo yüklendi.",
+        "removed": "Logo kaldırıldı.",
+        "removeTitle": "Kurum logosu kaldırılsın mı?",
+        "removeBody": "Raporların başlığında yalnız kurum adı görünür. İstediğiniz zaman yeni bir logo yükleyebilirsiniz.",
+        "error": {
+          "type": "Bu dosya türü kabul edilmiyor. PNG ya da JPEG bir dosya seçin.",
+          "size": "Dosya {{size}} KB'tan büyük. Daha küçük bir dosya seçin.",
+          "small": "Görsel {{width}} px'ten dar. En az {{width}} px genişliğinde bir görsel seçin.",
+          "unreadable": "Görsel okunamadı. Başka bir PNG ya da JPEG dosyası seçin."
+        }
+      },
       "error": {
         "length": "En az 2 karakter girin.",
         "email": "Geçerli bir e-posta adresi girin.",

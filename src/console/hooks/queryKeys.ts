@@ -42,6 +42,8 @@ export const keys = {
   settings: (orgId: string) => ["pc", "org", orgId, "settings"] as const,
   settingsChanges: (orgId: string) => ["pc", "org", orgId, "settings", "changes"] as const,
   policy: () => ["pc", "policy"] as const,
+  /** The picture behind a logo name; the name is unique for every upload. */
+  logo: (path: string) => ["pc", "logo", path] as const,
   /** The signed-in account's own second step; not organization data. */
   security: (userId: string | null) => ["pc", "security", userId] as const,
   staffLoad: (orgId: string, from: string, to: string) => ["pc", "org", orgId, "staffLoad", from, to] as const,
