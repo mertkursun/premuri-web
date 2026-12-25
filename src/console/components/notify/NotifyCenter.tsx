@@ -6,7 +6,8 @@ import { keys } from "../../hooks/queryKeys";
 import { useOrgAction } from "../../hooks/useOrgAction";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { BADGE_MAX, isNewDelivery } from "../../lib/notifyModel";
-import { PATHS } from "../../routes/paths";
+import { canManageStaff } from "../../lib/staffModel";
+import { PATHS, withQuery } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
 import { markDeliveriesSeen } from "../../services/notifications";
 import { Button } from "../ui/Button";
@@ -21,7 +22,7 @@ const PANEL_ID = "pc-notify-center";
  */
 export function NotifyCenter() {
   const { t } = useTranslation("console");
-  const { orgId, userId, format } = useOrgScope();
+  const { orgId, userId, format, role } = useOrgScope();
   const deliveries = useMyDeliveries(orgId, userId);
   const marking = useOrgAction();
   const [isOpen, setIsOpen] = useState(false);
@@ -91,6 +92,7 @@ export function NotifyCenter() {
           )}
           <div className="pc-notify__foot">
             <p className="pc-caption">{t("notify.center.foot")}</p>
+            {canManageStaff(role) ? <ConsoleLink className="pc-delivery__link" to={withQuery(PATHS.audit, { view: "deliveries" })} onClick={() => setIsOpen(false)}>{t("notify.all.title")}</ConsoleLink> : null}
             <ConsoleLink className="pc-delivery__link" to={PATHS.settings} onClick={() => setIsOpen(false)}>{t("settings.myNotify.title")}</ConsoleLink>
           </div>
         </section>

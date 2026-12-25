@@ -3,7 +3,7 @@ import {
   type ConsentCandidate, type ConsentSubject, type FamilyRole, type GroupConsent, type OrgPatient, type StaffLink,
 } from "../types/org";
 import type { PatientPatch } from "../lib/patientForm";
-import { isRow, list, num, oneOf, run, runPaged, str, type Row } from "./call";
+import { isRow, list, num, oneOf, run, runPaged, str, type PagedResult, type Row } from "./call";
 import { orgError } from "./errors";
 import type { OrgResult } from "./orgSession";
 import { getSupabase } from "./supabase";
@@ -48,7 +48,7 @@ export function currentConsent(consents: readonly GroupConsent[]): GroupConsent 
 }
 
 /** The register: administrative fields only (`org_patients` is not a clinical table; coordinates are never readable). */
-export const fetchPatients = (orgId: string): Promise<OrgResult<OrgPatient[]>> =>
+export const fetchPatients = (orgId: string): Promise<PagedResult<OrgPatient>> =>
   runPaged((from, to) => getSupabase().from("org_patients").select(PATIENT_COLUMNS).eq("org_id", orgId).order("display_name").order("id").range(from, to), parsePatient);
 
 /** `null` data = no such patient in this organization. */
@@ -58,7 +58,7 @@ export const fetchPatientByGroup = (orgId: string, groupId: string): Promise<Org
     (data) => (data === null ? { patient: null } : isRow(data) ? { patient: parsePatient(data) } : null),
   );
 
-export const fetchConsents = (orgId: string): Promise<OrgResult<GroupConsent[]>> =>
+export const fetchConsents = (orgId: string): Promise<PagedResult<GroupConsent>> =>
   runPaged((from, to) => getSupabase().from("org_group_consents").select(CONSENT_COLUMNS).eq("org_id", orgId).order("requested_at", { ascending: false }).order("id").range(from, to), parseConsent);
 
 export const fetchGroupConsents = (orgId: string, groupId: string): Promise<OrgResult<GroupConsent[]>> =>

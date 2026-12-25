@@ -455,6 +455,7 @@
     "emptyBody": "Care groups bring doses, visits and alerts together. Start by adding the first patient."
   },
   "manage": {
+    "truncated": "The list reads at most {{max}} records and that limit was reached. Some care groups may not appear here.",
     "title": "Care group records",
     "consentTitle": "Care groups awaiting consent",
     "ref": "Reference",
@@ -2075,6 +2076,27 @@
       "long": "Quiet hours can last {{hours}} hours at most. Choose a shorter window.",
       "save": "Save preferences",
       "saved": "Your notification preferences were saved."
+    },
+    "all": {
+      "title": "All deliveries",
+      "viewLabel": "Audit view",
+      "viewLog": "Access log",
+      "lead": "Everything the notification rules sent to anyone in the organization. Rows carry no patient name, medication name or note.",
+      "col": {
+        "time": "Time",
+        "kind": "Kind",
+        "summary": "Summary",
+        "recipient": "Recipient",
+        "way": "Step · channel",
+        "status": "Status"
+      },
+      "way": "Step {{step}} · {{channel}}",
+      "sent": "Sent",
+      "emptyTitle": "No deliveries yet",
+      "emptyBody": "When the notification rules send something, it is listed here.",
+      "shown_one": "{{count}} delivery shown",
+      "shown_other": "{{count}} deliveries shown",
+      "older": "Older deliveries"
     },
     "center": {
       "bell": "Notifications",

@@ -1,6 +1,6 @@
 import {
   DELIVERY_STATUSES, NOTIFY_CHANNELS, NOTIFY_KINDS, NOTIFY_MODES, NOTIFY_STEPS, NOTIFY_TARGETS, STAFF_MODES,
-  type Deliveries, type Delivery, type NotifyKind, type NotifyPrefs, type NotifyRule, type NotifyStep, type NotifyTarget,
+  type Deliveries, type Delivery, type NotifyKind, type OrgDelivery, type OrgDeliveryPage, type NotifyPrefs, type NotifyRule, type NotifyStep, type NotifyTarget,
 } from "../types/notify";
 import { passesQuietHours } from "../lib/notifyModel";
 import { done, hasOnly, isRow, num, oneOf, run, str, strict, type Row } from "./call";
@@ -50,7 +50,8 @@ export function parseNotifyPrefs(data: unknown): NotifyPrefs | null {
   return { emailKinds, lockedKinds, quietFrom, quietTo, staffMode, timeZone };
 }
 
-function parseDelivery(r: Row): Delivery | null {
+/** The fields of a delivery, whatever else the row carries. */
+function readDelivery(r: Row): Delivery | null {
   const id = str(r.id);
   const kind = oneOf(NOTIFY_KINDS, r.kind);
   const channel = oneOf(NOTIFY_CHANNELS, r.channel);
@@ -58,9 +59,11 @@ function parseDelivery(r: Row): Delivery | null {
   const deliveryStep = step(r.step);
   const alertCount = num(r.alert_count);
   const sentAt = str(r.sent_at);
-  if (!hasOnly(r, DELIVERY_KEYS) || !id || !kind || !channel || !status || !deliveryStep || alertCount === null || !sentAt || Number.isNaN(Date.parse(sentAt))) return null;
+  if (!id || !kind || !channel || !status || !deliveryStep || alertCount === null || !sentAt || Number.isNaN(Date.parse(sentAt))) return null;
   return { id, kind, channel, status, alertCount, sentAt, step: deliveryStep, alertId: str(r.alert_id) };
 }
+
+const parseDelivery = (r: Row): Delivery | null => (hasOnly(r, DELIVERY_KEYS) ? readDelivery(r) : null);
 
 export function parseDeliveries(data: unknown): Deliveries | null {
   if (!isRow(data) || !hasOnly(data, ["unread", "rows"])) return null;
@@ -92,3 +95,25 @@ export const saveMyNotifyPrefs = (orgId: string, emailKinds: readonly NotifyKind
 export const fetchMyDeliveries = (orgId: string): Promise<OrgResult<Deliveries>> => run(() => getSupabase().rpc("console_my_deliveries", { p_org_id: orgId }), parseDeliveries);
 
 export const markDeliveriesSeen = (orgId: string): Promise<OrgResult<true>> => run(() => getSupabase().rpc("org_mark_deliveries_seen", { p_org_id: orgId }), done);
+
+export const DELIVERY_PAGE = 50;
+const ORG_DELIVERY_COLUMNS = "id, kind, alert_id, alert_count, step, user_id, channel, status, sent_at";
+
+function parseOrgDelivery(r: Row): OrgDelivery | null {
+  const delivery = readDelivery(r);
+  const userId = str(r.user_id);
+  return delivery && userId ? { ...delivery, userId } : null;
+}
+
+/**
+ * "All deliveries" of the organisation, newest first, one page of 50 from `from`. Read from the table: row security
+ * shows it to owner and manager only. Rows written in one run share a time, so the page is counted, not keyed by time.
+ */
+export const fetchOrgDeliveriesPage = (orgId: string, from: number): Promise<OrgResult<OrgDeliveryPage>> =>
+  run(
+    () => getSupabase().from("org_alert_deliveries").select(ORG_DELIVERY_COLUMNS).eq("org_id", orgId).order("sent_at", { ascending: false }).order("id").range(from, from + DELIVERY_PAGE - 1),
+    (data) => {
+      const rows = strict(data, parseOrgDelivery);
+      return rows ? { rows, nextFrom: rows.length === DELIVERY_PAGE ? from + DELIVERY_PAGE : null } : null;
+    },
+  );

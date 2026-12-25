@@ -104,11 +104,15 @@ export function buildLeadPayload(values: LeadValues, locale: LeadLocale): LeadPa
   };
 }
 
+/** How long one request may take; past it the form says "unavailable" and lets the visitor try again. */
+export const LEAD_TIMEOUT_MS = 15000;
+
 const OUTCOME_BY_STATUS: Readonly<Record<number, LeadOutcome>> = { 200: "ok", 400: "invalid", 429: "limited" };
 
 /**
  * Sends one request. The content travels only in the body: nothing in the address, no cookies, no referrer.
- * Every answer the function does not define, and every network failure, reads as "unavailable".
+ * Every answer the function does not define, every network failure and a request that runs past `LEAD_TIMEOUT_MS`
+ * reads as "unavailable".
  */
 export async function submitLead(url: string, payload: LeadPayload, send: typeof fetch = fetch): Promise<LeadOutcome> {
   try {
@@ -119,6 +123,7 @@ export async function submitLead(url: string, payload: LeadPayload, send: typeof
       credentials: "omit",
       referrerPolicy: "no-referrer",
       cache: "no-store",
+      signal: AbortSignal.timeout(LEAD_TIMEOUT_MS),
     });
     return OUTCOME_BY_STATUS[response.status] ?? "unavailable";
   } catch {

@@ -1,4 +1,4 @@
-/** QA round (G51), gap plan G23 (P11, P12): where the rows of the bell lead, and what is still missing. */
+/** QA round (G51), gap plan G23 (P11, P12): where the rows of the bell lead, and who sees "all deliveries". */
 import { cleanup, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFake } from "./fakeSupabase";
@@ -21,7 +21,7 @@ afterEach(() => {
   clearFlash();
 });
 
-async function openBell(role: "owner" | "coordinator") {
+async function openBell(role: "owner" | "manager" | "coordinator") {
   await renderConsole("/console", role);
   fireEvent.click(await screen.findByRole("button", { name: /^Bildirimler/ }));
   const box = await screen.findByRole("dialog", { name: "Bildirimler" });
@@ -48,10 +48,10 @@ describe("summary rows without an alert", () => {
     expect(within(box).queryByRole("link", { name: /Tüm gönderimler/ })).toBeNull();
   });
 
-  /* DEFECT (G23, P11): the plan asks for "Tüm gönderimler" for owner and manager, leading to a send filter on the audit
-     page. Neither the link nor the filter exists. Remove `.fails` once it is built. */
-  it.fails("offers the owner the list of all sends", async () => {
+  it("offers the owner and the manager the list of all sends on the audit page", async () => {
     const box = await openBell("owner");
-    expect(within(box).getByRole("link", { name: /Tüm gönderimler/ })).toBeTruthy();
+    expect(within(box).getByRole("link", { name: "Tüm gönderimler" }).getAttribute("href")).toBe("/console/audit?view=deliveries");
+    cleanup();
+    expect(within(await openBell("manager")).getByRole("link", { name: "Tüm gönderimler" })).toBeTruthy();
   });
 });

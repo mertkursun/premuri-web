@@ -49,3 +49,6 @@ export interface Delivery {
   sentAt: string;
 }
 export interface Deliveries { unread: number; rows: Delivery[] }
+/** A row of "all deliveries": the same fields plus who it went to. Owner and manager only. */
+export interface OrgDelivery extends Delivery { userId: string }
+export interface OrgDeliveryPage { rows: OrgDelivery[]; nextFrom: number | null }

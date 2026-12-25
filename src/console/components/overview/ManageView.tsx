@@ -1,14 +1,16 @@
 import { UserRound } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useConsents, usePatients, useStaffLinks } from "../../hooks/orgQueries";
+import { useConsents, useIsRegisterTruncated, usePatients, useStaffLinks } from "../../hooks/orgQueries";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useScope } from "../../hooks/useScope";
 import { useStaffNames } from "../../hooks/useStaffNames";
 import { filterManage, isWaiting, toManageRows, type ConsentLabel, type ManageRow } from "../../lib/manageModel";
 import { PATHS } from "../../routes/paths";
+import { MAX_ROWS } from "../../services/call";
 import { ConsoleLink } from "../../routes/Redirect";
 import { DataTable, type Column } from "../ui/DataTable";
+import { Notice } from "../ui/Notice";
 import { ScopeBar } from "../ui/ScopeBar";
 import { SearchField } from "../ui/SearchField";
 import { EmptyState, LoadError, LoadingState } from "../ui/states";
@@ -25,6 +27,7 @@ export function ManageView({ onlyWaiting }: { onlyWaiting: boolean }) {
   const patients = usePatients(orgId);
   const consents = useConsents(orgId);
   const links = useStaffLinks(orgId);
+  const isTruncated = useIsRegisterTruncated(orgId);
   const [query, setQuery] = useState("");
   const [showClosed, setShowClosed] = useState(false);
   const scope = useScope();
@@ -64,6 +67,7 @@ export function ManageView({ onlyWaiting }: { onlyWaiting: boolean }) {
         <ScopeBar id="manage-scope" scope={scope} />
         <p className="pc-caption pc-num" role="status">{t("manage.count", { count: rows.length })}</p>
       </div>
+      {isTruncated ? <Notice tone="info">{t("manage.truncated", { max: format.number(MAX_ROWS) })}</Notice> : null}
       {rows.length > 0 ? (
         <DataTable caption={t("manage.title")} columns={columns} rows={rows} rowKey={(row) => row.patient.id} />
       ) : scope.isFiltering && !query.trim() ? (

@@ -68,8 +68,11 @@ const MAX_PAGES = 20;
 /** What `runPaged` reads at most; an export that reaches it says so. */
 export const MAX_ROWS = PAGE * MAX_PAGES;
 
-/** Reads a table page by page (PostgREST returns at most 1000 rows per request). */
-export async function runPaged<T>(request: (from: number, to: number) => PromiseLike<Reply>, parse: (row: Row) => T | null): Promise<OrgResult<T[]>> {
+/** `isTruncated`: the table had more rows than `MAX_ROWS`, so `data` is not the whole of it. */
+export type PagedResult<T> = OrgResult<T[]> & { isTruncated?: boolean };
+
+/** Reads a table page by page (PostgREST returns at most 1000 rows per request). A read that stops at the ceiling says so. */
+export async function runPaged<T>(request: (from: number, to: number) => PromiseLike<Reply>, parse: (row: Row) => T | null): Promise<PagedResult<T>> {
   let rows: T[] = [];
   for (let page = 0; page < MAX_PAGES; page += 1) {
     const from = page * PAGE;
@@ -79,9 +82,10 @@ export async function runPaged<T>(request: (from: number, to: number) => Promise
     );
     if (!result.ok) return result;
     rows = [...rows, ...result.data.rows];
-    if (result.data.size < PAGE) break;
+    if (result.data.size < PAGE) return { ok: true, data: rows };
   }
-  return { ok: true, data: rows };
+  /* The last page allowed came back full: whatever lies behind it was not read. */
+  return { ok: true, data: rows, isTruncated: true };
 }
 
 /** React Query wants a rejection: throws the mapped `OrgError`. */
@@ -89,4 +93,12 @@ export async function orThrow<T>(result: Promise<OrgResult<T>>): Promise<T> {
   const value = await result;
   if (!value.ok) throw value.error;
   return value.data;
+}
+
+export interface Paged<T> { rows: T[]; isTruncated: boolean }
+/** `orThrow` for a paged read whose screen says when the ceiling was reached. */
+export async function orThrowPaged<T>(result: Promise<PagedResult<T>>): Promise<Paged<T>> {
+  const value = await result;
+  if (!value.ok) throw value.error;
+  return { rows: value.data, isTruncated: value.isTruncated === true };
 }

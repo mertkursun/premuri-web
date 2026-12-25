@@ -4,7 +4,7 @@ import { canManageStaff } from "../lib/staffModel";
 import { fetchResolvedAlerts } from "../services/alerts";
 import { fetchAssignmentHistory, type AssignmentScope } from "../services/audit";
 import { fetchAssignCandidates, previewTeam } from "../services/bulkAssign";
-import { orThrow } from "../services/call";
+import { orThrow, orThrowPaged, type Paged } from "../services/call";
 import { fetchFamilySeats } from "../services/familySeats";
 import type { OrgError } from "../services/errors";
 import { fetchGroupDetail } from "../services/groupDetail";
@@ -29,10 +29,20 @@ export const useResolvedToday = (orgId: string, timeZone: string, isEnabled: boo
     enabled: isEnabled,
   });
 };
-export const usePatients = (orgId: string) => useQuery<OrgPatient[], OrgError>({ queryKey: keys.patients(orgId), queryFn: () => orThrow(fetchPatients(orgId)) });
+const rowsOf = <T,>(page: Paged<T>): T[] => page.rows;
+const isTruncatedOf = (page: Paged<unknown>): boolean => page.isTruncated;
+const patientsRead = (orgId: string) => ({ queryKey: keys.patients(orgId), queryFn: () => orThrowPaged(fetchPatients(orgId)) });
+const consentsRead = (orgId: string) => ({ queryKey: keys.consents(orgId), queryFn: () => orThrowPaged(fetchConsents(orgId)) });
+export const usePatients = (orgId: string) => useQuery<Paged<OrgPatient>, OrgError, OrgPatient[]>({ ...patientsRead(orgId), select: rowsOf });
 export const usePatient = (orgId: string, groupId: string) =>
   useQuery<{ patient: OrgPatient | null }, OrgError>({ queryKey: keys.patient(orgId, groupId), queryFn: () => orThrow(fetchPatientByGroup(orgId, groupId)) });
-export const useConsents = (orgId: string) => useQuery<GroupConsent[], OrgError>({ queryKey: keys.consents(orgId), queryFn: () => orThrow(fetchConsents(orgId)) });
+export const useConsents = (orgId: string) => useQuery<Paged<GroupConsent>, OrgError, GroupConsent[]>({ ...consentsRead(orgId), select: rowsOf });
+/** True when the register or the consent list stopped at the read ceiling: the same two reads, no request of its own. */
+export function useIsRegisterTruncated(orgId: string): boolean {
+  const patients = useQuery<Paged<OrgPatient>, OrgError, boolean>({ ...patientsRead(orgId), select: isTruncatedOf });
+  const consents = useQuery<Paged<GroupConsent>, OrgError, boolean>({ ...consentsRead(orgId), select: isTruncatedOf });
+  return patients.data === true || consents.data === true;
+}
 export const useGroupConsents = (orgId: string, groupId: string) =>
   useQuery<GroupConsent[], OrgError>({ queryKey: keys.groupConsents(orgId, groupId), queryFn: () => orThrow(fetchGroupConsents(orgId, groupId)) });
 

@@ -3,10 +3,12 @@ import { Download, ScrollText } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AuditTable } from "../../components/audit/AuditTable";
+import { DeliveryLog } from "../../components/notify/DeliveryLog";
 import { ChainBadge } from "../../components/audit/ChainBadge";
 import { Button } from "../../components/ui/Button";
 import { CsvDialog } from "../../components/ui/CsvDialog";
 import { RangeFilter } from "../../components/ui/RangeFilter";
+import { Segment } from "../../components/ui/Segment";
 import { SelectField } from "../../components/ui/SelectField";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { showFlash } from "../../hooks/flash";
@@ -27,9 +29,31 @@ import { MAX_ROWS, orThrow } from "../../services/call";
 import type { OrgError } from "../../services/errors";
 import { logExport } from "../../services/exportAudit";
 import { AUDIT_ACTIONS, type AuditAction, type AuditEntry, type ChainResult } from "../../types/org";
+import { goTo, useConsoleLocation } from "../location";
+import { PATHS, withQuery } from "../paths";
 
-/** `/console/audit` (E41, owner and manager). Reading the log writes no row; exporting it does. */
+type AuditView = "log" | "deliveries";
+
+/** `/console/audit` (E41, owner and manager): the access log, and with `?view=deliveries` everything the rules sent (G23). */
 export function AuditPage() {
+  const { t } = useTranslation("console");
+  const { query } = useConsoleLocation();
+  const view: AuditView = query.get("view") === "deliveries" ? "deliveries" : "log";
+  return (
+    <div className="pc-stack">
+      <Segment<AuditView>
+        label={t("notify.all.viewLabel")}
+        value={view}
+        options={[{ value: "log", label: t("notify.all.viewLog") }, { value: "deliveries", label: t("notify.all.title") }]}
+        onChange={(next) => goTo(withQuery(PATHS.audit, { view: next === "deliveries" ? next : null }))}
+      />
+      {view === "deliveries" ? <DeliveryLog /> : <AuditLog />}
+    </div>
+  );
+}
+
+/** Reading the log writes no row; exporting it does. */
+function AuditLog() {
   const { t, i18n } = useTranslation("console");
   const { orgId, timeZone, format } = useOrgScope();
   const names = useStaffNames();

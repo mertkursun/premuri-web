@@ -455,6 +455,7 @@
     "emptyBody": "Hasta grupları dozları, ziyaretleri ve uyarıları bir araya getirir. İlk hastayı ekleyerek başlayın."
   },
   "manage": {
+    "truncated": "Liste en çok {{max}} kayıt okur ve bu sınıra ulaşıldı. Bazı hasta grupları burada görünmüyor olabilir.",
     "title": "Hasta grubu kayıtları",
     "consentTitle": "Rıza bekleyen hasta grupları",
     "ref": "Kurum no",
@@ -2075,6 +2076,27 @@
       "long": "Sessiz saat aralığı en fazla {{hours}} saat olabilir. Daha kısa bir aralık seçin.",
       "save": "Tercihleri kaydet",
       "saved": "Bildirim tercihleriniz kaydedildi."
+    },
+    "all": {
+      "title": "Tüm gönderimler",
+      "viewLabel": "Denetim görünümü",
+      "viewLog": "Erişim kayıtları",
+      "lead": "Bildirim kurallarının kurumdaki herkese gönderdikleri. Satırlarda hasta adı, ilaç adı ve not bulunmaz.",
+      "col": {
+        "time": "Zaman",
+        "kind": "Tür",
+        "summary": "Özet",
+        "recipient": "Alıcı",
+        "way": "Basamak · kanal",
+        "status": "Durum"
+      },
+      "way": "{{step}}. basamak · {{channel}}",
+      "sent": "Gönderildi",
+      "emptyTitle": "Henüz gönderim yok",
+      "emptyBody": "Bildirim kuralları bir gönderim yaptığında burada listelenir.",
+      "shown_one": "{{count}} gönderim gösteriliyor",
+      "shown_other": "{{count}} gönderim gösteriliyor",
+      "older": "Daha eski gönderimler"
     },
     "center": {
       "bell": "Bildirimler",

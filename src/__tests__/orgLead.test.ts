@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { edgeFunctionUrl, readSupabaseUrl } from "../config/publicEnv";
-import { EMPTY_LEAD, NOTE_MAX, buildLeadPayload, submitLead, validateLead, type LeadValues } from "../lib/orgLead";
+import { EMPTY_LEAD, LEAD_TIMEOUT_MS, NOTE_MAX, buildLeadPayload, submitLead, validateLead, type LeadValues } from "../lib/orgLead";
 
 const filled: LeadValues = { ...EMPTY_LEAD, orgName: "Sarmaşık Evde Bakım", contactName: "Deniz Kaya", email: "Deniz@Sarmasik.example", orgType: "home_care" };
 const answer = (status: number) => vi.fn(async () => new Response("{}", { status })) as unknown as typeof fetch;
@@ -79,6 +79,25 @@ describe("submitLead", () => {
   it("reads a network failure as unavailable", async () => {
     const send = vi.fn(async () => { throw new TypeError("Failed to fetch"); }) as unknown as typeof fetch;
     expect(await submitLead("https://project.example/functions/v1/org-lead", buildLeadPayload(filled, "tr"), send)).toBe("unavailable");
+  });
+
+  it("gives up after the time limit and reads it as unavailable", async () => {
+    const limit = vi.spyOn(AbortSignal, "timeout").mockImplementation((ms) => {
+      const stop = new AbortController();
+      setTimeout(() => stop.abort(new DOMException("timed out", "TimeoutError")), ms / 1000);
+      return stop.signal;
+    });
+    /* An answer that never comes: only the signal ends the request. */
+    const send = vi.fn((_url: string, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+    })) as unknown as typeof fetch;
+    try {
+      expect(await submitLead("https://project.example/functions/v1/org-lead", buildLeadPayload(filled, "tr"), send)).toBe("unavailable");
+      expect(limit).toHaveBeenCalledWith(LEAD_TIMEOUT_MS);
+      expect(LEAD_TIMEOUT_MS).toBe(15000);
+    } finally {
+      limit.mockRestore();
+    }
   });
 
   it("posts JSON in the body only: nothing in the address, no cookies, no referrer", async () => {
