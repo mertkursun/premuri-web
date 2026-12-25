@@ -74,7 +74,8 @@ describe("LeadForm", () => {
     expect(send).toHaveBeenCalledTimes(1);
     expect((send.mock.calls[0] as [string])[0]).toBe(URL);
     expect(sentBody()).toEqual({ orgName: "Sarmaşık Evde Bakım", contactName: "Deniz Kaya", email: "deniz@sarmasik.example", orgType: "care_home", locale: "tr", phone: "+90 212 555 01 23", website: "" });
-    expect(document.activeElement).toBe(screen.getByRole("status"));
+    const receipt = screen.getByRole("status");
+    await waitFor(() => expect(document.activeElement).toBe(receipt));
     expect(screen.queryByRole("button")).toBeNull();
     expect(`${window.location.pathname}${window.location.search}${window.location.hash}`).toBe("/enterprise");
   });
@@ -117,7 +118,8 @@ describe("LeadForm", () => {
     submit();
     const alert = await screen.findByText(message);
     expect(alert.getAttribute("role")).toBe("alert");
-    expect(document.activeElement).toBe(alert);
+    /* The form focuses it in an effect, which can run after the text is already on the page. */
+    await waitFor(() => expect(document.activeElement).toBe(alert));
     expect((screen.getByLabelText("Kurum adı") as HTMLInputElement).value).toBe("Sarmaşık Evde Bakım");
     expect((screen.getByRole("button", { name: "Talebi gönder" }) as HTMLButtonElement).disabled).toBe(false);
   });
