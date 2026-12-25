@@ -233,28 +233,29 @@ describe("settings: organization emergency line", () => {
   });
 });
 
-describe("patient page: emergency contacts card", () => {
+describe("patient page: organization emergency line card", () => {
   const PAGE = "/console/patients/g-1";
-  const title = () => screen.findByRole("heading", { name: "Acil kişiler" });
+  const title = () => screen.findByRole("heading", { name: "Kurum acil hattı" });
 
   it.each(["owner", "manager", "coordinator"] as const)("comes closed and reads only when the button is pressed (%s)", async (role) => {
     await renderConsole(PAGE, role);
     await title();
-    expect(screen.getByText("Ailenin tanımladığı kişileri görmek için açın. Her açış denetim kaydına yazılır.")).toBeTruthy();
+    expect(screen.getByText("Bu hasta grubunun gördüğü kurum acil hattını görmek için açın. Ailenin acil kişileri panelde görünmez. Her açış denetim kaydına yazılır.")).toBeTruthy();
     window.dispatchEvent(new Event("focus"));
     document.dispatchEvent(new Event("visibilitychange"));
     expect(fake.callsOf("console_group_contacts")).toEqual([]);
     expect(screen.queryByText("Emre Demir")).toBeNull();
 
-    click("Acil kişileri göster");
+    click("Kurum acil hattını göster");
     expect(await screen.findByText("Emre Demir")).toBeTruthy();
     expect(fake.callsOf("console_group_contacts")).toEqual([{ p_group_id: "g-1" }]);
-    const list = within(screen.getByText("Emre Demir").closest("ul") as HTMLElement).getAllByRole("listitem");
-    expect(list.map((item) => item.textContent)).toEqual(["7/24 Nöbet hattı+902165550123Kurum hattı", "Emre DemirOğlu · +905325550101Uygulamaya bağlı", "Sevgi Yılmaz+905325550102Bağlı değil"]);
-    expect(screen.getByText("Kişileri aile yönetir; kurum yalnız okur.")).toBeTruthy();
+    expect(within(screen.getByText("7/24 Nöbet hattı").closest("ul") as HTMLElement).getAllByRole("listitem").map((item) => item.textContent)).toEqual(["7/24 Nöbet hattı+902165550123Kurum hattı"]);
+    const added = within(screen.getByRole("list", { name: "Kurumun eklediği kişiler" })).getAllByRole("listitem");
+    expect(added.map((item) => item.textContent)).toEqual(["Emre DemirOğlu · +905325550101Uygulamaya bağlı", "Sevgi Yılmaz+905325550102Bağlı değil"]);
+    expect(screen.getByText("Ailenin acil kişileri panelde görünmez.")).toBeTruthy();
     expect(screen.getByText("Bu kartı açmanız denetim kaydına yazıldı.")).toBeTruthy();
     expect(screen.queryByRole("link", { name: /\+90/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: "Acil kişileri göster" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Kurum acil hattını göster" })).toBeNull();
     window.dispatchEvent(new Event("focus"));
     expect(fake.callsOf("console_group_contacts").length).toBe(1);
   });
@@ -262,7 +263,7 @@ describe("patient page: emergency contacts card", () => {
   it("starts closed again on a new page, and reads once more only on a new press", async () => {
     const first = await renderConsole(PAGE);
     await title();
-    click("Acil kişileri göster");
+    click("Kurum acil hattını göster");
     await screen.findByText("Emre Demir");
     first.unmount();
     await renderConsole(PAGE);
@@ -271,13 +272,27 @@ describe("patient page: emergency contacts card", () => {
     expect(fake.callsOf("console_group_contacts").length).toBe(1);
   });
 
-  it("says so when the family has no contact, and still shows the line", async () => {
+  it("shows the line and one neutral sentence when the list is empty, with no word about what the family defined", async () => {
     fake.state.rpcs.console_group_contacts = () => ({ line: CONTACTS.line, contacts: [] });
     await renderConsole(PAGE);
-    await title();
-    click("Acil kişileri göster");
-    expect(await screen.findByText("Aile henüz acil kişi tanımlamadı.")).toBeTruthy();
-    expect(screen.getByText("Kurum hattı")).toBeTruthy();
+    const card = (await title()).closest("section") as HTMLElement;
+    click("Kurum acil hattını göster");
+    expect(await within(card).findByText("Kurum hattı")).toBeTruthy();
+    expect(within(card).getByText("Ailenin acil kişileri panelde görünmez.")).toBeTruthy();
+    expect(within(card).queryByText("Kurumun eklediği kişiler")).toBeNull();
+    expect(within(card).getAllByRole("listitem").length).toBe(1);
+    expect(card.textContent).not.toMatch(/tanımlamadı|tanımladığı|aile yönetir|henüz/i);
+    expect(card.textContent?.match(/aile/gi)?.length).toBe(1);
+  });
+
+  it("says that no line is defined when the group sees none", async () => {
+    fake.state.rpcs.console_group_contacts = () => ({ line: null, contacts: [] });
+    await renderConsole(PAGE);
+    const card = (await title()).closest("section") as HTMLElement;
+    click("Kurum acil hattını göster");
+    expect(await within(card).findByText("Bu hasta grubu için tanımlı bir kurum acil hattı yok.")).toBeTruthy();
+    expect(within(card).queryByRole("listitem")).toBeNull();
+    expect(within(card).getByText("Ailenin acil kişileri panelde görünmez.")).toBeTruthy();
   });
 
   it("explains the missing consent in its own state, without a button", async () => {
@@ -286,9 +301,9 @@ describe("patient page: emergency contacts card", () => {
     };
     await renderConsole(PAGE);
     await title();
-    click("Acil kişileri göster");
-    expect(await screen.findByText("Acil kişiler rıza gelince görünür")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Acil kişileri göster" })).toBeNull();
+    click("Kurum acil hattını göster");
+    expect(await screen.findByText("Kurum acil hattı rıza gelince görünür")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Kurum acil hattını göster" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Yeniden dene" })).toBeNull();
   });
 
@@ -297,8 +312,8 @@ describe("patient page: emergency contacts card", () => {
     fake.state.tables.org_group_consents = [consentRow("1", { status: "pending", granted_at: null })];
     await renderConsole(PAGE);
     await title();
-    expect(screen.getByText("Acil kişiler rıza gelince görünür")).toBeTruthy();
-    expect(screen.queryByRole("button", { name: "Acil kişileri göster" })).toBeNull();
+    expect(screen.getByText("Kurum acil hattı rıza gelince görünür")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Kurum acil hattını göster" })).toBeNull();
     expect(fake.callsOf("console_group_contacts")).toEqual([]);
   });
 
@@ -310,7 +325,7 @@ describe("patient page: emergency contacts card", () => {
     };
     await renderConsole(PAGE);
     await title();
-    click("Acil kişileri göster");
+    click("Kurum acil hattını göster");
     expect(await screen.findByText("Bu kayıt artık yok. Sayfayı yenileyip listeyi kontrol edin.")).toBeTruthy();
     isDown = false;
     click("Yeniden dene");

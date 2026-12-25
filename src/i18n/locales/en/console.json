@@ -2195,17 +2195,18 @@
     }
   },
   "contacts": {
-    "title": "Emergency contacts",
-    "closedBody": "Open the card to see the contacts the family defined. Every opening is written to the audit log.",
-    "show": "Show emergency contacts",
-    "locked": "Emergency contacts appear once consent is given",
+    "title": "Organization emergency line",
+    "closedBody": "Open the card to see the organization emergency line this patient group sees. The family's emergency contacts are not shown in the console. Every opening is written to the audit log.",
+    "show": "Show the organization emergency line",
+    "locked": "The organization emergency line appears once consent is given",
     "lockedBody": "You can open this card when the patient or their legal representative gives consent.",
     "orgLine": "Organization line",
+    "noLine": "No organization emergency line is defined for this patient group.",
+    "orgAdded": "Contacts added by the organization",
     "linked": "Linked to the app",
     "notLinked": "Not linked",
     "noPhone": "No phone entered",
-    "none": "The family has not defined an emergency contact yet.",
-    "familyOwns": "The family manages the contacts; the organization only reads them.",
+    "familyHidden": "The family's emergency contacts are not shown in the console.",
     "audited": "Opening this card was written to the audit log."
   },
   "workPhone": {

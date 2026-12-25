@@ -326,9 +326,9 @@ export interface OrgPolicy { dpaVersion: string; retention: Readonly<Partial<Rec
 export interface EmergencyLine { lineId: string; label: string; phone: string; teamId: string | null; isActive: boolean; createdAt: string; groupCount: number }
 export const LINE_SAVE_STATUSES = ["created", "saved", "closed", "opened"] as const;
 export type LineSaveStatus = (typeof LINE_SAVE_STATUSES)[number];
-/** A contact the family defined; the organization only reads it. */
+/** A contact the organization itself added to the group. A contact of the family never reaches the console. */
 export interface GroupContact { id: string; name: string | null; relationship: string | null; phone: string | null; isLinked: boolean }
-/** `console_group_contacts`: the line this group sees and the family's contacts. */
+/** `console_group_contacts`: the line this group sees and the contacts the organization added (`…21`); empty today. */
 export interface GroupContacts { line: { label: string; phone: string } | null; contacts: GroupContact[] }
 /** `org_staff_work_phones`: owner and manager only. */
 export interface WorkPhone { memberId: string; workPhone: string }

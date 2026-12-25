@@ -2195,17 +2195,18 @@
     }
   },
   "contacts": {
-    "title": "Acil kişiler",
-    "closedBody": "Ailenin tanımladığı kişileri görmek için açın. Her açış denetim kaydına yazılır.",
-    "show": "Acil kişileri göster",
-    "locked": "Acil kişiler rıza gelince görünür",
+    "title": "Kurum acil hattı",
+    "closedBody": "Bu hasta grubunun gördüğü kurum acil hattını görmek için açın. Ailenin acil kişileri panelde görünmez. Her açış denetim kaydına yazılır.",
+    "show": "Kurum acil hattını göster",
+    "locked": "Kurum acil hattı rıza gelince görünür",
     "lockedBody": "Hasta ya da yasal temsilcisi rıza verdiğinde bu kartı açabilirsiniz.",
     "orgLine": "Kurum hattı",
+    "noLine": "Bu hasta grubu için tanımlı bir kurum acil hattı yok.",
+    "orgAdded": "Kurumun eklediği kişiler",
     "linked": "Uygulamaya bağlı",
     "notLinked": "Bağlı değil",
     "noPhone": "Telefon girilmemiş",
-    "none": "Aile henüz acil kişi tanımlamadı.",
-    "familyOwns": "Kişileri aile yönetir; kurum yalnız okur.",
+    "familyHidden": "Ailenin acil kişileri panelde görünmez.",
     "audited": "Bu kartı açmanız denetim kaydına yazıldı."
   },
   "workPhone": {

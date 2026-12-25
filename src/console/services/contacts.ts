@@ -5,8 +5,9 @@ import type { OrgResult } from "./orgSession";
 import { getSupabase } from "./supabase";
 
 /**
- * The organization's emergency line and the console's read of a group's emergency contacts (gap plan G29;
- * `20270120000008_org_emergency_lines.sql`). Owner and manager write a line, the three console roles read.
+ * The organization's emergency line and the console's read of the line a group sees plus the contacts the
+ * organization itself added (gap plan G29, G28; `20270120000008_org_emergency_lines.sql`, `…21`: the family's own
+ * contacts are never returned). Owner and manager write a line, the three console roles read.
  * `console_group_contacts` writes one audit row per call: it runs only when somebody asks for it.
  */
 const LINE_KEYS = ["line_id", "label", "phone", "team_id", "is_active", "created_at", "group_count"];

@@ -1,4 +1,4 @@
-import { Eye, Lock, Users } from "lucide-react";
+import { Eye, Lock } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { fetchGroupContacts } from "../../services/contacts";
@@ -11,9 +11,11 @@ import { Tag } from "../ui/Tag";
 type State = { step: "closed" } | { step: "loading" } | { step: "open"; data: GroupContacts } | { step: "error"; error: OrgError };
 
 /**
- * The family's emergency contacts on the patient page (gap plan G29, decision AK5; design §14.6). The card comes
- * CLOSED. The server writes an audit row for every read, so the read runs only when the button is pressed: never on
- * mount, never on focus, never again by itself. The answer lives in this card only; a new page starts closed.
+ * The organization's emergency line on the patient page, and the contacts the ORGANIZATION itself added to the group
+ * (gap plan G29, G28; design §14.6). The family's own emergency contacts are never shown in the console: the consent
+ * text says so and the server does not return them (`20270120000021`). The card comes CLOSED. The server writes an
+ * audit row for every read, so the read runs only when the button is pressed: never on mount, never on focus, never
+ * again by itself. The answer lives in this card only; a new page starts closed.
  * `isLocked` = no consent: no button, nothing is asked of the server.
  */
 export function ContactsCard({ groupId, isLocked = false }: { groupId: string; isLocked?: boolean }) {
@@ -61,12 +63,13 @@ export function ContactsCard({ groupId, isLocked = false }: { groupId: string; i
   );
 }
 
+/** The line first; the organization's own contacts only when there are some. Nothing here speaks for the family's list. */
 function ContactList({ data }: { data: GroupContacts }) {
   const { t } = useTranslation("console");
   return (
     <>
-      <ul className="pc-people pc-contacts">
-        {data.line ? (
+      {data.line ? (
+        <ul className="pc-people pc-contacts">
           <li>
             <span>
               <strong>{data.line.label}</strong>
@@ -74,19 +77,27 @@ function ContactList({ data }: { data: GroupContacts }) {
             </span>
             <Tag tone="primary">{t("contacts.orgLine")}</Tag>
           </li>
-        ) : null}
-        {data.contacts.map((contact) => (
-          <li key={contact.id}>
-            <span>
-              <strong>{contact.name ?? t("detail.unnamed")}</strong>
-              <span className="pc-cell-sub pc-num">{[contact.relationship, contact.phone ?? t("contacts.noPhone")].filter(Boolean).join(" · ")}</span>
-            </span>
-            <Tag tone={contact.isLinked ? "success" : "neutral"}>{t(contact.isLinked ? "contacts.linked" : "contacts.notLinked")}</Tag>
-          </li>
-        ))}
-      </ul>
-      {data.contacts.length === 0 ? <EmptyState icon={Users} title={t("contacts.none")} /> : null}
-      <p className="pc-caption">{t("contacts.familyOwns")}</p>
+        </ul>
+      ) : (
+        <p className="pc-measure">{t("contacts.noLine")}</p>
+      )}
+      {data.contacts.length > 0 ? (
+        <>
+          <h3 className="pc-caption" id="contacts-org-added">{t("contacts.orgAdded")}</h3>
+          <ul className="pc-people pc-contacts" aria-labelledby="contacts-org-added">
+            {data.contacts.map((contact) => (
+              <li key={contact.id}>
+                <span>
+                  <strong>{contact.name ?? t("detail.unnamed")}</strong>
+                  <span className="pc-cell-sub pc-num">{[contact.relationship, contact.phone ?? t("contacts.noPhone")].filter(Boolean).join(" · ")}</span>
+                </span>
+                <Tag tone={contact.isLinked ? "success" : "neutral"}>{t(contact.isLinked ? "contacts.linked" : "contacts.notLinked")}</Tag>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+      <p className="pc-caption">{t("contacts.familyHidden")}</p>
       <p className="pc-caption">{t("contacts.audited")}</p>
     </>
   );
