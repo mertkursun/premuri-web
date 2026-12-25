@@ -13,7 +13,7 @@ import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { SearchField } from "../ui/SearchField";
 import { SelectField } from "../ui/SelectField";
-import { LoadError, OrgErrorNotice, SkeletonRows } from "../ui/states";
+import { LoadError, OrgErrorNotice, LoadingState } from "../ui/states";
 
 interface AssignDialogProps { memberId: string; name: string; assigned: ReadonlySet<string>; onClose: () => void }
 
@@ -62,7 +62,7 @@ export function AssignDialog({ memberId, name, assigned, onClose }: AssignDialog
       >
         <SearchField id="assign-search" label={t("assign.search")} value={query} onChange={setQuery} />
         {readError && !options ? <LoadError error={readError} onRetry={() => [patients, consents].forEach((read) => void read.refetch())} /> : null}
-        {!options && !readError ? <SkeletonRows rows={4} /> : null}
+        {!options && !readError ? <LoadingState /> : null}
         {shown ? (
           <fieldset className="pc-fieldset pc-picklist" aria-describedby="assign-problem">
             <legend>{t("assign.group")}</legend>

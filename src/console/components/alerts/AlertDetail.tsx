@@ -12,7 +12,7 @@ import { ConsoleLink } from "../../routes/Redirect";
 import type { OrgAlert } from "../../types/org";
 import { Button } from "../ui/Button";
 import { PriorityChip } from "../ui/PriorityChip";
-import { LoadError, SkeletonRows } from "../ui/states";
+import { LoadError, LoadingState } from "../ui/states";
 
 interface AlertDetailProps {
   alert: OrgAlert;
@@ -70,7 +70,7 @@ function OnSite({ groupId }: { groupId: string | null }) {
   const detail = useGroupDetail(orgId, groupId);
   if (groupId === null) return null;
   if (detail.error) return <LoadError error={detail.error} onRetry={() => void detail.refetch()} />;
-  if (!detail.data) return <SkeletonRows rows={2} />;
+  if (!detail.data) return <LoadingState />;
   const visit = detail.data.visits.find((item) => item.status === "open");
   return (
     <dl className="pc-facts">

@@ -10,7 +10,7 @@ import { StaffTable } from "../../components/staff/StaffTable";
 import { Button } from "../../components/ui/Button";
 import { SearchField } from "../../components/ui/SearchField";
 import { Segment } from "../../components/ui/Segment";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { useFamilySeats, useInvites, useSeatUsage, useStaff, useStaffLinks, useWeekShifts } from "../../hooks/orgQueries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
@@ -43,7 +43,7 @@ export function StaffPage() {
   const count = (status: "active" | "offboarded") => staff.data?.filter((member) => member.status === status).length;
 
   const body = () => {
-    if (!read.data) return read.error ? <LoadError error={read.error} onRetry={() => void read.refetch()} /> : <SkeletonRows />;
+    if (!read.data) return read.error ? <LoadError error={read.error} onRetry={() => void read.refetch()} /> : <LoadingState />;
     if (tab === "invites") return <PendingInvites invites={(invites.data ?? []).filter((invite) => matches(query, invite.email))} format={format} now={now} />;
     const members = (staff.data ?? []).filter((member) => member.status === tab && (matches(query, names.label(member)) || matches(query, member.email ?? "")));
     if (members.length > 0) return <StaffTable members={members} links={links.data} shifts={shifts.data} familySeats={familySeats.data} steps={steps.data} isOffboarded={tab === "offboarded"} labelOf={names.label} format={format} now={now} />;

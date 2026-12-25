@@ -8,7 +8,7 @@ import type { OrgError } from "../../services/errors";
 import type { RecentJoin } from "../../types/step";
 import { Button } from "../ui/Button";
 import { Notice } from "../ui/Notice";
-import { SkeletonRows } from "../ui/states";
+import { LoadingState } from "../ui/states";
 import { Tag } from "../ui/Tag";
 import type { PersonRemoval } from "./RemovePersonDialog";
 
@@ -28,7 +28,7 @@ export function RecentJoins({ joins, name, message, titleRef, onRemove }: Recent
       <h3 className="pc-joins__title" id="joins-title" ref={titleRef} tabIndex={-1}>{t("step.joins.title")}</h3>
       <p className="pc-sr" role="status">{isKnown && rows.length > 0 ? t("step.joins.count", { count: rows.length }) : ""}</p>
       <p className="pc-joins__done" role="status">{message}</p>
-      {joins.isPending ? <SkeletonRows rows={2} /> : null}
+      {joins.isPending ? <LoadingState /> : null}
       {joins.error ? (
         <Notice tone="error" action={<Button variant="outline" size="sm" isLoading={joins.isFetching} onClick={() => void joins.refetch()}>{t("common.retry")}</Button>}>{t("step.joins.unread")}</Notice>
       ) : null}

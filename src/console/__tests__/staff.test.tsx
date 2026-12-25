@@ -6,6 +6,7 @@ import { consentRow, inMinutes, linkRow, memberRow, minutesAgo, patientRow } fro
 let fake = createFake();
 vi.mock("../services/supabase", () => ({ getSupabase: () => fake.client }));
 const { renderConsole, click, type } = await import("./renderConsole");
+const { clearFlash } = await import("../hooks/flash");
 const { assignableRoles, canOffboard, parseEmailList, seatLevel } = await import("../lib/staffModel");
 
 beforeEach(() => {
@@ -20,7 +21,10 @@ beforeEach(() => {
   fake.state.tables.org_group_consents = [consentRow("1"), consentRow("2")];
   fake.state.tables.org_member_invites_public = [{ id: "i1", org_id: "o1", email: "ayse@kurum.com.tr", role: "caregiver", expires_at: inMinutes(60 * 24 * 3 - 5), accepted_at: null, revoked_at: null }];
 });
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  clearFlash();
+});
 
 describe("staff rules", () => {
   it("parses a pasted list with line numbers", () => {
@@ -305,18 +309,67 @@ describe("family access of staff", () => {
     expect((await section()).getByRole("button", { name: /^Kaldır/ })).toBeTruthy();
   });
 
-  it("stays on the page after offboarding and lists what is left; nothing is removed by itself", async () => {
-    seats(seat());
+  const kept = (...ids: string[]) => ids.map((id) => ({ seat_id: `seat-${id}`, group_id: `g-${id}`, role: "viewer", patient_name: id === "1" ? "Hatice Yıldırım" : "Mehmet Aksoy" }));
+  const offboarding = async (...ids: string[]) => {
     fake.state.rpcs.org_offboard_member = () => {
       fake.state.tables.org_members = [memberRow("selin", "caregiver", { status: "offboarded", offboarded_at: minutesAgo(0) })];
-      return { status: "offboarded", groups: 1, shifts_cancelled: 0, visits_closed: 0, family_seats: [{ seat_id: "seat-1", group_id: "g-1", role: "viewer", patient_name: "Hatice Yıldırım" }] };
+      return { status: "offboarded", groups: 1, shifts_cancelled: 0, visits_closed: 0, family_seats: kept(...ids) };
     };
     await renderConsole("/console/staff/m-selin");
     await section();
     click("İşten çıkar");
-    expect(await screen.findByText(/1 hasta grubundaki aile erişimi kapanmaz/)).toBeTruthy();
+    /* The effects are counted first; the confirmation is a second dialog. */
+    await screen.findByLabelText(/yazın$/);
+    return within(screen.getByRole("dialog"));
+  };
+  const confirmOffboard = () => {
     type(/yazın$/, "Selin Akın");
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "İşten çıkar" }));
+  };
+
+  it("removes the listed family access with the offboarding: the box is ticked from the start", async () => {
+    seats(seat(), seat({ seat_id: "seat-2", group_id: "g-2", patient_name: "Mehmet Aksoy" }));
+    fake.state.rpcs.org_remove_family_seat = () => null;
+    const dialog = await offboarding("1", "2");
+    const box = (await dialog.findByLabelText("Aile olarak katıldığı 2 gruptaki erişimini de kaldır")) as HTMLInputElement;
+    expect(box.checked).toBe(true);
+    expect(dialog.getByText("Hatice Yıldırım · İzleyici")).toBeTruthy();
+    expect(dialog.getByText("Mehmet Aksoy · İzleyici")).toBeTruthy();
+    expect(fake.callsOf("org_remove_family_seat")).toEqual([]);
+    confirmOffboard();
+    expect(await screen.findByText(/2 hasta grubundaki aile erişimi de kaldırıldı/)).toBeTruthy();
+    expect(fake.callsOf("org_remove_family_seat")).toEqual([{ p_seat_id: "seat-1" }, { p_seat_id: "seat-2" }]);
+    expect(window.location.pathname).toBe("/console/staff");
+  });
+
+  it("names the group whose family access could not be removed and stays on the page", async () => {
+    seats(seat(), seat({ seat_id: "seat-2", group_id: "g-2", patient_name: "Mehmet Aksoy" }));
+    fake.state.rpcs.org_remove_family_seat = (args) => {
+      if (args.p_seat_id === "seat-2") throw new DbError("ORG_SEAT_CONSENT_SUBJECT");
+      return null;
+    };
+    await offboarding("1", "2");
+    confirmOffboard();
+    expect(await screen.findByText(/şu gruplardaki aile erişimi kaldırılamadı: Mehmet Aksoy\./)).toBeTruthy();
+    expect(window.location.pathname).toBe("/console/staff/m-selin");
+  });
+
+  it("never offers the seat of the person who gave the consent, and removes only what it listed", async () => {
+    seats(seat({ is_consent_subject: true }));
+    const dialog = await offboarding("1");
+    expect(await dialog.findByText(/1 hasta grubundaki aile erişimi kapanmaz/)).toBeTruthy();
+    expect(dialog.queryByRole("checkbox")).toBeNull();
+    confirmOffboard();
+    expect(await screen.findByText(/1 hasta grubunda aile erişimi sürüyor/)).toBeTruthy();
+    expect(fake.callsOf("org_remove_family_seat")).toEqual([]);
+  });
+
+  it("stays on the page after offboarding and lists what is left when the box is cleared", async () => {
+    seats(seat());
+    const dialog = await offboarding("1");
+    fireEvent.click(await dialog.findByLabelText("Aile olarak katıldığı 1 gruptaki erişimini de kaldır"));
+    expect(dialog.getByText(/aile üyesi olarak görmeye devam eder/)).toBeTruthy();
+    confirmOffboard();
     expect(await screen.findByText(/1 hasta grubunda aile erişimi sürüyor/)).toBeTruthy();
     expect(window.location.pathname).toBe("/console/staff/m-selin");
     const own = await section();
@@ -324,5 +377,59 @@ describe("family access of staff", () => {
     expect(own.getByRole("button", { name: /^Kaldır/ })).toBeTruthy();
     await waitFor(() => expect(document.activeElement?.id).toBe("family-seats-title"));
     expect(fake.callsOf("org_remove_family_seat")).toEqual([]);
+  });
+});
+
+describe("two-step verification of a manager or coordinator, reset by the owner", () => {
+  const OPEN = "İki adımlı doğrulamayı sıfırla";
+  const withManager = () => {
+    fake.state.tables.org_members = [...(fake.state.tables.org_members ?? []), memberRow("mert", "manager")];
+  };
+  const refusal = (code: string, status: number) => async () => ({ data: null, error: { context: new Response(JSON.stringify({ error: code }), { status }) } });
+
+  it("is drawn only for an owner looking at an active manager or coordinator", async () => {
+    const { canResetConsoleStep } = await import("../lib/staffModel");
+    const target = (role: "owner" | "manager" | "coordinator" | "caregiver", status: "active" | "offboarded" = "active") => ({ role, status, userId: "u-x" });
+    expect([canResetConsoleStep("owner", target("manager"), "me"), canResetConsoleStep("owner", target("coordinator"), "me")]).toEqual([true, true]);
+    expect([canResetConsoleStep("owner", target("owner"), "me"), canResetConsoleStep("owner", target("caregiver"), "me"), canResetConsoleStep("owner", target("manager", "offboarded"), "me"), canResetConsoleStep("owner", target("manager"), "u-x")]).toEqual([false, false, false, false]);
+    expect([canResetConsoleStep("manager", target("coordinator"), "me"), canResetConsoleStep("coordinator", target("manager"), "me")]).toEqual([false, false]);
+    withManager();
+    await renderConsole("/console/staff/m-mert", "manager");
+    await screen.findByRole("heading", { name: "Kurumdaki rolü" });
+    expect(screen.queryByRole("button", { name: OPEN })).toBeNull();
+    cleanup();
+    await renderConsole("/console/staff/m-selin", "owner");
+    await screen.findByRole("heading", { name: "Kurumdaki rolü" });
+    expect(screen.queryByRole("button", { name: OPEN })).toBeNull();
+  });
+
+  it("asks the owner to check the person first, then calls the function with the member only", async () => {
+    withManager();
+    fake.state.invoke = async () => ({ data: { status: "reset" }, error: null });
+    await renderConsole("/console/staff/m-mert", "owner");
+    click(await screen.findByRole("button", { name: OPEN }).then(() => OPEN));
+    const dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByText("Kişinin açık olan bütün oturumları kapanır.")).toBeTruthy();
+    expect(dialog.getByText(/yeniden kurar/)).toBeTruthy();
+    fireEvent.click(dialog.getByRole("button", { name: "Sıfırla" }));
+    expect(dialog.getByText(/önce kişiyle konuşun/)).toBeTruthy();
+    expect(fake.callsOf("org-console-step-reset")).toEqual([]);
+    fireEvent.click(dialog.getByRole("checkbox"));
+    fireEvent.click(dialog.getByRole("button", { name: "Sıfırla" }));
+    expect(await screen.findByText(/iki adımlı doğrulama sıfırlandı/)).toBeTruthy();
+    expect(fake.callsOf("org-console-step-reset")).toEqual([{ memberId: "m-mert" }]);
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("says why the server refused and keeps the dialog", async () => {
+    withManager();
+    fake.state.invoke = refusal("ORG_STEP_RESET_LIMIT", 429);
+    await renderConsole("/console/staff/m-mert", "owner");
+    click(await screen.findByRole("button", { name: OPEN }).then(() => OPEN));
+    const dialog = within(screen.getByRole("dialog"));
+    fireEvent.click(dialog.getByRole("checkbox"));
+    fireEvent.click(dialog.getByRole("button", { name: "Sıfırla" }));
+    expect(await dialog.findByText(/bugün 3 kez sıfırlandı/)).toBeTruthy();
+    expect(screen.queryByText(/iki adımlı doğrulama sıfırlandı\./)).toBeNull();
   });
 });

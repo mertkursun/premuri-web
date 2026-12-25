@@ -1,5 +1,6 @@
 {
   "meta": {
+    "invite": "Davet kodu",
     "suffix": "Premuri Konsol",
     "login": "Giriş",
     "mfa": "Doğrulama kodu",
@@ -44,8 +45,9 @@
     "play": "Hareketi başlat"
   },
   "login": {
+    "passwordNote": "Hesabınızı Apple, Google ya da e-posta koduyla açtıysanız panel şifreniz yoktur: “Şifremi unuttum” ile bir şifre belirleyin.",
     "title": "Kurum hesabınızla giriş yapın",
-    "lead": "Premuri Kurumsal kullanan evde bakım ekipleri için.",
+    "lead": "Premuri Kurumsal kullanan bakım ekipleri için.",
     "email": "İş e-postası",
     "emailPlaceholder": "ad@kurum.com.tr",
     "password": "Şifre",
@@ -93,7 +95,7 @@
     "backupLabel": "Yedek kod",
     "backupLead": "Her yedek kod bir kez kullanılır.",
     "cantReach": "Telefonuma ulaşamıyorum",
-    "cantReachBody": "Yedek kodunuz da yoksa kurum sahibinizden iki adımlı doğrulamanızı sıfırlamasını isteyin. Kurum sahibiyseniz Premuri destek ekibine yazın.",
+    "cantReachBody": "Yedek kodunuz da yoksa: yönetici ya da koordinatörseniz kurum sahibinizden iki adımlı doğrulamanızı sıfırlamasını isteyin (Personel › adınız). Kurum sahibiyseniz ve kurumda bunu yapabilecek başka bir yol yoksa support@premuri.app adresine yazın.",
     "support": "Destek sayfasını aç",
     "wrongCode": "Kod doğru değil ya da süresi doldu. Uygulamadaki güncel kodu girin.",
     "wrongBackup": "Yedek kod doğru değil ya da daha önce kullanılmış. Başka bir yedek kod girin.",
@@ -133,7 +135,7 @@
     "confirm": "Kodları güvenli bir yere kaydettim",
     "confirmError": "Devam etmek için kodları kaydettiğinizi onaylayın.",
     "generating": "Yedek kodlar oluşturuluyor…",
-    "unavailable": "Yedek kodlar bu hesapta henüz oluşturulamıyor. Telefonunuza ulaşamazsanız kurum sahibinizden iki adımlı doğrulamanızı sıfırlamasını isteyin.",
+    "unavailable": "Yedek kodlar bu hesapta henüz oluşturulamıyor. Telefonunuza ulaşamazsanız: yönetici ya da koordinatörseniz kurum sahibiniz iki adımlı doğrulamanızı sıfırlar; kurum sahibiyseniz support@premuri.app adresine yazın.",
     "exists": "Bu hesabın yedek kodları zaten var. Yenilerini daha sonra Ayarlar › Güvenlik'ten oluşturabilirsiniz.",
     "failed": "Yedek kodlar oluşturulamadı. Bağlantınızı kontrol edip yeniden deneyin.",
     "fileName": "premuri-konsol-yedek-kodlar.txt",
@@ -180,7 +182,7 @@
     "search": "Kurum ara",
     "searchEmpty": "“{{query}}” ile eşleşen kurum yok.",
     "clearSearch": "Aramayı temizle",
-    "empty": "Henüz bir kuruma eklenmediniz. Kurum yöneticinizden davet isteyin.",
+    "empty": "Henüz bir kuruma eklenmediniz. Kurumunuz size davet kodu gönderdiyse aşağıdan girin; göndermediyse kurum sahibinizden ya da yöneticinizden davet isteyin.",
     "failed": "Kurum listesi yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.",
     "roleChanged": "Bu kurumdaki konsol erişiminiz değişmiş. Listeyi yeniledik."
   },
@@ -211,7 +213,9 @@
     "openAlerts_one": "{{count}} açık uyarı",
     "openAlerts_other": "{{count}} açık uyarı",
     "menu": "Menü",
-    "closeMenu": "Menüyü kapat"
+    "closeMenu": "Menüyü kapat",
+    "collapseRail": "Menüyü daralt",
+    "expandRail": "Menüyü genişlet"
   },
   "menu": {
     "items": {
@@ -253,6 +257,14 @@
     "generic": "İşlem tamamlanamadı. Bağlantınızı kontrol edip yeniden deneyin.",
     "detail": "Kod: {{code}}",
     "org": {
+      "ORG_ALREADY_MEMBER": "Bu hesap zaten bu kurumun üyesi. Rolünüzün değişmesi gerekiyorsa kurum sahibinize ya da yöneticinize başvurun.",
+      "ORG_INVITE_EXPIRED": "Bu davet kodunun süresi dolmuş. Kurumunuzdan yeni bir davet isteyin.",
+      "ORG_INVITE_USED": "Bu davet kodu daha önce kullanılmış. Kurumunuzdan yeni bir davet isteyin.",
+      "ORG_INVITE_RATE_LIMITED": "Bugün çok fazla hatalı kod denendi. Güvenliğiniz için kod girişi bugünlük kapatıldı. Yarın yeniden deneyin.",
+      "ORG_STAFF_CONSENT_SUBJECT": "Bu hesap, kurumun bir hasta grubunda rızayı veren kişi olarak kayıtlı; bu yüzden personel olarak katılamaz. Kurumunuz önce o rızayı geri almalı ya da başka birinden almalıdır.",
+      "ORG_STEP_RESET_LIMIT": "Bu kişinin iki adımlı doğrulaması bugün 3 kez sıfırlandı. Güvenlik için bugün yeniden sıfırlanamaz. Yarın yeniden deneyin ya da support@premuri.app adresine yazın.",
+      "ORG_STEP_RESET_BLOCKED": "Bu kişi başka bir kurumda kurum sahibi ya da bakıcı olduğu için iki adımlı doğrulaması buradan sıfırlanamaz. Kişi support@premuri.app adresine yazmalıdır.",
+      "ORG_STEP_RESET_INCOMPLETE": "Kişinin oturumları kapatıldı ama iki adımlı doğrulaması kaldırılamadı. Aynı işlemi yeniden deneyin.",
       "ORG_SHIFT_CANCEL_ONLY": "Bir vardiya iptal edilirken başka bilgisi değiştirilemez. Sayfayı yenileyip yalnız iptal edin.",
       "ORG_STEP_HOLD_OPEN": "Bu kişi telefon onayı bekliyor. Önce telefonunu onaylayın, sonra konsol rolü verin.",
       "ORG_STEP_NOT_ENROLLED": "Kişi yeni güvenlik kodunu henüz kurmadı. Kurunca burada onay bekleyenlere düşer.",
@@ -651,6 +663,9 @@
     }
   },
   "wizard": {
+    "inAppOrder": "Uygulama içi rıza isteği yalnız gruba katılmış birine gönderilebilir ve gruba henüz kimse katılmadı. Önce aile davet kodunu verin; hasta ya da yakını katılınca rıza isteğini hasta sayfasındaki “Uygulamadan rıza iste” ile gönderirsiniz.",
+    "skipCode": "Kodu sonra oluşturacağım, devam et",
+    "requestLater": "Kodu verdiğiniz kişi katıldıysa isteği şimdi de gönderebilirsiniz; katılmadıysa sonra hasta sayfasından gönderin.",
     "progress": "Yeni hasta adımları",
     "stepDone": "(tamamlandı)",
     "step": {
@@ -671,17 +686,16 @@
     },
     "methodLegend": "Rıza yöntemi",
     "methodHint": {
-      "in_app": "Hasta ya da yasal temsilci, gruba katıldıktan sonra kendi telefonundan onaylar.",
+      "in_app": "Hasta ya da yasal temsilci, davet koduyla gruba katıldıktan sonra kendi telefonundan onaylar. Kodu bu adımda verirsiniz.",
       "written_attestation": "İmzalı belge kurumunuzda. Belge no ve imza tarihi girilir, erişim hemen açılır."
     },
     "toSettings": "Ayarlara git",
     "toGroup": "Hasta grubuna git",
     "created": {
       "requested": "{{name}} için grup açıldı. Rıza isteği gönderildi, yanıt bekleniyor.",
-      "waiting": "{{name}} için grup açıldı. Rıza isteği henüz gönderilmedi.",
+      "waiting": "{{name}} için grup açıldı. Rıza isteği henüz gönderilmedi: aileden biri kodla katılınca hasta sayfasından gönderirsiniz.",
       "attested": "{{name}} için grup açıldı. Yazılı rıza beyanı kaydedildi."
-    },
-    "skipRequest": "Şimdi gönderme, devam et"
+    }
   },
   "staff": {
     "unnamed": "Adı görünmeyen personel · {{code}}",
@@ -877,6 +891,13 @@
     "unread": "Personelin aile erişimleri okunamadı. Bu listede eksik olabilir."
   },
   "offboard": {
+    "removeSeats_one": "Aile olarak katıldığı {{count}} gruptaki erişimini de kaldır",
+    "removeSeats_other": "Aile olarak katıldığı {{count}} gruptaki erişimini de kaldır",
+    "removeSeatsHint": "Kişi bu hastaların bakım bilgilerini aile üyesi olarak da göremez. Gerçekten bir yakınsa aile onu sonra yeniden davet edebilir.",
+    "keepSeatsHint": "Kişi kurumdan ayrılsa da bu hastaların bakım bilgilerini aile üyesi olarak görmeye devam eder. Sonra personel sayfasından kaldırabilirsiniz.",
+    "doneSeatsRemoved_one": "{{name}} için kurum erişimi kapatıldı; {{count}} hasta grubundaki aile erişimi de kaldırıldı.",
+    "doneSeatsRemoved_other": "{{name}} için kurum erişimi kapatıldı; {{count}} hasta grubundaki aile erişimi de kaldırıldı.",
+    "seatsFailed": "{{name}} için kurum erişimi kapatıldı, ama şu gruplardaki aile erişimi kaldırılamadı: {{groups}}. Aşağıdaki listeden yeniden deneyin.",
     "familySeats_one": "{{count}} hasta grubundaki aile erişimi kapanmaz; gerekiyorsa sonra ayrıca kaldırın.",
     "familySeats_other": "{{count}} hasta grubundaki aile erişimi kapanmaz; gerekiyorsa sonra ayrıca kaldırın.",
     "doneWithSeats_one": "{{name}} için kurum erişimi kapatıldı. {{count}} hasta grubunda aile erişimi sürüyor.",
@@ -1222,6 +1243,7 @@
     "csvSummary": "Süzgece uyan tüm kayıtlar indirilecek.",
     "csvCapped": "Dosya en yeni 20.000 kaydı içeriyor. Gerisi için tarih aralığını daraltın.",
     "action": {
+      "staff_console_step_reset": "Bir personelin paneldeki iki adımlı doğrulamasını sıfırladı",
       "view_dashboard": "Kurum panelini açtı",
       "view_group": "Hasta detayını açtı",
       "view_alert": "Uyarıyı açtı",
@@ -1294,6 +1316,29 @@
     }
   },
   "settings": {
+    "security": {
+      "title": "Güvenlik",
+      "lead": "Kendi hesabınıza aittir; her panel kullanıcısı kendi iki adımlı doğrulamasını ve yedek kodlarını buradan görür.",
+      "twoStep": "İki adımlı doğrulama",
+      "twoStepOn": "Açık · doğrulama uygulaması",
+      "twoStepOff": "Kurulu değil",
+      "codes": "Yedek kodlar",
+      "codesSet": "Oluşturuldu",
+      "codesLeft_one": "{{count}} kullanılmamış kod",
+      "codesLeft_other": "{{count}} kullanılmamış kod",
+      "codesNone": "Oluşturulmadı",
+      "unread": "Güvenlik bilgileriniz okunamadı. Bağlantınızı kontrol edip yeniden deneyin.",
+      "renew": "Yedek kodları yenile",
+      "create": "Yedek kod oluştur",
+      "renewTitle": "Yedek kodlar yenilensin mi?",
+      "createTitle": "Yedek kod oluşturulsun mu?",
+      "renewBody": "Yeni kodlar oluşturulunca eski kodlarınızın hiçbiri çalışmaz. Yeni kodlar yalnız bir kez gösterilir.",
+      "createBody": "Telefonunuza ulaşamadığınızda bu kodlarla giriş yaparsınız. Kodlar yalnız bir kez gösterilir.",
+      "saved": "Kodları kaydettim",
+      "lostPhone": "Doğrulama uygulamasını yeni bir telefona taşımak için: yönetici ya da koordinatörseniz kurum sahibiniz Personel sayfasından iki adımlı doğrulamanızı sıfırlar, bir sonraki girişte yeniden kurarsınız. Kurum sahibiyseniz support@premuri.app adresine yazın.",
+      "password": "Şifrenizi değiştirmek için e-postanıza bir sıfırlama bağlantısı gönderilir; yeni şifreden sonra diğer oturumlarınız kapanır.",
+      "passwordLink": "Şifre sıfırlama bağlantısı iste"
+    },
     "sections": "Ayar bölümleri",
     "readOnly": "Kurum ayarlarını yalnız kurum sahibi değiştirebilir. Görünüm ve bildirim tercihleri size aittir.",
     "save": "Değişiklikleri kaydet",
@@ -1425,5 +1470,46 @@
     "body": "{{email}} adresine gönderilen davet kodu artık çalışmaz. Kişiyi sonra yeniden davet edebilirsiniz.",
     "keep": "Vazgeç",
     "done": "{{email}} için davet iptal edildi."
+  },
+  "joinInvite": {
+    "title": "Davet kodunuzu girin",
+    "lead": "Kurumunuzun size e-postayla gönderdiği 8 karakterlik kodu girin. Kod, giriş yaptığınız bu e-posta adresine gönderilmiş olmalıdır.",
+    "code": "Davet kodu",
+    "codeHint": "Örnek: ABCD 2345. Boşluk ya da tire fark etmez.",
+    "codeFormat": "Kod 8 karakterdir; yalnız harf ve rakam içerir. E-postadaki kodu kontrol edip yeniden girin.",
+    "submit": "Kuruma katıl",
+    "submitting": "Katılınıyor…",
+    "note": "Bu ekran yeni hesap açmaz. Davet başka bir e-posta adresine gönderildiyse o adresin hesabıyla giriş yapın.",
+    "back": "Kurum seçimine dön",
+    "open": "Davet kodum var",
+    "openOther": "Başka bir kurumdan davet kodum var",
+    "carerTitle": "Kuruma katıldınız",
+    "carer": "{{org}} kurumuna bakıcı olarak katıldınız. Bakıcılar yönetim paneline giremez; vardiyalarınızı ve hastalarınızı Premuri mobil uygulamasında görürsünüz.",
+    "carerNoName": "Kuruma bakıcı olarak katıldınız. Bakıcılar yönetim paneline giremez; vardiyalarınızı ve hastalarınızı Premuri mobil uygulamasında görürsünüz."
+  },
+  "consoleStep": {
+    "title": "Panelde iki adımlı doğrulama",
+    "body": "{{name}} doğrulama uygulamasının olduğu telefona ulaşamıyorsa ve yedek kodu da yoksa iki adımlı doğrulamasını buradan sıfırlayabilirsiniz. Bunu yalnız kurum sahibi yapabilir.",
+    "open": "İki adımlı doğrulamayı sıfırla",
+    "dialogTitle": "{{name}} için iki adımlı doğrulama sıfırlansın mı?",
+    "effectSessions": "Kişinin açık olan bütün oturumları kapanır.",
+    "effectSetup": "Bir sonraki girişinde şifresinden sonra iki adımlı doğrulamayı yeniden kurar.",
+    "effectAudit": "İşlem, adınızla birlikte denetim kaydına yazılır.",
+    "verify": "Sıfırlamadan sonra hesabı yalnız şifre korur. {{name}} adlı kişiyi kurumunuzda kayıtlı numarasından siz arayın ya da yüz yüze görün; mesajla gelen isteğe güvenmeyin.",
+    "verified": "Bu kişiyi bilinen numarasından aradım ya da yüz yüze gördüm; isteği kendisi yaptı.",
+    "verifiedMissing": "Sıfırlamak için önce kişiyle konuşun, sonra bu kutuyu işaretleyin.",
+    "limit": "Aynı kişi için günde en çok 3 kez sıfırlanabilir.",
+    "confirm": "Sıfırla",
+    "done": "{{name}} için iki adımlı doğrulama sıfırlandı. Bir sonraki girişinde yeniden kuracak."
+  },
+  "patientEdit": {
+    "open": "Hasta kaydını düzenle",
+    "title": "Hasta kaydını düzenle",
+    "geoStored": "Bu hasta için konum kayıtlı; güvenlik nedeniyle burada gösterilmez. Değiştirmek için yeni enlem ve boylamı girin. Boş bırakırsanız kayıtlı konum değişmez.",
+    "geoNone": "Bu hasta için konum kayıtlı değil. Ziyaret girişinde adrese uzaklığı hesaplamak için enlem ve boylam girebilirsiniz.",
+    "removeGeo": "Kayıtlı konumu sil",
+    "note": "Yalnız kurumdaki kayıt değişir. Mobil uygulamada görünen grup adı bu değişiklikle değişmez. Hangi alanların değiştiği denetim kaydına yazılır; değerler yazılmaz.",
+    "save": "Kaydet",
+    "done": "Hasta kaydı güncellendi."
   }
 }

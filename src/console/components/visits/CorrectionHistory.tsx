@@ -9,9 +9,8 @@ import { fetchCorrections } from "../../services/visits";
 import type { OrgVisit, VisitCorrection } from "../../types/org";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
-import { LoadError, SkeletonRows } from "../ui/states";
+import { LoadError, LoadingState } from "../ui/states";
 
-const SKELETON = 2;
 
 /** Who corrected a visit, when, why, and what stood there before. */
 export function CorrectionHistory({ visit, onClose }: { visit: OrgVisit; onClose: () => void }) {
@@ -42,7 +41,7 @@ export function CorrectionHistory({ visit, onClose }: { visit: OrgVisit; onClose
       ) : history.error ? (
         <LoadError error={history.error} onRetry={() => void history.refetch()} />
       ) : (
-        <SkeletonRows rows={SKELETON} />
+        <LoadingState />
       )}
       <div className="pc-dialog__actions">
         <Button variant="ghost" onClick={onClose}>{t("common.close")}</Button>

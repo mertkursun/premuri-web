@@ -189,6 +189,14 @@ export const unassignStaff = (groupId: string, memberId: string): Promise<OrgRes
   run(() => getSupabase().rpc("org_unassign_staff", { p_group_id: groupId, p_member_id: memberId }), done);
 export const setMemberRole = (memberId: string, role: OrgRole): Promise<OrgResult<true>> =>
   run(() => getSupabase().rpc("org_set_member_role", { p_member_id: memberId, p_role: role }), done);
+/** A family place the person still holds after leaving, as the server lists it in the answer. */
+export interface KeptSeat { seatId: string; groupId: string; patientName: string | null }
+const parseKeptSeat = (r: Row): KeptSeat | null => {
+  const seatId = str(r.seat_id);
+  const groupId = str(r.group_id);
+  return seatId && groupId ? { seatId, groupId, patientName: str(r.patient_name) } : null;
+};
+
 /** Answers `offboarded`, or `already` when a colleague was faster; both end the access as staff. `familySeats` = family access that stays. */
-export const offboardMember = (memberId: string): Promise<OrgResult<{ familySeats: number }>> =>
-  run(() => getSupabase().rpc("org_offboard_member", { p_member_id: memberId }), (data) => (isRow(data) && str(data.status) ? { familySeats: Array.isArray(data.family_seats) ? data.family_seats.length : 0 } : null));
+export const offboardMember = (memberId: string): Promise<OrgResult<{ familySeats: KeptSeat[] }>> =>
+  run(() => getSupabase().rpc("org_offboard_member", { p_member_id: memberId }), (data) => (isRow(data) && str(data.status) ? { familySeats: list(data.family_seats, parseKeptSeat) } : null));

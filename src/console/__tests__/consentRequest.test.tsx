@@ -97,22 +97,23 @@ describe("consent in the new patient wizard", () => {
     await screen.findByText("Rıza nasıl alınacak?");
   };
 
-  it("reports a request as sent only after the server took it", async () => {
+  it("does not try to send in the consent step: nobody can have joined yet", async () => {
     fake.state.rpcs.request_org_consent = () => "c-new";
     await toConsent();
-    fireEvent.click(await screen.findByRole("radio", { name: /Hatice Yıldırım/ }));
-    click("Rıza isteği gönder");
-    expect(await screen.findByText("Ali Kaya için grup açıldı. Rıza isteği gönderildi, yanıt bekleniyor.")).toBeTruthy();
-    expect(fake.callsOf("request_org_consent")).toEqual([{ p_group_id: "g-9", p_subject_user_id: "u-pat" }]);
+    expect(await screen.findByText(/Önce aile davet kodunu verin/)).toBeTruthy();
+    expect(screen.queryByRole("radio", { name: /Hatice Yıldırım/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Rıza isteği gönder" })).toBeNull();
+    expect(fake.callsOf("org_consent_candidates")).toEqual([]);
+    nothingSent();
   });
 
   it("sends from the last step once somebody has joined", async () => {
     fake.state.rpcs.request_org_consent = () => "c-new";
     fake.state.rpcs.org_consent_candidates = () => [];
     await toConsent();
+    click("Kodu sonra oluşturacağım, devam et");
+    expect(await screen.findByText(/^Ali Kaya için grup açıldı\. Rıza isteği henüz gönderilmedi/)).toBeTruthy();
     await screen.findByText(/aileden kimse gruba katılmadı/);
-    click("Devam et");
-    expect(await screen.findByText("Ali Kaya için grup açıldı. Rıza isteği henüz gönderilmedi.")).toBeTruthy();
     nothingSent();
     fake.state.rpcs.org_consent_candidates = () => PEOPLE;
     fireEvent.click(await screen.findByRole("button", { name: "Yeniden kontrol et" }));

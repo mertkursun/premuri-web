@@ -8,7 +8,7 @@ const KINDS: Record<AuditAction, AuditKind> = {
   export_pdf: "export", export_csv: "export", audit_export: "export",
   ack_alert: "alert", resolve_alert: "alert",
   consent_request: "consent", consent_grant: "consent", consent_decline: "consent", consent_attest: "consent", consent_revoke: "consent",
-  staff_step_enroll: "people", staff_step_reset: "people", staff_step_confirm: "people",
+  staff_step_enroll: "people", staff_step_reset: "people", staff_step_confirm: "people", staff_console_step_reset: "people",
   owner_missing: "people", owner_appoint: "people", family_invite: "people", family_seat_remove: "people", family_person_remove: "people", group_purge: "change", staff_invite: "people", staff_invite_cancel: "people", staff_join: "people", staff_assign: "people", staff_unassign: "people", staff_role_change: "people", staff_offboard: "people",
   patient_create: "change", patient_update: "change", group_detach: "change", group_archive: "change", shift_change: "change", visit_correct: "change", settings_change: "change",
 };

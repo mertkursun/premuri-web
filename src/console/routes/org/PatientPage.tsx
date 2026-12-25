@@ -1,13 +1,16 @@
-import { ArrowLeft, Eye, FileText, Plus, UserRound } from "lucide-react";
+import { ArrowLeft, Eye, FileText, Pencil, Plus, UserRound } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GroupAlerts, ShiftList, VisitList } from "../../components/patient/ActivityCards";
 import { CheckinStrip } from "../../components/patient/CheckinStrip";
 import { ConsentPanel } from "../../components/patient/ConsentPanel";
 import { DosePanel } from "../../components/patient/DosePanel";
+import { EditPatientDialog } from "../../components/patient/EditPatientDialog";
 import { FamilyInvitePanel } from "../../components/patient/FamilyInvitePanel";
 import { TeamCard } from "../../components/patient/TeamCard";
+import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { useGroupConsents, useGroupDetail, usePatient } from "../../hooks/orgQueries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
@@ -24,9 +27,10 @@ export function PatientPage({ groupId }: { groupId: string }) {
   const { orgId } = useOrgScope();
   const patient = usePatient(orgId, groupId);
   const consents = useGroupConsents(orgId, groupId);
+  const [isEditing, setIsEditing] = useState(false);
   const error = patient.error ?? consents.error;
   if ((!patient.data || !consents.data) && error) return <LoadError error={error} onRetry={() => [patient, consents].forEach((read) => void read.refetch())} />;
-  if (!patient.data || !consents.data) return <SkeletonRows />;
+  if (!patient.data || !consents.data) return <LoadingState />;
   const back = (
     <ConsoleLink className="pc-link" to={PATHS.home}>
       <ArrowLeft size={16} aria-hidden="true" />
@@ -37,6 +41,8 @@ export function PatientPage({ groupId }: { groupId: string }) {
   const consent = currentConsent(consents.data);
   const record = patient.data.patient;
   const hasAccess = consent?.status === "granted" && record.status === "active";
+  /* A patient that left the organization keeps its register entry as it was. */
+  const canEdit = record.status === "active" || record.status === "pending_consent";
   return (
     <div className="pc-stack">
       {back}
@@ -45,19 +51,30 @@ export function PatientPage({ groupId }: { groupId: string }) {
           <h2 className="pc-title">{record.displayName}</h2>
           <p className="pc-caption">{[record.externalRef, record.addressLine].filter(Boolean).join(" · ") || t("detail.noAddress")}</p>
         </div>
-        {hasAccess ? (
+        {hasAccess || canEdit ? (
           <div className="pc-actions">
-            <ConsoleLink className="pc-btn pc-btn--outline pc-btn--md" to={withQuery(PATHS.reports, { patient: groupId })}>
-              <FileText size={16} aria-hidden="true" />
-              {t("detail.report")}
-            </ConsoleLink>
-            <ConsoleLink className="pc-btn pc-btn--soft pc-btn--md" to={withQuery(PATHS.schedule, { new: groupId })}>
-              <Plus size={16} aria-hidden="true" />
-              {t("detail.addShift")}
-            </ConsoleLink>
+            {canEdit ? (
+              <Button variant="ghost" onClick={() => setIsEditing(true)}>
+                <Pencil size={16} aria-hidden="true" />
+                {t("patientEdit.open")}
+              </Button>
+            ) : null}
+            {hasAccess ? (
+              <>
+                <ConsoleLink className="pc-btn pc-btn--outline pc-btn--md" to={withQuery(PATHS.reports, { patient: groupId })}>
+                  <FileText size={16} aria-hidden="true" />
+                  {t("detail.report")}
+                </ConsoleLink>
+                <ConsoleLink className="pc-btn pc-btn--soft pc-btn--md" to={withQuery(PATHS.schedule, { new: groupId })}>
+                  <Plus size={16} aria-hidden="true" />
+                  {t("detail.addShift")}
+                </ConsoleLink>
+              </>
+            ) : null}
           </div>
         ) : null}
       </header>
+      {isEditing ? <EditPatientDialog patient={record} groupId={groupId} onClose={() => setIsEditing(false)} /> : null}
       {hasAccess ? <WithConsent patient={record} groupId={groupId} consent={consent} /> : <WithoutConsent patient={record} groupId={groupId} consent={consent} />}
     </div>
   );
@@ -99,7 +116,7 @@ function WithConsent({ patient, groupId, consent }: SectionProps) {
       ) : null}
       <div className="pc-grid">
         <div key="doses" className="pc-col-7">
-          {detail.data ? <DosePanel doses={detail.data.doses} /> : detail.error ? <LoadError error={detail.error} onRetry={() => void detail.refetch()} /> : <SkeletonRows />}
+          {detail.data ? <DosePanel doses={detail.data.doses} /> : detail.error ? <LoadError error={detail.error} onRetry={() => void detail.refetch()} /> : <LoadingState />}
         </div>
         <ConsentPanel key="consent" patient={patient} groupId={groupId} consent={consent} />
         {detail.data ? <ClinicalSections detail={detail.data} groupId={groupId} /> : null}

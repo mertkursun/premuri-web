@@ -1,6 +1,7 @@
-import { LogOut, X } from "lucide-react";
+import { LogOut, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
+import { useRailCollapsed } from "../../hooks/useRailCollapsed";
 import { railItem, railItems, SPRING } from "../../motion";
 import { useConsoleLocation } from "../../routes/location";
 import { ConsoleLink } from "../../routes/Redirect";
@@ -27,8 +28,12 @@ export function RailNav({ role, openAlerts = 0, email, onSignOut, onClose }: Rai
   const { path, query } = useConsoleLocation();
   const items = menuForRole(role);
   const active = activeItemId(items, path, query.get("view"));
+  const { isCollapsed, toggleCollapsed } = useRailCollapsed();
+  // The drawer (< 1024 px) always shows the full menu.
+  const isFolded = isCollapsed && !onClose;
+  const ToggleIcon = isFolded ? PanelLeftOpen : PanelLeftClose;
   return (
-    <motion.aside className="pc-rail" layoutId={onClose ? undefined : "pc-rail"} transition={SPRING.door}>
+    <motion.aside className={isFolded ? "pc-rail pc-rail--collapsed" : "pc-rail"} layoutId={onClose ? undefined : "pc-rail"} transition={SPRING.door}>
       <div className="pc-rail__brand">
         <LogoMark size={28} />
         <span className="pc-wordmark">
@@ -82,6 +87,12 @@ export function RailNav({ role, openAlerts = 0, email, onSignOut, onClose }: Rai
           <LogOut size={18} aria-hidden="true" />
           <span>{t("shell.signOut")}</span>
         </button>
+        {onClose ? null : (
+          <button type="button" className="pc-rail__signout pc-rail__fold" aria-expanded={!isFolded} title={t(isFolded ? "shell.expandRail" : "shell.collapseRail")} onClick={toggleCollapsed}>
+            <ToggleIcon size={18} aria-hidden="true" />
+            <span>{t(isFolded ? "shell.expandRail" : "shell.collapseRail")}</span>
+          </button>
+        )}
       </div>
     </motion.aside>
   );

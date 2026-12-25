@@ -6,7 +6,7 @@ import { Button } from "../../components/ui/Button";
 import { CsvDialog } from "../../components/ui/CsvDialog";
 import { RangeFilter } from "../../components/ui/RangeFilter";
 import { SelectField } from "../../components/ui/SelectField";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { CorrectionDialog } from "../../components/visits/CorrectionDialog";
 import { CorrectionHistory } from "../../components/visits/CorrectionHistory";
 import { VisitTable } from "../../components/visits/VisitTable";
@@ -69,7 +69,7 @@ export function VisitsPage() {
   };
 
   const body = () => {
-    if (!visits.data) return visits.error ? <LoadError error={visits.error} onRetry={() => void visits.refetch()} /> : <SkeletonRows />;
+    if (!visits.data) return visits.error ? <LoadError error={visits.error} onRetry={() => void visits.refetch()} /> : <LoadingState />;
     if (rows.length > 0) return <VisitTable visits={rows} format={format} now={now} onCorrect={(visit) => setOpen({ kind: "correct", visit })} onHistory={(visit) => setOpen({ kind: "history", visit })} />;
     if (isFiltered) return <EmptyState icon={ClipboardCheck} title={t("visits.noMatch", { filter: chosen })} action={<button type="button" className="pc-link" onClick={clear}>{t("visits.clear")}</button>} />;
     return <EmptyState icon={ClipboardCheck} title={t("visits.empty")} body={t("visits.emptyBody")} />;

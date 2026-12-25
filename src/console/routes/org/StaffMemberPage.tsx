@@ -2,6 +2,7 @@ import { ArrowLeft, Users } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AssignmentList } from "../../components/staff/AssignmentList";
+import { ConsoleStepReset } from "../../components/staff/ConsoleStepReset";
 import { FamilySeats } from "../../components/staff/FamilySeats";
 import { OffboardDialog } from "../../components/staff/OffboardDialog";
 import { RoleSelect } from "../../components/staff/RoleSelect";
@@ -9,7 +10,7 @@ import { StepCard } from "../../components/staff/StepCard";
 import { StaffActivity } from "../../components/staff/StaffActivity";
 import { Avatar } from "../../components/ui/Avatar";
 import { Button } from "../../components/ui/Button";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { useStaff } from "../../hooks/orgQueries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
@@ -26,7 +27,7 @@ export function StaffMemberPage({ memberId }: { memberId: string }) {
   const staff = useStaff(orgId);
   const names = useStaffNames();
   const now = useNow();
-  if (!staff.data) return staff.error ? <LoadError error={staff.error} onRetry={() => void staff.refetch()} /> : <SkeletonRows />;
+  if (!staff.data) return staff.error ? <LoadError error={staff.error} onRetry={() => void staff.refetch()} /> : <LoadingState />;
   const member = staff.data.find((item) => item.memberId === memberId);
   const back = (
     <ConsoleLink className="pc-link" to={PATHS.staff}>
@@ -55,6 +56,7 @@ export function StaffMemberPage({ memberId }: { memberId: string }) {
         </section>
         <AssignmentList member={member} name={name} />
         {member.status === "active" ? <StepCard member={member} name={name} /> : null}
+        <ConsoleStepReset member={member} name={name} />
         <FamilySeats member={member} name={name} />
         <StaffActivity member={member} now={now} />
         {member.status === "active" ? <DangerZone member={member} name={name} /> : null}

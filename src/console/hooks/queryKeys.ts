@@ -33,5 +33,7 @@ export const keys = {
   settings: (orgId: string) => ["pc", "org", orgId, "settings"] as const,
   settingsChanges: (orgId: string) => ["pc", "org", orgId, "settings", "changes"] as const,
   policy: () => ["pc", "policy"] as const,
+  /** The signed-in account's own second step; not organization data. */
+  security: (userId: string | null) => ["pc", "security", userId] as const,
   lastVisits: (orgId: string, userId: string) => ["pc", "org", orgId, "lastVisits", userId] as const,
 };

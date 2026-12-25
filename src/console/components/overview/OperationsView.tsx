@@ -12,7 +12,7 @@ import { PATHS, withQuery } from "../../routes/paths";
 import { Button } from "../ui/Button";
 import { Notice } from "../ui/Notice";
 import { Segment } from "../ui/Segment";
-import { EmptyState, LoadError, SkeletonRows } from "../ui/states";
+import { EmptyState, LoadError, LoadingState } from "../ui/states";
 import { KpiStrip } from "./KpiStrip";
 import { NewPatientLink } from "./NewPatientLink";
 import { OverviewTable } from "./OverviewTable";
@@ -62,7 +62,7 @@ export function OperationsView() {
             </Button>
           ) : null}
         </div>
-        {!rows ? <SkeletonRows /> : shown.length > 0 ? <OverviewTable rows={shown} sort={sort} onSort={setSort} actions={actions} format={format} now={now} /> : <NothingShown filter={filter} checkedAt={checkedAt} />}
+        {!rows ? <LoadingState /> : shown.length > 0 ? <OverviewTable rows={shown} sort={sort} onSort={setSort} actions={actions} format={format} now={now} /> : <NothingShown filter={filter} checkedAt={checkedAt} />}
         {rows && shown.length > 0 ? <p className="pc-panel__foot pc-num">{t("overview.foot", { shown: shown.length, total: rows.length, time: checkedAt })}</p> : null}
       </section>
     </div>

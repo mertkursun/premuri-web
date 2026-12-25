@@ -3,7 +3,7 @@ import type { OrgError } from "../../services/errors";
 import type { UsageMonth } from "../../types/org";
 import { Button } from "../ui/Button";
 import { Notice } from "../ui/Notice";
-import { SkeletonRows } from "../ui/states";
+import { LoadingState } from "../ui/states";
 
 interface CurrentUsageProps {
   title: string;
@@ -22,7 +22,7 @@ export function CurrentUsage({ title, usage, error, isLoading, onRetry, money, n
   return (
     <section className="pc-card pc-block" aria-labelledby="estimate-title">
       <h2 className="pc-subtitle" id="estimate-title">{title}</h2>
-      {isLoading ? <SkeletonRows rows={1} /> : null}
+      {isLoading ? <LoadingState /> : null}
       {error ? <Notice tone="lock" icon="info" action={<Button variant="outline" size="sm" onClick={onRetry}>{t("common.retry")}</Button>}>{t("billing.noEstimate")}</Notice> : null}
       {usage === null ? <p>{t("billing.noContract")}</p> : null}
       {usage ? (

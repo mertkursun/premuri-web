@@ -1,3 +1,4 @@
+import { Loader } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -48,18 +49,16 @@ export function EmptyState({ icon: Icon, title, body, action, tone = "plain" }: 
   );
 }
 
-const SKELETON_ROWS = 8;
-
-/** Static blocks in real row height; announced once (§13.9). */
-export function SkeletonRows({ rows = SKELETON_ROWS }: { rows?: number }) {
+/** A spinner in place of the content while it loads; shown after a short delay, announced once (§13.9). */
+export function LoadingState() {
   const { t } = useTranslation("console");
   const isShown = useDelayed();
   return (
-    <div className="pc-skeleton" aria-busy="true">
+    <div className="pc-loading" aria-busy="true">
       <p className="pc-sr" role="status">
         {t("common.loading")}
       </p>
-      {isShown ? Array.from({ length: rows }, (_, index) => <span key={index} className="pc-skeleton__row" aria-hidden="true" />) : null}
+      {isShown ? <Loader className="pc-spin pc-loading__icon" size={24} aria-hidden="true" /> : null}
     </div>
   );
 }

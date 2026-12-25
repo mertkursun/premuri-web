@@ -10,16 +10,29 @@ import { Button } from "../ui/Button";
 import { SelectField } from "../ui/SelectField";
 import { OrgErrorNotice } from "../ui/states";
 
+/** A code that was created in this page and is still on screen. */
+export interface FamilyCode { role: FamilyRole; code: string }
+
+interface FamilyInvitePanelProps {
+  groupId: string;
+  initialRole?: FamilyRole;
+  /** A code created a step earlier: shown again instead of making the person create (and so end) another one. */
+  initial?: FamilyCode | null;
+  onCode?: (invite: FamilyCode) => void;
+}
+
 /** A family code for one role. Creating a new code ends the previous one of that role, and the text says so. */
-export function FamilyInvitePanel({ groupId, initialRole = "viewer" }: { groupId: string; initialRole?: FamilyRole }) {
+export function FamilyInvitePanel({ groupId, initialRole = "viewer", initial = null, onCode }: FamilyInvitePanelProps) {
   const { t } = useTranslation("console");
-  const [role, setRole] = useState<FamilyRole>(initialRole);
-  const [code, setCode] = useState<string | null>(null);
+  const [role, setRole] = useState<FamilyRole>(initial?.role ?? initialRole);
+  const [code, setCode] = useState<string | null>(initial?.code ?? null);
   const { run, isPending, error, reset } = useOrgAction();
   const { isCopied, copy } = useCopy();
   const create = async () => {
     const result = await run(() => createFamilyInvite(groupId, role));
-    if (result.ok) setCode(result.data);
+    if (!result.ok) return;
+    setCode(result.data);
+    onCode?.({ role, code: result.data });
   };
   return (
     <section className="pc-invite" aria-labelledby="family-invite-title">

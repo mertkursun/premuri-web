@@ -8,11 +8,10 @@ import { useStaffNames } from "../../hooks/useStaffNames";
 import { RETENTION_KEYS } from "../../types/org";
 import { Button } from "../ui/Button";
 import { Notice } from "../ui/Notice";
-import { LoadError, OrgErrorNotice, SkeletonRows } from "../ui/states";
+import { LoadError, OrgErrorNotice, LoadingState } from "../ui/states";
 import type { SectionProps } from "./OrgInfo";
 import { SettingsCard } from "./SettingsCard";
 
-const SKELETON = 3;
 
 /** Read-only: the periods are part of the contract and the same for every organization. */
 export function RetentionSection() {
@@ -30,7 +29,7 @@ export function RetentionSection() {
       ) : policy.error ? (
         <LoadError error={policy.error} onRetry={() => void policy.refetch()} />
       ) : (
-        <SkeletonRows rows={SKELETON} />
+        <LoadingState />
       )}
     </SettingsCard>
   );
@@ -54,7 +53,7 @@ export function DpaSection({ settings, isOwner }: SectionProps) {
     if (isRead) void save({ dpa_version: version });
   };
   const body = () => {
-    if (!version) return policy.error ? <LoadError error={policy.error} onRetry={() => void policy.refetch()} /> : <SkeletonRows rows={1} />;
+    if (!version) return policy.error ? <LoadError error={policy.error} onRetry={() => void policy.refetch()} /> : <LoadingState />;
     return (
       <>
         <p className="pc-num">{t("settings.dpa.version", { version })}</p>

@@ -1,20 +1,26 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAttestation } from "../../hooks/useAttestation";
+import type { FamilyCode } from "./FamilyInvitePanel";
+import { FamilyInvitePanel } from "./FamilyInvitePanel";
 import { CONSENT_METHODS, type ConsentMethod } from "../../types/org";
 import { Button } from "../ui/Button";
+import { Notice } from "../ui/Notice";
 import { OrgErrorNotice } from "../ui/states";
 import { AttestFields } from "./AttestFields";
-import { ConsentRequest } from "./ConsentRequest";
 
 /** What really happened in step 2: `waiting` means that no request went out yet. */
 export type ConsentOutcome = "requested" | "waiting" | "attested";
-interface StepProps { groupId: string; onDone: (outcome: ConsentOutcome) => void }
+interface StepProps { groupId: string; onDone: (outcome: ConsentOutcome, familyCode?: FamilyCode | null) => void }
 
-/** Step 2: how the consent will be given. A request can go only to someone who joined; a written statement is saved here. */
+/**
+ * Step 2: how the consent will be given. A request can go only to someone who joined, and nobody has yet: the in-app
+ * way hands out the family code here and leaves the request for later. A written statement is saved here.
+ */
 export function ConsentStep({ groupId, onDone }: StepProps) {
   const { t } = useTranslation("console");
   const [method, setMethod] = useState<ConsentMethod>("in_app");
+  const [familyCode, setFamilyCode] = useState<FamilyCode | null>(null);
   return (
     <div className="pc-form">
       <fieldset className="pc-fieldset">
@@ -30,11 +36,13 @@ export function ConsentStep({ groupId, onDone }: StepProps) {
         ))}
       </fieldset>
       {method === "in_app" ? (
-        <ConsentRequest
-          groupId={groupId}
-          onSent={() => onDone("requested")}
-          renderSkip={(hasPeople) => <Button variant={hasPeople ? "ghost" : "primary"} onClick={() => onDone("waiting")}>{t(hasPeople ? "wizard.skipRequest" : "common.continue")}</Button>}
-        />
+        <>
+          <Notice tone="info">{t("wizard.inAppOrder")}</Notice>
+          <FamilyInvitePanel groupId={groupId} initialRole="patient" onCode={setFamilyCode} />
+          <div className="pc-form__actions">
+            <Button variant={familyCode ? "primary" : "ghost"} onClick={() => onDone("waiting", familyCode)}>{t(familyCode ? "common.continue" : "wizard.skipCode")}</Button>
+          </div>
+        </>
       ) : (
         <WrittenStatement groupId={groupId} onDone={onDone} />
       )}

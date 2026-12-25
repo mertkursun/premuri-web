@@ -6,7 +6,7 @@ import { useOrgAlertsRealtime } from "../../hooks/useOrgAlertsRealtime";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { PATHS } from "../paths";
 import { Redirect } from "../Redirect";
-import { SkeletonRows } from "../../components/ui/states";
+import { LoadingState } from "../../components/ui/states";
 import { AlertsPage } from "./AlertsPage";
 import { ComingSoonPage } from "./ComingSoonPage";
 import { NewPatientPage } from "./NewPatientPage";
@@ -50,7 +50,7 @@ export function OrgPage({ path, title, icon }: { path: string; title: string; ic
   if (path === PATHS.patientsNew) return <NewPatientPage />;
   if (path === PATHS.staff) return <StaffPage />;
   const lazyPage = LAZY_PAGES[path];
-  if (lazyPage) return <Suspense fallback={<SkeletonRows />}>{lazyPage()}</Suspense>;
+  if (lazyPage) return <Suspense fallback={<LoadingState />}>{lazyPage()}</Suspense>;
   const groupId = idUnder(path, PATHS.patients);
   if (groupId) return <PatientPage key={groupId} groupId={groupId} />;
   const memberId = idUnder(path, PATHS.staff);

@@ -11,15 +11,15 @@ const sql = Object.keys(FILES).sort().map((path) => FILES[path]?.replace(/--.*$/
 
 /** Raised only where the console never goes; a code that is neither here nor in ORG_ERROR_CODES fails the test. */
 const NOT_FOR_CONSOLE: Record<string, readonly string[]> = {
-  "accept_org_invite (mobile)": ["ORG_ALREADY_MEMBER", "ORG_INVITE_EXPIRED", "ORG_INVITE_RATE_LIMITED", "ORG_INVITE_USED", "ORG_STAFF_CONSENT_SUBJECT"],
   "respond_org_consent (mobile)": ["ORG_CONSENT_NOT_PENDING", "ORG_CONSENT_VERSION_MISMATCH"],
   "visits (mobile)": ["VISIT_ALREADY_OPEN", "VISIT_CLIENT_ID_REUSED", "VISIT_CLIENT_TIME_INVALID", "VISIT_NOT_ASSIGNED", "VISIT_NOT_OPEN"],
   "family groups and codes (mobile)": ["ALREADY_MEMBER", "INVITE_NOT_FOUND", "NOT_A_MEMBER", "NOT_OWNER", "ORG_STAFF_FAMILY_JOIN", "OWNER_CANNOT_LEAVE", "OWNER_CHANGE_FORBIDDEN", "PATIENT_IN_OTHER_GROUP", "PLAN_GROUP_REQUIRES_PLAN", "PLAN_LIMIT_GROUPS", "SOLO_FLIP_FORBIDDEN", "SOLO_GROUP", "SOLO_GROUP_EXISTS", "TOO_MANY_ATTEMPTS"],
   "what a patient may do in the app, and codes made there (mobile)": ["NOT_ADMIN", "NO_PATIENT"],
   "a patient joining a group with a code (mobile)": ["PATIENT_JOIN_OWNER_BLOCKED", "TRANSITION_NOT_FOUND"],
-  "second step of the app (mobile, service role)": ["ORG_STEP_CONSOLE_ACCOUNT", "ORG_STEP_REQUIRED", "ORG_STEP_RESET_LIMIT", "ORG_VIEW_INVALID", "ORG_VIEW_RATE_LIMIT"],
+  "second step of the app (mobile, service role)": ["ORG_STEP_CONSOLE_ACCOUNT", "ORG_STEP_REQUIRED", "ORG_VIEW_INVALID", "ORG_VIEW_RATE_LIMIT"],
   "medical card link (mobile)": ["MEDICAL_CARD_CONSENT_REQUIRED", "MEDICAL_CARD_INVALID_TTL", "MEDICAL_CARD_LINK_LIMIT"],
   "org_appoint_owner (service role)": ["ORG_HAS_OWNER", "ORG_OWNER_ACCOUNT_NOT_FOUND"],
+  "emergency contact quick start (mobile, service role)": ["MISSING_KEY"],
   "faults of the server itself": ["ORG_AUDIT_DETAIL_INVALID", "ORG_AUDIT_IMMUTABLE", "ORG_GROUP_INVALID"],
 };
 

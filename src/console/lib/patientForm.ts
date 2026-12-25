@@ -1,5 +1,5 @@
 import type { NewPatient } from "../services/patients";
-import type { ConsentSubject } from "../types/org";
+import type { ConsentSubject, OrgPatient } from "../types/org";
 
 /** Limits of `org_create_patient_group` and `org_attest_consent`; the server checks them again. */
 export const PATIENT_LIMITS = { name: 80, ref: 40, address: 200, document: 60 } as const;
@@ -32,6 +32,22 @@ export function validatePatient(draft: PatientDraft): { errors: FieldErrors<Pati
   };
   if (Object.keys(errors).length > 0) return { errors, value: null };
   return { errors, value: { displayName: name, externalRef: ref || null, addressLine: address || null, geo: lat !== null && lng !== null ? { lat, lng } : null } };
+}
+
+/** The edit form starts from the record; the coordinates are never readable, so their fields start empty. */
+export const toPatientDraft = (patient: OrgPatient): PatientDraft => ({ displayName: patient.displayName, externalRef: patient.externalRef ?? "", addressLine: patient.addressLine ?? "", lat: "", lng: "" });
+
+/** Columns of `org_patients` a console role may write (grants of 20270110000003). */
+export interface PatientPatch { display_name?: string; external_ref?: string | null; address_line?: string | null; geo_lat?: number | null; geo_lng?: number | null }
+
+/** Only what changed. Empty location fields leave the stored location alone unless it is to be removed. */
+export function patientPatch(before: OrgPatient, value: NewPatient, shouldRemoveGeo: boolean): PatientPatch {
+  return {
+    ...(value.displayName === before.displayName ? {} : { display_name: value.displayName }),
+    ...(value.externalRef === before.externalRef ? {} : { external_ref: value.externalRef }),
+    ...(value.addressLine === before.addressLine ? {} : { address_line: value.addressLine }),
+    ...(value.geo ? { geo_lat: value.geo.lat, geo_lng: value.geo.lng } : shouldRemoveGeo && before.hasGeo ? { geo_lat: null, geo_lng: null } : {}),
+  };
 }
 
 export interface AttestDraft { documentRef: string; signedOn: string }

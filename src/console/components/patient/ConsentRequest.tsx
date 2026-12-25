@@ -4,7 +4,7 @@ import { useConsentRequest } from "../../hooks/useConsentRequest";
 import type { OrgErrorCode } from "../../services/errors";
 import { Button } from "../ui/Button";
 import { Notice } from "../ui/Notice";
-import { LoadError, OrgErrorNotice, SkeletonRows } from "../ui/states";
+import { LoadError, OrgErrorNotice, LoadingState } from "../ui/states";
 
 /** Answers that a second try cannot change. */
 const FINAL: readonly OrgErrorCode[] = ["ORG_CONSENT_EXISTS", "ORG_CONTRACT_INACTIVE", "NOT_ALLOWED"];
@@ -35,7 +35,7 @@ export function ConsentRequest({ groupId, preferredUserId = null, onSent, render
       </div>
     );
   }
-  if (!people) return <div className="pc-form"><SkeletonRows rows={2} />{actions}</div>;
+  if (!people) return <div className="pc-form"><LoadingState />{actions}</div>;
   if (people.length === 0) {
     return (
       <div className="pc-form">

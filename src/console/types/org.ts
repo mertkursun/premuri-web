@@ -248,7 +248,7 @@ export const AUDIT_ACTIONS = [
   "consent_request", "consent_grant", "consent_decline", "consent_attest",
   "consent_revoke", "group_detach", "group_archive", "family_invite", "family_seat_remove", "family_person_remove", "group_purge", "staff_invite", "staff_invite_cancel", "staff_join", "staff_assign", "staff_unassign", "staff_role_change", "staff_offboard",
   "shift_change", "visit_correct", "settings_change", "audit_export", "owner_missing", "owner_appoint",
-  "view_mobile", "staff_step_enroll", "staff_step_reset", "staff_step_confirm",
+  "view_mobile", "staff_step_enroll", "staff_step_reset", "staff_step_confirm", "staff_console_step_reset",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 export interface AuditEntry {

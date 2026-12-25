@@ -5,6 +5,7 @@ import { AuthLayout } from "../components/auth/AuthLayout";
 import { BackupCodesStep } from "./login/BackupCodesStep";
 import { ConfidentialityStep } from "./login/ConfidentialityStep";
 import { ForgotStep } from "./login/ForgotStep";
+import { InviteStep } from "./login/InviteStep";
 import { LoginStep } from "./login/LoginStep";
 import { MfaSetupStep } from "./login/MfaSetupStep";
 import { MfaStep } from "./login/MfaStep";
@@ -22,6 +23,7 @@ const STEPS: readonly { path: string; render: () => ReactNode; gate: "public" | 
   { path: PATHS.mfaSetup, render: () => <MfaSetupStep />, gate: "session" },
   { path: PATHS.backupCodes, render: () => <BackupCodesStep />, gate: "aal2" },
   { path: PATHS.org, render: () => <OrgStep />, gate: "aal2" },
+  { path: PATHS.invite, render: () => <InviteStep />, gate: "aal2" },
   { path: PATHS.confidentiality, render: () => <ConfidentialityStep />, gate: "aal2" },
 ];
 

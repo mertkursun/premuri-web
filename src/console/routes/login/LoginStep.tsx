@@ -115,6 +115,7 @@ export function LoginStep() {
           {t("login.forgot")}
         </ConsoleLink>
       </motion.form>
+      <motion.p variants={doorFormPart} className="pc-caption">{t("login.passwordNote")}</motion.p>
       <motion.div variants={doorFormPart} className="pc-step__sales">
         <p>
           {t("login.salesQuestion")}{" "}

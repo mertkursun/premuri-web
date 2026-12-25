@@ -8,7 +8,7 @@ import { Button } from "../../components/ui/Button";
 import { CsvDialog } from "../../components/ui/CsvDialog";
 import { RangeFilter } from "../../components/ui/RangeFilter";
 import { SelectField } from "../../components/ui/SelectField";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { showFlash } from "../../hooks/flash";
 import { usePatients, useStaff } from "../../hooks/orgQueries";
 import { keys } from "../../hooks/queryKeys";
@@ -96,7 +96,7 @@ export function AuditPage() {
   };
 
   const body = () => {
-    if (!log.data) return log.error ? <LoadError error={log.error} onRetry={() => void log.refetch()} /> : <SkeletonRows />;
+    if (!log.data) return log.error ? <LoadError error={log.error} onRetry={() => void log.refetch()} /> : <LoadingState />;
     if (entries.length === 0) return <EmptyState icon={ScrollText} title={t(isFiltered ? "audit.noMatch" : "audit.empty")} body={isFiltered ? undefined : t("audit.emptyBody")} action={isFiltered ? <button type="button" className="pc-link" onClick={clear}>{t("visits.clear")}</button> : undefined} />;
     return <AuditTable entries={entries} brokenId={broken} stampOf={stampOf} number={format.number} actorOf={actorOf} actionOf={actionOf} patientOf={patientOf} text={text} />;
   };

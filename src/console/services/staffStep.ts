@@ -1,6 +1,8 @@
 import { ORG_ROLES } from "../types/org";
 import { JOIN_ROLES, STEP_STATES, type RecentJoin, type StepStatus } from "../types/step";
-import { done, isRow, list, oneOf, run, str, type Row } from "./call";
+import { done, isRow, list, oneOf, retryBusy, run, str, type Row } from "./call";
+import { toOrgError } from "./errors";
+import { functionError } from "./invites";
 import type { OrgResult } from "./orgSession";
 import { getSupabase } from "./supabase";
 
@@ -56,3 +58,22 @@ export const fetchRecentJoins = (memberId: string): Promise<OrgResult<RecentJoin
 
 /** Takes a family member out of a group of the organization; owner and manager only. */
 export const removeGroupPerson = (seatId: string): Promise<OrgResult<true>> => run(() => getSupabase().rpc("org_remove_group_person", { p_seat_id: seatId }), done);
+
+export const CONSOLE_STEP_RESET_FUNCTION = "org-console-step-reset";
+
+/**
+ * An owner removes the two-step verification of a manager or coordinator who lost the phone. The server decides who may
+ * (owner, aal2, not oneself, not an owner or a carer), signs the person out and writes the audit row.
+ * ORG_STEP_RESET_INCOMPLETE = signed out but a factor is left: the same call finishes it.
+ */
+export const resetConsoleStep = (memberId: string): Promise<OrgResult<true>> => retryBusy(() => resetConsoleStepOnce(memberId));
+
+async function resetConsoleStepOnce(memberId: string): Promise<OrgResult<true>> {
+  try {
+    const { data, error } = await getSupabase().functions.invoke<unknown>(CONSOLE_STEP_RESET_FUNCTION, { body: { memberId } });
+    if (error) return { ok: false, error: await functionError(error) };
+    return isRow(data) && data.status === "reset" ? { ok: true, data: true } : { ok: false, error: toOrgError(null) };
+  } catch (error: unknown) {
+    return { ok: false, error: toOrgError(error) };
+  }
+}

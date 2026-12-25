@@ -3,15 +3,16 @@ import { AiSection, LocationSection, TimeZoneSection } from "../../components/se
 import { OrgInfo } from "../../components/settings/OrgInfo";
 import { AppearanceSection, NotificationSection } from "../../components/settings/Personal";
 import { DpaSection, RetentionSection } from "../../components/settings/Policy";
+import { SecuritySection } from "../../components/settings/Security";
 import { Notice } from "../../components/ui/Notice";
-import { LoadError, SkeletonRows } from "../../components/ui/states";
+import { LoadError, LoadingState } from "../../components/ui/states";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useOrgSettings } from "../../hooks/useSettings";
 import { useUnsavedGuard } from "../../hooks/useUnsavedGuard";
 
-const SECTIONS = ["org", "zone", "location", "ai", "retention", "dpa", "look", "notify"] as const;
+const SECTIONS = ["org", "zone", "location", "ai", "retention", "dpa", "security", "look", "notify"] as const;
 
-/** `/console/settings` (E42). Only an owner changes the organization; everyone sets their own appearance. */
+/** `/console/settings` (E42). Only an owner changes the organization; everyone has their own security and appearance. */
 export function SettingsPage() {
   const { t } = useTranslation("console");
   const { orgId, role } = useOrgScope();
@@ -38,10 +39,11 @@ export function SettingsPage() {
         ) : settings.error ? (
           <LoadError error={settings.error} onRetry={() => void settings.refetch()} />
         ) : (
-          <SkeletonRows />
+          <LoadingState />
         )}
         <RetentionSection />
         {shared ? <DpaSection {...shared} /> : null}
+        <SecuritySection />
         <AppearanceSection />
         <NotificationSection />
       </div>

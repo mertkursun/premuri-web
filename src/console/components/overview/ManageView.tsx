@@ -9,7 +9,7 @@ import { PATHS } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
 import { DataTable, type Column } from "../ui/DataTable";
 import { SearchField } from "../ui/SearchField";
-import { EmptyState, LoadError, SkeletonRows } from "../ui/states";
+import { EmptyState, LoadError, LoadingState } from "../ui/states";
 import { Tag, type TagTone } from "../ui/Tag";
 import { NewPatientLink } from "./NewPatientLink";
 
@@ -29,7 +29,7 @@ export function ManageView({ onlyWaiting }: { onlyWaiting: boolean }) {
   const error = patients.error ?? consents.error ?? links.error;
 
   if (!all && error) return <LoadError error={error} onRetry={() => [patients, consents, links].forEach((read) => void read.refetch())} />;
-  if (!all) return <SkeletonRows />;
+  if (!all) return <LoadingState />;
   if (all.length === 0) return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<NewPatientLink />} />;
 
   const rows = filterManage(all, { query, onlyWaiting, showClosed });

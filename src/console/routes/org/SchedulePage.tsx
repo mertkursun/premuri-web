@@ -9,7 +9,7 @@ import { WeekBar } from "../../components/schedule/WeekBar";
 import { Button } from "../../components/ui/Button";
 import { SearchField } from "../../components/ui/SearchField";
 import { Segment } from "../../components/ui/Segment";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { useCopyWeek } from "../../hooks/useCopyWeek";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
@@ -64,7 +64,7 @@ export function SchedulePage() {
   const rows = data ? planRows(view, data, move.shifts, search, text) : [];
 
   const body = () => {
-    if (!data) return schedule.error ? <LoadError error={schedule.error} onRetry={schedule.refetch} /> : <SkeletonRows />;
+    if (!data) return schedule.error ? <LoadError error={schedule.error} onRetry={schedule.refetch} /> : <LoadingState />;
     if (rows.length > 0) {
       return (
         <ScheduleGrid

@@ -83,6 +83,24 @@
   .pc-switch__trigger, .pc-switch--static { justify-content: center; padding: 6px; min-height: 52px; }
   .pc-switch__menu { inset-inline: 0 auto; width: 280px; }
 }
+/* ≥ 1280: the same icon rail when the user folds it (pc.rail); the fold button exists only here. */
+@media (min-width: 1280px) {
+  .pc-rail--collapsed .pc-rail__brand { justify-content: center; padding-inline: 0; }
+  .pc-rail--collapsed { flex-basis: 72px; width: 72px; padding-inline: 12px; }
+  .pc-rail--collapsed :is(.pc-wordmark, .pc-rail__heading, .pc-switch__name, .pc-switch__trigger > svg, .pc-rail__email) { display: none; }
+  .pc-rail--collapsed :is(.pc-rail__item > span:not(.pc-rail__indicator, .pc-rail__badge), .pc-rail__signout > span) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .pc-rail--collapsed :is(.pc-rail__item, .pc-rail__signout) { justify-content: center; padding: 0; }
+  .pc-rail--collapsed .pc-rail__item .pc-rail__badge { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
+  .pc-rail--collapsed :is(.pc-switch__trigger, .pc-switch--static) { justify-content: center; padding: 6px; min-height: 52px; }
+  .pc-rail--collapsed .pc-switch__menu { inset-inline: 0 auto; width: 280px; }
+}
+@media (max-width: 1279px) { .pc-rail__fold { display: none; } }
+.pc-rail__fold { color: var(--pc-rail-muted); }
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  .pc-rail { transition: flex-basis 180ms var(--pc-ease-out), width 180ms var(--pc-ease-out); }
+}
 @media (max-width: 1279px) {
   .pc-topbar, .pc-shell__main { padding-inline: 20px; }
 }

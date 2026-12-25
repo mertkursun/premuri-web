@@ -10,7 +10,8 @@ import { Notice } from "../../components/ui/Notice";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { fetchOrgRole } from "../../services/orgSession";
 import { isConsoleMembership, isConsoleRole } from "../../types/org";
-import { PATHS } from "../paths";
+import { PATHS, withQuery } from "../paths";
+import { ConsoleLink } from "../Redirect";
 
 /** O1 · organization choice (DESIGN-CONSOLE §8.3). A single organization opens without this screen. */
 export function OrgStep() {
@@ -67,6 +68,11 @@ export function OrgStep() {
       ) : null}
       {org.status === "ready" && usable.length === 0 ? <Notice tone="info">{t("org.empty")}</Notice> : null}
       {usable.length > 1 ? <OrgPicker orgs={usable} lastUsedOrgId={org.lastUsedOrgId} openingOrgId={openingId} onPick={(id) => void pick(id)} /> : null}
+      {org.status === "ready" ? (
+        <ConsoleLink className={usable.length === 0 ? "pc-btn pc-btn--primary pc-btn--lg pc-btn--block" : "pc-link"} to={withQuery(PATHS.invite, { next: steps.next })}>
+          {t(usable.length === 0 ? "joinInvite.open" : "joinInvite.openOther")}
+        </ConsoleLink>
+      ) : null}
       <a className="pc-link" href={back.to} onClick={(event) => {
         event.preventDefault();
         back.onClick();

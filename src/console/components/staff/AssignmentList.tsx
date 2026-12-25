@@ -11,7 +11,7 @@ import { unassignStaff } from "../../services/staff";
 import type { StaffMember } from "../../types/org";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
-import { LoadError, OrgErrorNotice, SkeletonRows } from "../ui/states";
+import { LoadError, OrgErrorNotice, LoadingState } from "../ui/states";
 import { AssignDialog } from "./AssignDialog";
 
 interface Target { groupId: string; patient: string }
@@ -34,7 +34,7 @@ export function AssignmentList({ member, name }: { member: StaffMember; name: st
         {isActive ? <Button variant="soft" size="sm" onClick={() => setIsAssigning(true)}>{t("staffDetail.assign")}</Button> : null}
       </div>
       {links.error && !links.data ? <LoadError error={links.error} onRetry={() => void links.refetch()} /> : null}
-      {!links.data && !links.error ? <SkeletonRows rows={3} /> : null}
+      {!links.data && !links.error ? <LoadingState /> : null}
       {links.data && own.length === 0 ? <p className="pc-caption">{t("staffDetail.noAssignments")}</p> : null}
       <ul className="pc-lines">
         {own.map((link) => {

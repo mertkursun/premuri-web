@@ -1,6 +1,6 @@
 import { OrgSummary } from "../../components/reports/OrgSummary";
 import { PatientReport } from "../../components/reports/PatientReport";
-import { LoadError, SkeletonRows } from "../../components/ui/states";
+import { LoadError, LoadingState } from "../../components/ui/states";
 import { useConsents, usePatients } from "../../hooks/orgQueries";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useReportWords } from "../../hooks/useReportWords";
@@ -15,7 +15,7 @@ export function ReportsPage() {
   const patients = usePatients(orgId);
   const consents = useConsents(orgId);
   const error = patients.error ?? consents.error;
-  if (!patients.data || !consents.data) return error ? <LoadError error={error} onRetry={() => [patients, consents].forEach((read) => void read.refetch())} /> : <SkeletonRows />;
+  if (!patients.data || !consents.data) return error ? <LoadError error={error} onRetry={() => [patients, consents].forEach((read) => void read.refetch())} /> : <LoadingState />;
   return (
     <div className="pc-grid">
       <PatientReport patients={livePatients(patients.data)} openGroups={openGroupIds(patients.data, consents.data)} initialGroup={query.get("patient") ?? ""} words={words}>

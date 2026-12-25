@@ -8,7 +8,7 @@ import { DetailPanel } from "../../components/ui/DetailPanel";
 import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
 import { Segment } from "../../components/ui/Segment";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { useLiveAlerts } from "../../hooks/liveContext";
 import { useResolvedToday } from "../../hooks/orgQueries";
 import { useAlertActions } from "../../hooks/useAlertActions";
@@ -86,7 +86,7 @@ export function AlertsPage() {
           {!source.data && source.error ? (
             <LoadError error={source.error} onRetry={source.refetch} />
           ) : !source.data ? (
-            <SkeletonRows />
+            <LoadingState />
           ) : shown.length === 0 ? (
             <EmptyState icon={Siren} tone={kind ? "plain" : "success"} title={kind ? t("alerts.noMatch", { kind: t(`overview.kpi.${kindOfAlert(kind)}`) }) : t(`alerts.empty.${status}`)} action={kind ? <Button variant="soft" size="sm" onClick={() => setKind(null)}>{t("overview.clearFilters")}</Button> : undefined} />
           ) : (

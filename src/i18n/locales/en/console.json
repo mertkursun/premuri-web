@@ -1,5 +1,6 @@
 {
   "meta": {
+    "invite": "Invite code",
     "suffix": "Premuri Console",
     "login": "Sign in",
     "mfa": "Verification code",
@@ -44,8 +45,9 @@
     "play": "Play motion"
   },
   "login": {
+    "passwordNote": "If you created your account with Apple, Google or an e-mail code, you have no console password yet: set one with “Forgot password”.",
     "title": "Sign in with your organization account",
-    "lead": "For home care teams using Premuri Enterprise.",
+    "lead": "For care teams using Premuri Enterprise.",
     "email": "Work email",
     "emailPlaceholder": "name@organization.com",
     "password": "Password",
@@ -93,7 +95,7 @@
     "backupLabel": "Backup code",
     "backupLead": "Each backup code works once.",
     "cantReach": "I can't reach my phone",
-    "cantReachBody": "If you have no backup code either, ask your organization owner to reset your two-step verification. If you are the owner, write to Premuri support.",
+    "cantReachBody": "If you have no backup code either: as a manager or coordinator, ask your organization's owner to reset your two-step verification (Staff › your name). If you are the owner and nobody in the organization can help, write to support@premuri.app.",
     "support": "Open the support page",
     "wrongCode": "The code is incorrect or has expired. Enter the current code from your app.",
     "wrongBackup": "The backup code is incorrect or already used. Enter another backup code.",
@@ -133,7 +135,7 @@
     "confirm": "I saved the codes somewhere safe",
     "confirmError": "Confirm that you saved the codes to continue.",
     "generating": "Creating backup codes…",
-    "unavailable": "Backup codes can't be created for this account yet. If you can't reach your phone, ask your organization owner to reset your two-step verification.",
+    "unavailable": "Backup codes can't be created for this account yet. If you can't reach your phone: as a manager or coordinator, your organization's owner resets your two-step verification; if you are the owner, write to support@premuri.app.",
     "exists": "This account already has backup codes. You can create new ones later in Settings › Security.",
     "failed": "Unable to create backup codes. Check your connection and try again.",
     "fileName": "premuri-console-backup-codes.txt",
@@ -180,7 +182,7 @@
     "search": "Search organizations",
     "searchEmpty": "No organization matches “{{query}}”.",
     "clearSearch": "Clear search",
-    "empty": "You haven't been added to an organization yet. Ask your organization's administrator for an invitation.",
+    "empty": "You haven't been added to an organization yet. If your organization sent you an invite code, enter it below; if not, ask the owner or a manager for an invitation.",
     "failed": "Unable to load organizations. Check your connection and try again.",
     "roleChanged": "Your console access in this organization changed. We refreshed the list."
   },
@@ -211,7 +213,9 @@
     "openAlerts_one": "{{count}} open alert",
     "openAlerts_other": "{{count}} open alerts",
     "menu": "Menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "collapseRail": "Collapse menu",
+    "expandRail": "Expand menu"
   },
   "menu": {
     "items": {
@@ -253,6 +257,14 @@
     "generic": "Unable to complete the action. Check your connection and try again.",
     "detail": "Code: {{code}}",
     "org": {
+      "ORG_ALREADY_MEMBER": "This account is already a member of this organization. If your role needs to change, ask the owner or a manager.",
+      "ORG_INVITE_EXPIRED": "This invite code has expired. Ask your organization for a new invitation.",
+      "ORG_INVITE_USED": "This invite code was already used. Ask your organization for a new invitation.",
+      "ORG_INVITE_RATE_LIMITED": "Too many wrong codes today. For your security, code entry is closed for today. Try again tomorrow.",
+      "ORG_STAFF_CONSENT_SUBJECT": "This account is recorded as the person who gave consent in one of the organization's patient groups, so it can't join as staff. The organization must first withdraw that consent or get it from someone else.",
+      "ORG_STEP_RESET_LIMIT": "This person's two-step verification was reset 3 times today. For security it can't be reset again today. Try again tomorrow or write to support@premuri.app.",
+      "ORG_STEP_RESET_BLOCKED": "This person is an owner or a caregiver in another organization, so their two-step verification can't be reset here. They need to write to support@premuri.app.",
+      "ORG_STEP_RESET_INCOMPLETE": "The person's sessions were ended but the two-step verification could not be removed. Try the same action again.",
       "ORG_SHIFT_CANCEL_ONLY": "Nothing else can change while a shift is canceled. Refresh the page and only cancel it.",
       "ORG_STEP_HOLD_OPEN": "This person is waiting for phone confirmation. Confirm the phone first, then give a console role.",
       "ORG_STEP_NOT_ENROLLED": "This person has not set up the new security code yet. Once it is set up, they appear here waiting for confirmation.",
@@ -651,6 +663,9 @@
     }
   },
   "wizard": {
+    "inAppOrder": "An in-app consent request can only go to someone who has joined the group, and nobody has joined yet. Hand out the family invite code first; once the patient or a relative joins, send the request with “Ask for consent in the app” on the patient page.",
+    "skipCode": "I'll create the code later, continue",
+    "requestLater": "If the person you gave the code to has joined, you can send the request now; if not, send it later from the patient page.",
     "progress": "New patient steps",
     "stepDone": "(done)",
     "step": {
@@ -671,17 +686,16 @@
     },
     "methodLegend": "Consent method",
     "methodHint": {
-      "in_app": "The patient or legal representative approves on their own phone after joining the group.",
+      "in_app": "The patient or legal representative approves on their own phone after joining the group with the invite code. You hand out the code in this step.",
       "written_attestation": "You hold the signed document. Enter its number and date; access opens right away."
     },
     "toSettings": "Go to settings",
     "toGroup": "Go to care group",
     "created": {
       "requested": "The group for {{name}} is open. The consent request was sent and awaits an answer.",
-      "waiting": "The group for {{name}} is open. No consent request has been sent yet.",
+      "waiting": "The group for {{name}} is open. No consent request has been sent yet: once someone from the family joins with the code, send it from the patient page.",
       "attested": "The group for {{name}} is open. The written consent statement was saved."
-    },
-    "skipRequest": "Continue without sending"
+    }
   },
   "staff": {
     "unnamed": "Staff member without a visible name · {{code}}",
@@ -877,6 +891,13 @@
     "unread": "The family access of staff could not be read. It may be missing from this list."
   },
   "offboard": {
+    "removeSeats_one": "Also remove their access to the {{count}} group they joined as family",
+    "removeSeats_other": "Also remove their access to the {{count}} groups they joined as family",
+    "removeSeatsHint": "The person can no longer see these patients' care information as a family member either. If they really are a relative, the family can invite them again later.",
+    "keepSeatsHint": "Even after leaving the organization the person keeps seeing these patients' care information as a family member. You can remove it later on the staff page.",
+    "doneSeatsRemoved_one": "Organization access was closed for {{name}}; family access in {{count}} patient group was removed too.",
+    "doneSeatsRemoved_other": "Organization access was closed for {{name}}; family access in {{count}} patient groups was removed too.",
+    "seatsFailed": "Organization access was closed for {{name}}, but family access could not be removed in these groups: {{groups}}. Try again from the list below.",
     "familySeats_one": "Family access to {{count}} patient group stays; remove it separately afterwards if needed.",
     "familySeats_other": "Family access to {{count}} patient groups stays; remove it separately afterwards if needed.",
     "doneWithSeats_one": "{{name}} no longer has organization access. Family access to {{count}} patient group remains.",
@@ -1222,6 +1243,7 @@
     "csvSummary": "All records matching the filter will be downloaded.",
     "csvCapped": "The file holds the newest 20,000 records. Narrow the date range for the rest.",
     "action": {
+      "staff_console_step_reset": "Reset a staff member's two-step verification for the console",
       "view_dashboard": "Opened the overview",
       "view_group": "Opened patient details",
       "view_alert": "Opened an alert",
@@ -1294,6 +1316,29 @@
     }
   },
   "settings": {
+    "security": {
+      "title": "Security",
+      "lead": "This is about your own account; every console user sees their own two-step verification and backup codes here.",
+      "twoStep": "Two-step verification",
+      "twoStepOn": "On · authenticator app",
+      "twoStepOff": "Not set up",
+      "codes": "Backup codes",
+      "codesSet": "Created",
+      "codesLeft_one": "{{count}} unused code",
+      "codesLeft_other": "{{count}} unused codes",
+      "codesNone": "Not created",
+      "unread": "Your security details could not be read. Check your connection and try again.",
+      "renew": "Renew backup codes",
+      "create": "Create backup codes",
+      "renewTitle": "Renew your backup codes?",
+      "createTitle": "Create backup codes?",
+      "renewBody": "Once new codes are created, none of your old codes work. The new codes are shown only once.",
+      "createBody": "You sign in with these codes when you can't reach your phone. The codes are shown only once.",
+      "saved": "I saved the codes",
+      "lostPhone": "To move the authenticator app to a new phone: as a manager or coordinator, your organization's owner resets your two-step verification on the Staff page and you set it up again at the next sign-in. If you are the owner, write to support@premuri.app.",
+      "password": "To change your password, a reset link is sent to your e-mail; after the new password your other sessions end.",
+      "passwordLink": "Request a password reset link"
+    },
     "sections": "Settings sections",
     "readOnly": "Only the organization owner can change these settings. Appearance and notifications are your own.",
     "save": "Save changes",
@@ -1425,5 +1470,46 @@
     "body": "The code sent to {{email}} stops working. You can invite the person again later.",
     "keep": "Keep invite",
     "done": "The invite for {{email}} was canceled."
+  },
+  "joinInvite": {
+    "title": "Enter your invite code",
+    "lead": "Enter the 8-character code your organization sent you by e-mail. The code must have been sent to the e-mail address you signed in with.",
+    "code": "Invite code",
+    "codeHint": "Example: ABCD 2345. Spaces and hyphens don't matter.",
+    "codeFormat": "The code has 8 characters, letters and digits only. Check the code in the e-mail and enter it again.",
+    "submit": "Join the organization",
+    "submitting": "Joining…",
+    "note": "This screen doesn't create an account. If the invitation went to another e-mail address, sign in with the account of that address.",
+    "back": "Back to organizations",
+    "open": "I have an invite code",
+    "openOther": "I have an invite code from another organization",
+    "carerTitle": "You joined the organization",
+    "carer": "You joined {{org}} as a caregiver. Caregivers can't open the console; you see your shifts and patients in the Premuri mobile app.",
+    "carerNoName": "You joined the organization as a caregiver. Caregivers can't open the console; you see your shifts and patients in the Premuri mobile app."
+  },
+  "consoleStep": {
+    "title": "Two-step verification in the console",
+    "body": "If {{name}} can't reach the phone with the authenticator app and has no backup code either, you can reset their two-step verification here. Only the organization's owner can do this.",
+    "open": "Reset two-step verification",
+    "dialogTitle": "Reset two-step verification for {{name}}?",
+    "effectSessions": "Every open session of this person ends.",
+    "effectSetup": "At the next sign-in they set up two-step verification again after the password.",
+    "effectAudit": "The action is written to the audit log with your name.",
+    "verify": "After the reset only the password protects the account. Call {{name}} yourself on the number your organization has on file, or meet in person; don't trust a request that arrived as a message.",
+    "verified": "I called this person on the known number or met them in person; they made the request themselves.",
+    "verifiedMissing": "Talk to the person first, then tick this box to reset.",
+    "limit": "One person can be reset at most 3 times a day.",
+    "confirm": "Reset",
+    "done": "Two-step verification was reset for {{name}}. They will set it up again at the next sign-in."
+  },
+  "patientEdit": {
+    "open": "Edit patient record",
+    "title": "Edit patient record",
+    "geoStored": "A location is stored for this patient; for security it isn't shown here. To change it, enter the new latitude and longitude. If you leave them empty, the stored location stays.",
+    "geoNone": "No location is stored for this patient. You can enter a latitude and longitude to measure the distance to the address at visit check-in.",
+    "removeGeo": "Delete the stored location",
+    "note": "Only the organization's record changes. The group name shown in the mobile app doesn't change with this edit. The audit log records which fields changed, never their values.",
+    "save": "Save",
+    "done": "The patient record was updated."
   }
 }

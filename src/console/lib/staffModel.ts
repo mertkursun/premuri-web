@@ -48,6 +48,11 @@ export function canOffboard(actor: ConsoleRole, target: Pick<StaffMember, "role"
   return actor === "owner" || (actor === "manager" && target.role !== "owner");
 }
 
+/** Only an owner resets the console's two-step verification, of an active manager or coordinator, never their own (org_reset_console_step). */
+export function canResetConsoleStep(actor: ConsoleRole, target: Pick<StaffMember, "role" | "status" | "userId">, actorUserId: string | null): boolean {
+  return actor === "owner" && target.status === "active" && target.userId !== actorUserId && (target.role === "manager" || target.role === "coordinator");
+}
+
 /** Only an owner may remove an owner's seat (org_remove_family_seat). */
 export const canRemoveFamilySeat = (actor: ConsoleRole, target: Pick<StaffMember, "role">): boolean => actor === "owner" || (actor === "manager" && target.role !== "owner");
 

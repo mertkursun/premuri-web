@@ -2,7 +2,9 @@ import {
   CANDIDATE_ROLES, CONSENT_METHODS, CONSENT_STATUSES, CONSENT_SUBJECTS, PATIENT_STATUSES, STAFF_GROUP_ROLES,
   type ConsentCandidate, type ConsentSubject, type FamilyRole, type GroupConsent, type OrgPatient, type StaffLink,
 } from "../types/org";
+import type { PatientPatch } from "../lib/patientForm";
 import { isRow, list, num, oneOf, run, runPaged, str, type Row } from "./call";
+import { orgError } from "./errors";
 import type { OrgResult } from "./orgSession";
 import { getSupabase } from "./supabase";
 
@@ -99,6 +101,20 @@ export const createPatientGroup = (orgId: string, input: NewPatient): Promise<Or
       return groupId ? { groupId } : null;
     },
   );
+
+/**
+ * Edits the register entry directly (RLS: a console role of that organization with aal2; column grants allow exactly these
+ * fields; the server writes the `patient_update` audit row with the changed column names). A row that RLS hides answers
+ * with zero rows and no error: that is a failure here, never a success.
+ */
+export async function updatePatient(orgId: string, patientId: string, patch: PatientPatch): Promise<OrgResult<true>> {
+  const result = await run(
+    () => getSupabase().from("org_patients").update(patch).eq("id", patientId).eq("org_id", orgId).select("id"),
+    (data) => (Array.isArray(data) ? data.length : null),
+  );
+  if (!result.ok) return result;
+  return result.data === 1 ? { ok: true, data: true } : { ok: false, error: orgError("NOT_FOUND") };
+}
 
 export const createFamilyInvite = (groupId: string, role: FamilyRole): Promise<OrgResult<string>> =>
   run(() => getSupabase().rpc("org_create_family_invite", { p_group_id: groupId, p_role: role }), str);

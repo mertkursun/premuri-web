@@ -3,7 +3,7 @@ import { Receipt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CurrentUsage } from "../../components/billing/CurrentUsage";
 import { DataTable, type Column } from "../../components/ui/DataTable";
-import { EmptyState, LoadError, SkeletonRows } from "../../components/ui/states";
+import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { keys } from "../../hooks/queryKeys";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
@@ -46,7 +46,7 @@ export function BillingPage() {
           <h2 className="pc-subtitle" id="usage-title">{t("billing.past")}</h2>
         </div>
         {!past ? (
-          usage.error ? <LoadError error={usage.error} onRetry={() => void usage.refetch()} /> : <SkeletonRows />
+          usage.error ? <LoadError error={usage.error} onRetry={() => void usage.refetch()} /> : <LoadingState />
         ) : past.length > 0 ? (
           <DataTable caption={t("billing.past")} columns={columns} rows={past} rowKey={(row) => row.month} />
         ) : (

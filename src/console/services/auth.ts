@@ -77,6 +77,16 @@ export const verifyRecoveryCode = (code: string): Promise<Result<true>> =>
 export const generateRecoveryCodes = (): Promise<Result<string[]>> =>
   run(() => getSupabase().auth.mfa.recoveryCodes.generate(), (d) => (d as { codes: string[] }).codes);
 
+/** A new set in place of the old one, whose unused codes stop working at once. An account without codes gets its first set. */
+export async function renewRecoveryCodes(hasCodes: boolean): Promise<Result<string[]>> {
+  const codes = (d: unknown) => (d as { codes: string[] }).codes;
+  const regenerate = () => run(() => getSupabase().auth.mfa.recoveryCodes.regenerate(), codes);
+  if (hasCodes) return regenerate();
+  const first = await generateRecoveryCodes();
+  /* Another tab created the set meanwhile. */
+  return !first.ok && first.failure === "already_exists" ? regenerate() : first;
+}
+
 export const fetchRecoveryRemaining = (): Promise<Result<number>> =>
   run(() => getSupabase().auth.mfa.recoveryCodes.getStatus(), (d) => (d as { remaining: number }).remaining);
 
