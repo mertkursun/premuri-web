@@ -1,4 +1,4 @@
-import { CircleAlert } from "lucide-react";
+import { CircleAlert, Loader } from "lucide-react";
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOrg } from "../../auth/orgContext";
@@ -9,6 +9,27 @@ import { Dialog } from "../ui/Dialog";
 import { OrgErrorNotice } from "../ui/states";
 
 const LIMITS = { size: LOGO_MAX_BYTES / 1024, width: LOGO_MIN_WIDTH_PX } as const;
+
+/** What the preview box holds while there is no picture: a spinner while it is read (§14.0), a retry when the read failed, or "no logo". */
+function LogoPlaceholder({ image }: { image: ReturnType<typeof useLogoImage> }) {
+  const { t } = useTranslation("console");
+  if (image.isLoading) {
+    return (
+      <>
+        <p className="pc-sr" role="status">{t("common.loading")}</p>
+        <Loader className="pc-spin pc-loading__icon" size={24} aria-hidden="true" />
+      </>
+    );
+  }
+  if (image.url) return null;
+  if (!image.hasLogo) return <span className="pc-caption">{t("settings.org.logo.none")}</span>;
+  return (
+    <>
+      <span className="pc-caption" role="status">{t("settings.org.logo.unavailable")}</span>
+      <Button variant="outline" size="sm" onClick={image.retry}>{t("common.retry")}</Button>
+    </>
+  );
+}
 
 /**
  * Settings › organization details › logo (gap plan G57, DESIGN-CONSOLE §14.13). The owner uploads, replaces and removes;
@@ -33,9 +54,9 @@ export function LogoUpload({ canEdit }: { canEdit: boolean }) {
     <div className="pc-logo" role="group" aria-labelledby="org-logo-title">
       <h3 className="pc-logo__title" id="org-logo-title">{t("settings.org.logo.title")}</h3>
       <div className="pc-logo__row">
-        <div className={image.url ? "pc-logo__box pc-logo__box--filled" : "pc-logo__box"}>
-          {image.url ? <img className="pc-logo__img" src={image.url} alt={orgName} decoding="async" /> : null}
-          {image.url ? null : <span className="pc-caption">{t(image.isLoading ? "common.loading" : image.hasLogo ? "settings.org.logo.unavailable" : "settings.org.logo.none")}</span>}
+        <div className={image.url && !image.isLoading ? "pc-logo__box pc-logo__box--filled" : "pc-logo__box"}>
+          {image.url && !image.isLoading ? <img className="pc-logo__img" src={image.url} alt={orgName} decoding="async" /> : null}
+          <LogoPlaceholder image={image} />
         </div>
         {canEdit ? (
           <div className="pc-logo__side">

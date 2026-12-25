@@ -11,11 +11,11 @@ import { useOrgAction } from "./useOrgAction";
 /** A logo's address never changes its content, so one read lasts for the session. */
 const logoQuery = (path: string) => ({ queryKey: keys.logo(path), queryFn: () => fetchLogoDataUrl(path), staleTime: Infinity, retry: false, refetchOnWindowFocus: false }) as const;
 
-/** The chosen organization's logo as a `data:` address. Nothing is requested for an organization without a logo. */
+/** The chosen organization's logo as a `data:` address. Nothing is requested for an organization without a logo; `retry` reads a logo that could not be shown again. */
 export function useLogoImage() {
   const path = useOrg().selected?.logoPath ?? null;
   const query = useQuery<string | null>({ ...logoQuery(path ?? ""), enabled: path !== null });
-  return { hasLogo: path !== null, url: query.data ?? null, isLoading: path !== null && query.isPending };
+  return { hasLogo: path !== null, url: query.data ?? null, isLoading: path !== null && (query.isPending || query.isRefetching), retry: () => void query.refetch() };
 }
 
 /** For a PDF made on demand: the logo, or null (no logo, or it cannot be read: the report is made without it). */

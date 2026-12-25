@@ -43,7 +43,7 @@ export function LoadPanel({ row, name, hasShifts, isClearing, error, onMarkAway,
     [t("load.col.alerts"), count(row.openAlerts)],
   ];
   return (
-    <section className="pc-card pc-block" aria-labelledby="load-member-title">
+    <section className="pc-card pc-block pc-loadpanel" aria-labelledby="load-member-title">
       <div className="pc-block__head">
         <h2 className="pc-title" id="load-member-title" tabIndex={-1} ref={title}>{name}</h2>
         <button type="button" className="pc-icon-btn pc-icon-btn--sm" aria-label={t("load.closePanel")} onClick={onClose}>

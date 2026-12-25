@@ -212,6 +212,15 @@ describe("teams page", () => {
     expect(fake.callsOf("org_apply_team_part")).toEqual([{ p_team_id: "t1", p_offset: 0 }]);
   });
 
+  it("draws no empty list in a team without patients", async () => {
+    await renderConsole("/console/teams?team=t2");
+    const panel = within((await screen.findByRole("button", { name: "Ekibi uygula" })).closest("section") as HTMLElement);
+    const lists = panel.getAllByRole("list");
+    expect(lists.length).toBeGreaterThan(0);
+    expect(lists.every((list) => within(list).queryAllByRole("listitem").length > 0)).toBe(true);
+    expect((panel.getAllByRole("list", { hidden: true }).length)).toBe(lists.length + 1);
+  });
+
   it("keeps the apply button open on a team without patients and says what is missing", async () => {
     await renderConsole("/console/teams?team=t2");
     click(await screen.findByRole("button", { name: "Ekibi uygula" }).then(() => "Ekibi uygula"));

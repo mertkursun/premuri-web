@@ -45,7 +45,7 @@
   min-height: 44px; padding: 6px 12px; cursor: pointer; border-bottom: 1px solid var(--pc-border);
 }
 .pc-pick__row:last-child { border-bottom: 0; }
-.pc-pick__row:hover { background: var(--pc-row-hover); }
+@media (hover: hover) { .pc-pick__row:hover { background: var(--pc-row-hover); } }
 .pc-pick__row[aria-selected="true"] { background: var(--pc-row-selected); }
 .pc-pick__list:focus-visible .pc-pick__row[data-active] { outline: 2px solid var(--pc-focus); outline-offset: -2px; }
 .pc-pick__row[aria-disabled="true"] { cursor: default; }
@@ -87,5 +87,7 @@
 .pc-teams__table .pc-row-link[aria-current="true"] { font-weight: 600; }
 .pc-teams__table tr:has(.pc-row-link[aria-current="true"]) { background: var(--pc-row-selected); box-shadow: inset 3px 0 0 var(--pc-primary); }
 .pc-teampanel { display: grid; gap: 12px; }
-.pc-teampanel .pc-lines__grow { flex: 1; min-width: 0; }
+.pc-teampanel .pc-lines__grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+/* A long team or staff name breaks inside the panel instead of pushing it wider. */
+.pc-teampanel .pc-block__head > h2, .pc-loadpanel .pc-block__head > h2 { min-width: 0; overflow-wrap: anywhere; }
 .pc-teampanel h2:focus-visible { outline: 2px solid var(--pc-focus); outline-offset: 4px; }

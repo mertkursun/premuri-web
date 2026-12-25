@@ -76,6 +76,29 @@ describe("organization logo in settings", () => {
     expect(fetched.mock.calls.map(([url]) => url)).toEqual(Array.from({ length: 2 }, () => `https://p.supabase.co/storage/v1/object/public/org-logos/${LOGO}`));
   });
 
+  it("offers a retry when the logo cannot be read, and shows it once the read works", async () => {
+    fetched.mockResolvedValueOnce(new Response(null, { status: 503 }));
+    await open("manager", { logoPath: LOGO });
+    expect((await logo().findByText("Logo şu an gösterilemiyor.")).getAttribute("role")).toBe("status");
+    expect(logo().queryByRole("img")).toBeNull();
+    fireEvent.click(logo().getByRole("button", { name: "Yeniden dene" }));
+    expect(await logo().findByRole("img", { name: "Sarmaşık Evde Bakım" })).toBeTruthy();
+    expect(logo().queryByRole("button", { name: "Yeniden dene" })).toBeNull();
+    expect(fetched).toHaveBeenCalledTimes(2);
+  });
+
+  it("shows a spinner, not words, while the logo is read", async () => {
+    let release: (answer: Response) => void = () => undefined;
+    fetched.mockReturnValueOnce(new Promise<Response>((resolve) => { release = resolve; }));
+    await open("manager", { logoPath: LOGO });
+    expect(logo().getByRole("status").textContent).toBe("Yükleniyor…");
+    expect(logo().getByRole("status").className).toBe("pc-sr");
+    expect(screen.getByRole("group", { name: "Kurum logosu" }).querySelector("svg.pc-spin")).not.toBeNull();
+    release(new Response(new Uint8Array(PNG)));
+    expect(await logo().findByRole("img", { name: "Sarmaşık Evde Bakım" })).toBeTruthy();
+    expect(logo().queryByRole("status")).toBeNull();
+  });
+
   it("shows them nothing new when the organization has no logo", async () => {
     await open("manager");
     expect(screen.queryByRole("group", { name: "Kurum logosu" })).toBeNull();

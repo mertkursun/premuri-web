@@ -63,7 +63,8 @@ export function TeamPanel({ team, members, patients, gap, canEdit, onApply, onAr
         {canWrite ? <Button variant="soft" size="sm" onClick={onEditMembers}>{t("teams.editStaff")}</Button> : null}
       </div>
       {members.length === 0 ? <p className="pc-caption">{t("teams.noStaff")}</p> : null}
-      <ul className="pc-lines">
+      {/* No empty list: a screen reader would announce "list, 0 items" after the sentence above. */}
+      <ul className="pc-lines" hidden={members.length === 0}>
         {members.map((member) => {
           const own = gap.kind === "ready" ? gap.gap.byMember.get(member.id) : undefined;
           return (
@@ -84,7 +85,7 @@ export function TeamPanel({ team, members, patients, gap, canEdit, onApply, onAr
         {canWrite ? <Button variant="soft" size="sm" onClick={onEditPatients}>{t("teams.editPatients")}</Button> : null}
       </div>
       {patients.length === 0 ? <p className="pc-caption">{t("teams.noPatients")}</p> : null}
-      <ul className="pc-lines">
+      <ul className="pc-lines" hidden={patients.length === 0}>
         {patients.map((patient) => (
           <li key={patient.id}>
             <span className="pc-lines__grow">

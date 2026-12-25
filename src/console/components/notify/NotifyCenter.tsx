@@ -53,6 +53,10 @@ export function NotifyCenter() {
       onKeyDown={(event) => {
         if (event.key === "Escape" && isOpen) close();
       }}
+      onBlur={(event) => {
+        /* Not a modal: once the keyboard leaves the bell and its panel, the panel does not stay open over the page. */
+        if (isOpen && event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) setIsOpen(false);
+      }}
     >
       <button
         type="button"

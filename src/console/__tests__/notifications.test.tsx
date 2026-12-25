@@ -381,6 +381,22 @@ describe("notification centre", () => {
     expect(document.activeElement).toBe(button);
   });
 
+  it("closes when the keyboard leaves the bell and its panel, and stays open while focus moves inside", async () => {
+    await renderConsole("/console");
+    const button = await bell();
+    fireEvent.click(button);
+    const panel = screen.getByRole("dialog", { name: "Bildirimler" });
+    const heading = within(panel).getByRole("heading", { name: "Bildirimler" });
+    fireEvent.blur(heading, { relatedTarget: within(panel).getAllByRole("link")[0] });
+    expect(screen.queryByRole("dialog", { name: "Bildirimler" })).not.toBeNull();
+    /* A click on plain text inside the panel moves focus nowhere: the panel stays. */
+    fireEvent.blur(heading, { relatedTarget: null });
+    expect(screen.queryByRole("dialog", { name: "Bildirimler" })).not.toBeNull();
+    fireEvent.blur(heading, { relatedTarget: document.getElementById("pc-title") });
+    expect(screen.queryByRole("dialog", { name: "Bildirimler" })).toBeNull();
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+  });
+
   it("marks everything as read and counts again", async () => {
     let isSeen = false;
     fake.state.rpcs.console_my_deliveries = () => ({ ...DELIVERIES, unread: isSeen ? 0 : 12 });
