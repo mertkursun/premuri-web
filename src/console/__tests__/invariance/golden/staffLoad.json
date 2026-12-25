@@ -1,0 +1,56 @@
+{
+  "fetchStaffLoad": [
+    [
+      [
+        "rpc",
+        "console_staff_load",
+        {
+          "p_org_id": "org-1",
+          "p_from": "2026-11-04",
+          "p_to": "2026-11-10"
+        }
+      ]
+    ]
+  ],
+  "saveLoadSettings": [
+    [
+      [
+        "rpc",
+        "org_save_load_settings",
+        {
+          "p_org_id": "org-1",
+          "p_weekly_hours_high": 45,
+          "p_weekly_hours_over": 60,
+          "p_patients_high": 8,
+          "p_patients_over": 12,
+          "p_night_ratio_high": 0.4,
+          "p_min_rest_hours": 11
+        }
+      ]
+    ]
+  ],
+  "setAbsence": [
+    [
+      [
+        "rpc",
+        "org_set_absence",
+        {
+          "p_member_id": "member-1",
+          "p_starts_on": "2026-11-10",
+          "p_ends_on": "2026-11-12"
+        }
+      ]
+    ]
+  ],
+  "clearAbsence": [
+    [
+      [
+        "rpc",
+        "org_clear_absence",
+        {
+          "p_absence_id": "absence-1"
+        }
+      ]
+    ]
+  ]
+}

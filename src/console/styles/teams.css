@@ -27,6 +27,8 @@
 
 /* Pick list */
 .pc-bulk { scroll-padding-bottom: 120px; }
+.pc-bulk__progress { margin: 0; color: var(--pc-muted); }
+.pc-bulk__progress:empty { height: 0; margin-block-start: -12px; }
 .pc-bulk__columns { display: grid; gap: 16px; align-items: start; }
 @media (min-width: 1024px) { .pc-bulk__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pc-pick { display: grid; gap: 12px; padding: 16px; min-width: 0; }

@@ -16,6 +16,7 @@ import { Drawer } from "../ui/Drawer";
 import { Preferences } from "../ui/Preferences";
 import { FlashToast } from "../ui/FlashToast";
 import { LiveStatus } from "../ui/LiveStatus";
+import { NotifyCenter } from "../notify/NotifyCenter";
 import { RailNav } from "./RailNav";
 import { RecoveryBanner } from "./RecoveryBanner";
 import { ShortcutsHelp } from "./ShortcutsHelp";
@@ -68,6 +69,7 @@ export function AppShell({ title, onSignOut, children }: AppShellProps) {
           </h1>
           <div className="pc-topbar__end">
             <LiveStatus />
+            <NotifyCenter />
             <Preferences />
           </div>
         </header>

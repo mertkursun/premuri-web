@@ -17,6 +17,7 @@ export const PATHS = {
   patientsNew: `${CONSOLE_BASE}/patients/new`,
   staff: `${CONSOLE_BASE}/staff`,
   staffAssign: `${CONSOLE_BASE}/staff/assign`,
+  staffLoad: `${CONSOLE_BASE}/staff/load`,
   teams: `${CONSOLE_BASE}/teams`,
   schedule: `${CONSOLE_BASE}/schedule`,
   visits: `${CONSOLE_BASE}/visits`,

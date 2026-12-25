@@ -11,6 +11,9 @@ const KINDS: Record<AuditAction, AuditKind> = {
   staff_step_enroll: "people", staff_step_reset: "people", staff_step_confirm: "people", staff_console_step_reset: "people",
   owner_missing: "people", owner_appoint: "people", family_invite: "people", family_seat_remove: "people", family_person_remove: "people", group_purge: "change", staff_invite: "people", staff_invite_cancel: "people", staff_join: "people", staff_assign: "people", staff_unassign: "people", staff_role_change: "people", staff_offboard: "people",
   patient_create: "change", patient_update: "change", group_detach: "change", group_archive: "change", shift_change: "change", visit_correct: "change", settings_change: "change",
+  team_change: "people", staff_bulk_assign: "people", staff_bulk_unassign: "people", on_call_change: "people",
+  staff_load_read: "view", contacts_read: "view",
+  patient_import: "change", notify_rules_change: "change", emergency_line_change: "change", org_logo_change: "change",
 };
 export const auditKind = (action: AuditAction | null): AuditKind => (action ? KINDS[action] : "change");
 

@@ -39,6 +39,12 @@
         "section": "management"
       },
       {
+        "id": "staffLoad",
+        "labelKey": "staffLoad",
+        "href": "/console/staff/load",
+        "section": "management"
+      },
+      {
         "id": "teams",
         "labelKey": "teams",
         "href": "/console/teams",
@@ -91,6 +97,7 @@
       "/console/patients/new",
       "/console/staff",
       "/console/staff/assign",
+      "/console/staff/load",
       "/console/teams",
       "/console/schedule",
       "/console/visits",
@@ -140,6 +147,12 @@
         "section": "management"
       },
       {
+        "id": "staffLoad",
+        "labelKey": "staffLoad",
+        "href": "/console/staff/load",
+        "section": "management"
+      },
+      {
         "id": "teams",
         "labelKey": "teams",
         "href": "/console/teams",
@@ -186,6 +199,7 @@
       "/console/patients/new",
       "/console/staff",
       "/console/staff/assign",
+      "/console/staff/load",
       "/console/teams",
       "/console/schedule",
       "/console/visits",

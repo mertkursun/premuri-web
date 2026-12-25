@@ -234,7 +234,8 @@
       "settings": "Ayarlar",
       "patientsNew": "Yeni hasta",
       "patientDetail": "Hasta grubu",
-      "notFound": "Sayfa bulunamadı"
+      "notFound": "Sayfa bulunamadı",
+      "staffLoad": "Personel yükü"
     }
   },
   "soon": {
@@ -322,7 +323,12 @@
       "ORG_CORRECTION_IMMUTABLE": "Kaydedilmiş bir düzeltme değiştirilemez. Yeni bir düzeltme girin.",
       "ORG_DPA_VERSION_INVALID": "Sözleşmenin yeni bir sürümü var. Sayfayı yenileyip güncel metni onaylayın.",
       "ORG_SHIFT_CANCELLED": "Bu vardiya iptal edilmiş, değiştirilemez. Yeni bir vardiya ekleyin.",
-      "ORG_INVITE_NOT_PENDING": "Bu davet artık beklemede değil: kabul edilmiş, iptal edilmiş ya da süresi dolmuş. Liste yenilendi."
+      "ORG_INVITE_NOT_PENDING": "Bu davet artık beklemede değil: kabul edilmiş, iptal edilmiş ya da süresi dolmuş. Liste yenilendi.",
+      "ABSENCE_OVERLAP": "Bu kişinin bu tarihlerle çakışan bir müsait olmama aralığı var. Tarihleri değiştirin ya da önce eski işareti kaldırın.",
+      "STEP_ORDER": "Her basamak bir öncekinden sonra olmalı. Süreleri artan sırada girin.",
+      "TARGET_NOT_AVAILABLE": "Seçilen hedef henüz kullanılamıyor. Başka bir hedef seçin.",
+      "CHANNEL_NOT_AVAILABLE": "Bu kanal henüz kullanılamıyor. E-postayı seçin.",
+      "KIND_LOCKED": "Açık SOS e-postası kurum kuralı gereği kapatılamaz."
     }
   },
   "live": {
@@ -1287,7 +1293,17 @@
       "staff_step_reset": "Güvenlik kodunu sıfırladı",
       "staff_step_confirm": "Personelin telefonunu onayladı",
       "owner_missing": "Kurum sahipsiz kaldı",
-      "owner_appoint": "Kurum sahibi atandı"
+      "owner_appoint": "Kurum sahibi atandı",
+      "team_change": "Ekibi değiştirdi",
+      "staff_bulk_assign": "Toplu atama yaptı",
+      "staff_bulk_unassign": "Toplu atama kaldırdı",
+      "patient_import": "Hastaları dosyadan içe aktardı",
+      "staff_load_read": "Personel iş yükünü görüntüledi",
+      "notify_rules_change": "Bildirim kurallarını değiştirdi",
+      "on_call_change": "Nöbetçi koordinatörü değiştirdi",
+      "contacts_read": "İletişim bilgilerini görüntüledi",
+      "emergency_line_change": "Acil durum hattını değiştirdi",
+      "org_logo_change": "Kurum logosunu değiştirdi"
     },
     "mobileNote": "Sunucu, bakıcının hastayı ne zaman açtığını kanıtlar. Hangi tür kayda baktığını ise bakıcının uygulaması bildirir; bu bildirim, başka bir kayda bakılmadığını kanıtlamaz.",
     "evidence": { "server": "Sunucu kaydı", "app": "Uygulama bildirdi", "cache": "Çevrimdışı görüntüleme" },
@@ -1427,6 +1443,12 @@
     "notify": {
       "title": "Bildirimler",
       "lead": "Konsol açıkken yeni bir SOS gelince tarayıcı bildirimi gösterilir. Bildirimde hasta adı yazmaz."
+    },
+    "notifyRules": {
+      "title": "Bildirim yönetimi"
+    },
+    "myNotify": {
+      "title": "Bildirimlerim"
     }
   },
   "shortcuts": {
@@ -1677,6 +1699,14 @@
       "assign": "Sonuç alınamadı. Bazı atamalar yapılmış olabilir; yeniden önizleyin.",
       "unassign": "Sonuç alınamadı. Bazı atamalar kaldırılmış olabilir; yeniden önizleyin.",
       "again": "Yeniden önizle"
+    },
+    "progress": "{{done}} / {{total}} çift işlendi",
+    "stopped": {
+      "assign": "İşlem yarıda kaldı: {{total}} çiftin {{done}} tanesi işlendi, {{rest}} çift yanıtsız kaldı. Yanıtsız kalanların bir kısmı yazılmış olabilir; yeniden denendiğinde bunlar “zaten atanmış” sayılır.",
+      "unassign": "İşlem yarıda kaldı: {{total}} çiftin {{done}} tanesi işlendi, {{rest}} çift yanıtsız kaldı. Yanıtsız kalanların bir kısmı kaldırılmış olabilir; yeniden denendiğinde bunlar “atanmamış” sayılır.",
+      "retry_one": "Kalan {{count}} çifti yeniden dene",
+      "retry_other": "Kalan {{count}} çifti yeniden dene",
+      "pending": "Kalan çiftler gönderiliyor…"
     }
   },
   "teams": {
@@ -1759,6 +1789,271 @@
       "restored": "{{name}} ekibi geri alındı.",
       "staff": "{{name}} ekibinin personeli güncellendi.",
       "patients": "{{name}} ekibinin hastaları güncellendi."
+    }
+  },
+  "load": {
+    "range": {
+      "label": "Aralık",
+      "week": "Son 7 gün",
+      "month": "Son 30 gün"
+    },
+    "aboveOnly": "Yalnız eşik üstü",
+    "count_one": "{{from}} – {{to}} · {{count}} kişi",
+    "count_other": "{{from}} – {{to}} · {{count}} kişi",
+    "truncated": "Liste kısaltıldı: ilk {{count}} kişi gösteriliyor.",
+    "summary": {
+      "above_one": "{{count}} kişi eşik üstünde. Yeni atamalarda bunu göz önünde tutabilirsiniz.",
+      "above_other": "{{count}} kişi eşik üstünde. Yeni atamalarda bunu göz önünde tutabilirsiniz.",
+      "low_one": "{{count}} kişi düşük yükte.",
+      "low_other": "{{count}} kişi düşük yükte."
+    },
+    "emptyTitle": "Bu aralıkta kayıt yok",
+    "emptyBody": "Vardiya ve ziyaretler girildikçe yük burada görünür.",
+    "noneAbove": "Eşik üstünde kimse yok.",
+    "clearAbove": "Süzgeci kaldır",
+    "detail": "Kişinin iş yükü",
+    "closePanel": "Ayrıntıyı kapat",
+    "caption": "Personel iş yükü",
+    "col": {
+      "name": "Personel",
+      "level": "Düzey",
+      "patients": "Hasta",
+      "shift": "Vardiya",
+      "night": "Gece",
+      "weekend": "Hafta sonu",
+      "visits": "Ziyaret",
+      "doses": "Doz",
+      "alerts": "Açık uyarı",
+      "rest": "Dinlenme"
+    },
+    "level": {
+      "low": "Düşük",
+      "normal": "Normal",
+      "high": "Yüksek",
+      "over": "Aşırı"
+    },
+    "reason": {
+      "weekly_hours": "haftalık vardiya",
+      "patients": "hasta sayısı",
+      "night_ratio": "gece payı",
+      "rest": "dinlenme süresi"
+    },
+    "reasonsLead": "Eşik üstünde: {{reasons}}",
+    "aboveThreshold": "eşik üstünde",
+    "unavailable": "Müsait değil",
+    "unavailableRange": "Müsait değil · {{from}} – {{to}}",
+    "hours": "{{value}} sa",
+    "days_one": "{{count}} gün",
+    "days_other": "{{count}} gün",
+    "none": "—",
+    "visits": "{{done}} tamam · {{missed}} kaçan",
+    "noShifts": "Vardiya planlanmadığı için düzey yalnız hasta sayısından hesaplanır.",
+    "notRating": "Bu ekran iş dağılımı içindir, kişi değerlendirmesi değildir.",
+    "fact": {
+      "peakWeek": "En yoğun hafta",
+      "streak": "Art arda çalışılan gün",
+      "rest": "İki vardiya arası en kısa dinlenme",
+      "visitsDone": "Tamamlanan ziyaret",
+      "visitsMissed": "Kaçan ziyaret",
+      "visitsAutoClosed": "Kendiliğinden kapanan ziyaret"
+    },
+    "thresholds": {
+      "card": "Eşikler",
+      "edit": "Eşikleri düzenle",
+      "title": "Eşikleri düzenle",
+      "summary": "Haftalık vardiya {{hoursHigh}} sa üstü Yüksek, {{hoursOver}} sa üstü Aşırı · Hasta {{patientsHigh}} / {{patientsOver}} · Gece payı %{{night}} ({{nightFrom}}–{{nightTo}}) · en az {{rest}} sa dinlenme. Sayılar yalnız iş kayıtlarından hesaplanır.",
+      "defaults": "Varsayılana dön",
+      "save": "Eşikleri kaydet",
+      "range": "{{min}} ile {{max}} arasında bir tam sayı girin.",
+      "order": "“Aşırı” eşiği “Yüksek” eşiğinden büyük olmalı.",
+      "weeklyHoursHigh": {
+        "label": "Haftalık vardiya · Yüksek",
+        "unit": "saat / hafta ({{min}}–{{max}})"
+      },
+      "weeklyHoursOver": {
+        "label": "Haftalık vardiya · Aşırı",
+        "unit": "saat / hafta ({{min}}–{{max}})"
+      },
+      "patientsHigh": {
+        "label": "Hasta sayısı · Yüksek",
+        "unit": "hasta ({{min}}–{{max}})"
+      },
+      "patientsOver": {
+        "label": "Hasta sayısı · Aşırı",
+        "unit": "hasta ({{min}}–{{max}})"
+      },
+      "nightPercent": {
+        "label": "Gece payı",
+        "unit": "vardiya süresinin yüzdesi ({{min}}–{{max}})"
+      },
+      "minRestHours": {
+        "label": "En az dinlenme",
+        "unit": "saat, iki vardiya arası ({{min}}–{{max}})"
+      }
+    },
+    "absence": {
+      "title": "{{name}} · müsait değil",
+      "note": "Neden sorulmaz ve saklanmaz.",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "save": "Müsait değil işaretle",
+      "mark": "Müsait değil işaretle",
+      "clear": "Müsait değil işaretini kaldır",
+      "current": "Müsait değil: {{from}} – {{to}}",
+      "next": "Sıradaki müsait olmama aralığı: {{from}} – {{to}}",
+      "problem": {
+        "missing": "İki tarihi de girin.",
+        "order": "Bitiş, başlangıçtan önce olamaz.",
+        "past": "Bitiş bugünden önce olamaz.",
+        "tooLong": "Aralık en çok 366 gün olabilir.",
+        "tooFar": "Başlangıç en çok iki yıl sonrası olabilir."
+      }
+    }
+  },
+  "notify": {
+    "kind": {
+      "sos": "Açık SOS",
+      "checkin_missed": "İyiyim gelmedi",
+      "visit_missed": "Kaçan ziyaret",
+      "dose_late": "Geciken doz",
+      "stock_low": "Stok kritik",
+      "consent_change": "Rıza değişikliği",
+      "invite_expiring": "Süresi dolan davet",
+      "contract_ending": "Sözleşme bitişi"
+    },
+    "target": {
+      "coordinators": "Koordinatörler",
+      "managers": "Yöneticiler",
+      "owners": "Kurum sahipleri",
+      "team_coordinators": "Ekip koordinatörleri",
+      "on_call": "Nöbetçi koordinatör"
+    },
+    "channel": {
+      "email": "e-posta",
+      "push": "telefona bildirim",
+      "sms": "SMS"
+    },
+    "when": {
+      "now": "Hemen",
+      "after_one": "{{count}} dk sonra",
+      "after_other": "{{count}} dk sonra",
+      "daily": "Günlük özet {{time}}"
+    },
+    "quietToo": "sessiz saatte de",
+    "rules": {
+      "lead": "Açık kalan bir uyarı için kime, kaç dakika sonra haber gideceğini belirleyin. İlk yayında yalnız e-posta gönderilir.",
+      "readOnly": "Kuralları kurum sahibi ve yöneticiler değiştirir.",
+      "caption": "Bildirim kuralları",
+      "col": {
+        "kind": "Uyarı türü",
+        "step": "{{step}}. basamak"
+      },
+      "cellLabel": "{{kind}}, {{step}}. basamak: {{targets}}, {{how}}",
+      "add": "Basamak ekle",
+      "addLabel": "Basamak ekle: {{kind}}, {{step}}. basamak",
+      "unsaved_one": "Kaydedilmemiş {{count}} değişiklik var.",
+      "unsaved_other": "Kaydedilmemiş {{count}} değişiklik var.",
+      "save": "Kuralları kaydet",
+      "saved": "Bildirim kuralları kaydedildi.",
+      "reset": "Varsayılana dön",
+      "resetTitle": "Bildirim kuralları varsayılana dönsün mü?",
+      "resetBody": "{{count}} uyarı türünün kuralları Premuri varsayılanlarıyla değiştirilir.",
+      "emptyTitle": "Bildirim kuralı tanımlı değil",
+      "emptyBody": "Varsayılan kurallarla başlayın.",
+      "emptyBodyReader": "Kuralları kurum sahibi ve yöneticiler tanımlar.",
+      "loadDefaults": "Varsayılanları yükle",
+      "problem": {
+        "order": "{{kind}}: {{step}}. basamak {{before}}. basamaktan sonra olmalı. En az {{min}} dk girin.",
+        "range": "{{kind}}, {{step}}. basamak: süre 0 ile 720 dakika arasında olmalı.",
+        "targets": "{{kind}}, {{step}}. basamak: en az bir hedef seçin.",
+        "time": "{{kind}}: özet saatini girin.",
+        "summary": "{{kind}}: bu tür yalnız günde bir özetle, tek basamakta gönderilir."
+      }
+    },
+    "editor": {
+      "title": "{{kind}} · {{step}}. basamak",
+      "who": "Kime",
+      "when": "Ne zaman",
+      "mode": {
+        "delay": "Belirli bir süre sonra",
+        "daily": "Günde bir özet"
+      },
+      "dailyHint": "Özet seçilirse bu türün diğer basamakları kaldırılır.",
+      "minutes": "Kaç dakika sonra",
+      "minutesHint": "0–{{max}} dakika; 0 = hemen",
+      "minutesInvalid": "0 ile {{max}} arasında bir tam sayı girin.",
+      "time": "Özet saati",
+      "timeHint": "Kurum saatine göre",
+      "timeMissing": "Özet saatini girin.",
+      "channel": "Kanal: e-posta. Telefona bildirim ve SMS yakında eklenecek.",
+      "quiet": "Kişinin sessiz saatlerinde de gönder",
+      "remove": "Basamağı kaldır",
+      "done": "Tamam",
+      "noTarget": "En az bir hedef seçin.",
+      "tooMany": "En çok {{max}} hedef seçebilirsiniz.",
+      "nobody": "Şu an kurumda {{role}} yok; bu basamak o hedefte kimseye gitmez.",
+      "roleName": {
+        "coordinator": "koordinatör",
+        "manager": "yönetici",
+        "owner": "kurum sahibi"
+      }
+    },
+    "prefs": {
+      "lead": "Bu kurumdan size gönderilecek e-postaları ve sessiz saatinizi seçin. Yalnız sizin için geçerlidir.",
+      "kinds": "E-posta gönderilecek türler",
+      "locked": "Kurum kuralı gereği her zaman gelir.",
+      "quietFrom": "Sessiz saat başlangıcı",
+      "quietTo": "Sessiz saat bitişi",
+      "quietHint": "Kurum saatine göre ({{timeZone}})",
+      "sosNote": "Açık SOS sessiz saatte de gelir.",
+      "half": "Sessiz saat için iki saati de girin ya da ikisini de boş bırakın.",
+      "same": "Başlangıç ve bitiş aynı olamaz.",
+      "save": "Tercihleri kaydet",
+      "saved": "Bildirim tercihleriniz kaydedildi."
+    },
+    "center": {
+      "bell": "Bildirimler",
+      "bellNew_one": "Bildirimler, {{count}} yeni",
+      "bellNew_other": "Bildirimler, {{count}} yeni",
+      "title": "Bildirimler",
+      "markSeen": "Tümünü okundu say",
+      "foot": "Son 7 gün · size gönderilenler",
+      "emptyTitle": "Son 7 günde size bildirim gönderilmedi.",
+      "emptyBody": "Açık kalan bir uyarı için size e-posta gittiğinde burada listelenir.",
+      "new": "Yeni",
+      "newCount_one": "{{count}} yeni bildirim",
+      "newCount_other": "{{count}} yeni bildirim",
+      "meta": "{{step}}. basamak · {{channel}} · {{time}}",
+      "status": {
+        "skipped_quiet": "Sessiz saatte atlandı",
+        "failed": "E-posta gönderilemedi"
+      },
+      "openLabel": "{{action}}: {{summary}}",
+      "open": {
+        "alert": "Uyarıyı aç",
+        "alerts": "Uyarılara git",
+        "consent": "Rızalara git",
+        "staff": "Personele git",
+        "billing": "Kullanıma git"
+      },
+      "summary": {
+        "sos_one": "{{count}} açık SOS uyarısı",
+        "sos_other": "{{count}} açık SOS uyarısı",
+        "checkin_missed_one": "{{count}} gelmeyen İyiyim",
+        "checkin_missed_other": "{{count}} gelmeyen İyiyim",
+        "visit_missed_one": "{{count}} kaçan ziyaret",
+        "visit_missed_other": "{{count}} kaçan ziyaret",
+        "dose_late_one": "{{count}} geciken doz",
+        "dose_late_other": "{{count}} geciken doz",
+        "stock_low_one": "Günlük stok özeti",
+        "stock_low_other": "Günlük stok özeti",
+        "consent_change_one": "Rıza değişikliği özeti",
+        "consent_change_other": "Rıza değişikliği özeti",
+        "invite_expiring_one": "Süresi dolan davet özeti",
+        "invite_expiring_other": "Süresi dolan davet özeti",
+        "contract_ending_one": "Sözleşme bitişi hatırlatması",
+        "contract_ending_other": "Sözleşme bitişi hatırlatması"
+      }
     }
   }
 }

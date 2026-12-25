@@ -305,3 +305,22 @@ describe("people and groups that are gone", () => {
     expect(csv).toMatch(/Sistem.*Kimsenin kalmadığı grup/);
   });
 });
+
+/* 20270120000001: the actions of the gap plan. */
+describe("actions of the gap plan", () => {
+  it("names each one and still shows an action it does not know as the server wrote it", async () => {
+    const labels: Record<string, string> = {
+      team_change: "Ekibi değiştirdi", staff_bulk_assign: "Toplu atama yaptı", staff_bulk_unassign: "Toplu atama kaldırdı", patient_import: "Hastaları dosyadan içe aktardı",
+      staff_load_read: "Personel iş yükünü görüntüledi", notify_rules_change: "Bildirim kurallarını değiştirdi", on_call_change: "Nöbetçi koordinatörü değiştirdi",
+      contacts_read: "İletişim bilgilerini görüntüledi", emergency_line_change: "Acil durum hattını değiştirdi", org_logo_change: "Kurum logosunu değiştirdi",
+    };
+    fake.state.tables.org_access_log = [...Object.keys(labels).map((action, index) => entry(index + 1, action)), entry(99, "action_of_tomorrow")];
+    await renderConsole("/console/audit");
+    expect(await screen.findByRole("rowheader", { name: "action_of_tomorrow" })).toBeTruthy();
+    for (const [action, label] of Object.entries(labels)) {
+      expect(screen.getByRole("rowheader", { name: label }), action).toBeTruthy();
+      expect(screen.queryByRole("rowheader", { name: action })).toBeNull();
+    }
+    expect(screen.getByRole("option", { name: "Bildirim kurallarını değiştirdi" })).toBeTruthy();
+  });
+});

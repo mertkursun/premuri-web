@@ -234,7 +234,8 @@
       "settings": "Settings",
       "patientsNew": "New patient",
       "patientDetail": "Care group",
-      "notFound": "Page not found"
+      "notFound": "Page not found",
+      "staffLoad": "Staff workload"
     }
   },
   "soon": {
@@ -322,7 +323,12 @@
       "ORG_CORRECTION_IMMUTABLE": "A saved correction cannot be changed. Enter a new correction.",
       "ORG_DPA_VERSION_INVALID": "There is a newer version of the agreement. Reload the page and accept the current text.",
       "ORG_SHIFT_CANCELLED": "This shift was canceled and cannot be changed. Add a new shift.",
-      "ORG_INVITE_NOT_PENDING": "This invite is no longer pending: it was accepted, canceled or has expired. The list was refreshed."
+      "ORG_INVITE_NOT_PENDING": "This invite is no longer pending: it was accepted, canceled or has expired. The list was refreshed.",
+      "ABSENCE_OVERLAP": "This person already has an unavailable range that overlaps these dates. Change the dates or remove the earlier mark first.",
+      "STEP_ORDER": "Each step must come later than the one before it. Enter the times in increasing order.",
+      "TARGET_NOT_AVAILABLE": "The selected recipient group is not available yet. Choose another one.",
+      "CHANNEL_NOT_AVAILABLE": "This channel is not available yet. Choose e-mail.",
+      "KIND_LOCKED": "The open SOS e-mail cannot be switched off; it is an organization rule."
     }
   },
   "live": {
@@ -1287,7 +1293,17 @@
       "staff_step_reset": "Reset the security code",
       "staff_step_confirm": "Confirmed a staff member's phone",
       "owner_missing": "Organization left without an owner",
-      "owner_appoint": "Organization owner appointed"
+      "owner_appoint": "Organization owner appointed",
+      "team_change": "Changed a team",
+      "staff_bulk_assign": "Assigned staff in bulk",
+      "staff_bulk_unassign": "Removed assignments in bulk",
+      "patient_import": "Imported patients from a file",
+      "staff_load_read": "Viewed staff workload",
+      "notify_rules_change": "Changed notification rules",
+      "on_call_change": "Changed the on-call coordinator",
+      "contacts_read": "Viewed contact details",
+      "emergency_line_change": "Changed the emergency line",
+      "org_logo_change": "Changed the organization logo"
     },
     "mobileNote": "The server proves when a caregiver opened a patient. Which kinds of record they looked at is reported by their app; that report does not prove that nothing else was viewed.",
     "evidence": { "server": "Server record", "app": "Reported by the app", "cache": "Viewed offline" },
@@ -1427,6 +1443,12 @@
     "notify": {
       "title": "Notifications",
       "lead": "While the console is open, a new SOS shows a browser notification. It does not name the patient."
+    },
+    "notifyRules": {
+      "title": "Notification management"
+    },
+    "myNotify": {
+      "title": "My notifications"
     }
   },
   "shortcuts": {
@@ -1677,6 +1699,14 @@
       "assign": "The result did not arrive. Some assignments may have been made; preview again.",
       "unassign": "The result did not arrive. Some assignments may have been removed; preview again.",
       "again": "Preview again"
+    },
+    "progress": "{{done}} / {{total}} pairs processed",
+    "stopped": {
+      "assign": "The run stopped part-way: {{done}} of {{total}} pairs were processed and {{rest}} got no answer. Some of those may have been written; when retried they count as “already assigned”.",
+      "unassign": "The run stopped part-way: {{done}} of {{total}} pairs were processed and {{rest}} got no answer. Some of those may have been removed; when retried they count as “not assigned”.",
+      "retry_one": "Retry the remaining {{count}} pair",
+      "retry_other": "Retry the remaining {{count}} pairs",
+      "pending": "Sending the remaining pairs…"
     }
   },
   "teams": {
@@ -1759,6 +1789,271 @@
       "restored": "The {{name}} team was restored.",
       "staff": "Staff of the {{name}} team were updated.",
       "patients": "Patients of the {{name}} team were updated."
+    }
+  },
+  "load": {
+    "range": {
+      "label": "Range",
+      "week": "Last 7 days",
+      "month": "Last 30 days"
+    },
+    "aboveOnly": "Above threshold only",
+    "count_one": "{{from}} – {{to}} · {{count}} person",
+    "count_other": "{{from}} – {{to}} · {{count}} people",
+    "truncated": "The list was shortened: the first {{count}} people are shown.",
+    "summary": {
+      "above_one": "{{count}} person is above a threshold. You can take this into account for new assignments.",
+      "above_other": "{{count}} people are above a threshold. You can take this into account for new assignments.",
+      "low_one": "{{count}} person has a low load.",
+      "low_other": "{{count}} people have a low load."
+    },
+    "emptyTitle": "No records in this range",
+    "emptyBody": "The load appears here as shifts and visits are entered.",
+    "noneAbove": "Nobody is above a threshold.",
+    "clearAbove": "Remove the filter",
+    "detail": "Workload of the person",
+    "closePanel": "Close details",
+    "caption": "Staff workload",
+    "col": {
+      "name": "Staff member",
+      "level": "Level",
+      "patients": "Patients",
+      "shift": "Shifts",
+      "night": "Night",
+      "weekend": "Weekend",
+      "visits": "Visits",
+      "doses": "Doses",
+      "alerts": "Open alerts",
+      "rest": "Rest"
+    },
+    "level": {
+      "low": "Low",
+      "normal": "Normal",
+      "high": "High",
+      "over": "Over"
+    },
+    "reason": {
+      "weekly_hours": "weekly shift hours",
+      "patients": "number of patients",
+      "night_ratio": "night share",
+      "rest": "rest time"
+    },
+    "reasonsLead": "Above threshold: {{reasons}}",
+    "aboveThreshold": "above threshold",
+    "unavailable": "Unavailable",
+    "unavailableRange": "Unavailable · {{from}} – {{to}}",
+    "hours": "{{value}} h",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "none": "—",
+    "visits": "{{done}} done · {{missed}} missed",
+    "noShifts": "No shifts are planned, so the level is calculated from the number of patients only.",
+    "notRating": "This screen is for distributing work; it is not an assessment of a person.",
+    "fact": {
+      "peakWeek": "Busiest week",
+      "streak": "Days worked in a row",
+      "rest": "Shortest rest between two shifts",
+      "visitsDone": "Completed visits",
+      "visitsMissed": "Missed visits",
+      "visitsAutoClosed": "Visits closed automatically"
+    },
+    "thresholds": {
+      "card": "Thresholds",
+      "edit": "Edit thresholds",
+      "title": "Edit thresholds",
+      "summary": "Weekly shifts above {{hoursHigh}} h are High, above {{hoursOver}} h Over · Patients {{patientsHigh}} / {{patientsOver}} · Night share {{night}}% ({{nightFrom}}–{{nightTo}}) · at least {{rest}} h rest. The numbers come from work records only.",
+      "defaults": "Reset to defaults",
+      "save": "Save thresholds",
+      "range": "Enter a whole number between {{min}} and {{max}}.",
+      "order": "The “Over” threshold must be greater than the “High” threshold.",
+      "weeklyHoursHigh": {
+        "label": "Weekly shifts · High",
+        "unit": "hours per week ({{min}}–{{max}})"
+      },
+      "weeklyHoursOver": {
+        "label": "Weekly shifts · Over",
+        "unit": "hours per week ({{min}}–{{max}})"
+      },
+      "patientsHigh": {
+        "label": "Patients · High",
+        "unit": "patients ({{min}}–{{max}})"
+      },
+      "patientsOver": {
+        "label": "Patients · Over",
+        "unit": "patients ({{min}}–{{max}})"
+      },
+      "nightPercent": {
+        "label": "Night share",
+        "unit": "percent of shift time ({{min}}–{{max}})"
+      },
+      "minRestHours": {
+        "label": "Minimum rest",
+        "unit": "hours between two shifts ({{min}}–{{max}})"
+      }
+    },
+    "absence": {
+      "title": "{{name}} · unavailable",
+      "note": "No reason is asked or stored.",
+      "from": "Start",
+      "to": "End",
+      "save": "Mark as unavailable",
+      "mark": "Mark as unavailable",
+      "clear": "Remove the unavailable mark",
+      "current": "Unavailable: {{from}} – {{to}}",
+      "next": "Next unavailable range: {{from}} – {{to}}",
+      "problem": {
+        "missing": "Enter both dates.",
+        "order": "The end cannot be before the start.",
+        "past": "The end cannot be before today.",
+        "tooLong": "The range can be 366 days at most.",
+        "tooFar": "The start can be two years ahead at most."
+      }
+    }
+  },
+  "notify": {
+    "kind": {
+      "sos": "Open SOS",
+      "checkin_missed": "Missed check-in",
+      "visit_missed": "Missed visit",
+      "dose_late": "Late dose",
+      "stock_low": "Low stock",
+      "consent_change": "Consent change",
+      "invite_expiring": "Invitation expiring",
+      "contract_ending": "Contract ending"
+    },
+    "target": {
+      "coordinators": "Coordinators",
+      "managers": "Managers",
+      "owners": "Organization owners",
+      "team_coordinators": "Team coordinators",
+      "on_call": "On-call coordinator"
+    },
+    "channel": {
+      "email": "e-mail",
+      "push": "phone notification",
+      "sms": "SMS"
+    },
+    "when": {
+      "now": "Immediately",
+      "after_one": "after {{count}} min",
+      "after_other": "after {{count}} min",
+      "daily": "Daily summary {{time}}"
+    },
+    "quietToo": "also in quiet hours",
+    "rules": {
+      "lead": "Decide who is told about an alert that stays open, and after how many minutes. The first release sends e-mail only.",
+      "readOnly": "The organization owner and managers change the rules.",
+      "caption": "Notification rules",
+      "col": {
+        "kind": "Alert kind",
+        "step": "Step {{step}}"
+      },
+      "cellLabel": "{{kind}}, step {{step}}: {{targets}}, {{how}}",
+      "add": "Add a step",
+      "addLabel": "Add a step: {{kind}}, step {{step}}",
+      "unsaved_one": "{{count}} unsaved change.",
+      "unsaved_other": "{{count}} unsaved changes.",
+      "save": "Save rules",
+      "saved": "Notification rules saved.",
+      "reset": "Reset to defaults",
+      "resetTitle": "Reset the notification rules to defaults?",
+      "resetBody": "The rules of {{count}} alert kinds are replaced with the Premuri defaults.",
+      "emptyTitle": "No notification rules yet",
+      "emptyBody": "Start with the default rules.",
+      "emptyBodyReader": "The organization owner and managers set the rules.",
+      "loadDefaults": "Load the defaults",
+      "problem": {
+        "order": "{{kind}}: step {{step}} must come after step {{before}}. Enter at least {{min}} min.",
+        "range": "{{kind}}, step {{step}}: the time must be between 0 and 720 minutes.",
+        "targets": "{{kind}}, step {{step}}: choose at least one recipient group.",
+        "time": "{{kind}}: enter the summary time.",
+        "summary": "{{kind}}: this kind is sent as one daily summary only, in a single step."
+      }
+    },
+    "editor": {
+      "title": "{{kind}} · step {{step}}",
+      "who": "Who",
+      "when": "When",
+      "mode": {
+        "delay": "After a set time",
+        "daily": "One summary a day"
+      },
+      "dailyHint": "Choosing a summary removes the other steps of this kind.",
+      "minutes": "After how many minutes",
+      "minutesHint": "0–{{max}} minutes; 0 = immediately",
+      "minutesInvalid": "Enter a whole number between 0 and {{max}}.",
+      "time": "Summary time",
+      "timeHint": "In the organization's time",
+      "timeMissing": "Enter the summary time.",
+      "channel": "Channel: e-mail. Phone notifications and SMS are coming later.",
+      "quiet": "Send during the person's quiet hours too",
+      "remove": "Remove the step",
+      "done": "Done",
+      "noTarget": "Choose at least one recipient group.",
+      "tooMany": "You can choose {{max}} recipient groups at most.",
+      "nobody": "The organization has no {{role}} right now; this step reaches nobody in that group.",
+      "roleName": {
+        "coordinator": "coordinator",
+        "manager": "manager",
+        "owner": "owner"
+      }
+    },
+    "prefs": {
+      "lead": "Choose the e-mails this organization sends you and your quiet hours. This applies to you only.",
+      "kinds": "Kinds sent by e-mail",
+      "locked": "Always sent; it is an organization rule.",
+      "quietFrom": "Quiet hours start",
+      "quietTo": "Quiet hours end",
+      "quietHint": "In the organization's time ({{timeZone}})",
+      "sosNote": "An open SOS is sent during quiet hours too.",
+      "half": "Enter both hours for quiet hours, or leave both empty.",
+      "same": "The start and the end cannot be the same.",
+      "save": "Save preferences",
+      "saved": "Your notification preferences were saved."
+    },
+    "center": {
+      "bell": "Notifications",
+      "bellNew_one": "Notifications, {{count}} new",
+      "bellNew_other": "Notifications, {{count}} new",
+      "title": "Notifications",
+      "markSeen": "Mark all as read",
+      "foot": "Last 7 days · sent to you",
+      "emptyTitle": "No notifications were sent to you in the last 7 days.",
+      "emptyBody": "When an e-mail goes to you about an alert that stays open, it is listed here.",
+      "new": "New",
+      "newCount_one": "{{count}} new notification",
+      "newCount_other": "{{count}} new notifications",
+      "meta": "Step {{step}} · {{channel}} · {{time}}",
+      "status": {
+        "skipped_quiet": "Skipped in quiet hours",
+        "failed": "The e-mail could not be sent"
+      },
+      "openLabel": "{{action}}: {{summary}}",
+      "open": {
+        "alert": "Open the alert",
+        "alerts": "Go to alerts",
+        "consent": "Go to consents",
+        "staff": "Go to staff",
+        "billing": "Go to usage"
+      },
+      "summary": {
+        "sos_one": "{{count}} open SOS alert",
+        "sos_other": "{{count}} open SOS alerts",
+        "checkin_missed_one": "{{count}} missed check-in",
+        "checkin_missed_other": "{{count}} missed check-ins",
+        "visit_missed_one": "{{count}} missed visit",
+        "visit_missed_other": "{{count}} missed visits",
+        "dose_late_one": "{{count}} late dose",
+        "dose_late_other": "{{count}} late doses",
+        "stock_low_one": "Daily stock summary",
+        "stock_low_other": "Daily stock summary",
+        "consent_change_one": "Consent change summary",
+        "consent_change_other": "Consent change summary",
+        "invite_expiring_one": "Expiring invitation summary",
+        "invite_expiring_other": "Expiring invitation summary",
+        "contract_ending_one": "Contract end reminder",
+        "contract_ending_other": "Contract end reminder"
+      }
     }
   }
 }

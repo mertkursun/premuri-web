@@ -6,7 +6,7 @@ import { ORG_ERROR_CODES } from "../services/errors";
 import { AUDIT_ACTIONS } from "../types/org";
 
 /** The enterprise migrations of the app repository beside this one; a checkout without it skips the comparison. */
-const FILES = import.meta.glob<string>("../../../../premuri/supabase/migrations/2027011*.sql", { query: "?raw", import: "default", eager: true });
+const FILES = import.meta.glob<string>(["../../../../premuri/supabase/migrations/2027011*.sql", "../../../../premuri/supabase/migrations/20270120000001_*.sql"], { query: "?raw", import: "default", eager: true });
 const sql = Object.keys(FILES).sort().map((path) => FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
 
 /** Raised only where the console never goes; a code that is neither here nor in ORG_ERROR_CODES fails the test. */

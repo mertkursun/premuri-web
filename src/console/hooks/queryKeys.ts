@@ -42,5 +42,11 @@ export const keys = {
   policy: () => ["pc", "policy"] as const,
   /** The signed-in account's own second step; not organization data. */
   security: (userId: string | null) => ["pc", "security", userId] as const,
+  staffLoad: (orgId: string, from: string, to: string) => ["pc", "org", orgId, "staffLoad", from, to] as const,
+  allStaffLoad: (orgId: string) => ["pc", "org", orgId, "staffLoad"] as const,
+  notifyRules: (orgId: string) => ["pc", "org", orgId, "notifyRules"] as const,
+  /** The signed-in person's own preferences and deliveries in one organization. */
+  notifyPrefs: (orgId: string, userId: string | null) => ["pc", "org", orgId, "notifyPrefs", userId] as const,
+  deliveries: (orgId: string, userId: string | null) => ["pc", "org", orgId, "deliveries", userId] as const,
   lastVisits: (orgId: string, userId: string) => ["pc", "org", orgId, "lastVisits", userId] as const,
 };

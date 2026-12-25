@@ -1,6 +1,7 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useRef, useState } from "react";
 import { busyRequests, mergeRetry, type BulkMode, type BulkRun } from "../lib/bulkAssignModel";
+import { chunkRequests, pairsIn, runChunks, sumRuns, type BulkChunk } from "../lib/bulkChunks";
 import { bulkAssign, bulkUnassign } from "../services/bulkAssign";
 import type { OrgError } from "../services/errors";
 import type { OrgResult } from "../services/orgSession";
@@ -8,9 +9,13 @@ import { keys } from "./queryKeys";
 
 export type BulkStep = "select" | "preview" | "result";
 const NONE: ReadonlySet<string> = new Set();
+const NO_CHUNKS: readonly BulkChunk[] = [];
+/** Pairs answered so far of the pairs of the real run. */
+export interface BulkProgress { done: number; total: number }
 
 /**
- * Select → the server's dry run → the real run → the result. The preview always comes from the server; when the answer
+ * Select → the server's dry run → the real run → the result. The preview always comes from the server, in one request
+ * for the whole selection; the real run goes in parts of at most `BULK_CHUNK_PAIRS` pairs. When the very first answer
  * of the real run never arrives the user is sent back to a fresh preview, which shows what really happened.
  */
 export function useBulkFlow(orgId: string) {
@@ -25,6 +30,9 @@ export function useBulkFlow(orgId: string) {
   const [runError, setRunError] = useState<OrgError | null>(null);
   const [isLost, setIsLost] = useState(false);
   const [isPending, setIsPending] = useState(false);
+  const [progress, setProgress] = useState<BulkProgress | null>(null);
+  /** The parts of a stopped run that were not answered. */
+  const [rest, setRest] = useState<readonly BulkChunk[]>(NO_CHUNKS);
   /** Only the latest preview request may fill the screen. */
   const asked = useRef(0);
 
@@ -62,35 +70,49 @@ export function useBulkFlow(orgId: string) {
     [refresh],
   );
 
+  /** Sends the parts in order. What arrived is shown even when a later part fails; the unanswered parts wait for "retry the rest". */
+  const sendParts = useCallback(
+    async (chunks: readonly BulkChunk[], before: BulkRun | null, pairsBefore: number, pairsTotal: number) => {
+      setIsPending(true);
+      setRunError(null);
+      setRest(NO_CHUNKS);
+      setProgress({ done: pairsBefore, total: pairsTotal });
+      const outcome = await runChunks(chunks, (chunk) => send(chunk.memberIds, chunk.groupIds, false), (pairs) => setProgress({ done: pairsBefore + pairs, total: pairsTotal }));
+      setIsPending(false);
+      const summed = sumRuns([...(before ? [before] : []), ...outcome.runs]);
+      /* Nothing was answered at all: a coded refusal wrote nothing, a lost answer leads to a fresh preview. */
+      if (!summed) return outcome.error ? fail(outcome.error) : undefined;
+      refresh();
+      setResult(summed);
+      setRest(outcome.rest);
+      setRunError(outcome.error);
+      setStep("result");
+    },
+    [fail, refresh, send],
+  );
+
   const confirm = useCallback(async () => {
     if (isPending) return;
-    setIsPending(true);
-    setRunError(null);
-    const answer = await send([...members], [...groups], false);
-    setIsPending(false);
-    if (!answer.ok) return fail(answer.error);
-    refresh();
-    setResult(answer.data);
-    setStep("result");
-  }, [fail, groups, isPending, members, refresh, send]);
+    const chunks = chunkRequests([...members], [...groups]);
+    await sendParts(chunks, null, 0, pairsIn(chunks));
+  }, [groups, isPending, members, sendParts]);
+
+  /** Only the parts that were never answered; the pairs already written stay in the sum as they were counted. */
+  const retryRest = useCallback(async () => {
+    if (isPending || !result || !progress || rest.length === 0) return;
+    await sendParts(rest, result, progress.total - pairsIn(rest), progress.total);
+  }, [isPending, progress, rest, result, sendParts]);
 
   const retryBusy = useCallback(async () => {
     if (isPending || !result) return;
     setIsPending(true);
     setRunError(null);
-    let retries: BulkRun[] = [];
-    for (const request of busyRequests(result.skipped)) {
-      const answer = await send(request.memberIds, [request.groupId], false);
-      if (!answer.ok) {
-        setIsPending(false);
-        refresh();
-        return setRunError(answer.error);
-      }
-      retries = [...retries, answer.data];
-    }
+    const chunks = busyRequests(result.skipped).flatMap((request) => chunkRequests(request.memberIds, [request.groupId]));
+    const outcome = await runChunks(chunks, (chunk) => send(chunk.memberIds, chunk.groupIds, false));
     setIsPending(false);
     refresh();
-    setResult(mergeRetry(result, retries));
+    if (outcome.error) return setRunError(outcome.error);
+    setResult(mergeRetry(result, outcome.runs));
   }, [isPending, refresh, result, send]);
 
   const backToSelect = useCallback(() => {
@@ -105,7 +127,9 @@ export function useBulkFlow(orgId: string) {
     setGroups(NONE);
     setPreview(null);
     setResult(null);
+    setRest(NO_CHUNKS);
+    setProgress(null);
   }, [backToSelect]);
 
-  return { mode, setMode, members, setMembers, groups, setGroups, step, preview, previewError, result, runError, isLost, isPending, openPreview, confirm, retryBusy, backToSelect, restart };
+  return { mode, setMode, members, setMembers, groups, setGroups, step, preview, previewError, result, runError, isLost, isPending, progress, restPairs: pairsIn(rest), openPreview, confirm, retryBusy, retryRest, backToSelect, restart };
 }

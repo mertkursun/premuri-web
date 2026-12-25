@@ -9,7 +9,11 @@ import { fetchFamilySeats } from "../services/familySeats";
 import type { OrgError } from "../services/errors";
 import { fetchGroupDetail } from "../services/groupDetail";
 import { fetchConsents, fetchGroupConsents, fetchPatientByGroup, fetchPatients, fetchStaffLinks } from "../services/patients";
+import { fetchMyDeliveries, fetchMyNotifyPrefs, fetchNotifyRules } from "../services/notifications";
+import { fetchStaffLoad } from "../services/staffLoad";
 import { fetchPatientAreas, fetchTeams } from "../services/teams";
+import type { StaffLoad } from "../types/load";
+import type { Deliveries, NotifyPrefs, NotifyRule } from "../types/notify";
 import { fetchLastVisits, fetchPendingInvites, fetchScheduledShifts, fetchSeatUsage, fetchStaff } from "../services/staff";
 import type { AssignCandidates, AuditEntry, BulkAssignResult, OrgTeam, PatientArea, GroupConsent, GroupDetail, OrgAlert, OrgPatient, PendingInvite, SeatUsage, FamilySeat, StaffLink, StaffMember, StaffShift, StaffVisit } from "../types/org";
 import { keys } from "./queryKeys";
@@ -68,3 +72,13 @@ export const useTeamGap = (orgId: string, teamId: string | null, isEnabled: bool
   useQuery<BulkAssignResult, OrgError>({ queryKey: keys.teamGap(orgId, teamId ?? ""), queryFn: () => orThrow(applyTeam(teamId ?? "", true)), enabled: isEnabled && teamId !== null, retry: false });
 export const useAssignmentHistory = (orgId: string, scope: AssignmentScope, isEnabled: boolean) =>
   useQuery<AuditEntry[], OrgError>({ queryKey: keys.assignmentHistory(orgId, "memberId" in scope ? `m:${scope.memberId}` : `p:${scope.orgPatientId}`), queryFn: () => orThrow(fetchAssignmentHistory(orgId, scope)), enabled: isEnabled, retry: false });
+/** One `staff_load_read` audit row per read: only a new range or a change made on the screen reads again. */
+export const useStaffLoad = (orgId: string, from: string, to: string) =>
+  useQuery<StaffLoad, OrgError>({ queryKey: keys.staffLoad(orgId, from, to), queryFn: () => orThrow(fetchStaffLoad(orgId, from, to)), retry: false, refetchOnWindowFocus: false, staleTime: Infinity });
+export const useNotifyRules = (orgId: string) => useQuery<NotifyRule[], OrgError>({ queryKey: keys.notifyRules(orgId), queryFn: () => orThrow(fetchNotifyRules(orgId)), retry: false });
+export const useMyNotifyPrefs = (orgId: string, userId: string | null) =>
+  useQuery<NotifyPrefs, OrgError>({ queryKey: keys.notifyPrefs(orgId, userId), queryFn: () => orThrow(fetchMyNotifyPrefs(orgId)), retry: false });
+/** How often the bell asks again while the console is open; a failed read draws no counter. */
+const DELIVERIES_EVERY_MS = 60_000;
+export const useMyDeliveries = (orgId: string, userId: string | null) =>
+  useQuery<Deliveries, OrgError>({ queryKey: keys.deliveries(orgId, userId), queryFn: () => orThrow(fetchMyDeliveries(orgId)), retry: false, refetchInterval: DELIVERIES_EVERY_MS });

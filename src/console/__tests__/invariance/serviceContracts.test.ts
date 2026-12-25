@@ -7,6 +7,7 @@ import * as exportAudit from "../../services/exportAudit";
 import * as familySeats from "../../services/familySeats";
 import * as groupDetail from "../../services/groupDetail";
 import * as invites from "../../services/invites";
+import * as notifications from "../../services/notifications";
 import * as orgSession from "../../services/orgSession";
 import * as orgSettings from "../../services/orgSettings";
 import * as overview from "../../services/overview";
@@ -14,6 +15,7 @@ import * as patients from "../../services/patients";
 import * as reports from "../../services/reports";
 import * as shifts from "../../services/shifts";
 import * as staff from "../../services/staff";
+import * as staffLoad from "../../services/staffLoad";
 import * as staffStep from "../../services/staffStep";
 import * as usage from "../../services/usage";
 import * as visits from "../../services/visits";
@@ -151,6 +153,26 @@ const SERVICES: Record<string, Calls> = {
     fetchContract: () => usage.fetchContract("org-1", "2026-11-10"),
     fetchPatientMonth: () => reports.fetchPatientMonth("group-1", "2026-11-01", "csv"),
     fetchOrgMonth: () => reports.fetchOrgMonth("org-1", "2026-11-01", "pdf"),
+  },
+  /* Added with the screens of the gap plan (G15, G22, G23); nothing above changed. */
+  staffLoad: {
+    fetchStaffLoad: () => staffLoad.fetchStaffLoad("org-1", "2026-11-04", "2026-11-10"),
+    saveLoadSettings: () => staffLoad.saveLoadSettings("org-1", { weeklyHoursHigh: 45, weeklyHoursOver: 60, patientsHigh: 8, patientsOver: 12, nightRatioHigh: 0.4, minRestHours: 11 }),
+    setAbsence: () => staffLoad.setAbsence("member-1", "2026-11-10", "2026-11-12"),
+    clearAbsence: () => staffLoad.clearAbsence("absence-1"),
+  },
+  notifications: {
+    fetchNotifyRules: () => notifications.fetchNotifyRules("org-1"),
+    saveNotifyRules: () =>
+      notifications.saveNotifyRules("org-1", [
+        { kind: "sos", step: 1, channel: "email", targets: ["coordinators", "managers"], mode: "delay", afterMinutes: 0, dailyAt: null, ignoresQuietHours: true },
+        { kind: "stock_low", step: 1, channel: "email", targets: ["coordinators"], mode: "daily", afterMinutes: 0, dailyAt: "09:00", ignoresQuietHours: false },
+      ]),
+    fetchMyNotifyPrefs: () => notifications.fetchMyNotifyPrefs("org-1"),
+    saveMyNotifyPrefs: () => notifications.saveMyNotifyPrefs("org-1", ["sos", "visit_missed"], "23:00", "07:00"),
+    saveMyNotifyPrefsWithoutQuiet: () => notifications.saveMyNotifyPrefs("org-1", ["sos"], null, null),
+    fetchMyDeliveries: () => notifications.fetchMyDeliveries("org-1"),
+    markDeliveriesSeen: () => notifications.markDeliveriesSeen("org-1"),
   },
 };
 

@@ -1,0 +1,123 @@
+{
+  "fetchNotifyRules": [
+    [
+      [
+        "from",
+        "org_notification_rules"
+      ],
+      [
+        "select",
+        "kind, step, targets, channel, mode, after_minutes, daily_at, ignores_quiet_hours"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ]
+    ]
+  ],
+  "saveNotifyRules": [
+    [
+      [
+        "rpc",
+        "org_save_notify_rules",
+        {
+          "p_org_id": "org-1",
+          "p_rules": [
+            {
+              "kind": "sos",
+              "step": 1,
+              "channel": "email",
+              "targets": [
+                "coordinators",
+                "managers"
+              ],
+              "mode": "delay",
+              "after_minutes": 0,
+              "daily_at": null,
+              "ignores_quiet_hours": true
+            },
+            {
+              "kind": "stock_low",
+              "step": 1,
+              "channel": "email",
+              "targets": [
+                "coordinators"
+              ],
+              "mode": "daily",
+              "after_minutes": 0,
+              "daily_at": "09:00",
+              "ignores_quiet_hours": false
+            }
+          ]
+        }
+      ]
+    ]
+  ],
+  "fetchMyNotifyPrefs": [
+    [
+      [
+        "rpc",
+        "org_get_my_notify_prefs",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "saveMyNotifyPrefs": [
+    [
+      [
+        "rpc",
+        "org_save_my_notify_prefs",
+        {
+          "p_org_id": "org-1",
+          "p_email_kinds": [
+            "sos",
+            "visit_missed"
+          ],
+          "p_quiet_from": "23:00",
+          "p_quiet_to": "07:00"
+        }
+      ]
+    ]
+  ],
+  "saveMyNotifyPrefsWithoutQuiet": [
+    [
+      [
+        "rpc",
+        "org_save_my_notify_prefs",
+        {
+          "p_org_id": "org-1",
+          "p_email_kinds": [
+            "sos"
+          ],
+          "p_quiet_from": null,
+          "p_quiet_to": null
+        }
+      ]
+    ]
+  ],
+  "fetchMyDeliveries": [
+    [
+      [
+        "rpc",
+        "console_my_deliveries",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "markDeliveriesSeen": [
+    [
+      [
+        "rpc",
+        "org_mark_deliveries_seen",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ]
+}

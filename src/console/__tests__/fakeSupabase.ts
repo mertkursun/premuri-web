@@ -104,7 +104,7 @@ export function createFake() {
       const handler = state.rpcs[name];
       if (!handler) return { data: null, error: { code: "PGRST202", message: `no function ${name}` } };
       try {
-        return { data: handler(args) ?? null, error: null };
+        return { data: (await handler(args)) ?? null, error: null };
       } catch (error: unknown) {
         return { data: null, error };
       }

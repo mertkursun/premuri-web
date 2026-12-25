@@ -1,5 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { AiSection, LocationSection, TimeZoneSection } from "../../components/settings/Choices";
+import { NotifyPrefsSection } from "../../components/notify/NotifyPrefs";
+import { NotifyRulesSection } from "../../components/notify/NotifyRules";
 import { OrgInfo } from "../../components/settings/OrgInfo";
 import { AppearanceSection, NotificationSection } from "../../components/settings/Personal";
 import { DpaSection, RetentionSection } from "../../components/settings/Policy";
@@ -10,7 +12,7 @@ import { useOrgScope } from "../../hooks/useOrgScope";
 import { useOrgSettings } from "../../hooks/useSettings";
 import { useUnsavedGuard } from "../../hooks/useUnsavedGuard";
 
-const SECTIONS = ["org", "zone", "location", "ai", "retention", "dpa", "security", "look", "notify"] as const;
+const SECTIONS = ["org", "zone", "location", "ai", "retention", "dpa", "notifyRules", "security", "look", "notify", "myNotify"] as const;
 
 /** `/console/settings` (E42). Only an owner changes the organization; everyone has their own security and appearance. */
 export function SettingsPage() {
@@ -43,9 +45,11 @@ export function SettingsPage() {
         )}
         <RetentionSection />
         {shared ? <DpaSection {...shared} /> : null}
+        <NotifyRulesSection onDirty={onDirty} />
         <SecuritySection />
         <AppearanceSection />
         <NotificationSection />
+        <NotifyPrefsSection onDirty={onDirty} />
       </div>
     </div>
   );

@@ -277,6 +277,9 @@ export const AUDIT_ACTIONS = [
   "consent_revoke", "group_detach", "group_archive", "family_invite", "family_seat_remove", "family_person_remove", "group_purge", "staff_invite", "staff_invite_cancel", "staff_join", "staff_assign", "staff_unassign", "staff_role_change", "staff_offboard",
   "shift_change", "visit_correct", "settings_change", "audit_export", "owner_missing", "owner_appoint",
   "view_mobile", "staff_step_enroll", "staff_step_reset", "staff_step_confirm", "staff_console_step_reset",
+  /* Gap plan (20270120000001): the CHECK list names them all at once, before the screens that write them. */
+  "team_change", "staff_bulk_assign", "staff_bulk_unassign", "patient_import", "staff_load_read",
+  "notify_rules_change", "on_call_change", "contacts_read", "emergency_line_change", "org_logo_change",
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
 export interface AuditEntry {

@@ -21,7 +21,7 @@ const NONE: ReadonlySet<string> = new Set();
 /** `/console/staff/assign` (gap plan G09, owner and manager): many staff to many patients in one request, pair by pair. */
 export function BulkAssignPage() {
   const { t } = useTranslation("console");
-  const { orgId } = useOrgScope();
+  const { orgId, format } = useOrgScope();
   const { query } = useConsoleLocation();
   const flow = useBulkFlow(orgId);
   const { step, mode, isPending } = flow;
@@ -37,6 +37,12 @@ export function BulkAssignPage() {
     (step === "result" ? summary : heading).current?.focus();
   }, [step]);
 
+  /* Always in the page while a step that can run is open, so that its changes are announced. */
+  const progressLine = (
+    <p className="pc-num pc-bulk__progress" role="status">
+      {isPending && flow.progress ? t("bulk.progress", { done: format.number(flow.progress.done), total: format.number(flow.progress.total) }) : null}
+    </p>
+  );
   return (
     <div className="pc-stack pc-bulk">
       <div className="pc-pagebar">
@@ -71,15 +77,22 @@ export function BulkAssignPage() {
             </>
           )}
           {flow.runError ? <OrgErrorNotice error={flow.runError} /> : null}
+          {progressLine}
         </section>
       ) : null}
       {step === "result" && flow.result ? (
         <section className="pc-card pc-block" aria-label={t(`bulk.title.result.${mode}`)}>
-          <BulkResult mode={mode} result={flow.result} summaryRef={summary} onRetryBusy={() => void flow.retryBusy()} isRetrying={isPending}>
+          {flow.restPairs > 0 && flow.progress ? (
+            <Notice tone="error" action={<Button variant="outline" size="sm" isLoading={isPending} loadingLabel={t("bulk.stopped.pending")} onClick={() => void flow.retryRest()}>{t("bulk.stopped.retry", { count: flow.restPairs })}</Button>}>
+              {t(`bulk.stopped.${mode}`, { done: format.number(flow.progress.total - flow.restPairs), total: format.number(flow.progress.total), rest: format.number(flow.restPairs) })}
+            </Notice>
+          ) : null}
+          <BulkResult mode={mode} result={flow.result} summaryRef={summary} onRetryBusy={flow.restPairs > 0 ? undefined : () => void flow.retryBusy()} isRetrying={isPending}>
             <Button variant="ghost" disabled={isPending} onClick={flow.restart}>{t("bulk.result.again")}</Button>
             <ConsoleLink className="pc-btn pc-btn--primary pc-btn--md" to={PATHS.staff}>{t("bulk.result.back")}</ConsoleLink>
           </BulkResult>
           {flow.runError ? <OrgErrorNotice error={flow.runError} /> : null}
+          {progressLine}
         </section>
       ) : null}
     </div>
