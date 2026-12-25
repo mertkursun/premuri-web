@@ -44,6 +44,7 @@ export default function ConsoleRoot() {
     <QueryClientProvider client={queryClient}>
       {/* Console addresses hold patient ids. The site's header rule is not reliable per path on Render, and index.html is shared. */}
       <meta name="referrer" content="no-referrer" />
+      <meta name="robots" content="noindex, nofollow" />
       <ThemeContext value={themeState}>
         <MotionConfig reducedMotion="user" transition={BASE_TRANSITION}>
           <AuthProvider>

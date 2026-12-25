@@ -1,5 +1,4 @@
 import { lazy, Suspense, type ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
 import { LiveAlertsContext } from "../../hooks/liveContext";
 import { useSosNotifications } from "../../hooks/useAlertNotifications";
 import { useOrgAlertsRealtime } from "../../hooks/useOrgAlertsRealtime";
@@ -8,9 +7,10 @@ import { PATHS } from "../paths";
 import { Redirect } from "../Redirect";
 import { LoadingState } from "../../components/ui/states";
 import { AlertsPage } from "./AlertsPage";
-import { ComingSoonPage } from "./ComingSoonPage";
 import { NewPatientPage } from "./NewPatientPage";
+import { NotFoundPage } from "./NotFoundPage";
 import { OverviewPage } from "./OverviewPage";
+import { PageBoundary } from "./PageBoundary";
 import { PatientPage } from "./PatientPage";
 import { StaffMemberPage } from "./StaffMemberPage";
 import { StaffPage } from "./StaffPage";
@@ -47,8 +47,17 @@ export function LiveAlertsProvider({ children }: { children: ReactNode }) {
 
 const idUnder = (path: string, base: string): string | null => (path.startsWith(`${base}/`) ? decodeURIComponent(path.slice(base.length + 1)) : null);
 
-/** The page of a console path; an address without a page keeps the placeholder. */
-export function OrgPage({ path, title, icon }: { path: string; title: string; icon: LucideIcon }) {
+/** The page of a console path, behind a boundary of its own: a page that fails leaves the shell and the way out in place. */
+export function OrgPage({ path }: { path: string }) {
+  return (
+    <PageBoundary key={path}>
+      <PageFor path={path} />
+    </PageBoundary>
+  );
+}
+
+/** An address without a page says so (E61). */
+function PageFor({ path }: { path: string }) {
   if (path === PATHS.home) return <OverviewPage />;
   if (path === PATHS.alerts) return <AlertsPage />;
   /* The list of care groups is a view of the overview (DESIGN-CONSOLE §8.6). */
@@ -61,5 +70,5 @@ export function OrgPage({ path, title, icon }: { path: string; title: string; ic
   if (groupId) return <PatientPage key={groupId} groupId={groupId} />;
   const memberId = idUnder(path, PATHS.staff);
   if (memberId) return <StaffMemberPage key={memberId} memberId={memberId} />;
-  return <ComingSoonPage pageTitle={title} icon={icon} isHome={false} />;
+  return <NotFoundPage />;
 }

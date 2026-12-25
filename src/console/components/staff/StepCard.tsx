@@ -6,6 +6,7 @@ import { useStepStatus } from "../../hooks/useStepStatus";
 import { isStepInUse, stepLabel } from "../../lib/stepModel";
 import type { StaffMember } from "../../types/org";
 import { Button } from "../ui/Button";
+import { Notice } from "../ui/Notice";
 import { ConfirmStepDialog } from "./ConfirmStepDialog";
 import { StepTag } from "./StepTag";
 
@@ -14,10 +15,19 @@ export function StepCard({ member, name }: { member: StaffMember; name: string }
   const { t } = useTranslation("console");
   const { orgId, format } = useOrgScope();
   const now = useNow();
-  const { data } = useStepStatus(orgId);
+  const { data, error, refetch } = useStepStatus(orgId);
   const [isOpen, setIsOpen] = useState(false);
   const status = isStepInUse(data) ? data.find((row) => row.memberId === member.memberId) : undefined;
   const label = status ? stepLabel(status) : null;
+  /* An unread status is not "no code": the card says so instead of leaving the page as if nothing were to see. */
+  if (data === undefined && error) {
+    return (
+      <section className="pc-card pc-block pc-col-12" aria-labelledby="step-title">
+        <h2 className="pc-subtitle" id="step-title">{t("step.title")}</h2>
+        <Notice tone="info" action={<Button variant="outline" size="sm" onClick={() => void refetch()}>{t("common.retry")}</Button>}>{t("step.unreadOne")}</Notice>
+      </section>
+    );
+  }
   if (!status || !label) return null;
   const facts = [
     ["resetAt", status.resetAt ? format.dayTime(status.resetAt, now) : null],

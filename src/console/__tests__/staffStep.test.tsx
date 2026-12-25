@@ -188,4 +188,16 @@ describe("as long as the step is not in use", () => {
     await renderConsole("/console");
     expect(await screen.findByText(/^Telefon onayı bekleyen biri olup olmadığı okunamadı/)).toBeTruthy();
   });
+
+  it("says so on the person's page as well, and reads again on request (E85)", async () => {
+    fake.state.rpcs.org_staff_step_status = () => {
+      throw new DbError("down", "08006");
+    };
+    await renderConsole("/console/staff/m-selin");
+    const card = within(await screen.findByRole("region", { name: "Güvenlik kodu" }));
+    expect(card.getByText("Bu kişinin güvenlik kodu durumu okunamadı.")).toBeTruthy();
+    fake.state.rpcs.org_staff_step_status = () => rows;
+    fireEvent.click(card.getByRole("button", { name: "Yeniden dene" }));
+    expect(await within(await screen.findByRole("region", { name: "Güvenlik kodu" })).findByText("Onay bekliyor")).toBeTruthy();
+  });
 });

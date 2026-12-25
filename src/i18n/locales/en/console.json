@@ -244,10 +244,15 @@
       "staffLoad": "Staff workload"
     }
   },
-  "soon": {
-    "title": "This section is on its way",
-    "body": "{{page}} opens in the next console release. For now, carry on from the overview.",
+  "notFound": {
+    "title": "There is no page at this address",
+    "body": "The address may be mistyped, or the page may have moved. Check the address or go back to the overview.",
     "back": "Back to the overview"
+  },
+  "pageError": {
+    "title": "This page could not be opened",
+    "body": "Something went wrong while the page was loading. Check your connection and reload the page; what you saved stays in place.",
+    "reload": "Reload the page"
   },
   "forbidden": {
     "title": "You don't have access to this page",
@@ -907,7 +912,8 @@
     "confirmSpokenMissing": "To confirm, speak with the person first, then tick this box.",
     "confirmScope": "Confirming only opens access to your organization's patients; it gives no access to the person's account or password. Your confirmation is written to the audit log.",
     "confirmed": "{{name}} confirmed. They can open the patient group in the app again.",
-    "unread": "Could not check whether anyone is waiting for phone confirmation."
+    "unread": "Could not check whether anyone is waiting for phone confirmation.",
+    "unreadOne": "The security code status of this person could not be read."
   },
   "familySeats": {
     "title": "Family access",

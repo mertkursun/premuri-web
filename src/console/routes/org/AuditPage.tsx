@@ -143,6 +143,8 @@ function AuditLog() {
         {broken === null ? null : <p className="pc-panel__bar" role="status">{t("audit.showingBroken", { id: format.number(broken) })}</p>}
         {hasMobile ? <p className="pc-panel__bar pc-caption">{t("audit.mobileNote")}</p> : null}
         {body()}
+        {/* Older records that did not arrive: the rows on the screen stay, and the page says that they are not all. */}
+        {log.data && log.isFetchNextPageError && log.error ? <div className="pc-panel__bar"><LoadError error={log.error} onRetry={() => void log.fetchNextPage()} /></div> : null}
         {log.data ? (
           <div className="pc-panel__foot pc-pagebar">
             <p className="pc-num" role="status">{t("audit.shown", { count: entries.length })}</p>

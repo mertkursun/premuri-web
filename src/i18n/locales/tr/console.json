@@ -244,10 +244,15 @@
       "staffLoad": "Personel yükü"
     }
   },
-  "soon": {
-    "title": "Bu bölüm hazırlanıyor",
-    "body": "{{page}} konsolun bir sonraki sürümünde açılacak. Şimdilik kurum panelinden devam edebilirsiniz.",
+  "notFound": {
+    "title": "Bu adreste bir sayfa yok",
+    "body": "Adres yanlış yazılmış ya da sayfa taşınmış olabilir. Adresi kontrol edin ya da kurum paneline dönün.",
     "back": "Kurum paneline dön"
+  },
+  "pageError": {
+    "title": "Bu sayfa açılamadı",
+    "body": "Sayfa yüklenirken bir sorun oldu. Bağlantınızı kontrol edip sayfayı yenileyin; kaydettiğiniz bilgiler yerinde durur.",
+    "reload": "Sayfayı yenile"
   },
   "forbidden": {
     "title": "Bu sayfaya erişiminiz yok",
@@ -907,7 +912,8 @@
     "confirmSpokenMissing": "Onaylamak için önce kişiyle konuşun, sonra bu kutuyu işaretleyin.",
     "confirmScope": "Onay yalnız kurumunuzun hastalarına erişimi açar; kişinin hesabına ya da şifresine erişim vermez. Onayınız denetim kaydına yazılır.",
     "confirmed": "{{name}} onaylandı. Uygulamada hasta grubunu yeniden açabilir.",
-    "unread": "Telefon onayı bekleyen biri olup olmadığı okunamadı."
+    "unread": "Telefon onayı bekleyen biri olup olmadığı okunamadı.",
+    "unreadOne": "Bu kişinin güvenlik kodu durumu okunamadı."
   },
   "familySeats": {
     "title": "Aile erişimi",

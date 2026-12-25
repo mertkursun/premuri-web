@@ -12,6 +12,7 @@ import { AppShell } from "../components/shell/AppShell";
 import { IdleDialog } from "../components/shell/IdleDialog";
 import { pageFor } from "../components/shell/menu";
 import { Notice } from "../components/ui/Notice";
+import { LoadingState } from "../components/ui/states";
 import { signOut } from "../services/auth";
 import { goTo, useConsoleLocation } from "./location";
 import { rememberEmail } from "./login/emailMemory";
@@ -52,13 +53,20 @@ export function OrgArea() {
     </div>
   );
 
+  /* Session and memberships are read before any page: a spinner (after its usual delay), not an empty window. */
+  const waiting = (
+    <div className="pc-centered">
+      <LoadingState />
+    </div>
+  );
+
   if (isEnding && status === "signedIn") return null;
   return (
-    <RequireAal2>
-      <RequireOrgRole roles={page.roles} failed={failed} forbidden={<AppShell title={title} onSignOut={() => void end("signout")}><ForbiddenPage allowed={page.roles} /></AppShell>}>
+    <RequireAal2 fallback={waiting}>
+      <RequireOrgRole roles={page.roles} fallback={waiting} failed={failed} forbidden={<AppShell title={title} onSignOut={() => void end("signout")}><ForbiddenPage allowed={page.roles} /></AppShell>}>
         <LiveAlertsProvider key={org.selectedOrgId}>
           <AppShell title={title} onSignOut={() => void end("signout")}>
-            <OrgPage path={path} title={title} icon={page.icon} />
+            <OrgPage path={path} />
           </AppShell>
         </LiveAlertsProvider>
       </RequireOrgRole>

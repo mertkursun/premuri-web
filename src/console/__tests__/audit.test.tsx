@@ -83,6 +83,21 @@ describe("audit log", () => {
     expect(new Set(screen.getAllByRole("rowheader").map((cell) => cell.closest("tr")?.textContent)).size).toBeGreaterThan(9);
     expect(screen.queryByRole("button", { name: "Daha eski kayıtlar" })).toBeNull();
   });
+
+  it("says when older records did not arrive, keeps the rows and reads them on retry (E61)", async () => {
+    fake.state.tables.org_access_log = Array.from({ length: 70 }, (_, i) => entry(1000 - i, "view_dashboard"));
+    await renderConsole("/console/audit");
+    const older = await screen.findByRole("button", { name: "Daha eski kayıtlar" });
+    const shown = screen.getAllByRole("rowheader").length;
+    fake.state.failing.add("org_access_log");
+    fireEvent.click(older);
+    const alert = within(await screen.findByRole("alert"));
+    expect(screen.getAllByRole("rowheader").length).toBe(shown);
+    fake.state.failing.delete("org_access_log");
+    fireEvent.click(alert.getByRole("button", { name: "Yeniden dene" }));
+    expect(await screen.findByText("70 kayıt gösteriliyor")).toBeTruthy();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
 });
 
 describe("chain check", () => {
