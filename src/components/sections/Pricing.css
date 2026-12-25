@@ -18,6 +18,8 @@
 .plan li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 0.9688rem; }
 .plan li svg { color: var(--lamp); margin-top: 3px; }
 .price__fine { margin-top: 28px; color: var(--on-night-soft); font-size: 0.9375rem; max-width: 46em; }
+.price__org { margin-top: 16px; color: var(--on-night-soft); font-size: 0.9375rem; max-width: 46em; }
+.price__org a { color: #fff; font-weight: 600; text-underline-offset: 4px; white-space: nowrap; }
 .price__cta { margin-top: 28px; }
 .price__magnet { display: inline-block; transition: translate 0.3s var(--ease-out); }
 @media (max-width: 900px) { .price { padding-block: 72px 80px; } .price__grid { grid-template-columns: minmax(0, 1fr); } }

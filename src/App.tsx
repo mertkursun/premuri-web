@@ -9,7 +9,7 @@ import Nav from "./components/sections/Nav";
 import { useHeldStory } from "./components/stories/storyFlow";
 import { hasWebGL } from "./components/story3d/webgl";
 import type { AreaId } from "./config/areas";
-import { RETIRED_PATHS, ROUTES } from "./config/site";
+import { ENTERPRISE_PATHS, RETIRED_PATHS, ROUTES } from "./config/site";
 import { usePointerFx } from "./hooks/usePointerFx";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import HomePage from "./pages/HomePage";
@@ -18,6 +18,7 @@ import { usePath, useRedirect, useScrollReset, useStory } from "./router/history
 import { isConsolePath, panelRedirect } from "./console/routes/paths";
 
 const LegalRoute = lazy(() => import("./pages/LegalRoute"));
+const EnterprisePage = lazy(() => import("./pages/EnterprisePage"));
 /* The enterprise console (/console/*) is its own chunk: the marketing pages never download it (DESIGN-CONSOLE §0). */
 const ConsoleRoot = lazy(() => import("./console/ConsoleRoot"));
 
@@ -76,6 +77,10 @@ function SiteApp({ path }: { path: string }) {
         ) : LEGAL_PATHS.includes(path) ? (
           <Suspense fallback={<div className="legal legal--loading" aria-busy="true" />}>
             <LegalRoute path={path} />
+          </Suspense>
+        ) : ENTERPRISE_PATHS.includes(path) ? (
+          <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+            <EnterprisePage />
           </Suspense>
         ) : RETIRED_PATHS.includes(path) ? null : (
           <NotFoundPage />

@@ -1,0 +1,30 @@
+/* The page for organisations: the night ground, cards and type of the home sections (Pricing, Trust). */
+.ent { background: var(--sky-night); color: var(--on-night); }
+.ent__hero { padding-block: calc(var(--nav-h) + 72px) 88px; }
+.ent__eyebrow { color: var(--lamp); }
+.ent__h1 { font-size: clamp(2.25rem, 5.4vw, 4rem); margin: 14px 0 20px; max-width: 14em; }
+.ent__herolead { color: var(--on-night-soft); font-size: 1.125rem; max-width: 40em; }
+.ent__cta {
+  display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 12px 28px; border-radius: var(--radius-pill);
+  background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; transition: scale 0.15s ease-out;
+}
+.ent__cta:active { scale: 0.96; }
+.ent__section { padding-block: 88px; border-top: 1px solid var(--line-night); scroll-margin-top: var(--nav-h); }
+.ent__title { font-size: clamp(1.75rem, 3.6vw, 2.75rem); margin: 14px 0 16px; max-width: 18em; }
+.ent__lead { color: var(--on-night-soft); font-size: 1.0625rem; max-width: 40em; }
+.ent__cards { margin-top: 40px; display: grid; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ent__cards[data-columns="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ent__card { background: var(--surface-night); border: 1px solid var(--line-night); border-radius: var(--radius-card); padding: 28px 24px; display: grid; gap: 10px; align-content: start; }
+.ent__card svg { color: var(--lamp); }
+.ent__card h3 { font-size: 1.25rem; color: #fff; }
+.ent__card p { color: var(--on-night-soft); font-size: 0.9688rem; line-height: 1.5; }
+.ent__leadwrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
+@media (max-width: 1000px) {
+  .ent__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ent__leadwrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 640px) {
+  .ent__hero { padding-block: calc(var(--nav-h) + 48px) 64px; }
+  .ent__section { padding-block: 64px; }
+  .ent__cards, .ent__cards[data-columns="2"] { grid-template-columns: minmax(0, 1fr); }
+}

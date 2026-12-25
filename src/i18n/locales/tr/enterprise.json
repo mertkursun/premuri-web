@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "title": "Kurumlar için Premuri: evde bakım firmaları, bakım evleri ve huzurevleri",
+    "description": "Bakım veren kurumlar için web yönetim paneli ve mobil uygulama: hasta grupları, personel, vardiya ve ziyaret, uyarılar, denetim kaydı. Rızaya bağlı erişim; veriler AB'de (İrlanda) saklanır."
+  },
+  "hero": {
+    "eyebrow": "Kurumlar için",
+    "title": "Bakım veren kurumlar için Premuri",
+    "lead": "Evde bakım firmaları, bakım evleri ve huzurevleri için: kurum için web yönetim paneli, bakıcılar ve aileler için mobil uygulama.",
+    "cta": "Bilgi isteyin"
+  },
+  "audience": {
+    "eyebrow": "Kimler için",
+    "title": "Baktığınız her kişi için bir hasta grubu",
+    "lead": "Kurum, baktığı her kişi için bir hasta grubu açar. Bu grupta kurumun bakıcıları ile hasta ve ailesi bir araya gelir.",
+    "homeCare": {
+      "title": "Evde bakım firmaları",
+      "body": "Vardiyayı planlayın; bakıcının ziyarete giriş ve çıkışını, uyarıları ve raporları panelden izleyin."
+    },
+    "careHome": {
+      "title": "Bakım evleri",
+      "body": "Kurumda kalan her kişi için ayrı bir hasta grubu açılır. Vardiyalar, ziyaret kayıtları, uyarılar ve raporlar evde bakımdakiyle aynı şekilde çalışır."
+    },
+    "nursingHome": {
+      "title": "Huzurevleri",
+      "body": "Kurumun adresi birden çok hastada kullanılabilir. Oda, kat ya da bölüm için ayrı bir kayıt tutulmaz; gerekirse adres alanına yazılır."
+    }
+  },
+  "console": {
+    "eyebrow": "Premuri Konsol",
+    "title": "Web yönetim paneli",
+    "lead": "Kurum sahibi, yönetici ve koordinatör için. Masaüstü tarayıcıda çalışır.",
+    "items": {
+      "patients": { "title": "Hasta grupları", "body": "Hasta gruplarını panelden açın, aileyi davet koduyla ekleyin." },
+      "staff": { "title": "Personel", "body": "Personeli e-postayla toplu davet edin. İşten ayrılan personelin erişimini tek işlemle kapatın." },
+      "bulk": { "title": "Toplu atama", "body": "Bakıcıları birden çok hasta grubuna tek seferde atayın." },
+      "teams": { "title": "Ekipler", "body": "Personeli ve hasta gruplarını ekipler altında düzenleyin." },
+      "schedule": { "title": "Vardiya ve ziyaret", "body": "Haftalık vardiya planı. Bakıcı ziyarete mobilde giriş ve çıkış yapar; saat sunucudan alınır." },
+      "alerts": { "title": "Uyarılar", "body": "SOS, yapılmayan İyiyim, geciken doz, azalan stok ve giriş yapılmayan vardiya tek akışta." },
+      "audit": { "title": "Denetim kaydı", "body": "Hasta kayıtlarına her erişim ve her yönetim işlemi değiştirilemeyen bir kayda yazılır." },
+      "load": { "title": "Personel yükü", "body": "İşin bakıcılar arasında nasıl dağıldığını görün." },
+      "rules": { "title": "Bildirim kuralları", "body": "Hangi uyarının kime bildirileceğini kurum belirler." },
+      "line": { "title": "Kurum acil hattı", "body": "Kurumun acil hat numarası hasta grubunda görünür." },
+      "reports": { "title": "Raporlar", "body": "Hasta başına aylık durum raporu (PDF) ve ziyaret listesi (CSV)." }
+    }
+  },
+  "mobile": {
+    "eyebrow": "Mobil uygulama",
+    "title": "Bakıcılar ve aileler aynı uygulamada",
+    "carers": {
+      "title": "Bakıcılar",
+      "body": "Doz, görev ve ölçüm kaydı tutar; ziyarete giriş ve çıkış yapar; vardiyalarını görür."
+    },
+    "families": {
+      "title": "Hasta ve aile",
+      "body": "Bakımı uygulamadan izler ve kurumun erişimini yönetir. Hasta kurumdan ayrıldığında bakım kayıtları ailede kalır."
+    }
+  },
+  "trust": {
+    "eyebrow": "Gizlilik ve güvenlik",
+    "title": "Erişim rızayla açılır, her erişim kayda geçer",
+    "consent": { "title": "Rızaya bağlı erişim", "body": "Kurum, bir hastanın bakım bilgilerini yalnızca hastanın ya da yasal temsilcisinin rızası varken görür. Rıza istenen an geri alınabilir." },
+    "scope": { "title": "Panel klinik ayrıntı göstermez", "body": "Ölçümler, bakım notları, randevular ve belgeler panelde görünmez." },
+    "twoStep": { "title": "İki adımlı doğrulama", "body": "Panelde iki adımlı doğrulama zorunludur." },
+    "hosting": { "title": "Veriler AB'de saklanır", "body": "Veriler İrlanda'da saklanır. Bildirim, SMS, arama ve e-posta için ABD'deki hizmet sağlayıcılar kullanılır." },
+    "roles": { "title": "KVKK ve GDPR", "body": "Verinin sorumlusu kurumdur; Premuri veriyi kurum adına işler. Kurulumda bir veri işleme sözleşmesi kabul edilir." }
+  },
+  "lead": {
+    "eyebrow": "İletişim",
+    "title": "Kurumunuzu anlatın, size dönelim",
+    "body": "Kurum hizmeti uygulama içinden satılmaz; Premuri ile yapılan sözleşmeyle açılır. Fiyat bilgisi için bize ulaşın.",
+    "optional": "isteğe bağlı",
+    "choose": "Seçin",
+    "fields": {
+      "orgName": "Kurum adı",
+      "contactName": "Adınız ve soyadınız",
+      "email": "İş e-postanız",
+      "phone": "Telefon",
+      "orgType": "Kurum türü",
+      "patientBand": "Bakım verdiğiniz kişi sayısı",
+      "staffBand": "Personel sayısı",
+      "note": "Eklemek istedikleriniz",
+      "website": "Web sitesi (boş bırakın)"
+    },
+    "placeholders": {
+      "email": "ad@kurum.com",
+      "phone": "+90 212 555 01 23"
+    },
+    "orgTypes": {
+      "home_care": "Evde bakım firması",
+      "care_home": "Bakım evi",
+      "nursing_home": "Huzurevi",
+      "other": "Diğer"
+    },
+    "errors": {
+      "orgName": { "required": "Kurum adını yazın.", "length": "Kurum adı 2–120 karakter olmalı.", "invalid": "Kurum adını tek satır olarak yazın." },
+      "contactName": { "required": "Adınızı ve soyadınızı yazın.", "length": "Ad ve soyad 2–80 karakter olmalı.", "invalid": "Adınızı tek satır olarak yazın." },
+      "email": { "required": "E-posta adresinizi yazın.", "length": "E-postayı ad@kurum.com biçiminde yazın.", "invalid": "E-postayı ad@kurum.com biçiminde yazın." },
+      "phone": { "length": "Telefonu ülke koduyla yazın, örneğin +90 212 555 01 23.", "invalid": "Telefonu ülke koduyla yazın, örneğin +90 212 555 01 23." },
+      "orgType": { "required": "Kurum türünü seçin.", "invalid": "Kurum türünü listeden seçin." },
+      "patientBand": { "invalid": "Listeden bir aralık seçin." },
+      "staffBand": { "invalid": "Listeden bir aralık seçin." },
+      "note": { "length": "Not en çok 500 karakter olabilir.", "invalid": "Notta desteklenmeyen bir karakter var; silip yeniden yazın." }
+    },
+    "noteCount": "{{used}} / {{max}}",
+    "submit": "Talebi gönder",
+    "sending": "Gönderiliyor…",
+    "notice": "Bu bilgileri talebinizi yanıtlamak için kullanır, 12 ay sonra sileriz. Ayrıntılar: <kvkk>KVKK Aydınlatma Metni</kvkk> ve <privacy>Gizlilik Politikası</privacy>.",
+    "outcome": {
+      "invalid": "Talep gönderilemedi. Alanları kontrol edip yeniden deneyin.",
+      "limited": "Kısa sürede çok fazla deneme yapıldı. Bir süre sonra yeniden deneyin ya da {{email}} adresine yazın.",
+      "unavailable": "Form şu an kullanılamıyor. Biraz sonra yeniden deneyin ya da {{email}} adresine yazın."
+    },
+    "success": {
+      "title": "Talebiniz alındı",
+      "body": "Size e-postayla döneceğiz."
+    },
+    "unconfigured": {
+      "title": "Form şu an kullanılamıyor",
+      "body": "Bize <mail>{{email}}</mail> adresinden ulaşabilirsiniz."
+    }
+  }
+}

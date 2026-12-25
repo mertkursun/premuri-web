@@ -1,5 +1,6 @@
 {
   "nav": {
+    "enterprise": "Kurumlar için",
     "home": "Premuri ana sayfa",
     "language": "Dil",
     "skip": "İçeriğe geç"
@@ -15,6 +16,7 @@
     "group": "Uygulama mağazaları"
   },
   "footer": {
+    "enterprise": "Kurumlar için",
     "label": "Alt bilgi bağlantıları",
     "tagline": "Sevdiklerinin bakımı, ekibin tamamı için tek halkada.",
     "privacy": "Gizlilik Politikası",

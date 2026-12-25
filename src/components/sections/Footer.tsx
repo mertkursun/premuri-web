@@ -5,6 +5,7 @@ import Logo from "../ui/Logo";
 import "./Footer.css";
 
 const LINKS = [
+  ["enterprise", ROUTES.enterprise],
   ["privacy", ROUTES.privacy],
   ["terms", ROUTES.terms],
   ["kvkk", ROUTES.kvkk],

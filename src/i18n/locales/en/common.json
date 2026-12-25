@@ -1,5 +1,6 @@
 {
   "nav": {
+    "enterprise": "For organisations",
     "home": "Premuri home",
     "language": "Language",
     "skip": "Skip to content"
@@ -15,6 +16,7 @@
     "group": "App stores"
   },
   "footer": {
+    "enterprise": "For organisations",
     "label": "Footer links",
     "tagline": "Caring for someone you love, in one ring for the whole team.",
     "privacy": "Privacy Policy",

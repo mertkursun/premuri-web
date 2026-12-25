@@ -22,7 +22,11 @@ export const ROUTES = {
   kvkk: "/kvkk",
   support: "/support",
   deleteAccount: "/delete-account",
+  enterprise: "/enterprise",
 } as const;
+
+/** The page for organisations answers at its Turkish address too (also the SPA rewrite in render.yaml). */
+export const ENTERPRISE_PATHS: readonly string[] = [ROUTES.enterprise, "/kurumsal"];
 
 /** Addresses the stories once had. They are states of the home page now; these redirect there (here and in render.yaml). */
 export const RETIRED_PATHS: readonly string[] = ["/hikaye", "/patient-care", "/personal-health", "/baby-care", "/cycle-and-pregnancy"];

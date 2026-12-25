@@ -1,0 +1,43 @@
+/* The organisation request form: a card on the night ground, like the plans. */
+.leadform { --field-edge: #7e86a8; --field-ground: #0b0f24; background: var(--surface-night); border: 1px solid var(--line-night); border-radius: 28px; padding: 32px 28px; }
+.leadform--note { display: grid; gap: 8px; }
+.leadform--note h3 { font-size: 1.5rem; color: #fff; }
+.leadform--note p { color: var(--on-night-soft); }
+.leadform--note a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
+.leadform--note:focus-visible { border-radius: 28px; }
+.leadform__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.leadform__field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.leadform__field--wide { grid-column: 1 / -1; }
+.leadform__field label { font-size: 0.875rem; font-weight: 600; color: #fff; }
+.leadform__optional { font-weight: 400; color: var(--on-night-soft); }
+/* 1rem keeps iOS Safari from zooming the page when a field takes the focus. */
+.leadform__field input, .leadform__field select, .leadform__field textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--field-edge);
+  background: var(--field-ground); color: var(--on-night); font: inherit; font-size: 1rem; line-height: 1.4;
+  transition: border-color 0.15s;
+}
+.leadform__field textarea { resize: vertical; min-height: 120px; }
+.leadform__field ::placeholder { color: var(--on-night-soft); opacity: 0.8; }
+.leadform__field [aria-invalid="true"] { border-color: var(--alert); }
+@media (hover: hover) { .leadform__field :is(input, select, textarea):hover { border-color: var(--on-night); } }
+.leadform__error { color: var(--alert); font-size: 0.875rem; line-height: 1.4; }
+.leadform__error::before { content: "! "; font-weight: 700; }
+.leadform__count { color: var(--on-night-soft); font-size: 0.8125rem; justify-self: end; }
+/* Out of sight without display: none, which some form fillers skip. */
+.leadform__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.leadform__outcome { margin-top: 20px; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--alert); color: var(--on-night); font-size: 0.9375rem; overflow-wrap: break-word; }
+.leadform__outcome[data-shown="false"] { display: none; }
+.leadform__foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.leadform__submit {
+  min-height: 48px; padding: 12px 28px; border: 0; border-radius: var(--radius-pill); background: #fff; color: var(--ink);
+  font-weight: 600; white-space: nowrap; transition: scale 0.15s ease-out, opacity 0.15s;
+}
+.leadform__submit:not(:disabled):active { scale: 0.96; }
+.leadform__submit:disabled { opacity: 0.6; cursor: default; }
+.leadform__notice { flex: 1 1 280px; color: var(--on-night-soft); font-size: 0.8125rem; line-height: 1.5; }
+.leadform__notice a { color: var(--on-night); text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .leadform { padding: 24px 20px; }
+  .leadform__grid { grid-template-columns: minmax(0, 1fr); }
+  .leadform__submit { width: 100%; }
+}

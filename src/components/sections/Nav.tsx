@@ -70,6 +70,7 @@ export default function Nav({ hasStory }: { hasStory: boolean }) {
               <ArrowDownToLine size={15} aria-hidden="true" />
             </button>
           ) : null}
+          {isHome && !hasStory ? <Link to={ROUTES.enterprise} className="nav__org">{t("nav.enterprise")}</Link> : null}
           <div className="nav__lang" role="group" aria-label={t("nav.language")}>
             {LANGS.map((lang) => (
               <button key={lang} type="button" className="nav__langbtn" aria-pressed={lang === current} onClick={() => switchLang(lang)}>

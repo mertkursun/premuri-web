@@ -36,3 +36,8 @@
   .nav__bar[data-exit="true"] .nav__logo .logo > span { display: none; }
   .nav__bar[data-exit="true"] .nav__right { gap: 8px; }
 }
+
+/* On the hub: the page for organisations. Small phones reach it from the footer, so the bar never has to wrap. */
+.nav__org { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; text-decoration: none; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; color: #fff; transition: background-color 0.15s; }
+@media (hover: hover) { .nav__org:hover { background: rgba(255, 255, 255, 0.12); } }
+@media (max-width: 480px) { .nav__org { display: none; } }
