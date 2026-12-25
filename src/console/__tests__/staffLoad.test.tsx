@@ -185,6 +185,16 @@ describe("staff load screen", () => {
     expect(Date.parse(month?.p_to ?? "") - Date.parse(month?.p_from ?? "")).toBe(29 * 86_400_000);
   });
 
+  it("draws the rows of an organization whose contract ended, with the zeros the server answers, and no error", async () => {
+    const idle = { assigned_groups: 0, shift_minutes: 0, night_minutes: 0, weekend_minutes: 0, peak_week_minutes: 0, visits_completed: 0, visits_missed: 0, visits_auto_closed: 0, dose_records: 0, open_alerts: 0, longest_streak_days: 0, shortest_rest_hours: null, level: "low" };
+    fake.state.rpcs.console_staff_load = () => answer({ rows: [row("selin", "Selin Akın", idle), row("burak", "Burak Tuna", idle)] });
+    await renderConsole("/console/staff/load");
+    await screen.findByRole("rowheader", { name: "Selin Akın" });
+    expect(names()).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: "Yeniden dene" })).toBeNull();
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
   it("says what is missing when there are no rows, and draws dashes for an organization without shifts", async () => {
     fake.state.rpcs.console_staff_load = () => answer({ rows: [] });
     await renderConsole("/console/staff/load");

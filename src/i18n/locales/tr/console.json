@@ -2050,6 +2050,7 @@
       "timeMissing": "Özet saatini girin.",
       "channel": "Kanal: e-posta. Telefona bildirim ve SMS yakında eklenecek.",
       "quiet": "Kişinin sessiz saatlerinde de gönder",
+      "quietSos": "Açık SOS sessiz saatte de her zaman gönderilir; bu ayar kapatılamaz.",
       "remove": "Basamağı kaldır",
       "done": "Tamam",
       "noTarget": "En az bir hedef seçin.",
@@ -2071,6 +2072,7 @@
       "sosNote": "Açık SOS sessiz saatte de gelir.",
       "half": "Sessiz saat için iki saati de girin ya da ikisini de boş bırakın.",
       "same": "Başlangıç ve bitiş aynı olamaz.",
+      "long": "Sessiz saat aralığı en fazla {{hours}} saat olabilir. Daha kısa bir aralık seçin.",
       "save": "Tercihleri kaydet",
       "saved": "Bildirim tercihleriniz kaydedildi."
     },

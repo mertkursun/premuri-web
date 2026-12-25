@@ -114,6 +114,18 @@ describe("patient edit dialog: region / unit", () => {
     expect(await dialog.findByText("Bu işlem için yetkiniz yok. Kurum sahibine ya da yöneticinize başvurun.")).toBeTruthy();
   });
 
+  it("says that the contract ended when the server refuses the area for it", async () => {
+    fake.state.rpcs.org_set_patient_area = () => {
+      throw new DbError("ORG_CONTRACT_INACTIVE");
+    };
+    const dialog = await open("owner");
+    type("Bölge / birim", "Kanat B");
+    fireEvent.click(dialog.getByRole("button", { name: "Kaydet" }));
+    expect(await dialog.findByText("Kurum sözleşmesi etkin değil. Kurum sahibi Premuri ile iletişime geçmeli.")).toBeTruthy();
+    expect(dialog.getByLabelText("Bölge / birim").getAttribute("aria-invalid")).not.toBe("true");
+    expect((dialog.getByLabelText("Bölge / birim") as HTMLInputElement).value).toBe("Kanat B");
+  });
+
   it("shows the area to a coordinator without a field, and never calls the function", async () => {
     const dialog = await open("coordinator");
     expect(dialog.queryByLabelText("Bölge / birim")).toBeNull();
@@ -161,6 +173,20 @@ describe("staff member page: work phone", () => {
     click("Telefonu kaydet");
     expect(await screen.findByText("Selin Akın için iş telefonu silindi.")).toBeTruthy();
     expect(fake.callsOf("org_set_member_work_phone")).toEqual([{ p_member_id: "m-selin", p_work_phone: null }, { p_member_id: "m-selin", p_work_phone: null }]);
+  });
+
+  it("says that the contract ended when the server refuses the number for it, and shows no number when none comes back", async () => {
+    fake.state.rpcs.org_staff_work_phones = () => [];
+    fake.state.rpcs.org_set_member_work_phone = () => {
+      throw new DbError("ORG_CONTRACT_INACTIVE");
+    };
+    await renderConsole(PAGE);
+    /* An empty answer is "no number", not a failed read: the field is there, empty. */
+    expect((await field()).value).toBe("");
+    type("Telefon numarası", "+90 532 555 01 99");
+    click("Telefonu kaydet");
+    expect(await screen.findByText("Kurum sözleşmesi etkin değil. Kurum sahibi Premuri ile iletişime geçmeli.")).toBeTruthy();
+    expect((await field()).getAttribute("aria-invalid")).not.toBe("true");
   });
 
   it("is neither read nor shown for a coordinator", async () => {

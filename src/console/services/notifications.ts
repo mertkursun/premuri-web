@@ -2,6 +2,7 @@ import {
   DELIVERY_STATUSES, NOTIFY_CHANNELS, NOTIFY_KINDS, NOTIFY_MODES, NOTIFY_STEPS, NOTIFY_TARGETS, STAFF_MODES,
   type Deliveries, type Delivery, type NotifyKind, type NotifyPrefs, type NotifyRule, type NotifyStep, type NotifyTarget,
 } from "../types/notify";
+import { passesQuietHours } from "../lib/notifyModel";
 import { done, hasOnly, isRow, num, oneOf, run, str, strict, type Row } from "./call";
 import type { OrgResult } from "./orgSession";
 import { getSupabase } from "./supabase";
@@ -68,10 +69,10 @@ export function parseDeliveries(data: unknown): Deliveries | null {
   return unread === null || !rows ? null : { unread, rows };
 }
 
-/** The rule as `org_save_notify_rules` reads it. */
+/** The rule as `org_save_notify_rules` reads it. An SOS rule never goes out with `ignores_quiet_hours` false. */
 const toServer = (rule: NotifyRule) => ({
   kind: rule.kind, step: rule.step, channel: rule.channel, targets: [...rule.targets], mode: rule.mode,
-  after_minutes: rule.afterMinutes, daily_at: rule.dailyAt, ignores_quiet_hours: rule.ignoresQuietHours,
+  after_minutes: rule.afterMinutes, daily_at: rule.dailyAt, ignores_quiet_hours: passesQuietHours(rule),
 });
 
 export const fetchNotifyRules = (orgId: string): Promise<OrgResult<NotifyRule[]>> =>

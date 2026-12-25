@@ -8,10 +8,12 @@ vi.mock("../services/supabase", () => ({ getSupabase: () => fake.client }));
 const { renderConsole, click, type } = await import("./renderConsole");
 const { clearFlash } = await import("../hooks/flash");
 const { fetchMyDeliveries, fetchMyNotifyPrefs, fetchNotifyRules, markDeliveriesSeen, parseDeliveries, parseNotifyPrefs, parseRule, saveMyNotifyPrefs, saveNotifyRules } = await import("../services/notifications");
-const { canAddStep, changeCount, DEFAULT_RULES, dropStep, EDITOR_TARGETS, nextStep, putRule, quietProblem, ruleProblems, stepsOf } = await import("../lib/notifyModel");
+const { canAddStep, changeCount, DEFAULT_RULES, dropStep, EDITOR_TARGETS, MAX_QUIET_HOURS, nextStep, putRule, quietProblem, ruleProblems, stepsOf } = await import("../lib/notifyModel");
 const { NOTIFY_KINDS, NOTIFY_TARGETS } = await import("../types/notify");
 
 const SQL = Object.values(import.meta.glob<string>("../../../../premuri/supabase/migrations/20270120000005_*.sql", { query: "?raw", import: "default", eager: true })).join("\n");
+const QUIET_SQL = Object.values(import.meta.glob<string>("../../../../premuri/supabase/migrations/20270120000018_*.sql", { query: "?raw", import: "default", eager: true })).join("\n");
+const CONTRACT_ENDED = "Kurum sözleşmesi etkin değil. Kurum sahibi Premuri ile iletişime geçmeli.";
 
 const ruleRow = (kind: string, step: number, targets: string[], after: number | null, over: Record<string, unknown> = {}) => ({
   org_id: "o1", kind, step, targets, channel: "email", mode: after === null ? "daily" : "delay", after_minutes: after ?? 0, daily_at: after === null ? "09:00:00" : null, ignores_quiet_hours: kind === "sos", ...over,
@@ -127,6 +129,14 @@ describe("notification rule model", () => {
     expect(quietProblem("23:00", "23:00")).toBe("same");
     expect(quietProblem("", "")).toBeNull();
     expect(quietProblem("23:00", "07:00")).toBeNull();
+    /* The window is counted forward from its start, over midnight too; 16 hours is the most (20270120000018). */
+    expect(quietProblem("08:00", "00:00")).toBeNull();
+    expect(quietProblem("20:00", "12:00")).toBeNull();
+    expect(quietProblem("08:00", "00:01")).toBe("long");
+    expect(quietProblem("20:00", "12:01")).toBe("long");
+    expect(quietProblem("07:00", "06:59")).toBe("long");
+    expect(MAX_QUIET_HOURS).toBe(16);
+    if (QUIET_SQL !== "") expect(QUIET_SQL).toContain(`c_max_quiet_minutes constant int := ${MAX_QUIET_HOURS * 60};`);
   });
 });
 
@@ -144,7 +154,7 @@ describe("notification management", () => {
     expect(cell.getAttribute("aria-expanded")).toBe("true");
     const editor = within(document.getElementById(cell.getAttribute("aria-controls") ?? "") as HTMLElement);
     expect(document.activeElement).toBe(editor.getByLabelText("Koordinatörler"));
-    expect(editor.getAllByRole("checkbox").map((box) => box.parentElement?.textContent)).toEqual(["Koordinatörler", "Yöneticiler", "Kurum sahipleri", "Kişinin sessiz saatlerinde de gönder"]);
+    expect(editor.getAllByRole("checkbox").map((box) => box.parentElement?.querySelector("label")?.textContent)).toEqual(["Koordinatörler", "Yöneticiler", "Kurum sahipleri", "Kişinin sessiz saatlerinde de gönder"]);
     expect(editor.queryByText(/Nöbetçi/)).toBeNull();
     expect(editor.getByText("Kanal: e-posta. Telefona bildirim ve SMS yakında eklenecek.")).toBeTruthy();
     fireEvent.click(editor.getByLabelText("Koordinatörler"));
@@ -222,6 +232,41 @@ describe("notification management", () => {
     await waitFor(() => expect(sentRules()).toHaveLength(13));
   });
 
+  it("ticks and locks the quiet-hours box of an SOS step, says why, and never sends false for it", async () => {
+    /* A row stored before the server rule: the box is ticked all the same. */
+    fake.state.tables.org_notification_rules = [ruleRow("sos", 1, ["coordinators"], 0, { ignores_quiet_hours: false }), ruleRow("checkin_missed", 1, ["coordinators"], 15)];
+    await open();
+    fireEvent.click(rulesCard().getByRole("button", { name: "Açık SOS, 1. basamak: Koordinatörler, Hemen · e-posta · sessiz saatte de" }));
+    const sos = screen.getByLabelText("Kişinin sessiz saatlerinde de gönder") as HTMLInputElement;
+    expect([sos.checked, sos.disabled]).toEqual([true, true]);
+    expect(document.getElementById(sos.getAttribute("aria-describedby") ?? "")?.textContent).toBe("Açık SOS sessiz saatte de her zaman gönderilir; bu ayar kapatılamaz.");
+    fireEvent.click(sos);
+    expect(sos.checked).toBe(true);
+    click("Tamam");
+    fireEvent.click(rulesCard().getByRole("button", { name: /^İyiyim gelmedi, 1\. basamak/ }));
+    const other = screen.getByLabelText("Kişinin sessiz saatlerinde de gönder") as HTMLInputElement;
+    expect([other.checked, other.disabled, other.getAttribute("aria-describedby")]).toEqual([false, false, null]);
+    click("Tamam");
+    fireEvent.click(rulesCard().getByRole("button", { name: "Kuralları kaydet" }));
+    await waitFor(() => expect(sentRules()).toHaveLength(2));
+    expect(sentRules().map((rule) => [rule.kind, rule.ignores_quiet_hours])).toEqual([["sos", true], ["checkin_missed", false]]);
+    await saveNotifyRules("o1", [{ kind: "sos", step: 1, channel: "email", targets: ["owners"], mode: "delay", afterMinutes: 0, dailyAt: null, ignoresQuietHours: false }]);
+    expect(sentRules()).toEqual([expect.objectContaining({ kind: "sos", ignores_quiet_hours: true })]);
+  });
+
+  it("says that the contract ended when the server refuses the rules for it, and keeps the draft", async () => {
+    fake.state.rpcs.org_save_notify_rules = () => {
+      throw new DbError("ORG_CONTRACT_INACTIVE");
+    };
+    await open();
+    fireEvent.click(rulesCard().getByRole("button", { name: /^Açık SOS, 2\. basamak/ }));
+    type("Kaç dakika sonra", "20");
+    click("Tamam");
+    fireEvent.click(rulesCard().getByRole("button", { name: "Kuralları kaydet" }));
+    expect(await rulesCard().findByText(CONTRACT_ENDED)).toBeTruthy();
+    expect(rulesCard().getByRole("button", { name: /^Açık SOS, 2\. basamak: Yöneticiler, 20 dk sonra/ })).toBeTruthy();
+  });
+
   it("shows plain text and no action to a coordinator", async () => {
     await open("coordinator");
     expect(rulesCard().getByText("Kuralları kurum sahibi ve yöneticiler değiştirir.")).toBeTruthy();
@@ -273,6 +318,20 @@ describe("my notifications", () => {
     fireEvent.change(prefsCard().getByLabelText("Sessiz saat başlangıcı"), { target: { value: "" } });
     fireEvent.click(prefsCard().getByRole("button", { name: "Tercihleri kaydet" }));
     await waitFor(() => expect(fake.callsOf("org_save_my_notify_prefs")).toEqual([{ p_org_id: "o1", p_email_kinds: ["sos", "dose_late"], p_quiet_from: null, p_quiet_to: null }]));
+  });
+
+  it("names a quiet window longer than 16 hours before anything is sent, then saves a shorter one", async () => {
+    await openSettings();
+    fireEvent.change(await prefsCard().findByLabelText("Sessiz saat başlangıcı"), { target: { value: "08:00" } });
+    fireEvent.change(prefsCard().getByLabelText("Sessiz saat bitişi"), { target: { value: "07:00" } });
+    fireEvent.click(prefsCard().getByRole("button", { name: "Tercihleri kaydet" }));
+    expect(await prefsCard().findByText("Sessiz saat aralığı en fazla 16 saat olabilir. Daha kısa bir aralık seçin.")).toBeTruthy();
+    expect(prefsCard().getByLabelText("Sessiz saat bitişi").getAttribute("aria-invalid")).toBe("true");
+    expect(fake.callsOf("org_save_my_notify_prefs")).toEqual([]);
+    fireEvent.change(prefsCard().getByLabelText("Sessiz saat bitişi"), { target: { value: "00:00" } });
+    expect(prefsCard().queryByText(/en fazla 16 saat/)).toBeNull();
+    fireEvent.click(prefsCard().getByRole("button", { name: "Tercihleri kaydet" }));
+    await waitFor(() => expect(fake.callsOf("org_save_my_notify_prefs")).toEqual([{ p_org_id: "o1", p_email_kinds: ["sos", "visit_missed"], p_quiet_from: "08:00", p_quiet_to: "00:00" }]));
   });
 
   it("says why when the server refuses, and offers a retry when the read fails", async () => {

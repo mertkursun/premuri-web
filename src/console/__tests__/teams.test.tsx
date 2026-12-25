@@ -236,6 +236,51 @@ describe("teams page", () => {
     await waitFor(() => expect(fake.callsOf("org_restore_team")).toEqual([{ p_team_id: "t3" }]));
   });
 
+  describe("after the contract ended", () => {
+    const CONTRACT_ENDED = "Kurum sözleşmesi etkin değil. Kurum sahibi Premuri ile iletişime geçmeli.";
+    const refuse = () => {
+      throw new DbError("ORG_CONTRACT_INACTIVE");
+    };
+
+    it("passes the code of every refused team write on", async () => {
+      for (const name of ["org_save_team", "org_restore_team", "org_set_team_members", "org_set_team_patients"]) fake.state.rpcs[name] = refuse;
+      const results = [await saveTeam("o1", null, "Üsküdar"), await restoreTeam("t3"), await setTeamMembers("t1", ["m-selin"]), await setTeamPatients("t1", ["p-1"])];
+      expect(results.map((result) => (result.ok ? null : result.error.messageKey))).toEqual(Array(4).fill("errors.org.ORG_CONTRACT_INACTIVE"));
+    });
+
+    it("says so in the create dialog and keeps the name", async () => {
+      fake.state.rpcs.org_save_team = refuse;
+      await renderConsole("/console/teams");
+      await screen.findByRole("link", { name: "Kadıköy" });
+      click("Ekip oluştur");
+      const dialog = within(screen.getByRole("dialog"));
+      type("Ekip adı", "Üsküdar");
+      fireEvent.click(dialog.getByRole("button", { name: "Ekibi oluştur" }));
+      expect(await dialog.findByText(CONTRACT_ENDED)).toBeTruthy();
+      expect((dialog.getByLabelText("Ekip adı") as HTMLInputElement).value).toBe("Üsküdar");
+    });
+
+    it("says so when a team is brought back from the archive", async () => {
+      fake.state.rpcs.org_restore_team = refuse;
+      await renderConsole("/console/teams");
+      await screen.findByRole("link", { name: "Kadıköy" });
+      fireEvent.click(within(screen.getByRole("group", { name: "Ekip listesi" })).getByRole("button", { name: /^Arşiv/ }));
+      fireEvent.click(await screen.findByRole("button", { name: "Eski ekip ekibini geri al" }));
+      expect(await screen.findByText(CONTRACT_ENDED)).toBeTruthy();
+    });
+
+    it.each([["Personeli düzenle", "org_set_team_members", /Burak Tuna/], ["Hastaları düzenle", "org_set_team_patients", /Zehra Kılıç/]] as const)("says so in the dialog of '%s'", async (button, rpc, option) => {
+      fake.state.rpcs[rpc] = refuse;
+      await renderConsole("/console/teams?team=t1");
+      click(await screen.findByRole("button", { name: button }).then(() => button));
+      const dialog = within(screen.getByRole("dialog"));
+      fireEvent.click(await dialog.findByRole("option", { name: option }));
+      fireEvent.click(dialog.getByRole("button", { name: "Değişiklikleri kaydet" }));
+      expect(await dialog.findByText(CONTRACT_ENDED)).toBeTruthy();
+      expect(fake.callsOf(rpc)).toHaveLength(1);
+    });
+  });
+
   it("is in the menu of every console role, the bulk screen only behind the staff list", async () => {
     await renderConsole("/console/teams", "coordinator");
     const rail = within(screen.getByRole("navigation", { name: /./ }));

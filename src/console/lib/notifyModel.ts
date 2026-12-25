@@ -96,11 +96,27 @@ export function ruleProblems(rules: readonly NotifyRule[]): RuleProblem[] {
   return [...own, ...order];
 }
 
-export type QuietProblem = "half" | "same";
-/** Both hours or neither, and not the same hour (`org_save_my_notify_prefs`). */
+/** An open SOS passes over quiet hours whatever the stored rule says (`org_save_notify_rules` writes true for it). */
+export const passesQuietHours = (item: Pick<NotifyRule, "kind" | "ignoresQuietHours">): boolean => item.kind === "sos" || item.ignoresQuietHours;
+
+/** The longest quiet window `org_save_my_notify_prefs` takes (20270120000018). */
+export const MAX_QUIET_HOURS = 16;
+const MINUTES_PER_HOUR = 60;
+const MINUTES_PER_DAY = 24 * MINUTES_PER_HOUR;
+const minutesOf = (value: string): number => {
+  const [hours, minutes] = value.split(":").map(Number);
+  return hours * MINUTES_PER_HOUR + minutes;
+};
+/** The window may cross midnight: its length is counted forward from its start. */
+export const quietMinutes = (from: string, to: string): number => (minutesOf(to) - minutesOf(from) + MINUTES_PER_DAY) % MINUTES_PER_DAY;
+
+export type QuietProblem = "half" | "same" | "long";
+/** Both hours or neither, not the same hour, and no window longer than 16 hours (`org_save_my_notify_prefs`). */
 export function quietProblem(from: string, to: string): QuietProblem | null {
   if ((from === "") !== (to === "")) return "half";
-  return from !== "" && from === to ? "same" : null;
+  if (from === "") return null;
+  if (from === to) return "same";
+  return quietMinutes(from, to) > MAX_QUIET_HOURS * MINUTES_PER_HOUR ? "long" : null;
 }
 
 /** Deliveries newer than the last "seen" come first in the answer, so the first `unread` rows are the new ones. */

@@ -78,6 +78,11 @@ describe("bulk assignment services", () => {
     });
   });
 
+  it("reads a candidate without a seat count (contract ended) and an empty list as answers, not failures", () => {
+    expect(parseCandidates({ is_truncated: false, candidates: [candidate("1", "Ayten Demir", { caregiver_count: null })] })?.candidates[0]).toMatchObject({ hasConsent: true, caregiverCount: null, caregiverLimit: 12 });
+    expect(parseCandidates({ is_truncated: false, candidates: [] })).toEqual({ candidates: [], isTruncated: false });
+  });
+
   it("refuses an answer it does not fully understand", async () => {
     expect(parseBulkAssign({ ...DRY, surprise: 1 })).toBeNull();
     expect(parseBulkAssign({ ...DRY, assigned: "1" })).toBeNull();

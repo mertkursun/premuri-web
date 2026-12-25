@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { isSummaryOnly, MAX_AFTER_MINUTES, MAX_TARGETS, ruleProblem, TARGET_ROLE, targetChoices } from "../../lib/notifyModel";
+import { isSummaryOnly, MAX_AFTER_MINUTES, MAX_TARGETS, passesQuietHours, ruleProblem, TARGET_ROLE, targetChoices } from "../../lib/notifyModel";
 import type { ConsoleRole } from "../../types/org";
 import type { NotifyMode, NotifyRule, NotifyTarget } from "../../types/notify";
 import { Button } from "../ui/Button";
@@ -28,7 +28,9 @@ export function RuleStepEditor({ id, rule, emptyRoles, onRemove, onDone, onCance
   const [mode, setMode] = useState<NotifyMode>(rule.mode);
   const [minutes, setMinutes] = useState(String(rule.afterMinutes));
   const [dailyAt, setDailyAt] = useState(rule.dailyAt ?? "09:00");
-  const [ignoresQuietHours, setIgnoresQuietHours] = useState(rule.ignoresQuietHours);
+  /* The server always passes an open SOS over quiet hours: the box is ticked and cannot be changed. */
+  const isQuietFixed = rule.kind === "sos";
+  const [ignoresQuietHours, setIgnoresQuietHours] = useState(passesQuietHours(rule));
   const [problem, setProblem] = useState<"targets" | "range" | "time" | null>(null);
   const first = useRef<HTMLInputElement>(null);
   useEffect(() => first.current?.focus(), []);
@@ -36,7 +38,7 @@ export function RuleStepEditor({ id, rule, emptyRoles, onRemove, onDone, onCance
   const modes: NotifyMode[] = isSummaryOnly(rule.kind) ? ["daily"] : rule.step === 1 ? ["delay", "daily"] : ["delay"];
   const nobody = (emptyRoles ?? []).filter((role) => targets.some((target) => TARGET_ROLE[target] === role));
   const done = () => {
-    const next: NotifyRule = { ...rule, targets: [...targets], mode, ignoresQuietHours, afterMinutes: mode === "delay" && WHOLE.test(minutes.trim()) ? Number(minutes.trim()) : mode === "delay" ? -1 : 0, dailyAt: mode === "daily" ? dailyAt : null };
+    const next: NotifyRule = { ...rule, targets: [...targets], mode, ignoresQuietHours: isQuietFixed || ignoresQuietHours, afterMinutes: mode === "delay" && WHOLE.test(minutes.trim()) ? Number(minutes.trim()) : mode === "delay" ? -1 : 0, dailyAt: mode === "daily" ? dailyAt : null };
     const found = ruleProblem(next);
     setProblem(found && found.code !== "summary" ? found.code : null);
     if (!found) onDone(next);
@@ -86,8 +88,9 @@ export function RuleStepEditor({ id, rule, emptyRoles, onRemove, onDone, onCance
       </div>
       <p className="pc-caption">{t("notify.editor.channel")}</p>
       <div className="pc-check">
-        <input id={`${id}-quiet`} type="checkbox" checked={ignoresQuietHours} onChange={(event) => setIgnoresQuietHours(event.target.checked)} />
+        <input id={`${id}-quiet`} type="checkbox" checked={isQuietFixed || ignoresQuietHours} disabled={isQuietFixed} aria-describedby={isQuietFixed ? `${id}-quiet-why` : undefined} onChange={(event) => setIgnoresQuietHours(event.target.checked)} />
         <label htmlFor={`${id}-quiet`}>{t("notify.editor.quiet")}</label>
+        {isQuietFixed ? <p className="pc-caption pc-prefs__why" id={`${id}-quiet-why`}>{t("notify.editor.quietSos")}</p> : null}
       </div>
       {nobody.map((role) => <Notice key={role} tone="info">{t("notify.editor.nobody", { role: t(`notify.editor.roleName.${role}`) })}</Notice>)}
       <div className="pc-actions pc-rule-editor__actions">

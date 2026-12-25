@@ -2050,6 +2050,7 @@
       "timeMissing": "Enter the summary time.",
       "channel": "Channel: e-mail. Phone notifications and SMS are coming later.",
       "quiet": "Send during the person's quiet hours too",
+      "quietSos": "An open SOS is always sent during quiet hours; this cannot be turned off.",
       "remove": "Remove the step",
       "done": "Done",
       "noTarget": "Choose at least one recipient group.",
@@ -2071,6 +2072,7 @@
       "sosNote": "An open SOS is sent during quiet hours too.",
       "half": "Enter both hours for quiet hours, or leave both empty.",
       "same": "The start and the end cannot be the same.",
+      "long": "Quiet hours can last {{hours}} hours at most. Choose a shorter window.",
       "save": "Save preferences",
       "saved": "Your notification preferences were saved."
     },

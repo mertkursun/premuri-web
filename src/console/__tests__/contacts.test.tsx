@@ -192,6 +192,7 @@ describe("settings: organization emergency line", () => {
       ["ORG_LINE_LIMIT", "Kurum en çok 200 hat tutabilir. Yeni hat eklemek yerine kapalı bir hattı düzenleyip açın."],
       ["ORG_LINE_SCOPE_FIXED", "Bir hattın kapsamı sonradan değişmez. Başka kapsam için yeni bir hat ekleyin."],
       ["ORG_TEAM_ARCHIVED", "Bu ekip arşivde."],
+      ["ORG_CONTRACT_INACTIVE", "Kurum sözleşmesi etkin değil. Kurum sahibi Premuri ile iletişime geçmeli."],
       ["NOT_FOUND", "Bu kayıt artık yok."],
       ["INVALID_INPUT", "Girilen"],
       ["NOT_ALLOWED", "yetki"],

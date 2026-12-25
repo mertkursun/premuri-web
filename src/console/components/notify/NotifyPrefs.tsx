@@ -5,7 +5,7 @@ import { useMyNotifyPrefs } from "../../hooks/orgQueries";
 import { keys } from "../../hooks/queryKeys";
 import { useOrgAction } from "../../hooks/useOrgAction";
 import { useOrgScope } from "../../hooks/useOrgScope";
-import { quietProblem, type QuietProblem } from "../../lib/notifyModel";
+import { MAX_QUIET_HOURS, quietProblem, type QuietProblem } from "../../lib/notifyModel";
 import { saveMyNotifyPrefs } from "../../services/notifications";
 import { NOTIFY_KINDS, type NotifyKind, type NotifyPrefs } from "../../types/notify";
 import { SettingsCard } from "../settings/SettingsCard";
@@ -84,7 +84,7 @@ function PrefsForm({ saved, onDirty }: { saved: NotifyPrefs; onDirty: DirtyGuard
       </fieldset>
       <div className="pc-prefs__quiet">
         <TextField id="notify-quiet-from" type="time" label={t("notify.prefs.quietFrom")} value={quietFrom} onChange={(event) => { setQuietFrom(event.target.value); touch(); }} />
-        <TextField id="notify-quiet-to" type="time" label={t("notify.prefs.quietTo")} value={quietTo} hint={t("notify.prefs.quietHint", { timeZone: saved.timeZone })} error={problem ? t(`notify.prefs.${problem}`) : null} onChange={(event) => { setQuietTo(event.target.value); touch(); }} />
+        <TextField id="notify-quiet-to" type="time" label={t("notify.prefs.quietTo")} value={quietTo} hint={t("notify.prefs.quietHint", { timeZone: saved.timeZone })} error={problem ? t(`notify.prefs.${problem}`, { hours: MAX_QUIET_HOURS }) : null} onChange={(event) => { setQuietTo(event.target.value); touch(); }} />
       </div>
       <Notice tone="info">{t("notify.prefs.sosNote")}</Notice>
       {saving.error ? <OrgErrorNotice error={saving.error} /> : null}

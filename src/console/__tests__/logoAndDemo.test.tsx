@@ -130,6 +130,7 @@ describe("organization logo in settings", () => {
     ["ORG_LOGO_NOT_FOUND", "Yüklenen dosya bulunamadı. Logoyu yeniden yükleyin."],
     ["ORG_LOGO_PATH_INVALID", "Logo kaydedilemedi. Dosyayı yeniden yükleyin."],
     ["ORG_DEMO_READ_ONLY", DEMO_MESSAGE],
+    ["ORG_CONTRACT_INACTIVE", "Kurum sözleşmesi etkin değil. Kurum sahibi Premuri ile iletişime geçmeli."],
   ])("says what happened when the server answers %s", async (code, message) => {
     fake.state.rpcs.org_set_logo = () => {
       throw new DbError(code);
