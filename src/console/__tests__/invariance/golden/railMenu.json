@@ -1,0 +1,253 @@
+[
+  {
+    "role": "owner",
+    "menu": [
+      {
+        "id": "overview",
+        "labelKey": "overview",
+        "href": "/console",
+        "section": "operations"
+      },
+      {
+        "id": "alerts",
+        "labelKey": "alerts",
+        "href": "/console/alerts",
+        "section": "operations"
+      },
+      {
+        "id": "patients",
+        "labelKey": "patients",
+        "href": "/console?view=manage",
+        "section": "operations"
+      },
+      {
+        "id": "schedule",
+        "labelKey": "schedule",
+        "href": "/console/schedule",
+        "section": "operations"
+      },
+      {
+        "id": "visits",
+        "labelKey": "visits",
+        "href": "/console/visits",
+        "section": "operations"
+      },
+      {
+        "id": "staff",
+        "labelKey": "staff",
+        "href": "/console/staff",
+        "section": "management"
+      },
+      {
+        "id": "consent",
+        "labelKey": "consent",
+        "href": "/console?view=consent",
+        "section": "management"
+      },
+      {
+        "id": "reports",
+        "labelKey": "reports",
+        "href": "/console/reports",
+        "section": "management"
+      },
+      {
+        "id": "audit",
+        "labelKey": "audit",
+        "href": "/console/audit",
+        "section": "management"
+      },
+      {
+        "id": "billing",
+        "labelKey": "billing",
+        "href": "/console/billing",
+        "section": "management"
+      },
+      {
+        "id": "settings",
+        "labelKey": "settings",
+        "href": "/console/settings",
+        "section": "management"
+      }
+    ],
+    "canOpen": [
+      "/console",
+      "/console/login",
+      "/console/login/mfa",
+      "/console/login/mfa-setup",
+      "/console/login/backup-codes",
+      "/console/login/forgot",
+      "/console/login/reset",
+      "/console/login/org",
+      "/console/login/invite",
+      "/console/login/confidentiality",
+      "/console/alerts",
+      "/console/patients",
+      "/console/patients/new",
+      "/console/staff",
+      "/console/schedule",
+      "/console/visits",
+      "/console/reports",
+      "/console/audit",
+      "/console/settings",
+      "/console/billing"
+    ]
+  },
+  {
+    "role": "manager",
+    "menu": [
+      {
+        "id": "overview",
+        "labelKey": "overview",
+        "href": "/console",
+        "section": "operations"
+      },
+      {
+        "id": "alerts",
+        "labelKey": "alerts",
+        "href": "/console/alerts",
+        "section": "operations"
+      },
+      {
+        "id": "patients",
+        "labelKey": "patients",
+        "href": "/console?view=manage",
+        "section": "operations"
+      },
+      {
+        "id": "schedule",
+        "labelKey": "schedule",
+        "href": "/console/schedule",
+        "section": "operations"
+      },
+      {
+        "id": "visits",
+        "labelKey": "visits",
+        "href": "/console/visits",
+        "section": "operations"
+      },
+      {
+        "id": "staff",
+        "labelKey": "staff",
+        "href": "/console/staff",
+        "section": "management"
+      },
+      {
+        "id": "consent",
+        "labelKey": "consent",
+        "href": "/console?view=consent",
+        "section": "management"
+      },
+      {
+        "id": "reports",
+        "labelKey": "reports",
+        "href": "/console/reports",
+        "section": "management"
+      },
+      {
+        "id": "audit",
+        "labelKey": "audit",
+        "href": "/console/audit",
+        "section": "management"
+      },
+      {
+        "id": "settings",
+        "labelKey": "settings",
+        "href": "/console/settings",
+        "section": "management"
+      }
+    ],
+    "canOpen": [
+      "/console",
+      "/console/login",
+      "/console/login/mfa",
+      "/console/login/mfa-setup",
+      "/console/login/backup-codes",
+      "/console/login/forgot",
+      "/console/login/reset",
+      "/console/login/org",
+      "/console/login/invite",
+      "/console/login/confidentiality",
+      "/console/alerts",
+      "/console/patients",
+      "/console/patients/new",
+      "/console/staff",
+      "/console/schedule",
+      "/console/visits",
+      "/console/reports",
+      "/console/audit",
+      "/console/settings"
+    ]
+  },
+  {
+    "role": "coordinator",
+    "menu": [
+      {
+        "id": "overview",
+        "labelKey": "overview",
+        "href": "/console",
+        "section": "operations"
+      },
+      {
+        "id": "alerts",
+        "labelKey": "alerts",
+        "href": "/console/alerts",
+        "section": "operations"
+      },
+      {
+        "id": "patients",
+        "labelKey": "patients",
+        "href": "/console?view=manage",
+        "section": "operations"
+      },
+      {
+        "id": "schedule",
+        "labelKey": "schedule",
+        "href": "/console/schedule",
+        "section": "operations"
+      },
+      {
+        "id": "visits",
+        "labelKey": "visits",
+        "href": "/console/visits",
+        "section": "operations"
+      },
+      {
+        "id": "consent",
+        "labelKey": "consent",
+        "href": "/console?view=consent",
+        "section": "management"
+      },
+      {
+        "id": "reports",
+        "labelKey": "reports",
+        "href": "/console/reports",
+        "section": "management"
+      },
+      {
+        "id": "settings",
+        "labelKey": "settings",
+        "href": "/console/settings",
+        "section": "management"
+      }
+    ],
+    "canOpen": [
+      "/console",
+      "/console/login",
+      "/console/login/mfa",
+      "/console/login/mfa-setup",
+      "/console/login/backup-codes",
+      "/console/login/forgot",
+      "/console/login/reset",
+      "/console/login/org",
+      "/console/login/invite",
+      "/console/login/confidentiality",
+      "/console/alerts",
+      "/console/patients",
+      "/console/patients/new",
+      "/console/schedule",
+      "/console/visits",
+      "/console/reports",
+      "/console/settings"
+    ]
+  }
+]

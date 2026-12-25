@@ -1,0 +1,509 @@
+{
+  "fetchStaff": [
+    [
+      [
+        "from",
+        "org_members"
+      ],
+      [
+        "select",
+        "id, user_id, role, status, joined_at, offboarded_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "joined_at"
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ],
+    [
+      [
+        "rpc",
+        "org_staff_directory",
+        {
+          "p_org_id": "org-1",
+          "p_after_member_id": null
+        }
+      ]
+    ],
+    [
+      [
+        "from",
+        "org_visits"
+      ],
+      [
+        "select",
+        "caregiver_user_id, caregiver_name_snapshot, check_in_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "check_in_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "limit",
+        1000
+      ]
+    ]
+  ],
+  "fetchStaffWithoutDirectory": [
+    [
+      [
+        "from",
+        "org_members"
+      ],
+      [
+        "select",
+        "id, user_id, role, status, joined_at, offboarded_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "joined_at"
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ],
+    [
+      [
+        "from",
+        "org_visits"
+      ],
+      [
+        "select",
+        "caregiver_user_id, caregiver_name_snapshot, check_in_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "check_in_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "limit",
+        1000
+      ]
+    ]
+  ],
+  "fetchSeatUsage": [
+    [
+      [
+        "rpc",
+        "org_seat_usage",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "fetchPendingInvites": [
+    [
+      [
+        "from",
+        "org_member_invites_public"
+      ],
+      [
+        "select",
+        "id, email, role, expires_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "is",
+        "accepted_at",
+        null
+      ],
+      [
+        "is",
+        "revoked_at",
+        null
+      ],
+      [
+        "order",
+        "expires_at"
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchScheduledShifts": [
+    [
+      [
+        "from",
+        "org_shifts"
+      ],
+      [
+        "select",
+        "id, group_id, org_patient_id, caregiver_user_id, starts_at, ends_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "status",
+        "scheduled"
+      ],
+      [
+        "gte",
+        "starts_at",
+        "2026-11-01T00:00:00.000Z"
+      ],
+      [
+        "lt",
+        "starts_at",
+        "2026-12-01T00:00:00.000Z"
+      ],
+      [
+        "order",
+        "starts_at"
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchLastVisits": [
+    [
+      [
+        "from",
+        "org_visits"
+      ],
+      [
+        "select",
+        "id, check_in_at, check_out_at, status, org_patients(display_name)"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "caregiver_user_id",
+        "user-1"
+      ],
+      [
+        "order",
+        "check_in_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "limit",
+        5
+      ]
+    ]
+  ],
+  "cancelInvite": [
+    [
+      [
+        "rpc",
+        "org_cancel_staff_invite",
+        {
+          "p_invite_id": "invite-1"
+        }
+      ]
+    ]
+  ],
+  "fetchOffboardImpact": [
+    [
+      [
+        "from",
+        "care_group_members"
+      ],
+      [
+        "select",
+        "id",
+        {
+          "count": "exact",
+          "head": true
+        }
+      ],
+      [
+        "eq",
+        "org_member_id",
+        "member-1"
+      ]
+    ],
+    [
+      [
+        "from",
+        "org_shifts"
+      ],
+      [
+        "select",
+        "id",
+        {
+          "count": "exact",
+          "head": true
+        }
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "caregiver_user_id",
+        "user-1"
+      ],
+      [
+        "eq",
+        "status",
+        "scheduled"
+      ],
+      [
+        "gt",
+        "starts_at",
+        "2026-11-10T09:00:00.000Z"
+      ]
+    ],
+    [
+      [
+        "from",
+        "org_visits"
+      ],
+      [
+        "select",
+        "id",
+        {
+          "count": "exact",
+          "head": true
+        }
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "caregiver_user_id",
+        "user-1"
+      ],
+      [
+        "eq",
+        "status",
+        "open"
+      ]
+    ],
+    [
+      [
+        "from",
+        "org_member_invites_public"
+      ],
+      [
+        "select",
+        "id",
+        {
+          "count": "exact",
+          "head": true
+        }
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "email",
+        "a@example.com"
+      ],
+      [
+        "is",
+        "accepted_at",
+        null
+      ],
+      [
+        "is",
+        "revoked_at",
+        null
+      ]
+    ]
+  ],
+  "assignStaff": [
+    [
+      [
+        "rpc",
+        "org_assign_staff",
+        {
+          "p_group_id": "group-1",
+          "p_member_id": "member-1",
+          "p_group_role": "caregiver"
+        }
+      ]
+    ]
+  ],
+  "unassignStaff": [
+    [
+      [
+        "rpc",
+        "org_unassign_staff",
+        {
+          "p_group_id": "group-1",
+          "p_member_id": "member-1"
+        }
+      ]
+    ]
+  ],
+  "setMemberRole": [
+    [
+      [
+        "rpc",
+        "org_set_member_role",
+        {
+          "p_member_id": "member-1",
+          "p_role": "coordinator"
+        }
+      ]
+    ]
+  ],
+  "offboardMember": [
+    [
+      [
+        "rpc",
+        "org_offboard_member",
+        {
+          "p_member_id": "member-1"
+        }
+      ]
+    ]
+  ],
+  "fetchFamilySeats": [
+    [
+      [
+        "rpc",
+        "org_family_seats",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "removeFamilySeat": [
+    [
+      [
+        "rpc",
+        "org_remove_family_seat",
+        {
+          "p_seat_id": "seat-1"
+        }
+      ]
+    ]
+  ],
+  "fetchStepStatus": [
+    [
+      [
+        "rpc",
+        "org_staff_step_status",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "confirmStaffStep": [
+    [
+      [
+        "rpc",
+        "org_confirm_staff_step",
+        {
+          "p_member_id": "member-1"
+        }
+      ]
+    ]
+  ],
+  "fetchRecentJoins": [
+    [
+      [
+        "rpc",
+        "org_staff_recent_joins",
+        {
+          "p_member_id": "member-1"
+        }
+      ]
+    ]
+  ],
+  "removeGroupPerson": [
+    [
+      [
+        "rpc",
+        "org_remove_group_person",
+        {
+          "p_seat_id": "seat-1"
+        }
+      ]
+    ]
+  ],
+  "resetConsoleStep": [
+    [
+      [
+        "invoke",
+        "org-console-step-reset",
+        {
+          "body": {
+            "memberId": "member-1"
+          }
+        }
+      ]
+    ]
+  ]
+}

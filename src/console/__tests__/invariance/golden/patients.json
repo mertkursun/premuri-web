@@ -1,0 +1,310 @@
+{
+  "fetchGroupOverview": [
+    [
+      [
+        "rpc",
+        "console_group_overview",
+        {
+          "p_org_id": "org-1",
+          "p_limit": 500,
+          "p_offset": 0
+        }
+      ]
+    ]
+  ],
+  "fetchGroupDetail": [
+    [
+      [
+        "rpc",
+        "console_group_detail",
+        {
+          "p_group_id": "group-1"
+        }
+      ]
+    ]
+  ],
+  "fetchPatients": [
+    [
+      [
+        "from",
+        "org_patients"
+      ],
+      [
+        "select",
+        "id, group_id, display_name, external_ref, address_line, has_geo, status, created_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "display_name"
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchPatientByGroup": [
+    [
+      [
+        "from",
+        "org_patients"
+      ],
+      [
+        "select",
+        "id, group_id, display_name, external_ref, address_line, has_geo, status, created_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "group_id",
+        "group-1"
+      ],
+      [
+        "maybeSingle"
+      ]
+    ]
+  ],
+  "fetchConsents": [
+    [
+      [
+        "from",
+        "org_group_consents"
+      ],
+      [
+        "select",
+        "id, group_id, status, method, subject, subject_user_id, subject_name_snapshot, attested_by, document_ref, signed_on, requested_at, granted_at, revoked_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "requested_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchGroupConsents": [
+    [
+      [
+        "from",
+        "org_group_consents"
+      ],
+      [
+        "select",
+        "id, group_id, status, method, subject, subject_user_id, subject_name_snapshot, attested_by, document_ref, signed_on, requested_at, granted_at, revoked_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "group_id",
+        "group-1"
+      ],
+      [
+        "order",
+        "requested_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchStaffLinks": [
+    [
+      [
+        "from",
+        "care_group_members"
+      ],
+      [
+        "select",
+        "group_id, org_member_id, role, joined_at, org_members!inner(org_id)"
+      ],
+      [
+        "eq",
+        "org_members.org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "createPatientGroup": [
+    [
+      [
+        "rpc",
+        "org_create_patient_group",
+        {
+          "p_org_id": "org-1",
+          "p_display_name": "Name",
+          "p_external_ref": null,
+          "p_address_line": "Street",
+          "p_geo_lat": 1,
+          "p_geo_lng": 2
+        }
+      ]
+    ]
+  ],
+  "updatePatient": [
+    [
+      [
+        "from",
+        "org_patients"
+      ],
+      [
+        "update",
+        {
+          "display_name": "Name",
+          "external_ref": "r1"
+        }
+      ],
+      [
+        "eq",
+        "id",
+        "patient-1"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "select",
+        "id"
+      ]
+    ]
+  ],
+  "createFamilyInvite": [
+    [
+      [
+        "rpc",
+        "org_create_family_invite",
+        {
+          "p_group_id": "group-1",
+          "p_role": "viewer"
+        }
+      ]
+    ]
+  ],
+  "fetchConsentCandidates": [
+    [
+      [
+        "rpc",
+        "org_consent_candidates",
+        {
+          "p_group_id": "group-1"
+        }
+      ]
+    ]
+  ],
+  "requestConsent": [
+    [
+      [
+        "rpc",
+        "request_org_consent",
+        {
+          "p_group_id": "group-1",
+          "p_subject_user_id": "user-1"
+        }
+      ]
+    ]
+  ],
+  "attestConsent": [
+    [
+      [
+        "rpc",
+        "org_attest_consent",
+        {
+          "p_group_id": "group-1",
+          "p_document_ref": "doc-1",
+          "p_signed_on": "2026-11-01",
+          "p_subject": "patient"
+        }
+      ]
+    ]
+  ],
+  "revokeConsent": [
+    [
+      [
+        "rpc",
+        "revoke_org_consent",
+        {
+          "p_group_id": "group-1"
+        }
+      ]
+    ]
+  ],
+  "countGroupFutureShifts": [
+    [
+      [
+        "from",
+        "org_shifts"
+      ],
+      [
+        "select",
+        "id",
+        {
+          "count": "exact",
+          "head": true
+        }
+      ],
+      [
+        "eq",
+        "group_id",
+        "group-1"
+      ],
+      [
+        "eq",
+        "status",
+        "scheduled"
+      ],
+      [
+        "gt",
+        "starts_at",
+        "2026-11-10T09:00:00.000Z"
+      ]
+    ]
+  ]
+}

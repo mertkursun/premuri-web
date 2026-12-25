@@ -1,0 +1,128 @@
+{
+  "fetchLiveAlerts": [
+    [
+      [
+        "from",
+        "org_alerts"
+      ],
+      [
+        "select",
+        "id, group_id, kind, status, occurred_at, acknowledged_by, acknowledged_at, resolved_by, resolved_at, org_patients(display_name, external_ref, address_line)"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "neq",
+        "status",
+        "resolved"
+      ],
+      [
+        "order",
+        "occurred_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchResolvedAlerts": [
+    [
+      [
+        "from",
+        "org_alerts"
+      ],
+      [
+        "select",
+        "id, group_id, kind, status, occurred_at, acknowledged_by, acknowledged_at, resolved_by, resolved_at, org_patients(display_name, external_ref, address_line)"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "status",
+        "resolved"
+      ],
+      [
+        "gte",
+        "resolved_at",
+        "2026-11-01T00:00:00.000Z"
+      ],
+      [
+        "order",
+        "resolved_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "acknowledgeAlert": [
+    [
+      [
+        "rpc",
+        "acknowledge_org_alert",
+        {
+          "p_alert_id": "alert-1"
+        }
+      ]
+    ]
+  ],
+  "resolveAlert": [
+    [
+      [
+        "rpc",
+        "resolve_org_alert",
+        {
+          "p_alert_id": "alert-1"
+        }
+      ]
+    ]
+  ],
+  "subscribeToAlerts": [
+    [
+      [
+        "channel",
+        "pc-alerts:org-1"
+      ],
+      [
+        "on",
+        "postgres_changes",
+        {
+          "event": "*",
+          "schema": "public",
+          "table": "org_alerts",
+          "filter": "org_id=eq.org-1"
+        },
+        "<function>"
+      ],
+      [
+        "subscribe",
+        "<function>"
+      ]
+    ]
+  ]
+}

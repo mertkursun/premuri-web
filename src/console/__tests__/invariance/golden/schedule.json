@@ -1,0 +1,242 @@
+{
+  "fetchShiftsBetween": [
+    [
+      [
+        "from",
+        "org_shifts"
+      ],
+      [
+        "select",
+        "id, group_id, org_patient_id, caregiver_user_id, caregiver_name_snapshot, starts_at, ends_at, note"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "status",
+        "scheduled"
+      ],
+      [
+        "gt",
+        "ends_at",
+        "2026-11-01T00:00:00.000Z"
+      ],
+      [
+        "lt",
+        "starts_at",
+        "2026-12-01T00:00:00.000Z"
+      ],
+      [
+        "order",
+        "starts_at"
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "createShift": [
+    [
+      [
+        "from",
+        "org_shifts"
+      ],
+      [
+        "insert",
+        {
+          "org_id": "org-1",
+          "group_id": "group-1",
+          "caregiver_user_id": "user-1",
+          "starts_at": "2026-11-01T00:00:00.000Z",
+          "ends_at": "2026-12-01T00:00:00.000Z",
+          "note": null
+        }
+      ],
+      [
+        "select",
+        "id, group_id, org_patient_id, caregiver_user_id, caregiver_name_snapshot, starts_at, ends_at, note"
+      ]
+    ]
+  ],
+  "updateShift": [
+    [
+      [
+        "from",
+        "org_shifts"
+      ],
+      [
+        "update",
+        {
+          "group_id": "group-1",
+          "caregiver_user_id": "user-1",
+          "starts_at": "2026-11-01T00:00:00.000Z",
+          "ends_at": "2026-12-01T00:00:00.000Z",
+          "note": null
+        }
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "id",
+        "shift-1"
+      ],
+      [
+        "select",
+        "id"
+      ]
+    ]
+  ],
+  "cancelShift": [
+    [
+      [
+        "from",
+        "org_shifts"
+      ],
+      [
+        "update",
+        {
+          "status": "cancelled"
+        }
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "id",
+        "shift-1"
+      ],
+      [
+        "select",
+        "id"
+      ]
+    ]
+  ],
+  "fetchVisits": [
+    [
+      [
+        "from",
+        "org_visits"
+      ],
+      [
+        "select",
+        "id, group_id, caregiver_user_id, caregiver_name_snapshot, shift_id, check_in_at, check_out_at, status, is_offline, is_corrected, check_in_distance_m, check_out_distance_m, location_status_in, location_status_out, created_at, org_patients(display_name)"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "gte",
+        "check_in_at",
+        "2026-11-01T00:00:00.000Z"
+      ],
+      [
+        "lt",
+        "check_in_at",
+        "2026-12-01T00:00:00.000Z"
+      ],
+      [
+        "order",
+        "check_in_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "order",
+        "id"
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchVisit": [
+    [
+      [
+        "from",
+        "org_visits"
+      ],
+      [
+        "select",
+        "id, group_id, caregiver_user_id, caregiver_name_snapshot, shift_id, check_in_at, check_out_at, status, is_offline, is_corrected, check_in_distance_m, check_out_distance_m, location_status_in, location_status_out, created_at, org_patients(display_name)"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "id",
+        "visit-1"
+      ],
+      [
+        "maybeSingle"
+      ]
+    ]
+  ],
+  "fetchCorrections": [
+    [
+      [
+        "from",
+        "org_visit_corrections"
+      ],
+      [
+        "select",
+        "id, visit_id, corrected_by, reason, corrected_at, old_values"
+      ],
+      [
+        "eq",
+        "visit_id",
+        "visit-1"
+      ],
+      [
+        "order",
+        "corrected_at",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "correctVisit": [
+    [
+      [
+        "rpc",
+        "org_correct_visit",
+        {
+          "p_visit_id": "visit-1",
+          "p_patch": {
+            "status": "voided"
+          },
+          "p_reason": "reason"
+        }
+      ]
+    ]
+  ]
+}

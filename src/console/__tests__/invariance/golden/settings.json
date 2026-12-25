@@ -1,0 +1,61 @@
+{
+  "fetchSettings": [
+    [
+      [
+        "from",
+        "organizations"
+      ],
+      [
+        "select",
+        "name, legal_name, timezone, controller_contact_email, visit_location_mode, ai_enabled, dpa_version, dpa_accepted_at, dpa_accepted_by"
+      ],
+      [
+        "eq",
+        "id",
+        "org-1"
+      ],
+      [
+        "maybeSingle"
+      ]
+    ]
+  ],
+  "fetchPolicy": [
+    [
+      [
+        "from",
+        "enterprise_settings"
+      ],
+      [
+        "select",
+        "dpa_version, visit_retention_months, shift_retention_months, alert_retention_months, audit_retention_months, consent_retention_months, usage_retention_months, invite_retention_days, terminated_purge_days"
+      ],
+      [
+        "maybeSingle"
+      ]
+    ]
+  ],
+  "updateSettings": [
+    [
+      [
+        "from",
+        "organizations"
+      ],
+      [
+        "update",
+        {
+          "name": "Name",
+          "timezone": "Europe/Istanbul"
+        }
+      ],
+      [
+        "eq",
+        "id",
+        "org-1"
+      ],
+      [
+        "select",
+        "id"
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "fetchAuditPage": [
+    [
+      [
+        "from",
+        "org_access_log"
+      ],
+      [
+        "select",
+        "id, actor_user_id, actor_role, org_patient_id, action, detail, occurred_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "actor_user_id",
+        "user-1"
+      ],
+      [
+        "eq",
+        "org_patient_id",
+        "patient-1"
+      ],
+      [
+        "gte",
+        "occurred_at",
+        "2026-11-01T00:00:00.000Z"
+      ],
+      [
+        "lt",
+        "occurred_at",
+        "2026-12-01T00:00:00.000Z"
+      ],
+      [
+        "lt",
+        "id",
+        100
+      ],
+      [
+        "order",
+        "id",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "limit",
+        50
+      ]
+    ]
+  ],
+  "fetchAuditPageUnfiltered": [
+    [
+      [
+        "from",
+        "org_access_log"
+      ],
+      [
+        "select",
+        "id, actor_user_id, actor_role, org_patient_id, action, detail, occurred_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "id",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "limit",
+        50
+      ]
+    ]
+  ],
+  "fetchAuditAll": [
+    [
+      [
+        "from",
+        "org_access_log"
+      ],
+      [
+        "select",
+        "id, actor_user_id, actor_role, org_patient_id, action, detail, occurred_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "actor_user_id",
+        "user-1"
+      ],
+      [
+        "eq",
+        "org_patient_id",
+        "patient-1"
+      ],
+      [
+        "gte",
+        "occurred_at",
+        "2026-11-01T00:00:00.000Z"
+      ],
+      [
+        "lt",
+        "occurred_at",
+        "2026-12-01T00:00:00.000Z"
+      ],
+      [
+        "order",
+        "id",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchSettingsChanges": [
+    [
+      [
+        "from",
+        "org_access_log"
+      ],
+      [
+        "select",
+        "id, actor_user_id, actor_role, org_patient_id, action, detail, occurred_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "eq",
+        "action",
+        "settings_change"
+      ],
+      [
+        "order",
+        "id",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "limit",
+        100
+      ]
+    ]
+  ],
+  "verifyChain": [
+    [
+      [
+        "from",
+        "org_access_log"
+      ],
+      [
+        "select",
+        "id, occurred_at"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "id",
+        {
+          "ascending": true
+        }
+      ],
+      [
+        "limit",
+        1
+      ]
+    ],
+    [
+      [
+        "rpc",
+        "verify_org_access_log",
+        {
+          "p_org_id": "org-1",
+          "p_from": "2020-01-01T00:00:00Z",
+          "p_to": "2026-11-10T09:01:00.000Z"
+        }
+      ]
+    ]
+  ],
+  "logExport": [
+    [
+      [
+        "rpc",
+        "org_log_export",
+        {
+          "p_org_id": "org-1",
+          "p_kind": "audit",
+          "p_count": 3
+        }
+      ]
+    ]
+  ]
+}

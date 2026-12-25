@@ -1,0 +1,101 @@
+{
+  "fetchUsage": [
+    [
+      [
+        "from",
+        "org_usage_monthly"
+      ],
+      [
+        "select",
+        "month, patient_months, seat_months, currency, patient_unit, seat_unit, total"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "order",
+        "month",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "range",
+        0,
+        999
+      ]
+    ]
+  ],
+  "fetchUsageEstimate": [
+    [
+      [
+        "rpc",
+        "org_usage_estimate",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "fetchContract": [
+    [
+      [
+        "from",
+        "org_contracts"
+      ],
+      [
+        "select",
+        "plan_code, starts_on, ends_on"
+      ],
+      [
+        "eq",
+        "org_id",
+        "org-1"
+      ],
+      [
+        "lte",
+        "starts_on",
+        "2026-11-10"
+      ],
+      [
+        "order",
+        "starts_on",
+        {
+          "ascending": false
+        }
+      ],
+      [
+        "limit",
+        1
+      ]
+    ]
+  ],
+  "fetchPatientMonth": [
+    [
+      [
+        "rpc",
+        "console_report_data",
+        {
+          "p_group_id": "group-1",
+          "p_month": "2026-11-01",
+          "p_format": "csv"
+        }
+      ]
+    ]
+  ],
+  "fetchOrgMonth": [
+    [
+      [
+        "rpc",
+        "console_org_summary",
+        {
+          "p_org_id": "org-1",
+          "p_month": "2026-11-01",
+          "p_format": "pdf"
+        }
+      ]
+    ]
+  ]
+}
