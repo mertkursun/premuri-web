@@ -278,6 +278,7 @@
       "ORG_TEAM_LIMIT": "An organization can have at most 200 teams. Contact support to remove a team before adding a new one.",
       "ORG_TEAM_NAME_TAKEN": "A team with this name already exists. Choose another name.",
       "TEAM_TOO_LARGE": "This team is too large to process in one go. Assign it in parts on the bulk assignment screen.",
+      "BULK_TOO_MANY_PAIRS": "A single request can process at most 50 assignments. This run has to go in parts; refresh the page and try again.",
       "ORG_TIMEZONE_INVALID": "This time zone is not recognized. Choose another one from the list.",
       "ORG_NAME_INVALID": "The organization name can't hold a link, an e-mail address or a web address. Enter the name only.",
       "ORG_MEMBER_NOT_FOUND": "You have no active membership in this organization. Contact your manager.",
@@ -429,6 +430,17 @@
     "noMatch": "No care group matches the “{{filter}}” filter.",
     "clearFilters": "Clear filters",
     "stale": "Unable to refresh the list. You're seeing data from {{time}}; it refreshes once the connection is back.",
+    "search": "Search by patient name or file no.",
+    "status": { "label": "Status", "all": "All statuses", "pending_consent": "Awaiting consent", "active": "Active" },
+    "partial_one": "Showing the first {{count}} care group in priority order. Counters, filter counts and sorting cover only what is loaded; select “Load more” for the rest.",
+    "partial_other": "Showing the first {{count}} care groups in priority order. Counters, filter counts and sorting cover only what is loaded; select “Load more” for the rest.",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "loaded_one": "{{count}} care group loaded, more to come",
+    "loaded_other": "{{count}} care groups loaded, more to come",
+    "footPartial": "{{shown}} / {{total}} loaded · more to come · last checked {{time}} · refreshes every 60 s and with every alert",
+    "noServerMatch": "No care group matches this search and these filters.",
+    "restarted": "The list changed, so it was loaded from the start. Select “Load more” again for the rest.",
     "capped": "Showing the first {{count}} care groups. Search in the Management view for the others.",
     "emptyTitle": "No care groups yet",
     "emptyBody": "Care groups bring doses, visits and alerts together. Start by adding the first patient."
@@ -1772,6 +1784,8 @@
     "gapBlocked_one": "{{n}} pair cannot be assigned right now. The “Apply team” preview says why.",
     "gapBlocked_other": "{{n}} pairs cannot be assigned right now. The “Apply team” preview says why.",
     "tooLarge": "This team is too large to preview in one go.",
+    "continue_one": "Continue with the remaining {{count}} pair",
+    "continue_other": "Continue with the remaining {{count}} pairs",
     "openInBulk": "Open in bulk assignment",
     "archiveTitle": "Archive the '{{name}}' team?",
     "archiveBody": "Assignments already made do not change. The team is removed from filters and bulk assignment.",
@@ -1806,6 +1820,12 @@
     "archiveLines": "Open emergency lines bound to this team close and leave the families' phones. Restoring the team does not open them again."
   },
   "load": {
+    "csv": {
+      "title": "Download staff workload as CSV",
+      "summary_one": "The {{count}} person listed will be downloaded with the columns of the table.",
+      "summary_other": "The {{count}} people listed will be downloaded with the columns of the table.",
+      "file": "staff-workload"
+    },
     "range": {
       "label": "Range",
       "week": "Last 7 days",

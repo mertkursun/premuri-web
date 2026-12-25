@@ -25,7 +25,7 @@ const DONE = { dry_run: true, assigned: 0, already: 4, to_assign: [], skipped: [
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.org_members = [memberRow("selin", "caregiver"), memberRow("burak", "caregiver")];
   fake.state.rpcs.org_staff_directory = ({ p_after_member_id }) => (p_after_member_id ? [] : [{ member_id: "m-selin", full_name: "Selin Akın", email: "selin@kurum.com.tr" }, { member_id: "m-burak", full_name: "Burak Tuna", email: "burak@kurum.com.tr" }]);
   fake.state.tables.org_patients = [patientRow("1", "Ayten Demir", { area_label: "Moda" }), patientRow("2", "Zehra Kılıç", { status: "pending_consent" })];
@@ -199,7 +199,8 @@ describe("teams page", () => {
   });
 
   it("applies the team only after the preview, and shows who was left", async () => {
-    fake.state.rpcs.org_apply_team = ({ p_dry_run }) => (p_dry_run ? GAP : { dry_run: false, assigned: 0, already: 3, skipped: [{ member_id: "m-selin", group_id: "g-2", code: "ORG_CONSENT_REQUIRED" }] });
+    /* A small team is one part: the real run is `org_apply_team_part` from 0, never `org_apply_team(…, false)`. */
+    fake.state.rpcs.org_apply_team_part = () => ({ dry_run: false, assigned: 0, already: 3, skipped: [{ member_id: "m-selin", group_id: "g-2", code: "ORG_CONSENT_REQUIRED" }], has_more: false, next_offset: null });
     await renderConsole("/console/teams?team=t1");
     await screen.findByText("1 çift henüz atanmadı.");
     click("Ekibi uygula");
@@ -207,7 +208,8 @@ describe("teams page", () => {
     fireEvent.click(await dialog.findByRole("button", { name: "1 atamayı yap" }));
     expect(await dialog.findByText("4 çiftten 3 çift işlendi, 1 çift atlandı. Atlanan çiftlerde hiçbir şey değişmedi.")).toBeTruthy();
     expect(dialog.getByText("Rıza gelince yeniden atayın.")).toBeTruthy();
-    expect(fake.callsOf("org_apply_team").filter((args) => !(args as { p_dry_run: boolean }).p_dry_run)).toEqual([{ p_team_id: "t1", p_dry_run: false }]);
+    expect(fake.callsOf("org_apply_team").filter((args) => !(args as { p_dry_run: boolean }).p_dry_run)).toEqual([]);
+    expect(fake.callsOf("org_apply_team_part")).toEqual([{ p_team_id: "t1", p_offset: 0 }]);
   });
 
   it("keeps the apply button open on a team without patients and says what is missing", async () => {

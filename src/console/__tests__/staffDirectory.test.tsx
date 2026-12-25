@@ -13,7 +13,7 @@ const invite = (id: string, email: string, minutes: number) => ({ id, org_id: "o
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.org_seat_usage = () => [{ seat_limit: 20, seats_used: 7 }];
   fake.state.rpcs.org_staff_directory = () => [
     { member_id: "m-burak", full_name: null, email: "burak@kurum.com.tr" },

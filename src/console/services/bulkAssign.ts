@@ -99,6 +99,35 @@ export const bulkUnassign = (orgId: string, memberIds: readonly string[], groupI
     ofRun(isDryRun, parseBulkUnassign),
   );
 
-/** `org_apply_team`: every member of the team to every patient of the team, as carers; the answer is that of `org_bulk_assign`. */
-export const applyTeam = (teamId: string, isDryRun: boolean): Promise<OrgResult<BulkAssignResult>> =>
-  run(() => getSupabase().rpc("org_apply_team", { p_team_id: teamId, p_dry_run: isDryRun }), ofRun(isDryRun, parseBulkAssign));
+/** `org_apply_team` as the server's preview only: the whole team, nothing written. The real run goes in parts (`applyTeamPart`). */
+export const previewTeam = (teamId: string): Promise<OrgResult<BulkAssignResult>> =>
+  run(() => getSupabase().rpc("org_apply_team", { p_team_id: teamId, p_dry_run: true }), ofRun(true, parseBulkAssign));
+
+/** One part of a real team run; `nextOffset` is where the next part starts, null after the last one. */
+export interface TeamPart { run: BulkAssignResult; nextOffset: number | null }
+const PART_KEYS = ["dry_run", "assigned", "already", "skipped", "shifts_cancelled", "has_more", "next_offset"] as const;
+
+export function parseTeamPart(data: unknown): TeamPart | null {
+  if (!isRow(data) || !hasOnly(data, PART_KEYS) || data.dry_run !== false || typeof data.has_more !== "boolean") return null;
+  const assigned = num(data.assigned);
+  const already = num(data.already);
+  const skipped = strict(data.skipped, parseSkip);
+  const nextOffset = data.next_offset === null || data.next_offset === undefined ? null : num(data.next_offset);
+  const isNextValid = data.has_more ? nextOffset !== null && Number.isInteger(nextOffset) && nextOffset > 0 : data.next_offset === null || data.next_offset === undefined;
+  const isShiftsValid = data.shifts_cancelled === undefined || num(data.shifts_cancelled) !== null;
+  if (assigned === null || already === null || !skipped || !isNextValid || !isShiftsValid) return null;
+  return { run: { isDryRun: false, assigned, already, toAssign: [], skipped }, nextOffset };
+}
+
+/**
+ * `org_apply_team_part`: at most 50 pairs of the team, written. `offset` is 0 or the `nextOffset` of the part before.
+ * An answer that does not move forward is refused, so the parts can never go round in a circle.
+ */
+export const applyTeamPart = (teamId: string, offset: number): Promise<OrgResult<TeamPart>> =>
+  run(
+    () => getSupabase().rpc("org_apply_team_part", { p_team_id: teamId, p_offset: offset }),
+    (data) => {
+      const part = parseTeamPart(data);
+      return part && (part.nextOffset === null || part.nextOffset > offset) ? part : null;
+    },
+  );

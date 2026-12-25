@@ -20,7 +20,7 @@ const withAuth = (mfa: Record<string, unknown>, more: Record<string, unknown> = 
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
 });
 afterEach(cleanup);
 

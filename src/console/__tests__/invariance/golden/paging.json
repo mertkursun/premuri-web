@@ -1,0 +1,78 @@
+{
+  "previewTeam": [
+    [
+      [
+        "rpc",
+        "org_apply_team",
+        {
+          "p_team_id": "team-1",
+          "p_dry_run": true
+        }
+      ]
+    ]
+  ],
+  "applyTeamPart": [
+    [
+      [
+        "rpc",
+        "org_apply_team_part",
+        {
+          "p_team_id": "team-1",
+          "p_offset": 50
+        }
+      ]
+    ]
+  ],
+  "fetchOverviewPage": [
+    [
+      [
+        "rpc",
+        "console_group_overview_page",
+        {
+          "p_org_id": "org-1",
+          "p_limit": 100,
+          "p_cursor": {
+            "p": 40,
+            "t": null,
+            "n": "Ayten",
+            "id": "patient-1"
+          },
+          "p_team_id": "team-1",
+          "p_area": "Floor 2",
+          "p_status": "active",
+          "p_search": "ay"
+        }
+      ]
+    ]
+  ],
+  "fetchOverviewFirstPage": [
+    [
+      [
+        "rpc",
+        "console_group_overview_page",
+        {
+          "p_org_id": "org-1",
+          "p_limit": 100,
+          "p_cursor": null,
+          "p_team_id": null,
+          "p_area": null,
+          "p_status": null,
+          "p_search": null
+        }
+      ]
+    ]
+  ],
+  "logStaffLoadExport": [
+    [
+      [
+        "rpc",
+        "org_log_export",
+        {
+          "p_org_id": "org-1",
+          "p_kind": "staff_load",
+          "p_count": 4
+        }
+      ]
+    ]
+  ]
+}

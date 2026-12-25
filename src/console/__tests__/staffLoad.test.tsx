@@ -32,7 +32,7 @@ const rowOf = (name: string) => screen.getByRole("rowheader", { name }).closest(
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.org_members = [memberRow("burak", "caregiver")];
   fake.state.rpcs.org_staff_directory = () => [];
   fake.state.rpcs.console_staff_load = () => answer();

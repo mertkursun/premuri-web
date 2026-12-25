@@ -13,7 +13,7 @@ const plain = (text: string | null) => (text ?? "").replace(/\s/g, " ");
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T08:00:00Z") });
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.org_usage_monthly = [month("2026-11-01"), month("2026-10-01", { currency: "EUR", total: 700 })];
   fake.state.tables.org_contracts = [{ org_id: "o1", plan_code: "kurumsal", starts_on: "2026-01-01", ends_on: "2026-12-31" }];
 });

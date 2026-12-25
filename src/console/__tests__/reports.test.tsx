@@ -34,7 +34,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T08:00:00Z") });
   made.length = 0;
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.console_report_data = () => row();
   fake.state.rpcs.console_org_summary = () => ({ month: "2026-11-01", rows: [row(), row({ group_id: "g-2", patient_display_name: "+Nermin", external_ref: null })] });
   fake.state.tables.org_patients = [patientRow("1", "Hatice Yıldırım"), patientRow("3", "Ali Rıza Şen", { status: "pending_consent" })];

@@ -1,7 +1,7 @@
 import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFake } from "./fakeSupabase";
-import { consentRow, detailJson, linkRow, memberRow, overviewRow, patientRow } from "./rows";
+import { consentRow, detailJson, linkRow, memberRow, overviewPage, overviewRow, patientRow } from "./rows";
 
 let fake = createFake();
 vi.mock("../services/supabase", () => ({ getSupabase: () => fake.client }));
@@ -21,7 +21,15 @@ const log = (id: number, action: string, over: Record<string, unknown> = {}) => 
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [overviewRow("1", "Hatice Yıldırım"), overviewRow("2", "Nermin Çelik", { doses_late: 2 }), overviewRow("3", "Ayşe Kara", { doses_late: 1 })];
+  /* The server filters now: the stub answers as the function does for the teams and areas of this file. */
+  const inTeam: Record<string, string[]> = { t1: ["p-1", "p-2"], t2: ["p-3"] };
+  const areaOf: Record<string, string> = { "p-1": "2. kat", "p-2": "3. kat" };
+  fake.state.rpcs.console_group_overview_page = ({ p_team_id, p_area }) =>
+    overviewPage(
+      [overviewRow("1", "Hatice Yıldırım"), overviewRow("2", "Nermin Çelik", { doses_late: 2 }), overviewRow("3", "Ayşe Kara", { doses_late: 1 })].filter(
+        (row) => (!p_team_id || (inTeam[String(p_team_id)] ?? []).includes(row.org_patient_id)) && (!p_area || areaOf[row.org_patient_id] === p_area),
+      ),
+    );
   fake.state.rpcs.console_group_detail = ({ p_group_id }) => detailJson(String(p_group_id));
   fake.state.rpcs.org_staff_directory = ({ p_after_member_id }) => (p_after_member_id ? [] : [{ member_id: "m-selin", full_name: "Selin Akın", email: "selin@kurum.com.tr" }, { member_id: "m-burak", full_name: "Burak Tuna", email: "burak@kurum.com.tr" }]);
   fake.state.rpcs.org_seat_usage = () => [{ seat_limit: 20, seats_used: 2 }];

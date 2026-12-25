@@ -18,7 +18,7 @@ beforeEach(() => {
   clearFlash();
   fake = createFake();
   const { tables, rpcs } = fake.state;
-  rpcs.console_group_overview = () => [];
+  rpcs.console_group_overview_page = () => [];
   tables.org_members = [memberRow("selin", "caregiver"), memberRow("burak", "caregiver"), memberRow("me", "owner")];
   tables.member_profiles = [{ id: "u-selin", full_name: "Selin Akın" }, { id: "u-burak", full_name: "Burak Tekin" }];
   tables.org_patients = [patientRow("1", "Hatice Yıldırım"), patientRow("2", "Nermin Çelik"), patientRow("3", "Ali Rıza Şen", { status: "pending_consent" })];

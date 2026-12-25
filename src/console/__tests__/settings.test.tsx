@@ -19,7 +19,7 @@ beforeEach(() => {
   Object.keys(documents).forEach((key) => delete documents[key]);
   documents["2027-01-v1"] = "/dpa/v1.pdf";
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.organizations = [org()];
   fake.state.tables.org_members = [memberRow("deniz", "owner")];
   fake.state.tables.member_profiles = [{ id: "u-deniz", full_name: "Deniz Kaya" }];

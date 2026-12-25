@@ -17,7 +17,7 @@ beforeEach(() => {
   fake = createFake();
   joins = [];
   steps = [wait];
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.org_family_seats = () => [];
   fake.state.rpcs.org_staff_directory = () => [];
   fake.state.rpcs.org_staff_step_status = () => steps;

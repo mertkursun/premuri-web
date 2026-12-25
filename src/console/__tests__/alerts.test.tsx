@@ -17,7 +17,7 @@ const DOSE = alertRow("2", "dose_late", "İsmail Doğan", { occurred_at: minutes
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.console_group_detail = ({ p_group_id }) => detailJson(String(p_group_id));
   fake.state.tables.org_alerts = [DOSE, SOS];
   fake.state.tables.org_members = [memberRow("deniz", "coordinator")];

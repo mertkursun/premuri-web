@@ -25,6 +25,9 @@ export const overviewRow = (id: string, name: string, over: Record<string, unkno
   oldest_event_at: null,
   ...over,
 });
+/** A page of `console_group_overview_page`: every row carries the same cursor, null on the last page. */
+export const overviewPage = (rows: readonly Record<string, unknown>[], nextCursor: Record<string, unknown> | null = null) => rows.map((row) => ({ ...row, next_cursor: nextCursor }));
+
 export const closedRow = (id: string, name: string) =>
   overviewRow(id, name, { patient_status: "pending_consent", consent_status: "pending", has_access: false, doses_planned: null, doses_given: null, doses_declined: null, doses_late: null, last_checkin_at: null });
 

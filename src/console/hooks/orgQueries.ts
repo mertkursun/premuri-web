@@ -3,7 +3,7 @@ import { localDay, startOfDay, weekRange } from "../lib/format";
 import { canManageStaff } from "../lib/staffModel";
 import { fetchResolvedAlerts } from "../services/alerts";
 import { fetchAssignmentHistory, type AssignmentScope } from "../services/audit";
-import { applyTeam, fetchAssignCandidates } from "../services/bulkAssign";
+import { fetchAssignCandidates, previewTeam } from "../services/bulkAssign";
 import { orThrow } from "../services/call";
 import { fetchFamilySeats } from "../services/familySeats";
 import type { OrgError } from "../services/errors";
@@ -69,7 +69,7 @@ export const useAssignCandidates = (orgId: string) =>
   useQuery<AssignCandidates, OrgError>({ queryKey: keys.assignCandidates(orgId), queryFn: () => orThrow(fetchAssignCandidates(orgId)), retry: false, refetchOnWindowFocus: false });
 /** The server's preview of "apply the team" (owner and manager): which pairs are still missing. Writes nothing. */
 export const useTeamGap = (orgId: string, teamId: string | null, isEnabled: boolean) =>
-  useQuery<BulkAssignResult, OrgError>({ queryKey: keys.teamGap(orgId, teamId ?? ""), queryFn: () => orThrow(applyTeam(teamId ?? "", true)), enabled: isEnabled && teamId !== null, retry: false });
+  useQuery<BulkAssignResult, OrgError>({ queryKey: keys.teamGap(orgId, teamId ?? ""), queryFn: () => orThrow(previewTeam(teamId ?? "")), enabled: isEnabled && teamId !== null, retry: false });
 export const useAssignmentHistory = (orgId: string, scope: AssignmentScope, isEnabled: boolean) =>
   useQuery<AuditEntry[], OrgError>({ queryKey: keys.assignmentHistory(orgId, "memberId" in scope ? `m:${scope.memberId}` : `p:${scope.orgPatientId}`), queryFn: () => orThrow(fetchAssignmentHistory(orgId, scope)), enabled: isEnabled, retry: false });
 /** One `staff_load_read` audit row per read: only a new range or a change made on the screen reads again. */

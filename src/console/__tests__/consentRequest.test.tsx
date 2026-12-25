@@ -13,7 +13,7 @@ const SENT = /Rıza isteği gönderildi/;
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.org_consent_candidates = () => PEOPLE;
   fake.state.tables.org_patients = [patientRow("1", "Hatice Yıldırım", { status: "pending_consent" })];
   fake.state.tables.org_group_consents = [];

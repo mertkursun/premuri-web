@@ -15,7 +15,7 @@ const PAGE = "/console/patients/g-1";
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.console_group_detail = ({ p_group_id }) => detailJson(String(p_group_id));
   fake.state.tables.org_patients = [patientRow("1", "Hatice Yıldırım")];
   fake.state.tables.org_group_consents = [consentRow("1")];

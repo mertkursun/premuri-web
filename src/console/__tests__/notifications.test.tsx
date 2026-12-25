@@ -34,7 +34,7 @@ const prefsCard = () => within(document.getElementById("settings-myNotify") as H
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.org_members = [memberRow("ayse", "owner"), memberRow("can", "coordinator")];
   fake.state.rpcs.org_staff_directory = () => [];
   fake.state.tables.org_notification_rules = RULES;

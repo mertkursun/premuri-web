@@ -2,6 +2,8 @@
 export const keys = {
   org: (orgId: string) => ["pc", "org", orgId] as const,
   overview: (orgId: string) => ["pc", "org", orgId, "overview"] as const,
+  /** Under `overview`, so everything that invalidates the overview reaches every filtered list too. */
+  overviewPages: (orgId: string, teamId: string | null, area: string | null, status: string | null, search: string) => ["pc", "org", orgId, "overview", "pages", teamId, area, status, search] as const,
   alerts: (orgId: string) => ["pc", "org", orgId, "alerts"] as const,
   liveAlerts: (orgId: string) => ["pc", "org", orgId, "alerts", "live"] as const,
   resolvedAlerts: (orgId: string, day: string) => ["pc", "org", orgId, "alerts", "resolved", day] as const,

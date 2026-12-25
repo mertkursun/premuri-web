@@ -23,7 +23,7 @@ const visit = (over: Record<string, unknown> = {}) => parseVisit(row("v", over))
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T08:00:00Z") });
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.org_members = [memberRow("selin", "caregiver")];
   fake.state.tables.org_patients = [patientRow("1", "Hatice Yıldırım"), patientRow("2", "İsmail Doğan")];
   fake.state.tables.org_group_consents = [consentRow("1")];

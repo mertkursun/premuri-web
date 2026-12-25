@@ -13,7 +13,7 @@ const entry = (id: number, action: string, over: Record<string, unknown> = {}) =
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T08:00:00Z") });
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.verify_org_access_log = () => ({ ok: true, checked: 18431, first_bad_id: null });
   fake.state.tables.org_members = [memberRow("deniz", "manager"), memberRow("me", "owner")];
   fake.state.tables.member_profiles = [{ id: "u-deniz", full_name: "Deniz Kaya" }, { id: "u-me", full_name: "Ayşe Er" }];

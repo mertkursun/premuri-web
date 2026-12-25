@@ -11,6 +11,7 @@ import * as invites from "../../services/invites";
 import * as notifications from "../../services/notifications";
 import * as orgSession from "../../services/orgSession";
 import * as orgSettings from "../../services/orgSettings";
+import * as bulkAssign from "../../services/bulkAssign";
 import * as overview from "../../services/overview";
 import * as patients from "../../services/patients";
 import * as reports from "../../services/reports";
@@ -188,6 +189,14 @@ const SERVICES: Record<string, Calls> = {
     setWorkPhone: () => workPhones.setWorkPhone("member-1", "+905325550101"),
     clearWorkPhone: () => workPhones.setWorkPhone("member-1", null),
     logSkippedExport: () => exportAudit.logExport("org-1", "bulk_skipped", 2),
+  },
+  /* Added with the server limits of 20270120000010 / …11 (team apply in parts, paged overview, staff load file); nothing above changed. */
+  paging: {
+    previewTeam: () => bulkAssign.previewTeam("team-1"),
+    applyTeamPart: () => bulkAssign.applyTeamPart("team-1", 50),
+    fetchOverviewPage: () => overview.fetchOverviewPage("org-1", { teamId: "team-1", area: "Floor 2", status: "active", search: "ay" }, { p: 40, t: null, n: "Ayten", id: "patient-1" }),
+    fetchOverviewFirstPage: () => overview.fetchOverviewPage("org-1", { teamId: null, area: null, status: null, search: "" }, null),
+    logStaffLoadExport: () => exportAudit.logExport("org-1", "staff_load", 4),
   },
 };
 

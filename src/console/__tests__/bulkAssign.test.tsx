@@ -7,7 +7,7 @@ let fake = createFake();
 vi.mock("../services/supabase", () => ({ getSupabase: () => fake.client }));
 const { renderConsole, click } = await import("./renderConsole");
 const { clearFlash } = await import("../hooks/flash");
-const { applyTeam, bulkAssign, bulkUnassign, fetchAssignCandidates, parseBulkAssign, parseBulkUnassign, parseCandidates } = await import("../services/bulkAssign");
+const { previewTeam, bulkAssign, bulkUnassign, fetchAssignCandidates, parseBulkAssign, parseBulkUnassign, parseCandidates } = await import("../services/bulkAssign");
 const { ORG_ERROR_CODES } = await import("../services/errors");
 const { busyRequests, countsOf, mergeRetry, resultTone, selectionProblem, skipKind } = await import("../lib/bulkAssignModel");
 
@@ -26,7 +26,7 @@ const pick = async (...names: RegExp[]) => {
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.org_members = [memberRow("selin", "caregiver"), memberRow("burak", "caregiver"), memberRow("eski", "caregiver", { status: "offboarded" })];
   fake.state.rpcs.org_staff_directory = ({ p_after_member_id }) => (p_after_member_id ? [] : [{ member_id: "m-selin", full_name: "Selin Akın", email: "selin@kurum.com.tr" }, { member_id: "m-burak", full_name: "Burak Tuna", email: "burak@kurum.com.tr" }]);
   fake.state.tables.care_group_members = [linkRow("1", "burak")];
@@ -45,7 +45,7 @@ describe("bulk assignment services", () => {
     fake.state.rpcs.org_apply_team = () => DRY;
     await bulkAssign("o1", ["m-selin"], ["g-1"], true);
     await bulkUnassign("o1", ["m-selin"], ["g-1"], true);
-    await applyTeam("t1", true);
+    await previewTeam("t1");
     await fetchAssignCandidates("o1");
     expect(fake.callsOf("org_bulk_assign")).toEqual([{ p_org_id: "o1", p_member_ids: ["m-selin"], p_group_ids: ["g-1"], p_group_role: "caregiver", p_dry_run: true }]);
     expect(fake.callsOf("org_bulk_unassign")).toEqual([{ p_org_id: "o1", p_member_ids: ["m-selin"], p_group_ids: ["g-1"], p_dry_run: true }]);

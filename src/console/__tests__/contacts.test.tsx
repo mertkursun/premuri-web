@@ -27,7 +27,7 @@ const taken = (label?: string) => Object.assign(new DbError("ORG_LINE_SCOPE_TAKE
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.console_group_detail = ({ p_group_id }) => detailJson(String(p_group_id));
   fake.state.rpcs.console_emergency_lines = () => LINES;
   fake.state.rpcs.console_group_contacts = () => CONTACTS;

@@ -68,3 +68,26 @@ export async function runChunks<E>(chunks: readonly BulkChunk[], send: (chunk: B
   }
   return { runs, rest: [], error: null };
 }
+
+/** One answered part of a run that the server cuts itself: where the next part starts, null after the last one. */
+export interface OffsetPart { run: BulkRun; nextOffset: number | null }
+export interface OffsetOutcome<E> {
+  runs: BulkRun[];
+  /** Where an unfinished run goes on: the offset of the part that failed. Null when every part was answered. */
+  resumeAt: number | null;
+  error: E | null;
+}
+
+/** Asks for part after part from `start`, each from the offset the part before gave; stops at the first one that fails. */
+export async function runOffsetParts<E>(start: number, send: (offset: number) => Promise<{ ok: true; data: OffsetPart } | { ok: false; error: E }>, onProgress?: (nextOffset: number | null) => void): Promise<OffsetOutcome<E>> {
+  let runs: BulkRun[] = [];
+  let offset: number | null = start;
+  while (offset !== null) {
+    const answer = await send(offset);
+    if (!answer.ok) return { runs, resumeAt: offset, error: answer.error };
+    runs = [...runs, answer.data.run];
+    offset = answer.data.nextOffset;
+    onProgress?.(offset);
+  }
+  return { runs, resumeAt: null, error: null };
+}

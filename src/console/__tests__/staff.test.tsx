@@ -11,7 +11,7 @@ const { assignableRoles, canOffboard, parseEmailList, seatLevel } = await import
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.tables.org_members = [memberRow("selin", "caregiver"), memberRow("burak", "caregiver"), memberRow("deniz", "owner"), memberRow("eski", "caregiver", { status: "offboarded", offboarded_at: minutesAgo(100) })];
   fake.state.tables.org_visits = [{ id: "v1", org_id: "o1", caregiver_user_id: "u-selin", caregiver_name_snapshot: "Selin Akın", check_in_at: minutesAgo(50), check_out_at: null, status: "open", org_patients: { display_name: "Hatice Yıldırım" } }];
   fake.state.rpcs.org_seat_usage = () => [{ seat_limit: 20, seats_used: 2 }];

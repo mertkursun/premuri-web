@@ -17,7 +17,7 @@ const DIRECTORY = [{ member_id: "m-selin", full_name: "Selin Akın", email: "sel
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.console_group_detail = ({ p_group_id }) => detailJson(String(p_group_id));
   fake.state.rpcs.org_staff_directory = ({ p_after_member_id }) => (p_after_member_id ? [] : DIRECTORY);
   fake.state.rpcs.org_staff_work_phones = () => [{ member_id: "m-selin", work_phone: "+905325550101" }];

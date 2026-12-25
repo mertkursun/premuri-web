@@ -1,5 +1,5 @@
 import { CONSENT_STATUSES, PATIENT_STATUSES, type GroupOverviewRow } from "../types/org";
-import { list, num, oneOf, run, str, type Row } from "./call";
+import { hasOnly, isRow, list, num, oneOf, run, str, strict, type Row } from "./call";
 import type { OrgResult } from "./orgSession";
 import { getSupabase } from "./supabase";
 
@@ -55,4 +55,81 @@ export async function fetchGroupOverview(orgId: string): Promise<OrgResult<Group
     if (result.data.size < OVERVIEW_PAGE) return { ok: true, data: { rows: [...byGroup.values()], isCapped: false } };
   }
   return { ok: true, data: { rows: [...byGroup.values()], isCapped: true } };
+}
+
+/**
+ * The paged read (`console_group_overview_page`, `20270120000011_console_paging.sql`): the columns of the old overview
+ * plus `next_cursor`, the same on every row of a page and null on the last page. Each request writes one
+ * `view_dashboard` audit row, whatever its size.
+ */
+export const OVERVIEW_PAGE_SIZE = 100;
+/** The server's ceiling for one request. */
+export const OVERVIEW_REQUEST_MAX = 500;
+export const OVERVIEW_SEARCH_MAX = 80;
+export const OVERVIEW_AREA_MAX = 40;
+export const OVERVIEW_STATUSES = ["pending_consent", "active"] as const;
+export type OverviewStatus = (typeof OVERVIEW_STATUSES)[number];
+
+/** What the server filters on; null and "" mean no filter. */
+export interface OverviewQuery { teamId: string | null; area: string | null; status: OverviewStatus | null; search: string }
+/** The server's own cursor: handed back as it came, never read or built here. */
+export type OverviewCursor = Readonly<Row>;
+export interface OverviewPage { rows: GroupOverviewRow[]; nextCursor: OverviewCursor | null }
+
+const PAGE_KEYS = [
+  "group_id", "org_patient_id", "patient_display_name", "external_ref", "patient_status", "consent_status", "has_access", "priority",
+  "doses_planned", "doses_given", "doses_declined", "doses_late", "last_checkin_at", "has_open_sos", "has_active_escalation",
+  "low_stock_count", "open_visit_caregiver", "next_shift_at", "oldest_event_at", "next_cursor",
+] as const;
+
+const isCursor = (value: unknown): value is OverviewCursor | null => value === null || isRow(value);
+
+/** A page with an unknown field, a row that does not fit or a cursor of another shape is refused as a whole. */
+export function parseOverviewPage(data: unknown): OverviewPage | null {
+  const rows = strict(data, (row) => (hasOnly(row, PAGE_KEYS) && "next_cursor" in row && isCursor(row.next_cursor) ? parseOverviewRow(row) : null));
+  if (!rows || !Array.isArray(data)) return null;
+  const first: unknown = data[0];
+  const cursor = isRow(first) ? first.next_cursor : null;
+  return { rows, nextCursor: isCursor(cursor) ? cursor : null };
+}
+
+export const fetchOverviewPage = (orgId: string, query: OverviewQuery, cursor: OverviewCursor | null, limit: number = OVERVIEW_PAGE_SIZE): Promise<OrgResult<OverviewPage>> =>
+  run(
+    () =>
+      getSupabase().rpc("console_group_overview_page", {
+        p_org_id: orgId,
+        p_limit: limit,
+        p_cursor: cursor,
+        p_team_id: query.teamId,
+        p_area: query.area,
+        p_status: query.status,
+        p_search: query.search === "" ? null : query.search,
+      }),
+    parseOverviewPage,
+  );
+
+/** The pages one after the other as one list; a group that moved between two pages is kept once, where it was first seen. */
+export function joinPages(before: readonly GroupOverviewRow[], page: readonly GroupOverviewRow[]): GroupOverviewRow[] {
+  const seen = new Set(before.map((row) => row.groupId));
+  return [...before, ...page.filter((row) => !seen.has(row.groupId))];
+}
+
+/**
+ * The first `size` rows again, in as few requests as the server allows (one up to 500 rows): a refresh of a list that
+ * was loaded page by page costs no more audit rows than the old unpaged read did.
+ */
+export async function fetchOverviewWindow(orgId: string, query: OverviewQuery, size: number): Promise<OrgResult<OverviewPage>> {
+  let rows: GroupOverviewRow[] = [];
+  let cursor: OverviewCursor | null = null;
+  let left = Math.max(size, OVERVIEW_PAGE_SIZE);
+  while (left > 0) {
+    const limit = Math.min(left, OVERVIEW_REQUEST_MAX);
+    const result = await fetchOverviewPage(orgId, query, cursor, limit);
+    if (!result.ok) return result;
+    rows = joinPages(rows, result.data.rows);
+    cursor = result.data.nextCursor;
+    left -= limit;
+    if (cursor === null) break;
+  }
+  return { ok: true, data: { rows, nextCursor: cursor } };
 }

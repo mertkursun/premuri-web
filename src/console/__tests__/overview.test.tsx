@@ -1,12 +1,12 @@
 import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFake, DbError } from "./fakeSupabase";
-import { alertRow, closedRow, consentRow, linkRow, memberRow, overviewRow, patientRow } from "./rows";
+import { alertRow, closedRow, consentRow, linkRow, memberRow, overviewPage, overviewRow, patientRow } from "./rows";
 
 let fake = createFake();
 vi.mock("../services/supabase", () => ({ getSupabase: () => fake.client }));
 const { renderConsole, click } = await import("./renderConsole");
-const { fetchGroupOverview, OVERVIEW_PAGE, parseOverviewRow } = await import("../services/overview");
+const { fetchGroupOverview, fetchOverviewPage, fetchOverviewWindow, OVERVIEW_PAGE, parseOverviewPage, parseOverviewRow } = await import("../services/overview");
 const { countKinds, filterRows, nextSort, parseFilter, sortRows, toPanelRows } = await import("../lib/overviewModel");
 const { windowFor } = await import("../hooks/useRowWindow");
 
@@ -20,7 +20,7 @@ const names = () => screen.getAllByRole("rowheader").map((cell) => within(cell).
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => ROWS;
+  fake.state.rpcs.console_group_overview_page = () => overviewPage(ROWS);
   fake.state.tables.org_alerts = [alertRow("1", "sos", "Hatice Yıldırım")];
 });
 afterEach(cleanup);
@@ -40,6 +40,49 @@ describe("overview service", () => {
   it("drops rows that do not fit and keeps closed metrics null", () => {
     expect(parseOverviewRow({ ...overviewRow("1", "A"), group_id: 5 })).toBeNull();
     expect(parseOverviewRow(closedRow("1", "A"))).toMatchObject({ dosesPlanned: null, lastCheckinAt: null, hasAccess: false });
+  });
+});
+
+describe("paged overview service", () => {
+  const NONE = { teamId: null, area: null, status: null, search: "" };
+  const CURSOR = { p: 0, t: null, n: "Hasta 99", id: "p-a99" };
+  const many = (from: number, count: number) => Array.from({ length: count }, (_, i) => overviewRow(`a${from + i}`, `Hasta ${from + i}`));
+
+  it("sends the parameters of the migration and hands the cursor back as it came", async () => {
+    fake.state.rpcs.console_group_overview_page = ({ p_cursor }) => (p_cursor ? overviewPage(many(100, 3)) : overviewPage(many(0, 100), CURSOR));
+    const first = await fetchOverviewPage("o1", { teamId: "t1", area: "2. kat", status: "active", search: "ay%e" }, null);
+    expect(first.ok && first.data.nextCursor).toEqual(CURSOR);
+    const second = await fetchOverviewPage("o1", NONE, first.ok ? first.data.nextCursor : null);
+    expect(second.ok && [second.data.rows.length, second.data.nextCursor]).toEqual([3, null]);
+    expect(fake.callsOf("console_group_overview_page")).toEqual([
+      { p_org_id: "o1", p_limit: 100, p_cursor: null, p_team_id: "t1", p_area: "2. kat", p_status: "active", p_search: "ay%e" },
+      { p_org_id: "o1", p_limit: 100, p_cursor: CURSOR, p_team_id: null, p_area: null, p_status: null, p_search: null },
+    ]);
+  });
+
+  it("refuses a page with an unknown field, a row that does not fit, a missing or a misshapen cursor", () => {
+    expect(parseOverviewPage(overviewPage([overviewRow("1", "A")]))).toMatchObject({ nextCursor: null, rows: [{ groupId: "g-1" }] });
+    expect(parseOverviewPage([])).toEqual({ rows: [], nextCursor: null });
+    expect(parseOverviewPage([overviewRow("1", "A")])).toBeNull();
+    expect(parseOverviewPage(overviewPage([{ ...overviewRow("1", "A"), extra: 1 }]))).toBeNull();
+    expect(parseOverviewPage(overviewPage([{ ...overviewRow("1", "A"), group_id: 5 }]))).toBeNull();
+    expect(parseOverviewPage([{ ...overviewRow("1", "A"), next_cursor: "abc" }])).toBeNull();
+    expect(parseOverviewPage({ rows: [] })).toBeNull();
+  });
+
+  it("reads a loaded window again in one request up to 500 rows, and keeps a moved row once", async () => {
+    fake.state.rpcs.console_group_overview_page = ({ p_limit, p_cursor }) => (p_cursor ? overviewPage([overviewRow("a0", "Hasta 0"), ...many(500, 199)]) : overviewPage(many(0, Number(p_limit)), CURSOR));
+    const small = await fetchOverviewWindow("o1", NONE, 300);
+    expect(fake.callsOf("console_group_overview_page").map((args) => (args as { p_limit: number }).p_limit)).toEqual([300]);
+    expect(small.ok && [small.data.rows.length, small.data.nextCursor]).toEqual([300, CURSOR]);
+    const large = await fetchOverviewWindow("o1", NONE, 700);
+    expect(fake.callsOf("console_group_overview_page").map((args) => (args as { p_limit: number }).p_limit)).toEqual([300, 500, 200]);
+    expect(large.ok && [large.data.rows.length, large.data.nextCursor]).toEqual([699, null]);
+    fake.state.rpcs.console_group_overview_page = () => {
+      throw new DbError("INVALID_INPUT");
+    };
+    const refused = await fetchOverviewWindow("o1", NONE, 0);
+    expect(!refused.ok && refused.error.code).toBe("INVALID_INPUT");
   });
 });
 
@@ -105,7 +148,7 @@ describe("overview page", () => {
   it("reads again when an alert arrives", async () => {
     await renderConsole("/console");
     await screen.findByText("Nermin Çelik");
-    fake.state.rpcs.console_group_overview = () => [overviewRow("9", "Yeni Hasta", { priority: 80, has_active_escalation: true })];
+    fake.state.rpcs.console_group_overview_page = () => overviewPage([overviewRow("9", "Yeni Hasta", { priority: 80, has_active_escalation: true })]);
     act(() => fake.state.channel?.change());
     expect(await screen.findByText("Yeni Hasta", {}, { timeout: 2000 })).toBeTruthy();
   });
@@ -114,9 +157,9 @@ describe("overview page", () => {
     await renderConsole("/console");
     const link = await screen.findByRole("link", { name: "Nermin Çelik" });
     act(() => link.focus());
-    fake.state.rpcs.console_group_overview = () => [...ROWS].reverse();
+    fake.state.rpcs.console_group_overview_page = () => overviewPage([...ROWS].reverse());
     act(() => fake.state.channel?.change());
-    await waitFor(() => expect(fake.callsOf("console_group_overview").length).toBeGreaterThan(1), { timeout: 2000 });
+    await waitFor(() => expect(fake.callsOf("console_group_overview_page").length).toBeGreaterThan(1), { timeout: 2000 });
     expect(names()[0]).toBe("Hatice Yıldırım");
     expect(document.activeElement).toBe(link);
     act(() => link.blur());
@@ -124,21 +167,21 @@ describe("overview page", () => {
   });
 
   it("explains an empty organization, a quiet day and a failed read", async () => {
-    fake.state.rpcs.console_group_overview = () => [];
+    fake.state.rpcs.console_group_overview_page = () => [];
     await renderConsole("/console");
     expect(await screen.findByText("Henüz hasta grubu yok")).toBeTruthy();
     cleanup();
-    fake.state.rpcs.console_group_overview = () => [ROWS[3]];
+    fake.state.rpcs.console_group_overview_page = () => overviewPage([ROWS[3]]);
     fake.state.tables.org_alerts = [];
     await renderConsole("/console?f=problems");
     expect(await screen.findByText(/Şu an açık sorun yok/)).toBeTruthy();
     cleanup();
-    fake.state.rpcs.console_group_overview = () => {
+    fake.state.rpcs.console_group_overview_page = () => {
       throw new DbError("NOT_ALLOWED", "42501");
     };
     await renderConsole("/console");
     expect(await screen.findByText(/Bu işlem için yetkiniz yok/)).toBeTruthy();
-    fake.state.rpcs.console_group_overview = () => ROWS;
+    fake.state.rpcs.console_group_overview_page = () => overviewPage(ROWS);
     click("Yeniden dene");
     expect(await screen.findByText("Nermin Çelik")).toBeTruthy();
   });
@@ -159,9 +202,103 @@ describe("management view", () => {
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "ışıl" } });
     expect(names()).toEqual(["Işıl Demir"]);
     expect(fake.callsOf("console_group_overview")).toEqual([]);
+    expect(fake.callsOf("console_group_overview_page")).toEqual([]);
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
     click(/^Rıza$/);
     expect(await screen.findByRole("region", { name: "Rıza bekleyen hasta grupları" })).toBeTruthy();
     await waitFor(() => expect(names()).toEqual(["Işıl Demir"]));
+  });
+});
+
+describe("overview paging", () => {
+  const CURSOR = { p: 0, t: null, n: "Hasta 99", id: "p-b99" };
+  const page = (from: number, count: number) => Array.from({ length: count }, (_, i) => overviewRow(`b${from + i}`, `Hasta ${String(from + i).padStart(3, "0")}`));
+  const calls = () => fake.callsOf("console_group_overview_page") as { p_limit: number; p_cursor: unknown; p_status: unknown; p_search: unknown }[];
+  const twoPages = () => {
+    fake.state.tables.org_alerts = [];
+    fake.state.rpcs.console_group_overview_page = ({ p_limit, p_cursor }) => (p_cursor ? overviewPage(page(100, 20)) : Number(p_limit) > 100 ? overviewPage(page(0, 120)) : overviewPage(page(0, 100), CURSOR));
+  };
+
+  it("says that the list is partial, loads the next page with the server's cursor and then stops offering more", async () => {
+    twoPages();
+    await renderConsole("/console");
+    expect(await screen.findByText(/Öncelik sırasındaki ilk 100 hasta grubu gösteriliyor/)).toBeTruthy();
+    expect(screen.getByText(/100 \/ 100 yüklendi · devamı var/)).toBeTruthy();
+    expect(calls()).toEqual([{ p_org_id: "o1", p_limit: 100, p_cursor: null, p_team_id: null, p_area: null, p_status: null, p_search: null }]);
+    click("Daha fazla yükle");
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Daha fazla yükle" })).toBeNull());
+    expect(calls()[1]).toMatchObject({ p_limit: 100, p_cursor: CURSOR });
+    expect(screen.queryByText(/Öncelik sırasındaki ilk/)).toBeNull();
+    expect(screen.getByText(/^120 \/ 120 · son kontrol/)).toBeTruthy();
+    expect(calls()).toHaveLength(2);
+  });
+
+  it("refreshes the loaded rows with one audited read, not one per page", async () => {
+    twoPages();
+    await renderConsole("/console");
+    await screen.findByRole("button", { name: "Daha fazla yükle" });
+    click("Daha fazla yükle");
+    await waitFor(() => expect(calls()).toHaveLength(2));
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Daha fazla yükle" })).toBeNull());
+    act(() => fake.state.channel?.change());
+    await waitFor(() => expect(calls()).toHaveLength(3), { timeout: 2000 });
+    expect(calls()[2]).toMatchObject({ p_limit: 120, p_cursor: null });
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(calls()).toHaveLength(3);
+  });
+
+  it("keeps the loaded rows when a further page fails, and starts again when the server refuses the cursor", async () => {
+    twoPages();
+    const answer = fake.state.rpcs.console_group_overview_page;
+    await renderConsole("/console");
+    await screen.findByRole("button", { name: "Daha fazla yükle" });
+    fake.state.rpcs.console_group_overview_page = (args) => {
+      if (args.p_cursor) throw new DbError("NOT_ALLOWED", "42501");
+      return answer?.(args);
+    };
+    click("Daha fazla yükle");
+    expect(await screen.findByText(/Bu işlem için yetkiniz yok/)).toBeTruthy();
+    expect(screen.getByText(/100 \/ 100 yüklendi/)).toBeTruthy();
+    fake.state.rpcs.console_group_overview_page = (args) => {
+      if (args.p_cursor) throw new DbError("INVALID_INPUT");
+      return answer?.(args);
+    };
+    click("Daha fazla yükle");
+    expect(await screen.findByText(/Liste değiştiği için baştan yüklendi/)).toBeTruthy();
+    await waitFor(() => expect(calls().at(-1)).toMatchObject({ p_limit: 100, p_cursor: null }));
+    expect(await screen.findByText(/100 \/ 100 yüklendi/)).toBeTruthy();
+  });
+
+  it("sends status and a settled, trimmed search to the server and offers the way out of an empty answer", async () => {
+    fake.state.rpcs.console_group_overview_page = ({ p_status, p_search }) => overviewPage(p_search ? [] : p_status ? [ROWS[2]] : ROWS);
+    await renderConsole("/console");
+    await screen.findByText("Nermin Çelik");
+    fireEvent.change(screen.getByLabelText("Durum"), { target: { value: "pending_consent" } });
+    await waitFor(() => expect(names()).toEqual(["Mehmet Aksoy"]));
+    expect(calls().at(-1)).toMatchObject({ p_status: "pending_consent", p_search: null, p_cursor: null });
+    const box = screen.getByRole("searchbox");
+    expect(box.getAttribute("maxlength")).toBe("80");
+    const before = calls().length;
+    fireEvent.change(box, { target: { value: "  z" } });
+    fireEvent.change(box, { target: { value: "  ze" } });
+    fireEvent.change(box, { target: { value: "  zey%  " } });
+    expect(await screen.findByText("Bu arama ve süzgeçlere uyan hasta grubu yok.", {}, { timeout: 2000 })).toBeTruthy();
+    expect(calls().slice(before)).toEqual([expect.objectContaining({ p_status: "pending_consent", p_search: "zey%" })]);
+    click("Süzgeçleri temizle");
+    expect(await screen.findByText("Nermin Çelik", {}, { timeout: 2000 })).toBeTruthy();
+    expect(screen.queryByText("Henüz hasta grubu yok")).toBeNull();
+  });
+
+  it("offers to drop the filters when the server refuses them", async () => {
+    fake.state.rpcs.console_group_overview_page = ({ p_status }) => {
+      if (p_status) throw new DbError("INVALID_INPUT");
+      return overviewPage(ROWS);
+    };
+    await renderConsole("/console");
+    await screen.findByText("Nermin Çelik");
+    fireEvent.change(screen.getByLabelText("Durum"), { target: { value: "active" } });
+    expect(await screen.findByText(/Girilen bilgilerden biri kabul edilmedi/)).toBeTruthy();
+    click("Süzgeçleri temizle");
+    expect(await screen.findByText("Nermin Çelik")).toBeTruthy();
   });
 });

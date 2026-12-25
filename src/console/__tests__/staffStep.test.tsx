@@ -17,7 +17,7 @@ const panel = async () => within(await screen.findByRole("region", { name: PANEL
 beforeEach(() => {
   fake = createFake();
   rows = [waiting()];
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.org_family_seats = () => [];
   fake.state.rpcs.org_staff_step_status = () => rows;
   fake.state.rpcs.org_staff_recent_joins = () => [];

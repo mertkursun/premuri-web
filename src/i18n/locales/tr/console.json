@@ -278,6 +278,7 @@
       "ORG_TEAM_LIMIT": "Kurum en çok 200 ekip kurabilir. Yeni ekip için önce bir ekibi kaldırmak üzere destekle iletişime geçin.",
       "ORG_TEAM_NAME_TAKEN": "Bu adla bir ekip var. Başka bir ad seçin.",
       "TEAM_TOO_LARGE": "Bu ekip tek seferde işlenemeyecek kadar büyük. Toplu atama ekranında parça parça atayın.",
+      "BULK_TOO_MANY_PAIRS": "Tek istekte en çok 50 atama işlenebilir. Bu işlem parça parça gönderilmeli; sayfayı yenileyip yeniden deneyin.",
       "ORG_TIMEZONE_INVALID": "Bu saat dilimi tanınmıyor. Listeden başka bir saat dilimi seçin.",
       "ORG_NAME_INVALID": "Kurum adında bağlantı, e-posta ya da internet adresi olamaz. Yalnız adı yazın.",
       "ORG_MEMBER_NOT_FOUND": "Bu kurumda etkin üyeliğiniz bulunamadı. Kurum yöneticinize başvurun.",
@@ -429,6 +430,17 @@
     "noMatch": "“{{filter}}” süzgecine uyan hasta grubu yok.",
     "clearFilters": "Süzgeçleri temizle",
     "stale": "Liste yenilenemedi. {{time}} itibarıyla son bilgiler gösteriliyor; bağlantı gelince kendiliğinden yenilenir.",
+    "search": "Hasta adı veya kurum no ile ara",
+    "status": { "label": "Durum", "all": "Tüm durumlar", "pending_consent": "Rıza bekliyor", "active": "Aktif" },
+    "partial_one": "Öncelik sırasındaki ilk {{count}} hasta grubu gösteriliyor. Sayaçlar, süzgeç sayıları ve sıralama yalnız yüklenenleri kapsar; devamı için “Daha fazla yükle”yi seçin.",
+    "partial_other": "Öncelik sırasındaki ilk {{count}} hasta grubu gösteriliyor. Sayaçlar, süzgeç sayıları ve sıralama yalnız yüklenenleri kapsar; devamı için “Daha fazla yükle”yi seçin.",
+    "loadMore": "Daha fazla yükle",
+    "loadingMore": "Yükleniyor…",
+    "loaded_one": "{{count}} hasta grubu yüklendi, devamı var",
+    "loaded_other": "{{count}} hasta grubu yüklendi, devamı var",
+    "footPartial": "{{shown}} / {{total}} yüklendi · devamı var · son kontrol {{time}} · 60 sn'de bir ve her uyarıda yenilenir",
+    "noServerMatch": "Bu arama ve süzgeçlere uyan hasta grubu yok.",
+    "restarted": "Liste değiştiği için baştan yüklendi. Devamı için yeniden “Daha fazla yükle”yi seçin.",
     "capped": "İlk {{count}} hasta grubu gösteriliyor. Diğerleri için Yönetim görünümünde arama yapın.",
     "emptyTitle": "Henüz hasta grubu yok",
     "emptyBody": "Hasta grupları dozları, ziyaretleri ve uyarıları bir araya getirir. İlk hastayı ekleyerek başlayın."
@@ -1772,6 +1784,8 @@
     "gapBlocked_one": "{{n}} çift şu an atanamıyor. Nedeni “Ekibi uygula” önizlemesinde yazar.",
     "gapBlocked_other": "{{n}} çift şu an atanamıyor. Nedeni “Ekibi uygula” önizlemesinde yazar.",
     "tooLarge": "Bu ekip tek seferde önizlenemeyecek kadar büyük.",
+    "continue_one": "Kalan {{count}} çiftle devam et",
+    "continue_other": "Kalan {{count}} çiftle devam et",
     "openInBulk": "Toplu atamada aç",
     "archiveTitle": "'{{name}}' ekibi arşivlensin mi?",
     "archiveBody": "Yapılmış atamalar değişmez. Ekip süzgeçlerden ve toplu atamadan kalkar.",
@@ -1806,6 +1820,12 @@
     "archiveLines": "Bu ekibe bağlı açık kurum acil hatları kapanır ve ailelerin telefonundan kalkar. Ekibi geri alsanız da hatlar kendiliğinden açılmaz."
   },
   "load": {
+    "csv": {
+      "title": "Personel yükünü CSV olarak indir",
+      "summary_one": "Listelenen {{count}} kişi, tablodaki sütunlarla indirilecek.",
+      "summary_other": "Listelenen {{count}} kişi, tablodaki sütunlarla indirilecek.",
+      "file": "personel-yükü"
+    },
     "range": {
       "label": "Aralık",
       "week": "Son 7 gün",

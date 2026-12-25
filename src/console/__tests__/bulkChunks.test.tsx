@@ -103,7 +103,7 @@ describe("bulk assignment in parts", () => {
 
   beforeEach(() => {
     fake = createFake();
-    fake.state.rpcs.console_group_overview = () => [];
+    fake.state.rpcs.console_group_overview_page = () => [];
     fake.state.tables.org_members = Array.from({ length: MEMBERS }, (_, index) => memberRow(`s${index}`, "caregiver"));
     fake.state.rpcs.org_staff_directory = () => [];
     fake.state.tables.care_group_members = [];

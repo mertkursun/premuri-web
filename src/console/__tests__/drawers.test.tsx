@@ -9,7 +9,7 @@ const { renderConsole, setWidth } = await import("./renderConsole");
 
 beforeEach(() => {
   fake = createFake();
-  fake.state.rpcs.console_group_overview = () => [];
+  fake.state.rpcs.console_group_overview_page = () => [];
   fake.state.rpcs.console_group_detail = ({ p_group_id }) => detailJson(String(p_group_id));
   fake.state.tables.org_alerts = [alertRow("1", "sos", "Hatice Yıldırım")];
   fake.state.tables.org_members = [memberRow("deniz", "owner")];

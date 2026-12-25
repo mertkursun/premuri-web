@@ -1,13 +1,10 @@
-import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { keys } from "../../hooks/queryKeys";
 import { useOrgScope } from "../../hooks/useOrgScope";
+import { useTeamApply } from "../../hooks/useTeamApply";
 import { PATHS, withQuery } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
-import { applyTeam } from "../../services/bulkAssign";
-import type { OrgError } from "../../services/errors";
-import type { BulkAssignResult, OrgTeam } from "../../types/org";
+import type { OrgTeam } from "../../types/org";
 import { BulkPreview } from "../staff/bulk/BulkPreview";
 import { BulkResult } from "../staff/bulk/BulkResult";
 import { Button } from "../ui/Button";
@@ -15,28 +12,14 @@ import { Dialog } from "../ui/Dialog";
 import { Notice } from "../ui/Notice";
 import { OrgErrorNotice } from "../ui/states";
 
-/** "Apply the team": the server's preview first, then the real run, then every pair that was left with its reason. */
+/** "Apply the team": the server's preview first, then the real run part by part, then every pair that was left with its reason. */
 export function TeamApplyDialog({ team, onClose }: { team: OrgTeam; onClose: () => void }) {
   const { t } = useTranslation("console");
-  const { orgId } = useOrgScope();
-  const client = useQueryClient();
-  const [preview, setPreview] = useState<BulkAssignResult | null>(null);
-  const [previewError, setPreviewError] = useState<OrgError | null>(null);
-  const [result, setResult] = useState<BulkAssignResult | null>(null);
-  const [runError, setRunError] = useState<OrgError | null>(null);
-  const [isLost, setIsLost] = useState(false);
-  const [isPending, setIsPending] = useState(false);
+  const { orgId, format } = useOrgScope();
+  const flow = useTeamApply(orgId, team.id);
+  const { preview, previewError, result, runError, isLost, isPending, progress, restPairs, load, confirm, resume } = flow;
   const summary = useRef<HTMLParagraphElement>(null);
-  const refresh = () => [keys.teams(orgId), keys.staffLinks(orgId), keys.assignCandidates(orgId), keys.groupDetails(orgId)].forEach((queryKey) => void client.invalidateQueries({ queryKey }));
 
-  const load = async () => {
-    setPreview(null);
-    setPreviewError(null);
-    setIsLost(false);
-    const answer = await applyTeam(team.id, true);
-    if (answer.ok) setPreview(answer.data);
-    else setPreviewError(answer.error);
-  };
   /* The preview is read once, when the dialog opens. */
   const opened = useRef(false);
   useEffect(() => {
@@ -44,28 +27,32 @@ export function TeamApplyDialog({ team, onClose }: { team: OrgTeam; onClose: () 
     opened.current = true;
     void load();
   });
+  const hasResult = result !== null;
   useEffect(() => {
-    if (result) summary.current?.focus();
-  }, [result]);
+    if (hasResult) summary.current?.focus();
+  }, [hasResult]);
 
-  const confirm = async () => {
-    if (isPending) return;
-    setIsPending(true);
-    setRunError(null);
-    const answer = await applyTeam(team.id, false);
-    setIsPending(false);
-    refresh();
-    if (answer.ok) setResult(answer.data);
-    else if (answer.error.code === "UNKNOWN") setIsLost(true);
-    else setRunError(answer.error);
-  };
+  const progressLine = (
+    <p className="pc-num pc-bulk__progress" role="status">
+      {isPending && progress ? t("bulk.progress", { done: format.number(progress.done), total: format.number(progress.total) }) : null}
+    </p>
+  );
 
   const body = () => {
     if (result) {
       return (
-        <BulkResult mode="assign" result={result} summaryRef={summary}>
-          <Button onClick={onClose}>{t("common.close")}</Button>
-        </BulkResult>
+        <>
+          {restPairs > 0 && progress ? (
+            <Notice tone="error" action={<Button variant="outline" size="sm" isLoading={isPending} loadingLabel={t("bulk.stopped.pending")} onClick={() => void resume()}>{t("teams.continue", { count: restPairs })}</Button>}>
+              {t("bulk.stopped.assign", { done: format.number(progress.total - restPairs), total: format.number(progress.total), rest: format.number(restPairs) })}
+            </Notice>
+          ) : null}
+          <BulkResult mode="assign" result={result} summaryRef={summary} isRetrying={isPending}>
+            <Button disabled={isPending} onClick={onClose}>{t("common.close")}</Button>
+          </BulkResult>
+          {runError ? <OrgErrorNotice error={runError} /> : null}
+          {progressLine}
+        </>
       );
     }
     if (isLost) {
@@ -90,6 +77,7 @@ export function TeamApplyDialog({ team, onClose }: { team: OrgTeam; onClose: () 
         <BulkPreview mode="assign" preview={preview} error={previewError} onRetry={() => void load()} onConfirm={() => void confirm()} isPending={isPending} onBack={onClose} backLabel={t("common.cancel")} />
         {previewError ? <div className="pc-dialog__actions"><Button variant="ghost" onClick={onClose}>{t("common.close")}</Button></div> : null}
         {runError ? <OrgErrorNotice error={runError} /> : null}
+        {progressLine}
       </>
     );
   };

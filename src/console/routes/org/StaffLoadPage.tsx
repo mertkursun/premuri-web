@@ -3,6 +3,7 @@ import { Scale } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AbsenceDialog } from "../../components/load/AbsenceDialog";
+import { LoadExport } from "../../components/load/LoadExport";
 import { LoadPanel } from "../../components/load/LoadPanel";
 import { LoadTable } from "../../components/load/LoadTable";
 import { LoadThresholds } from "../../components/load/LoadThresholds";
@@ -80,6 +81,7 @@ export function StaffLoadPage() {
         <p className="pc-caption pc-num pc-load__count" role="status">
           {data ? t("load.count", { from: format.day(data.from), to: format.day(data.to), count: shown.length }) : null}
         </p>
+        {data ? <LoadExport rows={shown} nameOf={nameOf} from={data.from} to={data.to} /> : null}
       </div>
       {data?.isTruncated ? <Notice tone="info">{t("load.truncated", { count: data.rows.length })}</Notice> : null}
       {data && summary.above > 0 ? (
