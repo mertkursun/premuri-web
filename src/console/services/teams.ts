@@ -1,5 +1,5 @@
 import type { OrgTeam, PatientArea } from "../types/org";
-import { hasOnly, isRow, list, num, run, runPaged, str, type Row } from "./call";
+import { hasOnly, isRow, list, num, oneOf, run, runPaged, str, type Row } from "./call";
 import type { OrgResult } from "./orgSession";
 import { getSupabase } from "./supabase";
 
@@ -63,3 +63,18 @@ export const setTeamMembers = (teamId: string, memberIds: readonly string[]): Pr
 /** Replaces the patients of the team; every id must be a pending or active patient. */
 export const setTeamPatients = (teamId: string, patientIds: readonly string[]): Promise<OrgResult<{ teamId: string; count: number }>> =>
   run(() => getSupabase().rpc("org_set_team_patients", { p_team_id: teamId, p_patient_ids: [...patientIds] }), parseTeamCount);
+
+const AREA_STATUSES = ["saved", "unchanged"] as const;
+export interface AreaChange { orgPatientId: string; status: (typeof AREA_STATUSES)[number]; areaLabel: string | null }
+
+function parseAreaChange(data: unknown): AreaChange | null {
+  if (!isRow(data) || !hasOnly(data, ["org_patient_id", "status", "area_label"])) return null;
+  const orgPatientId = str(data.org_patient_id);
+  const status = oneOf(AREA_STATUSES, data.status);
+  if (!orgPatientId || !status || (data.area_label !== null && typeof data.area_label !== "string")) return null;
+  return { orgPatientId, status, areaLabel: str(data.area_label) };
+}
+
+/** "Bölge / birim" of a patient (owner and manager; `20270120000006`). An empty text clears it; 40 characters at most. */
+export const setPatientArea = (orgPatientId: string, areaLabel: string): Promise<OrgResult<AreaChange>> =>
+  run(() => getSupabase().rpc("org_set_patient_area", { p_org_patient_id: orgPatientId, p_area_label: areaLabel }), parseAreaChange);

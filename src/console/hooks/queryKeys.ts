@@ -48,5 +48,7 @@ export const keys = {
   /** The signed-in person's own preferences and deliveries in one organization. */
   notifyPrefs: (orgId: string, userId: string | null) => ["pc", "org", orgId, "notifyPrefs", userId] as const,
   deliveries: (orgId: string, userId: string | null) => ["pc", "org", orgId, "deliveries", userId] as const,
+  emergencyLines: (orgId: string) => ["pc", "org", orgId, "emergencyLines"] as const,
+  workPhones: (orgId: string) => ["pc", "org", orgId, "workPhones"] as const,
   lastVisits: (orgId: string, userId: string) => ["pc", "org", orgId, "lastVisits", userId] as const,
 };

@@ -66,6 +66,9 @@
 .pc-days [data-done] .pc-days__mark { background: var(--pc-success-soft); color: var(--pc-success); }
 .pc-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 .pc-people li { display: flex; align-items: center; gap: 10px; min-height: 48px; }
+/* Emergency contacts: who it is at the start, how it is reached at the end. */
+.pc-contacts li { justify-content: space-between; flex-wrap: wrap; padding-block: 6px; }
+.pc-contacts li > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 .pc-invite { display: grid; gap: 12px; }
 .pc-code { font-size: 1.75rem; font-weight: 600; letter-spacing: 0.08em; line-height: 1.3; }
 

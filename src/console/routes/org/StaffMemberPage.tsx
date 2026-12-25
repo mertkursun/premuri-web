@@ -9,6 +9,7 @@ import { OffboardDialog } from "../../components/staff/OffboardDialog";
 import { RoleSelect } from "../../components/staff/RoleSelect";
 import { StepCard } from "../../components/staff/StepCard";
 import { StaffActivity } from "../../components/staff/StaffActivity";
+import { WorkPhoneCard } from "../../components/staff/WorkPhoneCard";
 import { Avatar } from "../../components/ui/Avatar";
 import { Button } from "../../components/ui/Button";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
@@ -55,6 +56,7 @@ export function StaffMemberPage({ memberId }: { memberId: string }) {
           <h2 className="pc-subtitle" id="role-title">{t("staffDetail.roleTitle")}</h2>
           <RoleSelect key={member.role} member={member} name={name} />
         </section>
+        <WorkPhoneCard member={member} name={name} />
         <AssignmentList member={member} name={name} />
         {member.status === "active" ? <StepCard member={member} name={name} /> : null}
         <ConsoleStepReset member={member} name={name} />

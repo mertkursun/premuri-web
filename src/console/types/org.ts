@@ -191,7 +191,7 @@ export interface InviteSummary { created: number; skippedExisting: number; skipp
 
 /** A named set of staff and patients. A team has no kind and derives no assignment by itself. */
 export interface OrgTeam { id: string; name: string; isArchived: boolean; memberIds: string[]; patientIds: string[] }
-/** "Bölge / birim" of a patient (`org_patients.area_label`): shown and filtered on, not edited here. */
+/** "Bölge / birim" of a patient (`org_patients.area_label`): shown and filtered on; owner and manager write it through `org_set_patient_area`. */
 export interface PatientArea { orgPatientId: string; groupId: string | null; areaLabel: string | null }
 /** One patient of the bulk screen (`console_assign_candidates`). `caregiverCount` is null without a granted consent. */
 export interface AssignCandidate {
@@ -313,3 +313,16 @@ export interface OrgSettingsPatch { name?: string; legal_name?: string; timezone
 export const RETENTION_KEYS = ["visit_retention_months", "shift_retention_months", "alert_retention_months", "audit_retention_months", "consent_retention_months", "usage_retention_months", "invite_retention_days", "terminated_purge_days"] as const;
 export type RetentionKey = (typeof RETENTION_KEYS)[number];
 export interface OrgPolicy { dpaVersion: string; retention: Readonly<Partial<Record<RetentionKey, number>>> }
+
+/* ── Emergency line, contacts, work phone (gap plan G11, G29; `20270120000006`, `…08`) ── */
+
+/** `console_emergency_lines`: `teamId` null = every group. `groupCount` = the groups the line shows in today. */
+export interface EmergencyLine { lineId: string; label: string; phone: string; teamId: string | null; isActive: boolean; createdAt: string; groupCount: number }
+export const LINE_SAVE_STATUSES = ["created", "saved", "closed", "opened"] as const;
+export type LineSaveStatus = (typeof LINE_SAVE_STATUSES)[number];
+/** A contact the family defined; the organization only reads it. */
+export interface GroupContact { id: string; name: string | null; relationship: string | null; phone: string | null; isLinked: boolean }
+/** `console_group_contacts`: the line this group sees and the family's contacts. */
+export interface GroupContacts { line: { label: string; phone: string } | null; contacts: GroupContact[] }
+/** `org_staff_work_phones`: owner and manager only. */
+export interface WorkPhone { memberId: string; workPhone: string }

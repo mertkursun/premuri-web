@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { GroupAlerts, ShiftList, VisitList } from "../../components/patient/ActivityCards";
 import { CheckinStrip } from "../../components/patient/CheckinStrip";
 import { ConsentPanel } from "../../components/patient/ConsentPanel";
+import { ContactsCard } from "../../components/patient/ContactsCard";
 import { DosePanel } from "../../components/patient/DosePanel";
 import { EditPatientDialog } from "../../components/patient/EditPatientDialog";
 import { FamilyInvitePanel } from "../../components/patient/FamilyInvitePanel";
@@ -76,7 +77,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
           </div>
         ) : null}
       </header>
-      {isEditing ? <EditPatientDialog patient={record} groupId={groupId} onClose={() => setIsEditing(false)} /> : null}
+      {isEditing ? <EditPatientDialog patient={record} groupId={groupId} areas={areas.data} onClose={() => setIsEditing(false)} /> : null}
       {hasAccess ? <WithConsent patient={record} groupId={groupId} consent={consent} /> : <WithoutConsent patient={record} groupId={groupId} consent={consent} />}
       <AssignmentHistory scope={{ orgPatientId: record.id }} />
     </div>
@@ -97,6 +98,7 @@ function WithoutConsent({ patient, groupId, consent }: SectionProps) {
         <section className="pc-card pc-block pc-col-7">
           <FamilyInvitePanel groupId={groupId} initialRole="patient" />
         </section>
+        <ContactsCard groupId={groupId} isLocked />
       </div>
     </>
   );
@@ -143,6 +145,7 @@ function ClinicalSections({ detail, groupId }: { detail: GroupDetail; groupId: s
       <section className="pc-card pc-block pc-col-4">
         <FamilyInvitePanel groupId={groupId} />
       </section>
+      <ContactsCard groupId={groupId} />
     </>
   );
 }

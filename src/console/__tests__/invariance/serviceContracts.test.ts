@@ -3,6 +3,7 @@ import * as alerts from "../../services/alerts";
 import * as audit from "../../services/audit";
 import * as auditChain from "../../services/auditChain";
 import * as auth from "../../services/auth";
+import * as contacts from "../../services/contacts";
 import * as exportAudit from "../../services/exportAudit";
 import * as familySeats from "../../services/familySeats";
 import * as groupDetail from "../../services/groupDetail";
@@ -17,8 +18,10 @@ import * as shifts from "../../services/shifts";
 import * as staff from "../../services/staff";
 import * as staffLoad from "../../services/staffLoad";
 import * as staffStep from "../../services/staffStep";
+import * as teams from "../../services/teams";
 import * as usage from "../../services/usage";
 import * as visits from "../../services/visits";
+import * as workPhones from "../../services/workPhones";
 import { createRecorder } from "./recordingSupabase";
 
 /**
@@ -173,6 +176,18 @@ const SERVICES: Record<string, Calls> = {
     saveMyNotifyPrefsWithoutQuiet: () => notifications.saveMyNotifyPrefs("org-1", ["sos"], null, null),
     fetchMyDeliveries: () => notifications.fetchMyDeliveries("org-1"),
     markDeliveriesSeen: () => notifications.markDeliveriesSeen("org-1"),
+  },
+  /* Added with G11 (area, work phone, audited file of skipped pairs) and G29 (emergency line, contacts); nothing above changed. */
+  contacts: {
+    fetchEmergencyLines: () => contacts.fetchEmergencyLines("org-1"),
+    saveEmergencyLine: () => contacts.saveEmergencyLine("org-1", { lineId: null, label: "Line", phone: "+902165550123", teamId: "team-1", isActive: true }),
+    closeEmergencyLine: () => contacts.saveEmergencyLine("org-1", { lineId: "line-1", label: "Line", phone: "+902165550123", teamId: null, isActive: false }),
+    fetchGroupContacts: () => contacts.fetchGroupContacts("group-1"),
+    setPatientArea: () => teams.setPatientArea("patient-1", "Floor 2"),
+    fetchWorkPhones: () => workPhones.fetchWorkPhones("org-1"),
+    setWorkPhone: () => workPhones.setWorkPhone("member-1", "+905325550101"),
+    clearWorkPhone: () => workPhones.setWorkPhone("member-1", null),
+    logSkippedExport: () => exportAudit.logExport("org-1", "bulk_skipped", 2),
   },
 };
 

@@ -1,0 +1,116 @@
+{
+  "fetchEmergencyLines": [
+    [
+      [
+        "rpc",
+        "console_emergency_lines",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "saveEmergencyLine": [
+    [
+      [
+        "rpc",
+        "org_save_emergency_line",
+        {
+          "p_org_id": "org-1",
+          "p_line_id": null,
+          "p_label": "Line",
+          "p_phone": "+902165550123",
+          "p_team_id": "team-1",
+          "p_is_active": true
+        }
+      ]
+    ]
+  ],
+  "closeEmergencyLine": [
+    [
+      [
+        "rpc",
+        "org_save_emergency_line",
+        {
+          "p_org_id": "org-1",
+          "p_line_id": "line-1",
+          "p_label": "Line",
+          "p_phone": "+902165550123",
+          "p_team_id": null,
+          "p_is_active": false
+        }
+      ]
+    ]
+  ],
+  "fetchGroupContacts": [
+    [
+      [
+        "rpc",
+        "console_group_contacts",
+        {
+          "p_group_id": "group-1"
+        }
+      ]
+    ]
+  ],
+  "setPatientArea": [
+    [
+      [
+        "rpc",
+        "org_set_patient_area",
+        {
+          "p_org_patient_id": "patient-1",
+          "p_area_label": "Floor 2"
+        }
+      ]
+    ]
+  ],
+  "fetchWorkPhones": [
+    [
+      [
+        "rpc",
+        "org_staff_work_phones",
+        {
+          "p_org_id": "org-1"
+        }
+      ]
+    ]
+  ],
+  "setWorkPhone": [
+    [
+      [
+        "rpc",
+        "org_set_member_work_phone",
+        {
+          "p_member_id": "member-1",
+          "p_work_phone": "+905325550101"
+        }
+      ]
+    ]
+  ],
+  "clearWorkPhone": [
+    [
+      [
+        "rpc",
+        "org_set_member_work_phone",
+        {
+          "p_member_id": "member-1",
+          "p_work_phone": null
+        }
+      ]
+    ]
+  ],
+  "logSkippedExport": [
+    [
+      [
+        "rpc",
+        "org_log_export",
+        {
+          "p_org_id": "org-1",
+          "p_kind": "bulk_skipped",
+          "p_count": 2
+        }
+      ]
+    ]
+  ]
+}

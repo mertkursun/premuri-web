@@ -6,7 +6,7 @@ import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { OrgErrorNotice } from "../ui/states";
 
-/** Names the team and what archiving changes; assignments already made stay. */
+/** Names the team and what archiving changes: assignments already made stay, the open emergency lines of the team close. */
 export function TeamArchiveDialog({ team, onArchive, onClose }: { team: OrgTeam; onArchive: () => Promise<OrgResult<unknown>>; onClose: () => void }) {
   const { t } = useTranslation("console");
   const { run, isPending, error } = useOrgAction();
@@ -18,6 +18,7 @@ export function TeamArchiveDialog({ team, onArchive, onClose }: { team: OrgTeam;
   return (
     <Dialog title={t("teams.archiveTitle", { name: team.name })} onClose={onClose} isLocked={isPending}>
       <p>{t("teams.archiveBody")}</p>
+      <p>{t("teams.archiveLines")}</p>
       {error ? <OrgErrorNotice error={error} /> : null}
       <div className="pc-dialog__actions">
         <Button variant="ghost" disabled={isPending} onClick={onClose}>{t("common.cancel")}</Button>

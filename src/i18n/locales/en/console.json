@@ -328,7 +328,12 @@
       "STEP_ORDER": "Each step must come later than the one before it. Enter the times in increasing order.",
       "TARGET_NOT_AVAILABLE": "The selected recipient group is not available yet. Choose another one.",
       "CHANNEL_NOT_AVAILABLE": "This channel is not available yet. Choose e-mail.",
-      "KIND_LOCKED": "The open SOS e-mail cannot be switched off; it is an organization rule."
+      "KIND_LOCKED": "The open SOS e-mail cannot be switched off; it is an organization rule.",
+      "AREA_TOO_LONG": "Region / unit can be 40 characters at most. Enter a shorter name.",
+      "INVALID_PHONE": "Enter the number with its country code, for example +90 216 555 01 23.",
+      "ORG_LINE_LIMIT": "An organization can keep 200 lines at most. Edit and open a closed line instead of adding one.",
+      "ORG_LINE_SCOPE_FIXED": "The scope of a line cannot change later. Add a new line for another scope.",
+      "ORG_LINE_SCOPE_TAKEN": "This scope already has an open line. Close or edit that one first."
     }
   },
   "live": {
@@ -1449,7 +1454,8 @@
     },
     "myNotify": {
       "title": "My notifications"
-    }
+    },
+    "lines": { "title": "Organization emergency line" }
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
@@ -1538,7 +1544,11 @@
     "removeGeo": "Delete the stored location",
     "note": "Only the organization's record changes. The group name shown in the mobile app doesn't change with this edit. The audit log records which fields changed, never their values.",
     "save": "Save",
-    "done": "The patient record was updated."
+    "done": "The patient record was updated.",
+    "area": "Region / unit",
+    "areaHint": "District, floor or wing. {{max}} characters at most; leave it empty to clear it.",
+    "areaNone": "Not entered",
+    "areaReadOnly": "Owners and managers change the region / unit."
   },
   "scope": {
     "label": "List filters",
@@ -1693,7 +1703,10 @@
         "all": "All {{total}} pairs were processed.",
         "partial": "{{processed}} of {{total}} pairs were processed, {{skipped}} were skipped. Nothing changed for the skipped pairs.",
         "none": "No assignment could be removed for any of the {{total}} pairs. Nothing changed."
-      }
+      },
+      "csvTitle": "Download skipped pairs",
+      "csvSummary_one": "{{count}} skipped pair will be downloaded with its reason.",
+      "csvSummary_other": "{{count}} skipped pairs will be downloaded with their reasons."
     },
     "lost": {
       "assign": "The result did not arrive. Some assignments may have been made; preview again.",
@@ -1789,7 +1802,8 @@
       "restored": "The {{name}} team was restored.",
       "staff": "Staff of the {{name}} team were updated.",
       "patients": "Patients of the {{name}} team were updated."
-    }
+    },
+    "archiveLines": "Open emergency lines bound to this team close and leave the families' phones. Restoring the team does not open them again."
   },
   "load": {
     "range": {
@@ -2054,6 +2068,83 @@
         "contract_ending_one": "Contract end reminder",
         "contract_ending_other": "Contract end reminder"
       }
+    }
+  },
+  "lines": {
+    "lead": "The number your organization answers around the clock. Patients and their families see it above their emergency contacts.",
+    "add": "Add line",
+    "edit": "Edit",
+    "editLabel": "{{label}}, edit",
+    "caption": "Organization emergency lines",
+    "rule": "When both a team line and the general line apply to a patient, the team line is shown.",
+    "scopeAll": "All groups",
+    "scopeTeam": "Team: {{name}}",
+    "teamUnknown": "Unknown team",
+    "open": "Open",
+    "closed": "Closed",
+    "emptyTitle": "No organization line yet",
+    "emptyBody": "Enter the 24/7 number families call in an emergency.",
+    "emptyBodyRead": "An owner or a manager adds the line.",
+    "closeTitle": "Close '{{label}}'?",
+    "closeBody_one": "The line leaves the families' phones in {{formatted}} patient group at once. You can open it again whenever you want.",
+    "closeBody_other": "The line leaves the families' phones in {{formatted}} patient groups at once. You can open it again whenever you want.",
+    "closeConfirm": "Close line",
+    "col": {
+      "label": "Label",
+      "phone": "Phone",
+      "scope": "Scope",
+      "groups": "Patient groups showing it",
+      "state": "Status",
+      "actions": "Actions"
+    },
+    "dialog": {
+      "addTitle": "Add line",
+      "editTitle": "Edit line",
+      "label": "Label",
+      "labelHint": "The name the family sees.",
+      "labelMissing": "Give the line a name, for example 24/7 duty line.",
+      "phone": "Phone",
+      "phoneExample": "+90 216 555 01 23",
+      "phoneHint": "Include the country code. Spaces and dashes are fine.",
+      "scope": "Scope",
+      "scopeHint": "Archived teams cannot be chosen. The scope cannot change later.",
+      "scopeFixed": "The scope cannot change later.",
+      "taken": "This scope already has an open line: '{{label}}'. Close or edit that one first.",
+      "active": "Line is open",
+      "teamArchived": "This line cannot be opened because its team is archived.",
+      "save": "Save line"
+    },
+    "done": {
+      "created": "'{{label}}' added.",
+      "saved": "'{{label}}' saved.",
+      "closed": "'{{label}}' closed.",
+      "opened": "'{{label}}' opened again."
+    }
+  },
+  "contacts": {
+    "title": "Emergency contacts",
+    "closedBody": "Open the card to see the contacts the family defined. Every opening is written to the audit log.",
+    "show": "Show emergency contacts",
+    "locked": "Emergency contacts appear once consent is given",
+    "lockedBody": "You can open this card when the patient or their legal representative gives consent.",
+    "orgLine": "Organization line",
+    "linked": "Linked to the app",
+    "notLinked": "Not linked",
+    "noPhone": "No phone entered",
+    "none": "The family has not defined an emergency contact yet.",
+    "familyOwns": "The family manages the contacts; the organization only reads them.",
+    "audited": "Opening this card was written to the audit log."
+  },
+  "workPhone": {
+    "title": "Work phone",
+    "label": "Phone number",
+    "example": "+90 532 555 01 23",
+    "hint": "Only owners and managers see it. Include the country code; save it empty to clear it.",
+    "save": "Save phone",
+    "done": {
+      "saved": "Work phone saved for {{name}}.",
+      "cleared": "Work phone cleared for {{name}}.",
+      "unchanged": "The work phone is already this number."
     }
   }
 }

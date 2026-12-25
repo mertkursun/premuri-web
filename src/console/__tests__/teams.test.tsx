@@ -226,7 +226,7 @@ describe("teams page", () => {
     const dialog = within(screen.getByRole("dialog"));
     expect(dialog.getByText("'Kadıköy' ekibi arşivlensin mi?")).toBeTruthy();
     expect(dialog.getByText("Yapılmış atamalar değişmez. Ekip süzgeçlerden ve toplu atamadan kalkar.")).toBeTruthy();
-    expect(dialog.queryByText(/kurum hattı/)).toBeNull();
+    expect(dialog.getByText("Bu ekibe bağlı açık kurum acil hatları kapanır ve ailelerin telefonundan kalkar. Ekibi geri alsanız da hatlar kendiliğinden açılmaz.")).toBeTruthy();
     fireEvent.click(dialog.getByRole("button", { name: "Ekibi arşivle" }));
     await waitFor(() => expect(fake.callsOf("org_archive_team")).toEqual([{ p_team_id: "t1" }]));
     fireEvent.click(within(screen.getByRole("group", { name: "Ekip listesi" })).getByRole("button", { name: /^Arşiv/ }));

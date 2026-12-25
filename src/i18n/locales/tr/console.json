@@ -328,7 +328,12 @@
       "STEP_ORDER": "Her basamak bir öncekinden sonra olmalı. Süreleri artan sırada girin.",
       "TARGET_NOT_AVAILABLE": "Seçilen hedef henüz kullanılamıyor. Başka bir hedef seçin.",
       "CHANNEL_NOT_AVAILABLE": "Bu kanal henüz kullanılamıyor. E-postayı seçin.",
-      "KIND_LOCKED": "Açık SOS e-postası kurum kuralı gereği kapatılamaz."
+      "KIND_LOCKED": "Açık SOS e-postası kurum kuralı gereği kapatılamaz.",
+      "AREA_TOO_LONG": "Bölge / birim en çok 40 karakter olabilir. Daha kısa bir ad yazın.",
+      "INVALID_PHONE": "Numarayı ülke koduyla girin, örneğin +90 216 555 01 23.",
+      "ORG_LINE_LIMIT": "Kurum en çok 200 hat tutabilir. Yeni hat eklemek yerine kapalı bir hattı düzenleyip açın.",
+      "ORG_LINE_SCOPE_FIXED": "Bir hattın kapsamı sonradan değişmez. Başka kapsam için yeni bir hat ekleyin.",
+      "ORG_LINE_SCOPE_TAKEN": "Bu kapsamda açık bir hat var. Önce onu kapatın ya da düzenleyin."
     }
   },
   "live": {
@@ -1449,7 +1454,8 @@
     },
     "myNotify": {
       "title": "Bildirimlerim"
-    }
+    },
+    "lines": { "title": "Kurum acil hattı" }
   },
   "shortcuts": {
     "title": "Klavye kısayolları",
@@ -1538,7 +1544,11 @@
     "removeGeo": "Kayıtlı konumu sil",
     "note": "Yalnız kurumdaki kayıt değişir. Mobil uygulamada görünen grup adı bu değişiklikle değişmez. Hangi alanların değiştiği denetim kaydına yazılır; değerler yazılmaz.",
     "save": "Kaydet",
-    "done": "Hasta kaydı güncellendi."
+    "done": "Hasta kaydı güncellendi.",
+    "area": "Bölge / birim",
+    "areaHint": "Semt, kat ya da kanat. En çok {{max}} karakter; boş bırakırsanız silinir.",
+    "areaNone": "Girilmedi",
+    "areaReadOnly": "Bölge / birim alanını kurum sahibi ve yöneticiler değiştirir."
   },
   "scope": {
     "label": "Liste süzgeçleri",
@@ -1693,7 +1703,10 @@
         "all": "{{total}} çiftin tümü işlendi.",
         "partial": "{{total}} çiftten {{processed}} çift işlendi, {{skipped}} çift atlandı. Atlanan çiftlerde hiçbir şey değişmedi.",
         "none": "{{total}} çiftin hiçbirinde atama kaldırılamadı. Hiçbir şey değişmedi."
-      }
+      },
+      "csvTitle": "Atlanan çiftleri indir",
+      "csvSummary_one": "Atlanan {{count}} çift, nedeniyle birlikte indirilecek.",
+      "csvSummary_other": "Atlanan {{count}} çift, nedenleriyle birlikte indirilecek."
     },
     "lost": {
       "assign": "Sonuç alınamadı. Bazı atamalar yapılmış olabilir; yeniden önizleyin.",
@@ -1789,7 +1802,8 @@
       "restored": "{{name}} ekibi geri alındı.",
       "staff": "{{name}} ekibinin personeli güncellendi.",
       "patients": "{{name}} ekibinin hastaları güncellendi."
-    }
+    },
+    "archiveLines": "Bu ekibe bağlı açık kurum acil hatları kapanır ve ailelerin telefonundan kalkar. Ekibi geri alsanız da hatlar kendiliğinden açılmaz."
   },
   "load": {
     "range": {
@@ -2054,6 +2068,83 @@
         "contract_ending_one": "Sözleşme bitişi hatırlatması",
         "contract_ending_other": "Sözleşme bitişi hatırlatması"
       }
+    }
+  },
+  "lines": {
+    "lead": "Kurumunuzun 7/24 ulaşılan numarası. Hasta ve ailesinin telefonunda acil kişilerin üstünde görünür.",
+    "add": "Hat ekle",
+    "edit": "Düzenle",
+    "editLabel": "{{label}}, düzenle",
+    "caption": "Kurum acil hatları",
+    "rule": "Bir hastada hem ekip hattı hem genel hat geçerliyse ekip hattı gösterilir.",
+    "scopeAll": "Bütün gruplar",
+    "scopeTeam": "Ekip: {{name}}",
+    "teamUnknown": "Bilinmeyen ekip",
+    "open": "Açık",
+    "closed": "Kapalı",
+    "emptyTitle": "Henüz kurum hattı yok",
+    "emptyBody": "Ailelerin acil durumda arayacağı 7/24 numarayı girin.",
+    "emptyBodyRead": "Hattı kurum sahibi ya da bir yönetici ekler.",
+    "closeTitle": "'{{label}}' kapatılsın mı?",
+    "closeBody_one": "Hat, {{formatted}} hasta grubunda ailelerin telefonundan hemen kalkar. İstediğinizde yeniden açabilirsiniz.",
+    "closeBody_other": "Hat, {{formatted}} hasta grubunda ailelerin telefonundan hemen kalkar. İstediğinizde yeniden açabilirsiniz.",
+    "closeConfirm": "Hattı kapat",
+    "col": {
+      "label": "Etiket",
+      "phone": "Telefon",
+      "scope": "Kapsam",
+      "groups": "Göründüğü hasta grubu",
+      "state": "Durum",
+      "actions": "İşlemler"
+    },
+    "dialog": {
+      "addTitle": "Hat ekle",
+      "editTitle": "Hattı düzenle",
+      "label": "Etiket",
+      "labelHint": "Ailenin göreceği ad.",
+      "labelMissing": "Hatta bir ad verin, örneğin 7/24 Nöbet hattı.",
+      "phone": "Telefon",
+      "phoneExample": "+90 216 555 01 23",
+      "phoneHint": "Ülke koduyla yazın. Boşluk ve tire kullanabilirsiniz.",
+      "scope": "Kapsam",
+      "scopeHint": "Arşivdeki ekipler seçilemez. Kapsam sonradan değişmez.",
+      "scopeFixed": "Kapsam sonradan değişmez.",
+      "taken": "Bu kapsamda açık bir hat var: '{{label}}'. Önce onu kapatın ya da düzenleyin.",
+      "active": "Hat açık",
+      "teamArchived": "Ekip arşivde olduğu için bu hat açılamaz.",
+      "save": "Hattı kaydet"
+    },
+    "done": {
+      "created": "'{{label}}' eklendi.",
+      "saved": "'{{label}}' kaydedildi.",
+      "closed": "'{{label}}' kapatıldı.",
+      "opened": "'{{label}}' yeniden açıldı."
+    }
+  },
+  "contacts": {
+    "title": "Acil kişiler",
+    "closedBody": "Ailenin tanımladığı kişileri görmek için açın. Her açış denetim kaydına yazılır.",
+    "show": "Acil kişileri göster",
+    "locked": "Acil kişiler rıza gelince görünür",
+    "lockedBody": "Hasta ya da yasal temsilcisi rıza verdiğinde bu kartı açabilirsiniz.",
+    "orgLine": "Kurum hattı",
+    "linked": "Uygulamaya bağlı",
+    "notLinked": "Bağlı değil",
+    "noPhone": "Telefon girilmemiş",
+    "none": "Aile henüz acil kişi tanımlamadı.",
+    "familyOwns": "Kişileri aile yönetir; kurum yalnız okur.",
+    "audited": "Bu kartı açmanız denetim kaydına yazıldı."
+  },
+  "workPhone": {
+    "title": "İş telefonu",
+    "label": "Telefon numarası",
+    "example": "+90 532 555 01 23",
+    "hint": "Yalnız kurum sahibi ve yöneticiler görür. Ülke koduyla yazın; boş bırakıp kaydederseniz silinir.",
+    "save": "Telefonu kaydet",
+    "done": {
+      "saved": "{{name}} için iş telefonu kaydedildi.",
+      "cleared": "{{name}} için iş telefonu silindi.",
+      "unchanged": "İş telefonu zaten bu numara."
     }
   }
 }
