@@ -20,4 +20,13 @@ export const facilityKeys = {
   profile: (orgId: string, facilityId: string) => ["pc", "org", orgId, "facility", "profile", facilityId] as const,
   unitServices: (orgId: string) => ["pc", "org", orgId, "facility", "unit-services"] as const,
   residentCare: (orgId: string, orgPatientId: string) => ["pc", "org", orgId, "facility", "resident-care", orgPatientId] as const,
+  /* Faz B. Clinical values never enter a key: only ids, days, a filter name and a page offset. */
+  medOrdersOf: (orgId: string) => ["pc", "org", orgId, "facility", "med-orders"] as const,
+  medOrders: (orgId: string, facilityId: string, unitId: string | null, orgPatientId: string | null, filter: string, offset: number) => ["pc", "org", orgId, "facility", "med-orders", facilityId, unitId, orgPatientId, filter, offset] as const,
+  controlledMeds: (orgId: string, facilityId: string, unitId: string | null) => ["pc", "org", orgId, "facility", "controlled", facilityId, unitId] as const,
+  controlledBook: (orgId: string, medicationId: string) => ["pc", "org", orgId, "facility", "controlled-book", medicationId] as const,
+  mar: (orgId: string, orgPatientId: string, from: string, to: string) => ["pc", "org", orgId, "facility", "mar", orgPatientId, from, to] as const,
+  wristbandsOf: (orgId: string) => ["pc", "org", orgId, "facility", "wristbands"] as const,
+  wristbands: (orgId: string, facilityId: string, unitId: string | null) => ["pc", "org", orgId, "facility", "wristbands", facilityId, unitId] as const,
+  handover: (orgId: string, unitId: string) => ["pc", "org", orgId, "facility", "handover", unitId] as const,
 };

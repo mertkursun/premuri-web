@@ -33,6 +33,14 @@ export const FACILITY_ERROR_CODES = [
   "DUTY_CLIENT_TIME_INVALID",
   "DUTY_CLIENT_ID_REUSED",
   "BREAK_GLASS_LIMIT",
+  /* Faz B (CARE-HOME-API §11.9). */
+  "ORDER_SELF_NOT_ALLOWED",
+  "DOSE_SLOT_ALREADY_RESOLVED",
+  "DOSE_VOID_EXPIRED",
+  "DOSE_VOID_NOT_OWNER",
+  "DOSE_VOID_CONTROLLED",
+  "RESIDENT_MISMATCH",
+  "WITNESS_INVALID",
 ] as const;
 export type FacilityErrorCode = (typeof FACILITY_ERROR_CODES)[number];
 
@@ -68,12 +76,12 @@ export function setModeGoneListener(listener: (() => void) | null): void {
 
 interface Reply { data: unknown; error: unknown }
 
-async function once<T>(request: () => PromiseLike<Reply>, parse: (data: unknown) => T | null): Promise<OrgResult<T>> {
+async function once<T>(request: () => PromiseLike<Reply>, parse: (data: unknown) => T | null, isMissingModeGone = true): Promise<OrgResult<T>> {
   try {
     const { data, error } = await request();
     if (error) {
       const mapped = toFacilityError(error);
-      if (mapped.facilityCode === "FACILITY_DISABLED" || isMissingOnServer(error)) onModeGone?.();
+      if (mapped.facilityCode === "FACILITY_DISABLED" || (isMissingModeGone && isMissingOnServer(error))) onModeGone?.();
       return { ok: false, error: mapped };
     }
     const value = parse(data);
@@ -85,6 +93,12 @@ async function once<T>(request: () => PromiseLike<Reply>, parse: (data: unknown)
 
 /** A facility RPC: one more try after ORG_BUSY (the shared rule), facility codes mapped, never throws. */
 export const runFacility = <T>(request: () => PromiseLike<Reply>, parse: (data: unknown) => T | null): Promise<OrgResult<T>> => retryBusy(() => once(request, parse));
+
+/**
+ * A Faz B function (`…19`–`…25`): the same mapping, but a server that has facility mode and not yet these functions
+ * fails this one read. The pages of the first migrations stay.
+ */
+export const runFacilityMed = <T>(request: () => PromiseLike<Reply>, parse: (data: unknown) => T | null): Promise<OrgResult<T>> => retryBusy(() => once(request, parse, false));
 
 /** `{ <key>: uuid }` answers of the save functions. */
 export const idOf = (key: string) => (data: unknown): string | null => (isRow(data) ? str(data[key]) : null);

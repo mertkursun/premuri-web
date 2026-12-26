@@ -15,6 +15,12 @@ export const FACILITY_PATHS = {
   roster: `${CONSOLE_BASE}/roster`,
   duty: `${CONSOLE_BASE}/duty`,
   unitStaff: `${CONSOLE_BASE}/staff/units`,
+  /* Faz B (DESIGN-CARE-HOME §6.3, §6.9). */
+  meds: `${CONSOLE_BASE}/meds`,
+  orders: `${CONSOLE_BASE}/meds/orders`,
+  controlled: `${CONSOLE_BASE}/meds/controlled`,
+  wristbands: `${CONSOLE_BASE}/residents/wristbands`,
+  handover: `${CONSOLE_BASE}/handover`,
 } as const;
 export type FacilityPageId = keyof typeof FACILITY_PATHS;
 
@@ -43,6 +49,12 @@ export const FACILITY_PAGES: readonly FacilityPage[] = [
   page("structure", OWNER_MANAGER, false),
   page("settings", OWNER_MANAGER, false),
   page("admit", OWNER_MANAGER, false),
+  /* Read by every console role in scope (CARE-HOME-API §11.11); what a caller may write, the server's answer says. */
+  page("meds", ALL, true),
+  page("orders", ALL, true),
+  page("controlled", ALL, true),
+  page("handover", ALL, true),
+  page("wristbands", ALL, true),
 ];
 
 export const facilityPageFor = (path: string): FacilityPage | null => FACILITY_PAGES.find((item) => item.path === path) ?? null;

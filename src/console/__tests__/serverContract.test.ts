@@ -69,6 +69,10 @@ import { defaultCapabilities } from "../lib/facility/staff";
 import { ALERT_PRIORITY } from "../lib/alertsModel";
 import { OPENABLE_MODULES } from "../lib/facility/profile";
 import { CAPABILITIES, CARE_PROFILES, CLINICAL_TITLES, FACILITY_KINDS, FAMILY_VIEWS, OVERRIDE_MODULES, SERVICE_TYPES } from "../types/facility";
+import { MAR_MAX_DAYS } from "../lib/facility/mar";
+import { BOOK_PAGE_SIZE } from "../services/facility/controlled";
+import { ORDERS_PAGE_SIZE } from "../services/facility/orders";
+import { ADMIN_MODES, BOOK_KINDS, HANDOVER_AUTO_KINDS, HANDOVER_CATEGORIES, MAR_TOTAL_KEYS, ORDER_FILTERS, ORDER_ROUTES, ORDER_STATUSES, SLOT_STATES } from "../types/facilityMeds";
 
 const FACILITY_FILES = import.meta.glob<string>("../../../../premuri/supabase/migrations/20270201*.sql", { query: "?raw", import: "default", eager: true });
 const facilitySql = Object.keys(FACILITY_FILES).sort().map((path) => FACILITY_FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
@@ -81,7 +85,11 @@ const serviceCode = Object.values(SERVICES).join("\n");
  */
 const OLDER_RPCS: readonly string[] = [];
 /** Raised by the facility migrations only where the console never goes. */
-const FACILITY_NOT_FOR_CONSOLE: readonly string[] = Object.values(NOT_FOR_CONSOLE).flat();
+const FACILITY_NOT_FOR_CONSOLE: readonly string[] = [
+  ...Object.values(NOT_FOR_CONSOLE).flat(),
+  /* 20270201000018 copies the bodies of the app's own dose functions (give / decline) to add the family gate: mobile only. */
+  "OUT_OF_STOCK", "INVALID_SLOT", "TOO_MANY",
+];
 
 /** `.rpc("name", { p_a: …, p_b: … })` → name and the parameter names handed over (top level of the object only). */
 function rpcCalls(code: string): { name: string; params: string[] }[] {
@@ -283,6 +291,80 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
 
   it("leaves the unit board and the reasoned opening to the app (20270201000017)", () => {
     expect(sqlParams("facility_unit_board")?.all).toEqual(["p_unit_id"]);
-    expect(calls.map((call) => call.name).filter((name) => /^facility_/.test(name))).toEqual([]);
+    /* Since Faz B the console calls the `facility_*` functions the contract opens to a console role (§11.1, §11.5, §11.6), and no other. */
+    expect([...new Set(calls.map((call) => call.name).filter((name) => /^facility_/.test(name)))].sort()).toEqual(FAZ_B_CONSOLE_WRITES);
+  });
+
+  /* ---- Faz B: 20270201000019–…25 (orders, dose records, resident tokens, round, handover, checks, console reads) ---- */
+  const FAZ_B_CONSOLE_WRITES = ["facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_set_resident_scan"];
+  const FAZ_B_READS = ["org_facility_controlled_book", "org_facility_controlled_meds", "org_facility_mar", "org_facility_med_orders", "org_facility_scan_tokens"];
+  const lastArray = (name: string, constant: string): string[] => quoted([...body(name).matchAll(new RegExp(`${constant} constant text\\[\\] := array\\[([^\\]]+)\\]`, "g"))].at(-1)?.[1] ?? "");
+
+  it("calls the five console reads of 20270201000025 and has a text for every code of §11.9", () => {
+    const names = calls.map((call) => call.name);
+    expect(FAZ_B_READS.filter((name) => !names.includes(name))).toEqual([]);
+    const seven = ["ORDER_SELF_NOT_ALLOWED", "DOSE_SLOT_ALREADY_RESOLVED", "DOSE_VOID_EXPIRED", "DOSE_VOID_NOT_OWNER", "DOSE_VOID_CONTROLLED", "RESIDENT_MISMATCH", "WITNESS_INVALID"];
+    expect(seven.filter((code) => !(FACILITY_ERROR_CODES as readonly string[]).includes(code))).toEqual([]);
+    expect(seven.filter((code) => !facilitySql.includes(`message = '${code}'`))).toEqual([]);
+    /* What the reads and the order functions raise is either one of those or has a shared text. */
+    for (const name of [...FAZ_B_READS, ...FAZ_B_CONSOLE_WRITES]) {
+      expect(raisedBy(name).filter((code) => !known(code) && !(FACILITY_ERROR_CODES as readonly string[]).includes(code)), name).toEqual([]);
+    }
+    expect(known("ORG_CONSENT_REQUIRED") && known("ORG_DEMO_READ_ONLY") && known("INVALID_INPUT") && known("NOT_ALLOWED")).toBe(true);
+  });
+
+  it("sends exactly the order keys, statuses, modes, routes and filters the server accepts", () => {
+    const sent = [.../p_order: \{([\s\S]*?)\}/.exec(SERVICES["../services/facility/orders.ts"] ?? "")?.[1]?.matchAll(/\b([a-z_]+):/g) ?? []].map((match) => match[1] ?? "");
+    expect(sent).toHaveLength(12);
+    expect(sent.sort()).toEqual(lastArray("facility_order_save", "c_keys").sort());
+    const table = /create table (?:if not exists )?public\.org_medication_orders\s*\(([\s\S]*?)\n\);/.exec(facilitySql)?.[1] ?? "";
+    expect(quoted(/status in \(([^)]+)\)/.exec(table)?.[1] ?? "").sort()).toEqual([...ORDER_STATUSES].sort());
+    expect(quoted(/admin_mode in \(([^)]+)\)/.exec(table)?.[1] ?? "").sort()).toEqual([...ADMIN_MODES].sort());
+    expect(quoted(/route in \(([^)]+)\)/.exec(table)?.[1] ?? "").sort()).toEqual([...ORDER_ROUTES].sort());
+    expect(lastArray("org_facility_med_orders", "c_filters").sort()).toEqual([...ORDER_FILTERS].sort());
+  });
+
+  it("asks for at most the rows and days the reads allow, and never for the tokens", () => {
+    expect(ORDERS_PAGE_SIZE).toBeLessThanOrEqual(200);
+    expect(BOOK_PAGE_SIZE).toBeLessThanOrEqual(200);
+    expect(MAR_MAX_DAYS).toBe(31);
+    expect(body("org_facility_mar")).toMatch(/c_max_days constant int := 31;[\s\S]*p_to - p_from >= c_max_days or p_to > v_today \+ 1/);
+    /* No QR generator in the repository: the print call (`p_with_tokens: true`) is never made and `token` is never read. */
+    expect(serviceCode).toMatch(/p_with_tokens: false/);
+    expect(serviceCode).not.toMatch(/p_with_tokens: true|\.token\b|facility_resident_token/);
+  });
+
+  it("knows the states, book kinds, void and conflict words of the chart and the register", () => {
+    const mar = body("org_facility_mar");
+    for (const state of SLOT_STATES) expect(mar.includes(`'${state}'`), state).toBe(true);
+    for (const key of MAR_TOTAL_KEYS) expect(mar.includes(`'${key}'`), key).toBe(true);
+    expect(quoted(/check \(kind in \(([^)]+)\)\)[\s\S]{0,400}?balance_after/.exec(facilitySql)?.[1] ?? "").sort()).toEqual([...BOOK_KINDS].sort());
+    for (const texts of [tr, en]) {
+      expect(Object.keys(texts.facility.meds.mar.state).sort()).toEqual([...SLOT_STATES].sort());
+      expect(Object.keys(texts.facility.meds.mar.totals).filter((key) => key !== "title" && key !== "note").sort()).toEqual([...MAR_TOTAL_KEYS].sort());
+      expect(Object.keys(texts.facility.meds.book.kind).sort()).toEqual([...BOOK_KINDS].sort());
+      expect(Object.keys(texts.facility.meds.route).sort()).toEqual([...ORDER_ROUTES].sort());
+      expect(Object.keys(texts.facility.meds.orders.filter).sort()).toEqual([...ORDER_FILTERS].sort());
+      expect(Object.keys(texts.facility.meds.handover.category).sort()).toEqual([...HANDOVER_CATEGORIES].sort());
+      expect(Object.keys(texts.facility.meds.handover.auto).sort()).toEqual([...HANDOVER_AUTO_KINDS].sort());
+      /* The two worked-out states say so where they are named (the contract calls `missed` an estimate). */
+      expect(texts.facility.meds.mar.derivedNote.length).toBeGreaterThan(40);
+    }
+    expect(tr.facility.meds.mar.state.missed).toMatch(/tahmini/);
+    expect(en.facility.meds.mar.state.missed).toMatch(/estimate/);
+  });
+
+  it("labels the Faz B audit actions and alert kinds, with the server's priority", () => {
+    const actions = ["round_view", "order_write", "order_verify", "dose_exception", "witness_confirm", "witness_decline", "controlled_count", "dose_void", "dose_conflict_resolve", "handover_ack"];
+    const written = actions.filter((action) => new RegExp(`append_org_access_log\\([^;]*?'${action}'`).test(facilitySql));
+    expect(written.filter((action) => !(AUDIT_ACTIONS as readonly string[]).includes(action))).toEqual([]);
+    for (const kind of ["round_late", "witness_expired", "witness_declined", "count_mismatch"]) {
+      expect(ALERT_KINDS, kind).toContain(kind);
+      expect(ALERT_PRIORITY[kind as keyof typeof ALERT_PRIORITY], kind).toBeGreaterThan(0);
+      expect(tr.alerts.kind[kind as keyof typeof tr.alerts.kind] && en.alerts.kind[kind as keyof typeof en.alerts.kind], kind).toBeTruthy();
+    }
+    /* The console reads write `view_dashboard` / `view_group` with a kind the audit page must be able to name. */
+    const kinds = [...new Set([...facilitySql.matchAll(/'kind', '(med_orders|controlled_meds|controlled_book|mar|scan_tokens|scan_tokens_print)'/g)].map((match) => match[1] ?? ""))];
+    expect(kinds.length).toBeGreaterThan(0);
   });
 });

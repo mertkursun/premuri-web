@@ -1,4 +1,4 @@
-import { BedDouble, Building2, CalendarClock, Contact, Timer, UserCog, type LucideIcon } from "lucide-react";
+import { BedDouble, BookLock, Building2, CalendarClock, ClipboardList, Contact, NotebookPen, ScanQrCode, TableProperties, Timer, UserCog, type LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { useFacilityMode } from "../../hooks/facility/useFacilityMode";
@@ -8,7 +8,7 @@ import { useConsoleLocation } from "../../routes/location";
 import { ConsoleLink } from "../../routes/Redirect";
 import type { ConsoleRole } from "../../types/org";
 
-const ICONS: Partial<Record<FacilityPageId, LucideIcon>> = { board: Building2, residents: Contact, beds: BedDouble, roster: CalendarClock, duty: Timer, unitStaff: UserCog };
+const ICONS: Partial<Record<FacilityPageId, LucideIcon>> = { board: Building2, residents: Contact, beds: BedDouble, roster: CalendarClock, duty: Timer, unitStaff: UserCog, meds: TableProperties, orders: ClipboardList, controlled: BookLock, handover: NotebookPen, wristbands: ScanQrCode };
 
 /**
  * The facility group of the rail (DESIGN-CARE-HOME §2.1). Renders nothing unless the chosen organisation is in

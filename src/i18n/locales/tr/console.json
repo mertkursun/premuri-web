@@ -2408,7 +2408,12 @@
       "unitStaff": "Birim personeli",
       "structure": "Tesis yapısı",
       "settings": "Tesis ayarları",
-      "admit": "Sakin kabulü"
+      "admit": "Sakin kabulü",
+      "meds": "İlaç çizelgesi",
+      "orders": "İstemler",
+      "controlled": "Kontrollü ilaçlar",
+      "handover": "Devir",
+      "wristbands": "Bileklikler"
     },
     "common": {
       "save": "Kaydet",
@@ -2440,7 +2445,14 @@
       "DUTY_NOT_OPEN": "Açık bir vardiya bulunamadı.",
       "DUTY_CLIENT_TIME_INVALID": "Cihazın saati geçersiz olduğu için kayıt alınmadı.",
       "DUTY_CLIENT_ID_REUSED": "Bu kayıt daha önce gönderilmiş.",
-      "BREAK_GLASS_LIMIT": "Acil erişim sınırına ulaşıldı. Kurum yöneticinize başvurun."
+      "BREAK_GLASS_LIMIT": "Acil erişim sınırına ulaşıldı. Kurum yöneticinize başvurun.",
+      "ORDER_SELF_NOT_ALLOWED": "Bu ilaç \"kendisi alır\" kipine alınamaz. Kontrollü ilaç sakine bırakılamaz; diğer ilaçlar için geçerli bir değerlendirme günü seçin.",
+      "DOSE_SLOT_ALREADY_RESOLVED": "Bu doz için zaten bir kayıt var. Listeyi yenileyip son durumu kontrol edin.",
+      "DOSE_VOID_EXPIRED": "Geri alma süresi doldu. Düzeltme için vardiya sorumlusuna başvurun.",
+      "DOSE_VOID_NOT_OWNER": "Dozu yalnızca kaydeden kişi geri alabilir.",
+      "DOSE_VOID_CONTROLLED": "Tanıklı ya da kontrollü ilaç dozu geri alınamaz.",
+      "RESIDENT_MISMATCH": "Okutulan bileklik bu sakine ait değil ya da bileklik okutulmadı. Sakinin bilekliğini okutup yeniden deneyin.",
+      "WITNESS_INVALID": "Seçilen tanık uygun değil. Görevde olan ve tanıklık yetkinliği bulunan başka birini seçin."
     },
     "validation": {
       "required": "Bu alan gerekli.",
@@ -2455,7 +2467,10 @@
       "documentLong": "En çok {{max}} karakter yazabilirsiniz.",
       "dateRequired": "İmza tarihini seçin.",
       "roundTimes": "Saatleri SS:DD biçiminde, virgülle ayırarak yazın (en çok {{max}} saat).",
-      "time": "Saati SS:DD biçiminde yazın."
+      "time": "Saati SS:DD biçiminde yazın.",
+      "date": "Geçerli bir tarih seçin.",
+      "endBeforeStart": "Bitiş tarihi başlangıçtan önce olamaz.",
+      "reviewRange": "Bugünden sonraki, en çok 366 gün ilerideki bir günü seçin."
     },
     "none": {
       "title": "Henüz tesis tanımlanmadı",
@@ -2914,6 +2929,399 @@
         "minutes": "Süre (dk)",
         "status": "Durum",
         "marks": "İşaretler"
+      }
+    },
+    "meds": {
+      "notice": "Bu kayıt, mevzuatın öngördüğü ilaç takip defterinin yerine geçmez.",
+      "refresh": "Yenile",
+      "allUnits": "Tüm birimler",
+      "resident": "Sakin",
+      "allResidents": "Tüm sakinler",
+      "noBed": "Yatağı yok",
+      "unknownPerson": "Hesabı silinmiş kişi",
+      "tag": {
+        "controlled": "Kontrollü",
+        "prn": "Lüzum hâlinde",
+        "witness": "Tanıklı",
+        "archived": "Arşivlendi",
+        "deleted": "Silindi"
+      },
+      "mode": {
+        "self": "Kendisi alır",
+        "reminded": "Hatırlatılır",
+        "staff": "Personel verir"
+      },
+      "orderStatus": {
+        "active": "Etkin",
+        "held": "Bekletiliyor",
+        "stopped": "Durduruldu"
+      },
+      "route": {
+        "oral": "Ağızdan",
+        "sublingual": "Dil altı",
+        "topical": "Cilde",
+        "inhaled": "Solunum yoluyla",
+        "injection": "Enjeksiyon",
+        "rectal": "Rektal",
+        "eye": "Göze",
+        "ear": "Kulağa",
+        "nasal": "Buruna",
+        "transdermal": "Cilt bandı",
+        "other": "Diğer"
+      },
+      "countStatus": {
+        "pending_witness": "Tanık bekliyor",
+        "confirmed": "Onaylandı",
+        "expired": "Süresi doldu",
+        "declined": "Tanık reddetti"
+      },
+      "witness": {
+        "pending": "Tanık bekliyor",
+        "confirmed": "Tanık onayladı",
+        "expired": "Tanık süresi doldu",
+        "declined": "Tanık reddetti"
+      },
+      "reason": {
+        "out_of_stock": "Stok bitti",
+        "not_delivered": "İlaç teslim edilmedi",
+        "asleep": "Uyuyordu",
+        "meal": "Yemek saati",
+        "procedure": "İşlem sırasındaydı",
+        "resident_request": "Sakin istedi",
+        "doctor_order": "Hekim talimatı",
+        "vitals": "Ölçüm değerleri",
+        "npo": "Ağızdan alım kapalı",
+        "leave": "İzinde",
+        "hospital": "Hastanede",
+        "day_out": "Gün içinde dışarıda",
+        "refused": "Reddetti",
+        "spat_out": "Tükürdü",
+        "nausea": "Bulantı",
+        "swallowing": "Yutma güçlüğü",
+        "unwilling": "İstemedi",
+        "unwell": "Kendini iyi hissetmedi",
+        "doctor_said": "Hekim söyledi",
+        "pain": "Ağrı",
+        "fever": "Ateş",
+        "anxiety": "Huzursuzluk",
+        "insomnia": "Uykusuzluk",
+        "constipation": "Kabızlık",
+        "breathing": "Nefes darlığı",
+        "other": "Diğer"
+      },
+      "pager": {
+        "label": "Sayfalar",
+        "range": "{{from}}–{{to}} / {{total}}",
+        "previous": "Önceki sayfa",
+        "next": "Sonraki sayfa"
+      },
+      "orders": {
+        "columns": {
+          "resident": "Sakin",
+          "medication": "İlaç",
+          "mode": "Kip",
+          "prescriber": "Hekim",
+          "status": "Durum",
+          "verification": "Doğrulama",
+          "actions": "İşlemler"
+        },
+        "filterLabel": "Göster",
+        "filter": {
+          "all": "Tüm ilaçlar",
+          "missing_order": "İstemi eksik",
+          "unverified": "Doğrulama bekleyen",
+          "controlled": "Kontrollü",
+          "prn": "Lüzum hâlinde",
+          "inactive": "Bekletilen ve durdurulan",
+          "self": "Kendisi alan"
+        },
+        "missing": "İstem eksik",
+        "unverified": "Doğrulama bekliyor",
+        "verified": "Doğrulandı",
+        "noCapability": "İstem girmek ve doğrulamak için ilaç istemi yetkinliği gerekir. Bu listeyi yalnızca okuyabilirsiniz.",
+        "emptyTitle": "Henüz ilaç yok",
+        "emptyBody": "Sakinlerin ilaçları uygulamadan eklenince burada listelenir; istem her ilaç için ayrı girilir.",
+        "noMatchTitle": "Bu süzgeçlere uyan ilaç yok",
+        "noMatchBody": "Birimi, sakini ya da süzgeci değiştirin.",
+        "enter": "İstem gir",
+        "edit": "Düzenle",
+        "verify": "Doğrula",
+        "state": "Durum ve kip",
+        "enterFor": "{{resident}} · {{medication}} için istem gir",
+        "editFor": "{{resident}} · {{medication}} istemini düzenle",
+        "verifyFor": "{{resident}} · {{medication}} istemini doğrula",
+        "stateFor": "{{resident}} · {{medication}} isteminin durumunu ve kipini değiştir"
+      },
+      "order": {
+        "enterTitle": "{{medication}} için istem gir",
+        "editTitle": "{{medication}} istemini düzenle",
+        "prescriber": "İstemi veren hekim",
+        "orderedOn": "İstem tarihi",
+        "route": "Veriliş yolu",
+        "routeNone": "Belirtilmedi",
+        "indication": "Kullanım nedeni",
+        "startsOn": "Başlangıç tarihi",
+        "endsOn": "Bitiş tarihi",
+        "isPrn": "Lüzum hâlinde verilir",
+        "isPrnHint": "Planlı saat yerine gerektiğinde verilen ilaç.",
+        "prnLegend": "Lüzum hâlinde sınırları",
+        "prnMinIntervalMin": "İki doz arası en az (dakika)",
+        "prnMaxPerDay": "Günde en çok doz",
+        "prnFollowupAfterMin": "Etki kontrolü (dakika sonra)",
+        "rangeHint": "İsteğe bağlı. {{min}}–{{max}} arası.",
+        "isControlled": "Kontrollü ilaç",
+        "isControlledHint": "Her doz tanıkla verilir ve kontrollü ilaç defterine yazılır.",
+        "controlledSelf": "Bu ilacı sakin kendisi alıyor. Kontrollü yapmak için önce kipi değiştirin.",
+        "requiresWitness": "Doz tanıkla verilir",
+        "witnessAlways": "Kontrollü ilaçta tanık her zaman gerekir.",
+        "saveNote": "Kaydedince istemin doğrulaması silinir; ikinci bir kişi yeniden doğrular.",
+        "submit": "İstemi kaydet"
+      },
+      "verify": {
+        "title": "{{medication}} istemi doğrulansın mı?",
+        "body": "{{resident}} için girilen istemi ilaç kutusu ve hekim talimatıyla karşılaştırdığınızı onaylarsınız. Doğrulama adınızla kaydedilir.",
+        "confirm": "İstemi doğrula"
+      },
+      "state": {
+        "title": "{{medication}}: durum ve kip",
+        "status": "İstemin durumu",
+        "statusHint": {
+          "active": "Dozlar turda görünür ve kaydedilir.",
+          "held": "Doz kaydedilmez ve tur gecikmesine sayılmaz. İstem sonra yeniden etkinleştirilebilir.",
+          "stopped": "Doz kaydedilmez ve tur gecikmesine sayılmaz."
+        },
+        "mode": "İlacı kim verir",
+        "modeHint": {
+          "self": "Sakin ilacını kendisi alır; turda personele görev düşmez.",
+          "reminded": "Personel hatırlatır, sakin kendisi alır.",
+          "staff": "Personel verir ve kaydeder."
+        },
+        "controlledNote": "Kontrollü ilaç sakine bırakılamaz.",
+        "reviewDay": "Yeniden değerlendirme günü",
+        "reviewHint": "Sakinin ilacını kendisinin alabildiği bu gün yeniden değerlendirilir. Bugünden sonra, en çok 366 gün.",
+        "submit": "Değişikliği kaydet"
+      },
+      "controlled": {
+        "columns": {
+          "balance": "Defter bakiyesi",
+          "stock": "Stok",
+          "gap": "Fark",
+          "lastCount": "Son sayım",
+          "entries": "Defter satırı",
+          "book": "Defter"
+        },
+        "bookEmpty": "Defter boş",
+        "gapNone": "Uyuşuyor",
+        "gap": "Fark {{amount}}",
+        "noCount": "Sayım yok",
+        "counted": "Sayılan {{counted}} · beklenen {{expected}}",
+        "unwitnessed_one": "{{count}} tanıksız kayıt",
+        "unwitnessed_other": "{{count}} tanıksız kayıt",
+        "noLongerControlled": "İstem artık kontrollü değil",
+        "open": "Defteri aç",
+        "openFor": "{{resident}} · {{medication}} defterini aç",
+        "emptyTitle": "Kontrollü ilaç yok",
+        "emptyBody": "İstemi kontrollü olarak işaretlenen ilaçlar ve defterleri burada listelenir.",
+        "emptyUnit": "Bu birimde kontrollü ilaç yok. Başka bir birim seçin ya da tüm birimlere bakın.",
+        "truncated": "Liste ilk 500 ilaçla sınırlandı. Bir birim seçerek daraltın."
+      },
+      "book": {
+        "title": "{{medication}} defteri",
+        "close": "Defteri kapat",
+        "readOnly": "Defter panelden yalnızca okunur. Giriş, çıkış ve sayım kayıtlarını görevdeki personel uygulamadan yapar.",
+        "columns": {
+          "at": "Tarih",
+          "kind": "İşlem",
+          "quantity": "Miktar",
+          "balanceAfter": "Kalan bakiye",
+          "actor": "Kaydeden",
+          "witness": "Tanık",
+          "count": "Sayım",
+          "decided": "Sonuçlandı"
+        },
+        "kind": {
+          "receipt": "Teslim alındı",
+          "administer": "Doz verildi",
+          "waste": "İmha",
+          "count": "Sayım",
+          "return": "İade"
+        },
+        "unwitnessed": "Tanıksız",
+        "emptyTitle": "Defterde kayıt yok",
+        "emptyBody": "İlk teslim alma, doz ya da sayım kaydıyla defter başlar.",
+        "more": "Daha eski kayıtları yükle",
+        "end_one": "Defterin tamamı gösteriliyor: {{count}} kayıt.",
+        "end_other": "Defterin tamamı gösteriliyor: {{count}} kayıt.",
+        "counts": "Sayımlar"
+      },
+      "mar": {
+        "chooseResident": "Sakin seçin",
+        "chooseTitle": "Bir sakin seçin",
+        "chooseBody": "İlaç çizelgesi sakin başına gösterilir. Yukarıdan bir sakin seçin.",
+        "print": "Yazdır",
+        "grace": "tur toleransı {{count}} dk",
+        "gridLabel": "İlaç çizelgesi: günler ve doz saatleri",
+        "time": "Saat",
+        "legend": "İşaretler",
+        "state": {
+          "given": "Verildi",
+          "not_available": "İlaç yoktu",
+          "postponed": "Ertelendi",
+          "withheld": "Verilmedi (karar)",
+          "absent": "Sakin yoktu",
+          "declined": "Almadı",
+          "not_expected": "Beklenmiyordu",
+          "missed": "Kaçırıldı (tahmini)",
+          "pending": "Bekliyor"
+        },
+        "prompted": "Hatırlatıldı",
+        "conflictMark": "Çakışma var",
+        "conflictCount_one": "{{count}} çakışma",
+        "conflictCount_other": "{{count}} çakışma",
+        "unplanned": "Plan dışı saat",
+        "fromQueue": "Çevrimdışı kaydedildi",
+        "derivedNote": "\"Kaçırıldı\" ve \"Beklenmiyordu\" bir kayıttan okunmaz; ilacın bugünkü saatlerinden ve istemin bugünkü durumundan hesaplanan tahminlerdir.",
+        "noSlots": "Bu aralıkta planlı doz saati yok.",
+        "emptyTitle": "Bu aralıkta ilaç kaydı yok",
+        "emptyBody": "Başka bir tarih aralığı seçin.",
+        "range": {
+          "span": "Gün sayısı",
+          "days_one": "Son {{count}} gün",
+          "days_other": "Son {{count}} gün",
+          "from": "Başlangıç",
+          "to": "Bitiş",
+          "show": "Göster",
+          "invalid": "İki tarihi de seçin.",
+          "order": "Bitiş tarihi başlangıçtan önce olamaz.",
+          "tooLong": "En çok {{max}} günlük bir aralık seçin.",
+          "future": "Bitiş tarihi en geç yarın olabilir."
+        },
+        "detail": {
+          "hint": "Kaydın ayrıntısı için çizelgede bir doz seçin.",
+          "reason": "Neden",
+          "note": "Not",
+          "recorded": "Kaydeden",
+          "witness": "Tanık",
+          "marks": "İşaretler"
+        },
+        "lists": {
+          "prn": "Lüzum hâlinde verilen dozlar",
+          "other": "Tur dışında kaydedilen dozlar",
+          "otherNote": "Uygulamanın ilaç ekranından kaydedilen dozlardır; çizelgedeki saatlere ve \"verildi\" toplamına girmez.",
+          "voids": "Geri alınan kayıtlar",
+          "conflicts": "Çakışmalar",
+          "givenAt": "Verildi",
+          "givenBy": "Veren",
+          "followup": "Etki kontrolü",
+          "followupDone": "Yapıldı",
+          "followupDue": "Bekliyor · {{at}}",
+          "overLimit": "Sınır aşıldı",
+          "voidedAt": "Geri alındı",
+          "slot": "Doz",
+          "what": "Kayıt",
+          "recordedBy": "Kaydeden",
+          "voidedBy": "Geri alan",
+          "system": "Sistem",
+          "lateRecord": "Geç gelen kayıt",
+          "resolution": "Karar",
+          "unresolved": "Karar bekliyor"
+        },
+        "voidKind": {
+          "undo": "geri alındı",
+          "witness_expired": "tanık süresi doldu",
+          "conflict": "çakışma",
+          "exception_reverted": "istisna geri alındı"
+        },
+        "voidWhat": {
+          "dose": "Doz",
+          "prn": "Lüzum hâlinde doz",
+          "not_available": "İlaç yoktu",
+          "postponed": "Erteleme",
+          "withheld": "Verilmedi (karar)",
+          "absent": "Sakin yoktu",
+          "declined": "Almadı",
+          "prompted": "Hatırlatma"
+        },
+        "resolution": {
+          "mine_valid": "Geç gelen kayıt geçerli",
+          "other_valid": "İlk kayıt geçerli",
+          "both_kept": "Çift doz şüphesi"
+        },
+        "totals": {
+          "title": "Toplamlar",
+          "note": "Sayılar seçili aralığın doz saatleridir; yüzde hesaplanmaz. Lüzum hâlinde, tur dışı, geri alınan ve çakışan kayıtlar ayrı sayılır.",
+          "planned": "Planlı doz saati",
+          "given": "Verildi",
+          "declined": "Almadı",
+          "not_given_reasoned": "Gerekçeli verilmedi",
+          "postponed": "Ertelendi",
+          "missed": "Kaçırıldı (tahmini)",
+          "pending": "Bekliyor",
+          "not_expected": "Beklenmiyordu",
+          "unplanned": "Plan dışı saat",
+          "prn": "Lüzum hâlinde",
+          "other_doses": "Tur dışı doz",
+          "voids": "Geri alınan",
+          "conflicts": "Çakışma"
+        }
+      },
+      "wristbands": {
+        "columns": {
+          "band": "Bileklik",
+          "issued": "Kod tarihi",
+          "issuedBy": "Kodu üreten"
+        },
+        "has": "Kodu var",
+        "hasNot": "Kodu yok",
+        "required": "Doz kaydında bilekliği okutmak zorunlu",
+        "requiredHint": "Açıkken personel, sakinin bilekliğini okutmadan doz kaydedemez.",
+        "requiredReader": "Bu ayarı kurum sahibi ve yöneticiler değiştirir.",
+        "noPrint": "Bileklik kodları panelden henüz yazdırılamıyor. Bu ekran yalnızca hangi sakinin kodu olduğunu gösterir.",
+        "truncated": "Liste ilk 1000 sakinle sınırlandı. Bir birim seçerek daraltın.",
+        "emptyTitle": "Sakin yok",
+        "emptyBody": "Tesiste yaşayan sakinler kabul edilince burada listelenir.",
+        "onTitle": "Bileklik okutmak zorunlu olsun mu?",
+        "onBody": "Zorunlu olunca personel, bilekliği okutmadan hiçbir sakine doz kaydedemez. Bileklikler panelden henüz yazdırılamıyor; sakinlerde bileklik yoksa ilaç turu durur.",
+        "onWithout_one": "Bu listede {{count}} sakinin bileklik kodu yok.",
+        "onWithout_other": "Bu listede {{count}} sakinin bileklik kodu yok.",
+        "onConfirm": "Okutmayı zorunlu yap",
+        "offTitle": "Bileklik okutma zorunluluğu kaldırılsın mı?",
+        "offBody": "Personel bilekliği okutmadan doz kaydedebilir. Okutulan bileklik yine sakinle karşılaştırılır.",
+        "offConfirm": "Zorunluluğu kaldır"
+      },
+      "handover": {
+        "readOnly": "Devir notlarını görevdeki personel uygulamadan yazar ve kapatır. Panelden yalnızca okunur; açık işler ve son 48 saatin notları gösterilir.",
+        "noNotes": "Bu birimde açık iş ya da son 48 saatte yazılmış devir notu yok.",
+        "noUnitTitle": "Birim yok",
+        "noUnitBody": "Devir notları birim başına tutulur. Önce Tesis yapısı ekranından bir birim ekleyin.",
+        "category": {
+          "health": "Sağlık",
+          "medication": "İlaç",
+          "nutrition": "Beslenme",
+          "behavior": "Davranış",
+          "family": "Aile",
+          "equipment": "Ekipman",
+          "other": "Diğer"
+        },
+        "high": "Öncelikli",
+        "openTask": "Açık iş",
+        "closedTask": "İş kapatıldı",
+        "autoTitle": "Kayıtlardan gelen açık konular",
+        "autoNote": "Bu satırlar yazılmış not değildir; ilaç ve sakin kayıtlarından o an hesaplanır.",
+        "auto": {
+          "postponed_dose": "Ertelenen doz",
+          "prn_followup": "Etki kontrolü bekliyor",
+          "dose_conflict": "Doz çakışması",
+          "resident_absent": "Sakin tesiste değil"
+        },
+        "readTitle": "Okunma",
+        "noSessions": "Bu birimde şu an görevde kimse yok.",
+        "columns": {
+          "person": "Görevdeki kişi",
+          "started": "Göreve başladı",
+          "read": "Deviri okudu"
+        },
+        "notRead": "Okumadı"
       }
     }
   }

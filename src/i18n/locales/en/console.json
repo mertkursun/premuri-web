@@ -2408,7 +2408,12 @@
       "unitStaff": "Unit staff",
       "structure": "Facility structure",
       "settings": "Facility settings",
-      "admit": "Admit a resident"
+      "admit": "Admit a resident",
+      "meds": "Medication chart",
+      "orders": "Orders",
+      "controlled": "Controlled medications",
+      "handover": "Handover",
+      "wristbands": "Wristbands"
     },
     "common": {
       "save": "Save",
@@ -2440,7 +2445,14 @@
       "DUTY_NOT_OPEN": "No open shift was found.",
       "DUTY_CLIENT_TIME_INVALID": "The device clock is not valid, so nothing was recorded.",
       "DUTY_CLIENT_ID_REUSED": "This record was already sent.",
-      "BREAK_GLASS_LIMIT": "The emergency access limit was reached. Contact your organization's manager."
+      "BREAK_GLASS_LIMIT": "The emergency access limit was reached. Contact your organization's manager.",
+      "ORDER_SELF_NOT_ALLOWED": "This medication cannot be set to \"takes it themselves\". A controlled medication cannot be left to the resident; for other medications choose a valid review day.",
+      "DOSE_SLOT_ALREADY_RESOLVED": "This dose already has a record. Refresh the list and check the latest state.",
+      "DOSE_VOID_EXPIRED": "The time to undo has passed. Ask the shift lead for a correction.",
+      "DOSE_VOID_NOT_OWNER": "Only the person who recorded the dose can undo it.",
+      "DOSE_VOID_CONTROLLED": "A witnessed or controlled dose cannot be undone.",
+      "RESIDENT_MISMATCH": "The scanned wristband does not belong to this resident, or no wristband was scanned. Scan the resident's wristband and try again.",
+      "WITNESS_INVALID": "The chosen witness is not eligible. Choose someone else who is on duty and has the witness capability."
     },
     "validation": {
       "required": "This field is required.",
@@ -2455,7 +2467,10 @@
       "documentLong": "Use {{max}} characters or fewer.",
       "dateRequired": "Choose the signing date.",
       "roundTimes": "Enter times as HH:MM, separated by commas (up to {{max}}).",
-      "time": "Enter the time as HH:MM."
+      "time": "Enter the time as HH:MM.",
+      "date": "Choose a valid date.",
+      "endBeforeStart": "The end date cannot be before the start date.",
+      "reviewRange": "Choose a day after today, at most 366 days ahead."
     },
     "none": {
       "title": "No facility yet",
@@ -2914,6 +2929,399 @@
         "minutes": "Length (min)",
         "status": "Status",
         "marks": "Marks"
+      }
+    },
+    "meds": {
+      "notice": "This record does not replace the medication register required by regulation.",
+      "refresh": "Refresh",
+      "allUnits": "All units",
+      "resident": "Resident",
+      "allResidents": "All residents",
+      "noBed": "No bed",
+      "unknownPerson": "Deleted account",
+      "tag": {
+        "controlled": "Controlled",
+        "prn": "As needed",
+        "witness": "Witnessed",
+        "archived": "Archived",
+        "deleted": "Deleted"
+      },
+      "mode": {
+        "self": "Takes it themselves",
+        "reminded": "Reminded",
+        "staff": "Given by staff"
+      },
+      "orderStatus": {
+        "active": "Active",
+        "held": "On hold",
+        "stopped": "Stopped"
+      },
+      "route": {
+        "oral": "By mouth",
+        "sublingual": "Under the tongue",
+        "topical": "On the skin",
+        "inhaled": "Inhaled",
+        "injection": "Injection",
+        "rectal": "Rectal",
+        "eye": "In the eye",
+        "ear": "In the ear",
+        "nasal": "In the nose",
+        "transdermal": "Skin patch",
+        "other": "Other"
+      },
+      "countStatus": {
+        "pending_witness": "Waiting for witness",
+        "confirmed": "Confirmed",
+        "expired": "Expired",
+        "declined": "Witness declined"
+      },
+      "witness": {
+        "pending": "Waiting for witness",
+        "confirmed": "Witness confirmed",
+        "expired": "Witness time expired",
+        "declined": "Witness declined"
+      },
+      "reason": {
+        "out_of_stock": "Out of stock",
+        "not_delivered": "Not delivered",
+        "asleep": "Asleep",
+        "meal": "Mealtime",
+        "procedure": "In a procedure",
+        "resident_request": "Resident's request",
+        "doctor_order": "Doctor's order",
+        "vitals": "Vital signs",
+        "npo": "Nothing by mouth",
+        "leave": "On leave",
+        "hospital": "In hospital",
+        "day_out": "Out for the day",
+        "refused": "Refused",
+        "spat_out": "Spat out",
+        "nausea": "Nausea",
+        "swallowing": "Trouble swallowing",
+        "unwilling": "Did not want it",
+        "unwell": "Felt unwell",
+        "doctor_said": "Doctor said so",
+        "pain": "Pain",
+        "fever": "Fever",
+        "anxiety": "Restlessness",
+        "insomnia": "Sleeplessness",
+        "constipation": "Constipation",
+        "breathing": "Shortness of breath",
+        "other": "Other"
+      },
+      "pager": {
+        "label": "Pages",
+        "range": "{{from}}–{{to}} of {{total}}",
+        "previous": "Previous page",
+        "next": "Next page"
+      },
+      "orders": {
+        "columns": {
+          "resident": "Resident",
+          "medication": "Medication",
+          "mode": "Mode",
+          "prescriber": "Doctor",
+          "status": "Status",
+          "verification": "Verification",
+          "actions": "Actions"
+        },
+        "filterLabel": "Show",
+        "filter": {
+          "all": "All medications",
+          "missing_order": "Order missing",
+          "unverified": "Waiting for verification",
+          "controlled": "Controlled",
+          "prn": "As needed",
+          "inactive": "On hold and stopped",
+          "self": "Taken by the resident"
+        },
+        "missing": "Order missing",
+        "unverified": "Waiting for verification",
+        "verified": "Verified",
+        "noCapability": "Entering and verifying orders needs the medication order capability. You can only read this list.",
+        "emptyTitle": "No medications yet",
+        "emptyBody": "Residents' medications appear here once they are added in the app; an order is entered for each medication.",
+        "noMatchTitle": "No medication matches these filters",
+        "noMatchBody": "Change the unit, the resident or the filter.",
+        "enter": "Enter order",
+        "edit": "Edit",
+        "verify": "Verify",
+        "state": "Status and mode",
+        "enterFor": "Enter the order for {{resident}} · {{medication}}",
+        "editFor": "Edit the order for {{resident}} · {{medication}}",
+        "verifyFor": "Verify the order for {{resident}} · {{medication}}",
+        "stateFor": "Change the status and mode of the order for {{resident}} · {{medication}}"
+      },
+      "order": {
+        "enterTitle": "Enter the order for {{medication}}",
+        "editTitle": "Edit the order for {{medication}}",
+        "prescriber": "Ordering doctor",
+        "orderedOn": "Order date",
+        "route": "Route",
+        "routeNone": "Not stated",
+        "indication": "Reason for use",
+        "startsOn": "Start date",
+        "endsOn": "End date",
+        "isPrn": "Given as needed",
+        "isPrnHint": "A medication given when needed, not at planned times.",
+        "prnLegend": "As-needed limits",
+        "prnMinIntervalMin": "Minimum between doses (minutes)",
+        "prnMaxPerDay": "Most doses a day",
+        "prnFollowupAfterMin": "Check the effect (minutes after)",
+        "rangeHint": "Optional. Between {{min}} and {{max}}.",
+        "isControlled": "Controlled medication",
+        "isControlledHint": "Every dose is given with a witness and written to the controlled register.",
+        "controlledSelf": "The resident takes this medication themselves. Change the mode first to make it controlled.",
+        "requiresWitness": "Dose is given with a witness",
+        "witnessAlways": "A controlled medication always needs a witness.",
+        "saveNote": "Saving clears the order's verification; a second person verifies it again.",
+        "submit": "Save order"
+      },
+      "verify": {
+        "title": "Verify the order for {{medication}}?",
+        "body": "You confirm that you compared the order entered for {{resident}} with the medication box and the doctor's instruction. The verification is recorded with your name.",
+        "confirm": "Verify order"
+      },
+      "state": {
+        "title": "{{medication}}: status and mode",
+        "status": "Order status",
+        "statusHint": {
+          "active": "Doses appear in the round and are recorded.",
+          "held": "No dose is recorded and none counts as a late round. The order can be made active again later.",
+          "stopped": "No dose is recorded and none counts as a late round."
+        },
+        "mode": "Who gives the medication",
+        "modeHint": {
+          "self": "The resident takes it themselves; staff have no task in the round.",
+          "reminded": "Staff remind, the resident takes it themselves.",
+          "staff": "Staff give and record it."
+        },
+        "controlledNote": "A controlled medication cannot be left to the resident.",
+        "reviewDay": "Review day",
+        "reviewHint": "Whether the resident can take the medication themselves is reviewed again on this day. After today, at most 366 days ahead.",
+        "submit": "Save change"
+      },
+      "controlled": {
+        "columns": {
+          "balance": "Register balance",
+          "stock": "Stock",
+          "gap": "Difference",
+          "lastCount": "Last count",
+          "entries": "Register lines",
+          "book": "Register"
+        },
+        "bookEmpty": "Register empty",
+        "gapNone": "Matches",
+        "gap": "Difference {{amount}}",
+        "noCount": "No count",
+        "counted": "Counted {{counted}} · expected {{expected}}",
+        "unwitnessed_one": "{{count}} unwitnessed line",
+        "unwitnessed_other": "{{count}} unwitnessed lines",
+        "noLongerControlled": "Order no longer controlled",
+        "open": "Open register",
+        "openFor": "Open the register of {{resident}} · {{medication}}",
+        "emptyTitle": "No controlled medications",
+        "emptyBody": "Medications whose order is marked controlled, and their registers, are listed here.",
+        "emptyUnit": "This unit has no controlled medication. Choose another unit or look at all units.",
+        "truncated": "The list stops at the first 500 medications. Choose a unit to narrow it."
+      },
+      "book": {
+        "title": "Register of {{medication}}",
+        "close": "Close register",
+        "readOnly": "The register is read only on the console. Staff on duty record receipts, removals and counts in the app.",
+        "columns": {
+          "at": "Date",
+          "kind": "Entry",
+          "quantity": "Quantity",
+          "balanceAfter": "Balance after",
+          "actor": "Recorded by",
+          "witness": "Witness",
+          "count": "Count",
+          "decided": "Decided"
+        },
+        "kind": {
+          "receipt": "Received",
+          "administer": "Dose given",
+          "waste": "Wasted",
+          "count": "Count",
+          "return": "Returned"
+        },
+        "unwitnessed": "Unwitnessed",
+        "emptyTitle": "The register has no lines",
+        "emptyBody": "The register starts with the first receipt, dose or count.",
+        "more": "Load older lines",
+        "end_one": "The whole register is shown: {{count}} line.",
+        "end_other": "The whole register is shown: {{count}} lines.",
+        "counts": "Counts"
+      },
+      "mar": {
+        "chooseResident": "Choose a resident",
+        "chooseTitle": "Choose a resident",
+        "chooseBody": "The medication chart is shown for one resident at a time. Choose a resident above.",
+        "print": "Print",
+        "grace": "round tolerance {{count}} min",
+        "gridLabel": "Medication chart: days and dose times",
+        "time": "Time",
+        "legend": "Marks",
+        "state": {
+          "given": "Given",
+          "not_available": "Not available",
+          "postponed": "Postponed",
+          "withheld": "Withheld",
+          "absent": "Resident away",
+          "declined": "Declined",
+          "not_expected": "Not expected",
+          "missed": "Missed (estimate)",
+          "pending": "Pending"
+        },
+        "prompted": "Reminded",
+        "conflictMark": "Has a conflict",
+        "conflictCount_one": "{{count}} conflict",
+        "conflictCount_other": "{{count}} conflicts",
+        "unplanned": "Time outside the plan",
+        "fromQueue": "Recorded offline",
+        "derivedNote": "\"Missed\" and \"Not expected\" are not read from a record; they are estimates worked out from the medication's times today and the order's status today.",
+        "noSlots": "No planned dose time in this range.",
+        "emptyTitle": "No medication record in this range",
+        "emptyBody": "Choose another date range.",
+        "range": {
+          "span": "Number of days",
+          "days_one": "Last {{count}} day",
+          "days_other": "Last {{count}} days",
+          "from": "From",
+          "to": "To",
+          "show": "Show",
+          "invalid": "Choose both dates.",
+          "order": "The end date cannot be before the start date.",
+          "tooLong": "Choose a range of at most {{max}} days.",
+          "future": "The end date can be tomorrow at the latest."
+        },
+        "detail": {
+          "hint": "Choose a dose in the chart to read its record.",
+          "reason": "Reason",
+          "note": "Note",
+          "recorded": "Recorded by",
+          "witness": "Witness",
+          "marks": "Marks"
+        },
+        "lists": {
+          "prn": "Doses given as needed",
+          "other": "Doses recorded outside a round",
+          "otherNote": "Recorded on the app's medication screen; they are not part of the chart's times or of the \"given\" total.",
+          "voids": "Records taken back",
+          "conflicts": "Conflicts",
+          "givenAt": "Given",
+          "givenBy": "Given by",
+          "followup": "Effect check",
+          "followupDone": "Done",
+          "followupDue": "Due · {{at}}",
+          "overLimit": "Over the limit",
+          "voidedAt": "Taken back",
+          "slot": "Dose",
+          "what": "Record",
+          "recordedBy": "Recorded by",
+          "voidedBy": "Taken back by",
+          "system": "System",
+          "lateRecord": "Late record",
+          "resolution": "Decision",
+          "unresolved": "Waiting for a decision"
+        },
+        "voidKind": {
+          "undo": "undone",
+          "witness_expired": "witness time expired",
+          "conflict": "conflict",
+          "exception_reverted": "exception taken back"
+        },
+        "voidWhat": {
+          "dose": "Dose",
+          "prn": "As-needed dose",
+          "not_available": "Not available",
+          "postponed": "Postponement",
+          "withheld": "Withheld",
+          "absent": "Resident away",
+          "declined": "Declined",
+          "prompted": "Reminder"
+        },
+        "resolution": {
+          "mine_valid": "The late record stands",
+          "other_valid": "The first record stands",
+          "both_kept": "Possible double dose"
+        },
+        "totals": {
+          "title": "Totals",
+          "note": "The numbers are dose times of the chosen range; no percentage is worked out. As-needed, outside-round, taken-back and conflicting records are counted apart.",
+          "planned": "Planned dose times",
+          "given": "Given",
+          "declined": "Declined",
+          "not_given_reasoned": "Not given, with a reason",
+          "postponed": "Postponed",
+          "missed": "Missed (estimate)",
+          "pending": "Pending",
+          "not_expected": "Not expected",
+          "unplanned": "Times outside the plan",
+          "prn": "As needed",
+          "other_doses": "Outside a round",
+          "voids": "Taken back",
+          "conflicts": "Conflicts"
+        }
+      },
+      "wristbands": {
+        "columns": {
+          "band": "Wristband",
+          "issued": "Code date",
+          "issuedBy": "Code made by"
+        },
+        "has": "Has a code",
+        "hasNot": "No code",
+        "required": "Scanning the wristband is required to record a dose",
+        "requiredHint": "While on, staff cannot record a dose without scanning the resident's wristband.",
+        "requiredReader": "The organization's owner and managers change this setting.",
+        "noPrint": "Wristband codes cannot be printed from the console yet. This screen only shows which resident has a code.",
+        "truncated": "The list stops at the first 1000 residents. Choose a unit to narrow it.",
+        "emptyTitle": "No residents",
+        "emptyBody": "Residents living in the facility are listed here once they are admitted.",
+        "onTitle": "Require scanning the wristband?",
+        "onBody": "Once required, staff cannot record a dose for any resident without scanning the wristband. Wristbands cannot be printed from the console yet; if residents have no wristband, the medication round stops.",
+        "onWithout_one": "{{count}} resident in this list has no wristband code.",
+        "onWithout_other": "{{count}} residents in this list have no wristband code.",
+        "onConfirm": "Require scanning",
+        "offTitle": "Stop requiring the wristband scan?",
+        "offBody": "Staff can record a dose without scanning the wristband. A scanned wristband is still compared with the resident.",
+        "offConfirm": "Stop requiring"
+      },
+      "handover": {
+        "readOnly": "Staff on duty write and close handover notes in the app. The console only reads them; open tasks and the notes of the last 48 hours are shown.",
+        "noNotes": "This unit has no open task and no handover note from the last 48 hours.",
+        "noUnitTitle": "No unit",
+        "noUnitBody": "Handover notes are kept per unit. Add a unit on the Facility structure screen first.",
+        "category": {
+          "health": "Health",
+          "medication": "Medication",
+          "nutrition": "Nutrition",
+          "behavior": "Behavior",
+          "family": "Family",
+          "equipment": "Equipment",
+          "other": "Other"
+        },
+        "high": "Priority",
+        "openTask": "Open task",
+        "closedTask": "Task closed",
+        "autoTitle": "Open matters from the records",
+        "autoNote": "These lines are not written notes; they are worked out from the medication and resident records at this moment.",
+        "auto": {
+          "postponed_dose": "Postponed dose",
+          "prn_followup": "Effect check due",
+          "dose_conflict": "Dose conflict",
+          "resident_absent": "Resident not in the facility"
+        },
+        "readTitle": "Read by",
+        "noSessions": "Nobody is on duty in this unit right now.",
+        "columns": {
+          "person": "On duty",
+          "started": "Started duty",
+          "read": "Read the handover"
+        },
+        "notRead": "Not read"
       }
     }
   }
