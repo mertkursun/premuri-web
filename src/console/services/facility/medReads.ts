@@ -15,14 +15,14 @@ export function parseWristband(r: Row): Wristband | null {
   const orgPatientId = str(r.org_patient_id);
   const displayName = str(r.display_name);
   if (!orgPatientId || !displayName) return null;
-  /* `token` is not read: the console asks without tokens and keeps none. */
+  /* `token` is not read here: this is the call without tokens. The print view reads it (`wristbandTokens.ts`). */
   return { orgPatientId, displayName, birthYear: whole(r.birth_year), hasToken: flag(r.has_token), issuedAt: str(r.issued_at), issuedByName: str(r.issued_by_name), ...place(r) };
 }
 export function parseWristbands(data: unknown): WristbandList | null {
   const r = rowOf(data);
   return r && Array.isArray(r.items) ? { isScanRequired: flag(r.resident_scan_required), isTruncated: flag(r.is_truncated), items: list(r.items, parseWristband) } : null;
 }
-/** The state of the wristbands. Always the call WITHOUT tokens: the console has no print view yet (no QR generator). */
+/** The state of the wristbands. Always the call WITHOUT tokens; the print view asks with them (`wristbandTokens.ts`). */
 export const fetchWristbands = (facilityId: string, unitId: string | null): Promise<OrgResult<WristbandList>> =>
   runFacilityMed(() => getSupabase().rpc("org_facility_scan_tokens", { p_facility_id: facilityId, p_unit_id: unitId, p_with_tokens: false }), parseWristbands);
 

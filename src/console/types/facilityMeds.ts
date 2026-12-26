@@ -157,6 +157,11 @@ export interface Mar extends Place {
 /** One resident of the wristband list. The token itself is never kept by the console. */
 export interface Wristband extends Place { orgPatientId: string; displayName: string; birthYear: number | null; hasToken: boolean; issuedAt: string | null; issuedByName: string | null }
 export interface WristbandList { isScanRequired: boolean; isTruncated: boolean; items: Wristband[] }
+/** A wristband as the print view holds it: `token` is the whole content of the QR, and stays in the memory of that view. */
+export interface PrintBand extends Wristband { token: string | null }
+export interface PrintBandList { isTruncated: boolean; items: PrintBand[] }
+export const PRINT_MODES = ["all", "fresh", "chosen"] as const;
+export type PrintMode = (typeof PRINT_MODES)[number];
 
 export const HANDOVER_CATEGORIES = ["health", "medication", "nutrition", "behavior", "family", "equipment", "other"] as const;
 export type HandoverCategory = (typeof HANDOVER_CATEGORIES)[number];

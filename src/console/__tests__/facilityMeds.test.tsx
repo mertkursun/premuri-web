@@ -276,14 +276,15 @@ describe("order form rules", () => {
 const band = (id: string, name: string, has: boolean) => ({ org_patient_id: `p-${id}`, group_id: `g-${id}`, display_name: name, birth_year: 1944, status: "admitted", ...place, has_token: has, issued_at: has ? "2026-12-20T09:00:00Z" : null, issued_by: null, issued_by_name: has ? "Ece Tan" : null, token: has ? "a".repeat(64) : null });
 
 describe("wristbands", () => {
-  it("never asks for the tokens, shows none, and warns before the scan becomes required", async () => {
+  it("lists without asking for the tokens, shows none, and warns before the scan becomes required", async () => {
     fake.state.rpcs.org_facility_scan_tokens = () => ({ facility_id: "f1", resident_scan_required: false, is_truncated: false, items: [band("1", "Ayten Demir", true), band("2", "Zehra Kılıç", false)] });
     fake.state.rpcs.facility_set_resident_scan = () => ({ status: "saved", resident_scan_required: true });
     await renderConsole(FACILITY_PATHS.wristbands);
     expect(await screen.findByText("Kodu var")).toBeTruthy();
     expect(screen.getByText("Kodu yok")).toBeTruthy();
     expect(document.body.textContent).not.toContain("a".repeat(64));
-    expect(screen.getByText(/panelden henüz yazdırılamıyor/)).toBeTruthy();
+    /* The hint under the switch leads to the print view; the list itself never carries a code. */
+    expect(screen.getByRole("button", { name: "Yazdırma görünümünü aç" })).toBeTruthy();
     fireEvent.click(screen.getByRole("switch", { name: "Doz kaydında bilekliği okutmak zorunlu" }));
     expect(await screen.findByText("Bu listede 1 sakinin bileklik kodu yok.")).toBeTruthy();
     click("Okutmayı zorunlu yap");

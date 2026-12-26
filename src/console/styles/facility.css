@@ -105,6 +105,8 @@
 .pc-meds__group { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); }
 .pc-meds__group legend { padding: 0 6px; font-size: 0.875rem; font-weight: 600; }
 .pc-meds__setting { padding: 8px 16px; }
+/* The actions at the end of the wristband bars (list and print view). */
+.pc-bands__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Medication chart: one shape per state; colour only repeats it. */
 .pc-mar__range { display: flex; align-items: flex-end; gap: 12px 16px; flex-wrap: wrap; padding: 12px 16px; border-block-end: 1px solid var(--pc-border); }

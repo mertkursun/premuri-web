@@ -78,6 +78,8 @@ const FACILITY_FILES = import.meta.glob<string>("../../../../premuri/supabase/mi
 const facilitySql = Object.keys(FACILITY_FILES).sort().map((path) => FACILITY_FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
 const SERVICES = import.meta.glob<string>("../services/facility/*.ts", { query: "?raw", import: "default", eager: true });
 const serviceCode = Object.values(SERVICES).join("\n");
+/* Every source file of the console but its tests: who imports what. */
+const CONSOLE_CODE = import.meta.glob<string>(["../**/*.{ts,tsx}", "!../__tests__/**"], { query: "?raw", import: "default", eager: true });
 
 /**
  * Older functions the facility services also call and the facility files do not define. None today: `org_log_export`
@@ -296,7 +298,7 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
   });
 
   /* ---- Faz B: 20270201000019–…25 (orders, dose records, resident tokens, round, handover, checks, console reads) ---- */
-  const FAZ_B_CONSOLE_WRITES = ["facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_set_resident_scan"];
+  const FAZ_B_CONSOLE_WRITES = ["facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_resident_token", "facility_set_resident_scan"];
   const FAZ_B_READS = ["org_facility_controlled_book", "org_facility_controlled_meds", "org_facility_mar", "org_facility_med_orders", "org_facility_scan_tokens"];
   const lastArray = (name: string, constant: string): string[] => quoted([...body(name).matchAll(new RegExp(`${constant} constant text\\[\\] := array\\[([^\\]]+)\\]`, "g"))].at(-1)?.[1] ?? "");
 
@@ -324,14 +326,29 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
     expect(lastArray("org_facility_med_orders", "c_filters").sort()).toEqual([...ORDER_FILTERS].sort());
   });
 
-  it("asks for at most the rows and days the reads allow, and never for the tokens", () => {
+  it("asks for at most the rows and days the reads allow, and for the tokens only from the print view", () => {
     expect(ORDERS_PAGE_SIZE).toBeLessThanOrEqual(200);
     expect(BOOK_PAGE_SIZE).toBeLessThanOrEqual(200);
     expect(MAR_MAX_DAYS).toBe(31);
     expect(body("org_facility_mar")).toMatch(/c_max_days constant int := 31;[\s\S]*p_to - p_from >= c_max_days or p_to > v_today \+ 1/);
-    /* No QR generator in the repository: the print call (`p_with_tokens: true`) is never made and `token` is never read. */
-    expect(serviceCode).toMatch(/p_with_tokens: false/);
-    expect(serviceCode).not.toMatch(/p_with_tokens: true|\.token\b|facility_resident_token/);
+    /* The print call (`p_with_tokens: true`), the token of an answer and `facility_resident_token` live in one service file… */
+    const TOKEN_FILE = "../services/facility/wristbandTokens.ts";
+    const others = Object.entries(SERVICES).filter(([path]) => path !== TOKEN_FILE).map(([, code]) => code).join("\n");
+    expect(others).toMatch(/p_with_tokens: false/);
+    expect(others).not.toMatch(/p_with_tokens: true|\.token\b|facility_resident_token/);
+    expect(SERVICES[TOKEN_FILE]).toMatch(/p_with_tokens: true/);
+    /* …which keeps nothing: no storage, no log, no address. The QR holds the token alone (§11.11), so nothing is added to it. */
+    expect(SERVICES[TOKEN_FILE]).not.toMatch(/localStorage|sessionStorage|console\.|location|history|document\./);
+    expect(body("org_facility_scan_tokens")).toMatch(/scan_tokens_print/);
+    /* Who reads a token: the print view's hook, and nothing else in the console. */
+    const readers = Object.entries(CONSOLE_CODE).filter(([, code]) => /\b(fetchPrintBands|issueResidentToken)\b/.test(code)).map(([path]) => path).sort();
+    expect(readers).toEqual(["../hooks/facility/usePrintBands.ts", TOKEN_FILE]);
+    const viewers = Object.entries(CONSOLE_CODE).filter(([, code]) => /\b(usePrintBands|useIssueMissing)\(/.test(code)).map(([path]) => path).sort();
+    expect(viewers).toEqual(["../components/facility/wristbands/WristbandPrint.tsx", "../hooks/facility/usePrintBands.ts"]);
+    /* The view and the QR generator are fetched on demand: nothing imports them statically but the view's own files. */
+    const eager = Object.entries(CONSOLE_CODE).filter(([path, code]) => !path.includes("/wristbands/") && /from "qrcode"|from "[^"]*\/WristbandPrint"/.test(code)).map(([path]) => path);
+    expect(eager).toEqual([]);
+    expect(CONSOLE_CODE["../routes/org/facility/WristbandsPage.tsx"]).toMatch(/lazy\(\(\) => import\("[^"]*\/WristbandPrint"\)\)/);
   });
 
   it("knows the states, book kinds, void and conflict words of the chart and the register", () => {
