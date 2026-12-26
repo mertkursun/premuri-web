@@ -1,4 +1,4 @@
-import { CONSENT_STATES, GENDERS, RESIDENT_STATUSES, type ContactInput, type Gender, type MoveReason, type Resident, type ResidentContact, type UnitOverview } from "../../types/facility";
+import { CONSENT_STATES, GENDERS, RESIDENT_STATUSES, type ContactInput, type FamilyView, type Gender, type MoveReason, type Resident, type ResidentContact, type UnitOverview } from "../../types/facility";
 import { isRow, list, num, oneOf, run, str, strict, type Row } from "../call";
 import type { OrgResult } from "../orgSession";
 import { getSupabase } from "../supabase";
@@ -58,10 +58,12 @@ export const admitResident = (facilityId: string, input: AdmitInput): Promise<Or
   );
 
 /**
- * `care_level`, `wander_risk` and `notify_family_on_sos` need a live consent (ORG_CONSENT_REQUIRED); birth year and
- * gender can always be corrected. `notify_family_on_sos` is for owner and manager only (a coordinator gets NOT_ALLOWED).
+ * Everything about the care (`care_level`, `wander_risk`, `family_view`, `checkin_enabled`, `notify_family_on_sos`)
+ * needs a live consent (ORG_CONSENT_REQUIRED); birth year and gender can always be corrected. The last three are for
+ * owner and manager only (a coordinator gets NOT_ALLOWED). A patch with `family_view` is audited as `family_view_change`.
+ * `notify_family_on_sos` is accepted and stored, but nothing on the server reads it: no screen sends it.
  */
-export interface ResidentPatch { birth_year?: number | null; gender?: Gender | null; care_level?: string | null; wander_risk?: boolean; notify_family_on_sos?: boolean }
+export interface ResidentPatch { birth_year?: number | null; gender?: Gender | null; care_level?: string | null; wander_risk?: boolean; notify_family_on_sos?: boolean; family_view?: FamilyView; checkin_enabled?: boolean }
 export const updateResident = (orgPatientId: string, patch: ResidentPatch): Promise<OrgResult<true>> =>
   runFacility(() => getSupabase().rpc("org_resident_update", { p_org_patient_id: orgPatientId, p_patch: patch }), anything);
 

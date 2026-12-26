@@ -1,4 +1,4 @@
-import { CARE_PROFILES, FACILITY_KINDS, OVERRIDE_MODULES, SERVICE_TYPES, type FacilityProfile, type ModuleOverrides, type ResidentCare, type ServiceType, type UnitService } from "../../types/facility";
+import { CARE_PROFILES, FACILITY_KINDS, FAMILY_VIEWS, OVERRIDE_MODULES, SERVICE_TYPES, type FacilityProfile, type ModuleOverrides, type ResidentCare, type ServiceType, type UnitService } from "../../types/facility";
 import { isRow, num, oneOf, run, runPaged, str, type PagedResult, type Row } from "../call";
 import type { OrgResult } from "../orgSession";
 import { getSupabase } from "../supabase";
@@ -48,7 +48,10 @@ export const setUnitServiceType = (unitId: string, serviceType: ServiceType): Pr
 
 export function parseResidentCare(r: Row): ResidentCare | null {
   const careProfile = oneOf(CARE_PROFILES, r.care_profile);
-  return careProfile ? { careProfile, wanderRisk: r.wander_risk === true, notifyFamilyOnSos: r.notify_family_on_sos === true } : null;
+  if (!careProfile) return null;
+  /* `summary` is the column default; a word this client does not know is shown as the closed side, never as `full`. */
+  const familyView = oneOf(FAMILY_VIEWS, r.family_view) ?? (r.family_view === null || r.family_view === undefined ? "summary" : "none");
+  return { careProfile, wanderRisk: r.wander_risk === true, notifyFamilyOnSos: r.notify_family_on_sos === true, familyView, checkinEnabled: r.checkin_enabled === true };
 }
 export const fetchResidentCare = (orgPatientId: string): Promise<OrgResult<ResidentCare>> =>
-  run(() => getSupabase().from("org_residents").select("org_patient_id, care_profile, wander_risk, notify_family_on_sos").eq("org_patient_id", orgPatientId), first(parseResidentCare));
+  run(() => getSupabase().from("org_residents").select("org_patient_id, care_profile, wander_risk, notify_family_on_sos, family_view, checkin_enabled").eq("org_patient_id", orgPatientId), first(parseResidentCare));

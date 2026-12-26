@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createFake, DbError } from "./fakeSupabase";
 import { alertRow, detailJson, memberRow, minutesAgo } from "./rows";
@@ -85,6 +85,28 @@ describe("alerts page", () => {
     fake.state.rpcs.resolve_org_alert = () => "resolved";
     click("Hatice Yıldırım: çözüldü olarak işaretle");
     await waitFor(() => expect(fake.callsOf("resolve_org_alert")).toEqual([{ p_alert_id: "1" }]));
+  });
+
+  it("says that the record is gone when the server answers NOT_FOUND (a unit alert outside the coordinator's units)", async () => {
+    const UNIT = { ...alertRow("9", "duty_missed", "x", { occurred_at: minutesAgo(40) }), group_id: null, org_patients: null };
+    fake.state.tables.org_alerts = [DOSE, SOS, UNIT];
+    await open();
+    const refused = () => {
+      throw new DbError("NOT_FOUND");
+    };
+    fake.state.rpcs.acknowledge_org_alert = refused;
+    fake.state.rpcs.resolve_org_alert = refused;
+    const row = document.querySelector('[data-alert="9"]')?.closest("li");
+    expect(row).toBeTruthy();
+    fireEvent.click(within(row as HTMLElement).getByRole("button", { name: /ilgileniyorum/ }));
+    expect(await within(row as HTMLElement).findByText("Bu kayıt artık yok. Sayfayı yenileyip listeyi kontrol edin.")).toBeTruthy();
+    expect(fake.callsOf("acknowledge_org_alert")).toEqual([{ p_alert_id: "9" }]);
+    expect(screen.queryByText("İşaretlenemedi. Yeniden deneyin.")).toBeNull();
+    /* The page is still there and the other rows still work. */
+    expect(titles()).toHaveLength(3);
+    fake.state.rpcs.acknowledge_org_alert = () => "acknowledged";
+    click("Hatice Yıldırım: ilgileniyorum");
+    await waitFor(() => expect(fake.callsOf("acknowledge_org_alert")).toHaveLength(2));
   });
 
   it("works from the keyboard, only while the list has focus", async () => {

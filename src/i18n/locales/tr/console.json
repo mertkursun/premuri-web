@@ -310,6 +310,7 @@
       "ORG_SHIFT_CAREGIVER_NOT_ASSIGNED": "Bu bakıcı bu hasta grubuna atanmamış. Önce bakıcıyı gruba atayın.",
       "ORG_SHIFT_OUT_OF_RANGE": "Vardiya en çok 90 gün ileriye planlanabilir. Daha yakın bir tarih seçin.",
       "ORG_SHIFT_OVERLAP": "Bu bakıcının bu saatte başka bir vardiyası var. Saati değiştirin ya da diğer vardiyayı düzenleyin.",
+      "ORG_FACILITY_UNIT_MANAGED": "Bu kişi bir tesis biriminde kalıyor. Vardiyası birim çizelgesinden, personeli Birim personeli ekranından yönetilir; evde bakım vardiyası planlanamaz.",
       "ORG_STAFF_MANAGED": "Kurum personelinin üyeliği yalnız konsoldan değiştirilir.",
       "INVALID_CODE": "Davet kodu geçersiz. Kodu kontrol edip yeniden girin.",
       "EXPIRED": "Davetin süresi dolmuş. Kurum yöneticinizden yeni bir davet isteyin.",
@@ -2378,6 +2379,24 @@
       "notifyFamilyHint": "Sakin SOS başlattığında ailenin bilgilendirilmesi tercihi.",
       "notifyFamilyManagers": "Bu ayarı kurum sahibi ya da yönetici değiştirir.",
       "needsConsent": "Rıza alındıktan sonra değiştirilebilir."
+    },
+    "family": {
+      "title": "Aile ve İyiyim",
+      "viewLegend": "Ailenin uygulamada görebildikleri",
+      "viewLead": "Aile, sakinin grubuna yakını olarak katılan kişilerdir. Hangi düzeyi seçerseniz seçin aile kayıt ekleyemez ve değiştiremez.",
+      "view": {
+        "none": "Kapalı",
+        "noneHint": "Aile hiçbir sağlık kaydını görmez.",
+        "summary": "Özet",
+        "summaryHint": "Aile ilaç, ölçüm, randevu, belge ve görev kayıtlarını görmez. Günlük özet henüz yayında değil; yayına girene kadar aile için Kapalı ile aynıdır.",
+        "full": "Tam görünüm",
+        "fullHint": "Aile ilaçları ve doz kayıtlarını, ölçümleri, randevuları, belgeleri, bakım notlarını, görevleri, İyiyim kayıtlarını ve acil tıbbi kartı salt okunur görür."
+      },
+      "independentNote": "Bağımsız sakinde bu karar sakinin kendisine aittir. Onayını almadan aile görünümünü açmayın.",
+      "save": "Aile görünümünü kaydet",
+      "checkin": "Kaçan İyiyim uyarısı",
+      "checkinHint": "Açıkken sakinin İyiyim'i son saatine kadar gelmezse panelde uyarı açılır. Kapalıyken bu sakin için uyarı açılmaz.",
+      "managersOnly": "Bu ayarları kurum sahibi ya da yönetici değiştirir."
     },
     "menu": {
       "heading": "Tesis",

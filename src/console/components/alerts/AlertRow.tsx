@@ -42,7 +42,7 @@ export function AlertRow({ alert, isSelected, isNew, actions, format, now, nameO
           {[alert.externalRef, t(`alerts.source.${alert.kind}`)].filter(Boolean).join(" · ")}
         </p>
         <Handled alert={alert} format={format} nameOf={nameOf} />
-        {actions.failedId === alert.id ? <p className="pc-cell-error" role="alert">{t("alerts.failed")}</p> : null}
+        {actions.failedId === alert.id ? <p className="pc-cell-error" role="alert">{t(actions.failedKey)}</p> : null}
       </div>
       <time className="pc-alert__time pc-num" dateTime={alert.occurredAt} title={format.dateTime(alert.occurredAt)}>
         {format.dayTime(alert.occurredAt, now)}

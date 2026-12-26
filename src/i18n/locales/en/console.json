@@ -310,6 +310,7 @@
       "ORG_SHIFT_CAREGIVER_NOT_ASSIGNED": "This caregiver isn't assigned to this care group. Assign the caregiver to the group first.",
       "ORG_SHIFT_OUT_OF_RANGE": "Shifts can be planned at most 90 days ahead. Choose an earlier date.",
       "ORG_SHIFT_OVERLAP": "This caregiver already has a shift at this time. Change the time or edit the other shift.",
+      "ORG_FACILITY_UNIT_MANAGED": "This person lives in a facility unit. Their shifts are planned on the unit roster and their staff on the Unit staff screen; a home-visit shift can't be planned.",
       "ORG_STAFF_MANAGED": "Staff memberships can be changed only in the console.",
       "INVALID_CODE": "The invitation code is invalid. Check the code and enter it again.",
       "EXPIRED": "The invitation has expired. Ask your organization's administrator for a new one.",
@@ -2378,6 +2379,24 @@
       "notifyFamilyHint": "Whether the family is told when the resident starts an SOS.",
       "notifyFamilyManagers": "The owner or a manager changes this setting.",
       "needsConsent": "Can be changed once consent is recorded."
+    },
+    "family": {
+      "title": "Family and check-in",
+      "viewLegend": "What the family can see in the app",
+      "viewLead": "The family are the people who joined the resident's group as relatives. Whichever level you choose, the family can't add or change records.",
+      "view": {
+        "none": "Closed",
+        "noneHint": "The family sees no health records.",
+        "summary": "Summary",
+        "summaryHint": "The family doesn't see medication, measurement, appointment, document or task records. The daily summary isn't available yet; until it is, this is the same as Closed for the family.",
+        "full": "Full view",
+        "fullHint": "The family sees medications and dose records, measurements, appointments, documents, care notes, tasks, check-ins and the emergency medical card, read only."
+      },
+      "independentNote": "For an independent resident this decision belongs to the resident. Don't open the family view without their agreement.",
+      "save": "Save family view",
+      "checkin": "Missed check-in alert",
+      "checkinHint": "When on, an alert opens in the console if the resident's check-in hasn't arrived by its deadline. When off, no alert opens for this resident.",
+      "managersOnly": "The organization's owner or a manager changes these settings."
     },
     "menu": {
       "heading": "Facility",

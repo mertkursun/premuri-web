@@ -68,7 +68,7 @@ import { FACILITY_ERROR_CODES } from "../services/facility/call";
 import { defaultCapabilities } from "../lib/facility/staff";
 import { ALERT_PRIORITY } from "../lib/alertsModel";
 import { OPENABLE_MODULES } from "../lib/facility/profile";
-import { CAPABILITIES, CARE_PROFILES, CLINICAL_TITLES, FACILITY_KINDS, OVERRIDE_MODULES, SERVICE_TYPES } from "../types/facility";
+import { CAPABILITIES, CARE_PROFILES, CLINICAL_TITLES, FACILITY_KINDS, FAMILY_VIEWS, OVERRIDE_MODULES, SERVICE_TYPES } from "../types/facility";
 
 const FACILITY_FILES = import.meta.glob<string>("../../../../premuri/supabase/migrations/20270201*.sql", { query: "?raw", import: "default", eager: true });
 const facilitySql = Object.keys(FACILITY_FILES).sort().map((path) => FACILITY_FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
@@ -111,8 +111,9 @@ describe("facility texts", () => {
   it.each([["tr", tr], ["en", en]] as const)("%s has a text for every facility error code", (_lang, texts) => {
     expect(Object.keys(texts.facility.errors).sort()).toEqual([...FACILITY_ERROR_CODES].sort());
   });
-  it("keeps the facility codes out of the shared list", () => {
-    expect(FACILITY_ERROR_CODES.filter((code) => (ORG_ERROR_CODES as readonly string[]).includes(code))).toEqual([]);
+  it("keeps the facility codes out of the shared list, but for the one the home-care shift write raises too", () => {
+    /* 20270201000016: `org_shifts` (shared `run`, shared texts) answers it for a facility resident. The facility calls keep their own text. */
+    expect(FACILITY_ERROR_CODES.filter((code) => (ORG_ERROR_CODES as readonly string[]).includes(code))).toEqual(["ORG_FACILITY_UNIT_MANAGED"]);
   });
 });
 
@@ -179,14 +180,12 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
     expect(body("org_unit_save")).toMatch(/when p_default_care_level is null then u\.default_care_level\s+else nullif\(btrim\(p_default_care_level\), ''\)/);
   });
 
-  it("sends only patch keys the two update functions accept, and none of the family controls", () => {
+  it("sends only patch keys the two update functions accept", () => {
     const keysOf = (name: string): string[] => quoted(/c_keys constant text\[\] := array\[([^\]]+)\]/.exec(body(name))?.[1] ?? "");
     const sent = (type: string): string[] => [...(new RegExp(`export interface ${type} \\{([^}]+)\\}`).exec(serviceCode)?.[1] ?? "").matchAll(/(\w+)\?:/g)].map((match) => match[1] ?? "");
     expect(sent("FacilityPatch").sort()).toEqual(keysOf("org_facility_update").sort());
-    expect(sent("ResidentPatch").length).toBeGreaterThan(4);
-    expect(sent("ResidentPatch").filter((key) => !keysOf("org_resident_update").includes(key))).toEqual([]);
-    /* Family restriction is on hold: the console writes neither key. */
-    expect(sent("ResidentPatch").filter((key) => key === "family_view" || key === "checkin_enabled")).toEqual([]);
+    /* Since 20270201000015 the family gate is live: the patch type carries every key of the function. */
+    expect(sent("ResidentPatch").sort()).toEqual(keysOf("org_resident_update").sort());
   });
 
   it("knows the words of the 20270201000014 columns it reads", () => {
@@ -216,5 +215,74 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
     /* An incident is 90 when severe and 45 otherwise; the console reads no severity. */
     expect(/when 'incident_open' then case when [^\n]+ then 90 else 45 end/.test(priority)).toBe(true);
     expect({ ...Object.fromEntries(server), incident_open: 45 }).toEqual(ALERT_PRIORITY);
+  });
+
+  /* ---- 20270201000015 (family gate), …16 (home care against the facility), …17 (board, mobile only) ---- */
+  const COMPONENTS = import.meta.glob<string>(["../components/**/*.tsx", "../routes/**/*.tsx"], { query: "?raw", import: "default", eager: true });
+  const SHARED_SERVICES = import.meta.glob<string>(["../services/alerts.ts", "../services/shifts.ts"], { query: "?raw", import: "default", eager: true });
+  const known = (code: string): boolean => (ORG_ERROR_CODES as readonly string[]).includes(code);
+  const raisedBy = (name: string): string[] => [...new Set([...body(name).matchAll(/message = '([A-Z_]+)'/g)].map((match) => match[1] ?? ""))];
+
+  it("offers exactly the family levels of the column, for owner and manager, after the consent", () => {
+    const levels = quoted([...facilitySql.matchAll(/check \(family_view in \(([^)]+)\)/g)].at(-1)?.[1] ?? "");
+    expect(levels.sort()).toEqual([...FAMILY_VIEWS].sort());
+    const update = body("org_resident_update");
+    const familyKeys = ["family_view", "checkin_enabled"];
+    const refused = quoted(/v_role = 'coordinator' and v_keys && array\[([^\]]+)\][\s\S]*?message = 'NOT_ALLOWED'/.exec(update)?.[1] ?? "");
+    expect(familyKeys.filter((key) => !refused.includes(key))).toEqual([]);
+    const waits = quoted(/v_keys && array\[([^\]]+)\] and not exists \([\s\S]*?status = 'granted'\) then\s+raise exception using errcode = 'P0001', message = 'ORG_CONSENT_REQUIRED'/.exec(update)?.[1] ?? "");
+    expect(familyKeys.filter((key) => !waits.includes(key))).toEqual([]);
+    expect(known("ORG_CONSENT_REQUIRED") && known("NOT_ALLOWED")).toBe(true);
+    expect(update).toMatch(/v_keys && array\['family_view'\] then 'family_view_change'/);
+    expect(AUDIT_ACTIONS).toContain("family_view_change");
+  });
+
+  it("describes the levels as the family gate reads them: only `full` opens the records, nothing lets the family write", () => {
+    const gate = body("org_family_closed_groups");
+    expect(gate).toMatch(/p_write or coalesce\(r\.family_view, 'summary'\) <> 'full'/);
+    /* No daily summary on the server yet: the text of `summary` says so. The day it exists, change the text. */
+    expect(facilitySql).not.toMatch(/family_daily_summary/);
+    expect(tr.facility.family.view.summaryHint).toMatch(/henüz yayında değil/);
+    expect(en.facility.family.view.summaryHint).toMatch(/isn't available yet/);
+  });
+
+  it("opens the missed check-in alert of a resident only with the switch on", () => {
+    expect(facilitySql).toMatch(/org_group_facility\(new\.group_id\) is not null and not exists \([\s\S]*?r\.checkin_enabled\s*\) then\s+return null;[\s\S]*?org_open_alert\(new\.group_id, 'checkin_missed'/);
+    expect(ALERT_KINDS).toContain("checkin_missed");
+  });
+
+  it("keeps `notify_family_on_sos` off the screens while no function reads it", () => {
+    /* The day a function other than the update reads the column, this fails: give the switch back then. */
+    const readers = [...facilitySql.matchAll(/create (?:or replace )?function public\.(\w+)\s*\([\s\S]*?\$\$([\s\S]*?)\$\$/gi)].filter((match) => (match[2] ?? "").includes("notify_family_on_sos")).map((match) => match[1]);
+    expect([...new Set(readers)]).toEqual(["org_resident_update"]);
+    expect(Object.keys(COMPONENTS).length).toBeGreaterThan(50);
+    expect(Object.entries(COMPONENTS).filter(([, code]) => /notify_family_on_sos\s*:|notifyFamilyOnSos|care\.notifyFamily/.test(code)).map(([path]) => path)).toEqual([]);
+    /* The service stays tolerant: the key is still a valid patch key and the column is still parsed. */
+    expect(serviceCode).toMatch(/notify_family_on_sos\?: boolean/);
+  });
+
+  it("has a shared text for both refusals of a home-visit shift", () => {
+    const raised = raisedBy("org_assert_home_shift");
+    expect(raised.sort()).toEqual(["ORG_FACILITY_UNIT_MANAGED", "ORG_SHIFT_OVERLAP"]);
+    expect(raised.filter((code) => !known(code))).toEqual([]);
+    expect(body("guard_org_shift")).toMatch(/org_assert_home_shift\(/);
+    expect(raisedBy("guard_org_shift").filter((code) => !known(code))).toEqual([]);
+    /* The shift screens write the table directly: the trigger's answer goes through the shared mapper. */
+    expect(SHARED_SERVICES["../services/shifts.ts"]).toMatch(/\.from\("org_shifts"\)/);
+    expect(SHARED_SERVICES["../services/shifts.ts"]).not.toMatch(/runFacility/);
+  });
+
+  it("answers NOT_FOUND for a unit alert outside the caller's units, with the parameter the console sends", () => {
+    for (const name of ["acknowledge_org_alert", "resolve_org_alert"]) {
+      expect(body(name), name).toMatch(/v_alert\.unit_id is not null and not public\.org_console_unit_scope\(v_alert\.org_id, v_alert\.unit_id\) then\s+raise exception using errcode = 'P0001', message = 'NOT_FOUND'/);
+      expect(raisedBy(name).filter((code) => !known(code)), name).toEqual([]);
+      expect(sqlParams(name)?.all, name).toEqual(["p_alert_id"]);
+      expect(SHARED_SERVICES["../services/alerts.ts"]).toContain(`.rpc("${name}", { p_alert_id: alertId })`);
+    }
+  });
+
+  it("leaves the unit board and the reasoned opening to the app (20270201000017)", () => {
+    expect(sqlParams("facility_unit_board")?.all).toEqual(["p_unit_id"]);
+    expect(calls.map((call) => call.name).filter((name) => /^facility_/.test(name))).toEqual([]);
   });
 });

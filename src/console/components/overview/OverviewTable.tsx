@@ -101,7 +101,7 @@ function ActionCell({ row, actions }: { row: PanelRow; actions: AlertActions }) 
   }
   return (
     <span className="pc-cell-action">
-      {actions.failedId === alertId ? <span className="pc-cell-error" role="alert">{t("alerts.failed")}</span> : null}
+      {actions.failedId === alertId ? <span className="pc-cell-error" role="alert">{t(actions.failedKey)}</span> : null}
       <Button variant="soft" size="sm" isLoading={actions.pendingId === alertId} aria-label={t("alerts.acknowledgeLabel", { name: row.patientDisplayName })} onClick={() => void actions.act(alertId, "acknowledge")}>
         {t("alerts.acknowledge")}
       </Button>

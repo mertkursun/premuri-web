@@ -56,7 +56,7 @@ export function AlertDetail({ alert, actions, now, nameOf, onClose }: AlertDetai
           </ConsoleLink>
         ) : null}
       </div>
-      {actions.failedId === alert.id ? <p className="pc-cell-error" role="alert">{t("alerts.failed")}</p> : null}
+      {actions.failedId === alert.id ? <p className="pc-cell-error" role="alert">{t(actions.failedKey)}</p> : null}
       <OnSite groupId={alert.groupId} />
       <Timeline alert={alert} nameOf={nameOf} />
       <p className="pc-caption">{t("alerts.internalNote")}</p>

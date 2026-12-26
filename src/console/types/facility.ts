@@ -123,7 +123,16 @@ export type ModuleOverrides = Partial<Record<CareProfile, Partial<Record<Overrid
 export interface FacilityProfile { kind: FacilityKind; seenDeadline: string; nightCheckTime: string; moduleOverrides: ModuleOverrides }
 /** `ratioLimit`: residents per member of staff on a shift (written by the server from the service type). */
 export interface UnitService { unitId: string; serviceType: ServiceType; ratioLimit: number | null }
-/** The `…14` columns of a resident. The care profile has no writer yet. */
-export interface ResidentCare { careProfile: CareProfile; wanderRisk: boolean; notifyFamilyOnSos: boolean }
+/**
+ * What a family member (a group member who is neither staff nor the resident) may read in the app (CARE-HOME-API §8a):
+ * `full` = the clinical records, read only; `summary` and `none` = no clinical record. `summary` is the server default.
+ */
+export const FAMILY_VIEWS = ["none", "summary", "full"] as const;
+export type FamilyView = (typeof FAMILY_VIEWS)[number];
+/**
+ * The care columns of a resident. The care profile has no writer yet; `notifyFamilyOnSos` is stored but read by
+ * nothing on the server (CARE-HOME-API §7), so no screen offers it.
+ */
+export interface ResidentCare { careProfile: CareProfile; wanderRisk: boolean; notifyFamilyOnSos: boolean; familyView: FamilyView; checkinEnabled: boolean }
 /** A scheduled unit shift whose start passed with no duty session (`org_duty_missed_shifts`). */
 export interface MissedShift { shiftId: string; unitId: string; userId: string | null; startsAt: string; endsAt: string }

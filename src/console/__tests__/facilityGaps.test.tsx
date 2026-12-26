@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createFake } from "./fakeSupabase";
+import { createFake, DbError } from "./fakeSupabase";
 import { facilityRow, overviewRow, seedFacility, unitRow } from "./facilityRows";
 import { minutesAgo } from "./rows";
 
@@ -125,35 +125,88 @@ describe("facility settings: kind, daily times, modules", () => {
   });
 });
 
-describe("resident card: care profile, wander risk, family on SOS", () => {
+describe("resident card: care profile, wander risk, family view, check-in alert", () => {
+  const care = (id: string, over: Record<string, unknown> = {}) => ({ org_patient_id: id, care_profile: "full_care", wander_risk: false, notify_family_on_sos: false, family_view: "summary", checkin_enabled: false, ...over });
+  const openCard = async (name: string) => {
+    click(await screen.findByRole("button", { name }).then(() => name));
+    return within(await screen.findByRole("dialog"));
+  };
   beforeEach(() => {
-    fake.state.tables.org_residents = [{ org_patient_id: "p-1", care_profile: "full_care", wander_risk: false, notify_family_on_sos: false }, { org_patient_id: "p-2", care_profile: "full_care", wander_risk: false, notify_family_on_sos: false }];
+    fake.state.tables.org_residents = [care("p-1"), care("p-2")];
     fake.state.rpcs.org_resident_update = () => null;
   });
 
-  it("shows the profile read only and writes each switch on its own", async () => {
+  it("shows the profile read only, writes the wander switch, and no longer offers family on SOS", async () => {
     await renderConsole(FACILITY_PATHS.residents);
-    click(await screen.findByRole("button", { name: "Ayten Demir" }).then(() => "Ayten Demir"));
-    const dialog = within(await screen.findByRole("dialog"));
+    const dialog = await openCard("Ayten Demir");
     expect(await dialog.findByText("Tam bakım")).toBeTruthy();
     fireEvent.click(dialog.getByRole("switch", { name: "Kaybolma riski" }));
     await waitFor(() => expect(lastCall("org_resident_update")).toEqual({ p_org_patient_id: "p-1", p_patch: { wander_risk: true } }));
     await waitFor(() => expect(dialog.getByRole("switch", { name: "Kaybolma riski" }).getAttribute("aria-checked")).toBe("true"));
-    fireEvent.click(dialog.getByRole("switch", { name: "SOS'ta aileye haber ver" }));
-    await waitFor(() => expect(lastCall("org_resident_update")).toEqual({ p_org_patient_id: "p-1", p_patch: { notify_family_on_sos: true } }));
-    expect(dialog.queryByLabelText(/Aile görünümü|İyiyim/)).toBeNull();
+    /* Stored by the server, read by nothing: hidden until the server implements it. */
+    expect(dialog.queryByRole("switch", { name: /SOS/ })).toBeNull();
+    expect(dialog.queryByText(/SOS'ta aileye/)).toBeNull();
   });
 
-  it("locks both without consent, and the family switch for a coordinator", async () => {
+  it("explains the three family levels and writes the chosen one only on save", async () => {
+    await renderConsole(FACILITY_PATHS.residents);
+    const dialog = await openCard("Ayten Demir");
+    const group = within(await dialog.findByRole("group", { name: "Ailenin uygulamada görebildikleri" }));
+    expect(group.getAllByRole("radio").map((radio) => (radio as HTMLInputElement).value)).toEqual(["none", "summary", "full"]);
+    expect((group.getByRole("radio", { name: /^Özet/ }) as HTMLInputElement).checked).toBe(true);
+    expect(group.getByText("Aile hiçbir sağlık kaydını görmez.")).toBeTruthy();
+    expect(group.getByText(/Günlük özet henüz yayında değil/)).toBeTruthy();
+    expect(group.getByText(/salt okunur görür/)).toBeTruthy();
+    const save = dialog.getByRole("button", { name: "Aile görünümünü kaydet" }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    fireEvent.click(group.getByRole("radio", { name: /^Tam görünüm/ }));
+    expect(fake.callsOf("org_resident_update")).toEqual([]);
+    fireEvent.click(save);
+    await waitFor(() => expect(lastCall("org_resident_update")).toEqual({ p_org_patient_id: "p-1", p_patch: { family_view: "full" } }));
+    await waitFor(() => expect(save.disabled).toBe(true));
+    expect(dialog.queryByText(/Bağımsız sakinde/)).toBeNull();
+  });
+
+  it("writes the check-in alert switch on its own and reads the stored values", async () => {
+    fake.state.tables.org_residents = [care("p-1", { care_profile: "independent", family_view: "none", checkin_enabled: true }), care("p-2")];
+    await renderConsole(FACILITY_PATHS.residents);
+    const dialog = await openCard("Ayten Demir");
+    const toggle = await dialog.findByRole("switch", { name: "Kaçan İyiyim uyarısı" });
+    expect(toggle.getAttribute("aria-checked")).toBe("true");
+    expect((dialog.getByRole("radio", { name: /^Kapalı/ }) as HTMLInputElement).checked).toBe(true);
+    expect(dialog.getByText(/Bağımsız sakinde bu karar sakinin kendisine aittir/)).toBeTruthy();
+    fireEvent.click(toggle);
+    await waitFor(() => expect(lastCall("org_resident_update")).toEqual({ p_org_patient_id: "p-1", p_patch: { checkin_enabled: false } }));
+    await waitFor(() => expect(toggle.getAttribute("aria-checked")).toBe("false"));
+  });
+
+  it("says so when the server refuses for a missing consent", async () => {
+    fake.state.rpcs.org_resident_update = () => {
+      throw new DbError("ORG_CONSENT_REQUIRED");
+    };
+    await renderConsole(FACILITY_PATHS.residents);
+    const dialog = await openCard("Ayten Demir");
+    const toggle = await dialog.findByRole("switch", { name: "Kaçan İyiyim uyarısı" });
+    fireEvent.click(toggle);
+    expect(await dialog.findByText(/rızası henüz yok/)).toBeTruthy();
+    expect(toggle.getAttribute("aria-checked")).toBe("false");
+  });
+
+  it("locks the care controls without consent, and the family controls for a coordinator", async () => {
     await renderConsole(FACILITY_PATHS.residents, "coordinator");
-    click(await screen.findByRole("button", { name: "Ayten Demir" }).then(() => "Ayten Demir"));
-    const dialog = within(await screen.findByRole("dialog"));
+    const dialog = await openCard("Ayten Demir");
     expect(((await dialog.findByRole("switch", { name: "Kaybolma riski" })) as HTMLButtonElement).disabled).toBe(false);
-    expect((dialog.getByRole("switch", { name: "SOS'ta aileye haber ver" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((dialog.getByRole("switch", { name: "Kaçan İyiyim uyarısı" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((dialog.getByRole("radio", { name: /^Tam görünüm/ }) as HTMLInputElement).disabled).toBe(true);
+    expect(dialog.getAllByText("Bu ayarları kurum sahibi ya da yönetici değiştirir.").length).toBeGreaterThan(0);
+    expect(dialog.queryByRole("button", { name: "Aile görünümünü kaydet" })).toBeNull();
     fireEvent.click(dialog.getByRole("button", { name: "Kapat" }));
-    click("Zehra Kılıç");
-    const pending = within(await screen.findByRole("dialog"));
+    cleanup();
+    await renderConsole(FACILITY_PATHS.residents);
+    const pending = await openCard("Zehra Kılıç");
     expect(((await pending.findByRole("switch", { name: "Kaybolma riski" })) as HTMLButtonElement).disabled).toBe(true);
+    expect((pending.getByRole("switch", { name: "Kaçan İyiyim uyarısı" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((pending.getByRole("radio", { name: /^Özet/ }) as HTMLInputElement).disabled).toBe(true);
     expect(fake.callsOf("org_resident_update")).toEqual([]);
   });
 });

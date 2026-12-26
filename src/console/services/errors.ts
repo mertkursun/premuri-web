@@ -25,6 +25,8 @@ export const ORG_ERROR_CODES = [
   "ORG_CORRECTION_IMMUTABLE",
   "ORG_DPA_REQUIRED",
   "ORG_DPA_VERSION_INVALID",
+  /* Also in the facility list (`services/facility/call.ts`): since 20270201000016 the home-care shift write raises it too. */
+  "ORG_FACILITY_UNIT_MANAGED",
   "ORG_GROUP_ADMIN_STAFF_ONLY",
   "ORG_GROUP_MANAGED",
   "ORG_ID_IMMUTABLE",
