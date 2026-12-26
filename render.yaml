@@ -9,7 +9,7 @@ services:
     staticPublishPath: dist
     # Custom domain: add premuri.app (and www.premuri.app) in the Render dashboard.
     routes:
-      # Invite pages (app links): /join/<CODE> and /c/<CODE> serve their static page.
+      # Invite pages (app links): /join/<CODE>, /c/<CODE> and /i/<CODE> (recommend Premuri) serve their static page.
       # Must stay above the SPA fallback. Scripts, styles and fonts live in /join-assets/ so the
       # no-store headers below only reach the HTML pages.
       - type: rewrite
@@ -18,6 +18,9 @@ services:
       - type: rewrite
         source: /c/*
         destination: /c/index.html
+      - type: rewrite
+        source: /i/*
+        destination: /i/index.html
       # The stories once had addresses of their own; they are states of the home page now (see RETIRED_PATHS in src/config/site.ts).
       - type: redirect
         source: /hikaye
@@ -106,6 +109,15 @@ services:
       - path: /c/*
         name: Referrer-Policy
         value: no-referrer
+      - path: /i/*
+        name: Cache-Control
+        value: no-store
+      - path: /i/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /i/*
+        name: Referrer-Policy
+        value: no-referrer
       # Enterprise console (HTML shell of /console/*): signed-in health data; never cache or index.
       - path: /console
         name: X-Robots-Tag
@@ -119,7 +131,7 @@ services:
       - path: /console/*
         name: Cache-Control
         value: no-store
-      # Invite page assets (join.css, join.js, join-view.js, fonts): no code inside, normal caching.
+      # Invite page assets (styles, scripts, fonts): no code inside, normal caching.
       - path: /join-assets/*
         name: Cache-Control
         value: public, max-age=86400

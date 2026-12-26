@@ -1,0 +1,65 @@
+/* Additions for the "recommend Premuri" invite page (/i/<CODE>); tokens and base styles come from join.css. */
+.code-plate {
+  margin: 0;
+  padding: 14px 8px;
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-cell);
+  background: var(--cell-fill);
+  font-size: clamp(1.25rem, 6.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.status:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.steps-title {
+  margin: 0 0 16px;
+  font: 600 1.25rem/1.25 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  gap: 8px;
+  counter-increment: step;
+  text-wrap: pretty;
+}
+
+.steps li::before {
+  content: counter(step);
+  color: var(--lamp);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 20px 0 0;
+  text-wrap: pretty;
+}
+
+.fine {
+  margin: 20px 0 0;
+  color: var(--on-night-soft);
+  font-size: 0.9375rem;
+  text-wrap: pretty;
+}
+
+.note + .fine {
+  margin-top: 12px;
+}

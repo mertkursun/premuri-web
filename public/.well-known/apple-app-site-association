@@ -5,7 +5,8 @@
         "appIDs": ["XN5L6G5Y2H.com.premuri.app"],
         "components": [
           { "/": "/join/*", "comment": "Care group invite" },
-          { "/": "/c/*", "comment": "Emergency contact invite" }
+          { "/": "/c/*", "comment": "Emergency contact invite" },
+          { "/": "/i/*", "comment": "Recommend Premuri invite" }
         ]
       }
     ]
