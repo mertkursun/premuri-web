@@ -132,3 +132,10 @@
 .pc-drawer--end { inset-block: 0; inset-inline: auto 0; width: min(440px, 100%); height: 100dvh; }
 .pc-drawer--end .pc-card { border: 0; border-radius: 0; box-shadow: none; }
 @media (forced-colors: active) { .pc-drawer { border: 1px solid CanvasText; } }
+
+/* Organisation type under the switcher (facility mode only); on the 72 px icon rail it stays in the DOM, unseen. */
+.pc-rail__kind { margin: -10px 0 0; padding-inline: 10px; }
+.pc-rail__kind .pc-tag { background: var(--pc-rail-active); color: var(--pc-rail-text); }
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .pc-rail__kind { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

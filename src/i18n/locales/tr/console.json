@@ -2333,6 +2333,12 @@
       "care_center": "Bakım merkezi",
       "mixed": "Karma"
     },
+    "orgKind": {
+      "label": "Kurum türü",
+      "rest_home": "Huzurevi",
+      "care_center": "Bakım merkezi",
+      "mixed": "Karma tesis"
+    },
     "careProfile": {
       "independent": "Bağımsız",
       "assisted": "Destekli",

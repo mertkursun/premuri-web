@@ -2333,6 +2333,12 @@
       "care_center": "Care centre",
       "mixed": "Mixed"
     },
+    "orgKind": {
+      "label": "Organization type",
+      "rest_home": "Rest home",
+      "care_center": "Care centre",
+      "mixed": "Mixed facility"
+    },
     "careProfile": {
       "independent": "Independent",
       "assisted": "Assisted",

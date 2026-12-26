@@ -8,6 +8,7 @@ import { ConsoleLink } from "../../routes/Redirect";
 import type { ConsoleRole } from "../../types/org";
 import { LogoMark } from "../auth/LogoMark";
 import { FacilityRailSection } from "../facility/FacilityRailSection";
+import { OrgKindLabel } from "../facility/OrgKindLabel";
 import { activeItemId, menuForRole, type MenuSection } from "./menu";
 import { OrgSwitcher } from "./OrgSwitcher";
 
@@ -47,6 +48,7 @@ export function RailNav({ role, openAlerts = 0, email, onSignOut, onClose }: Rai
         ) : null}
       </div>
       <OrgSwitcher />
+      <OrgKindLabel />
       <nav className="pc-rail__nav" aria-label={t("shell.nav")}>
         <motion.div variants={railItems} initial="hidden" animate="shown">
           {SECTIONS.map((section) => {
