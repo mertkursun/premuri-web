@@ -17,11 +17,13 @@ import { SelectField } from "../ui/SelectField";
 import { OrgErrorNotice } from "../ui/states";
 import { TextField } from "../ui/TextField";
 import { DoorPlate } from "./DoorPlate";
+import { ResidentCareSection } from "./ResidentCareSection";
 import { ResidentContacts } from "./ResidentContacts";
 
 /**
  * A resident's card in the list (CH26): door plate, what can be corrected (birth year, gender; the care level once
- * there is consent) and the relatives. Without a live consent the clinical records stay locked.
+ * there is consent), the care profile with its two switches, and the relatives. Without a live consent the clinical
+ * records stay locked.
  */
 export function ResidentDialog({ facilityId, resident, onClose }: { facilityId: string; resident: Resident; onClose: () => void }) {
   const { t } = useTranslation("console");
@@ -92,6 +94,7 @@ export function ResidentDialog({ facilityId, resident, onClose }: { facilityId: 
             <Button type="submit" isLoading={isPending}>{t("facility.common.save")}</Button>
           </div>
         </form>
+        <ResidentCareSection resident={resident} />
         <ResidentContacts resident={resident} />
         <div className="pc-dialog__actions">
           <Button variant="ghost" disabled={isPending} onClick={onClose}>{t("common.close")}</Button>

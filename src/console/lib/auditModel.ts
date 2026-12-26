@@ -14,6 +14,14 @@ const KINDS: Record<AuditAction, AuditKind> = {
   team_change: "people", staff_bulk_assign: "people", staff_bulk_unassign: "people", on_call_change: "people",
   staff_load_read: "view", contacts_read: "view",
   patient_import: "change", notify_rules_change: "change", emergency_line_change: "change", org_logo_change: "change",
+  /* Care home (20270201000008). */
+  facility_create: "change", unit_change: "change", bed_change: "change", unit_shift_write: "change", resident_admit: "change", resident_move: "change", family_view_change: "change", facility_membership_drift: "change",
+  unit_staff_assign: "people", unit_staff_remove: "people", capability_change: "people", duty_start: "people", duty_end: "people", duty_auto_close: "people",
+  unit_open_mobile: "view", break_glass_open: "view", round_view: "view", resident_file_view: "view", inspection_export: "export",
+  order_write: "change", order_verify: "change", dose_exception: "change", witness_confirm: "change", controlled_count: "change", handover_ack: "change", assessment_write: "change", care_plan_approve: "change", care_log_void: "change",
+  incident_open: "alert", incident_review: "alert", incident_close: "alert", incident_family_notify: "alert",
+  resident_absence: "change", resident_discharge: "change", resident_death: "change", booking_decide: "change", request_answer: "change", announcement_publish: "change", belonging_move: "change",
+  dose_void: "change", dose_conflict_resolve: "change", witness_decline: "change", seen_mark_console: "change",
 };
 export const auditKind = (action: AuditAction | null): AuditKind => (action ? KINDS[action] : "change");
 

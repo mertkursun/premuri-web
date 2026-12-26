@@ -48,8 +48,12 @@ export const CONSENT_SUBJECTS = ["patient", "legal_representative"] as const;
 export type ConsentSubject = (typeof CONSENT_SUBJECTS)[number];
 export const PATIENT_STATUSES = ["pending_consent", "active", "detached", "archived"] as const;
 export type PatientStatus = (typeof PATIENT_STATUSES)[number];
-export const ALERT_KINDS = ["sos", "checkin_missed", "visit_missed", "dose_late", "stock_low"] as const;
+/** The care home kinds of `20270201000008` (add-only; only an organisation in facility mode ever has such a row). */
+export const FACILITY_ALERT_KINDS = ["duty_missed", "round_late", "care_gap", "care_plan_due", "return_overdue", "incident_open", "incident_family_pending", "access_exception", "witness_expired", "witness_declined", "count_mismatch"] as const;
+export type FacilityAlertKind = (typeof FACILITY_ALERT_KINDS)[number];
+export const ALERT_KINDS = ["sos", "checkin_missed", "visit_missed", "dose_late", "stock_low", ...FACILITY_ALERT_KINDS] as const;
 export type OrgAlertKind = (typeof ALERT_KINDS)[number];
+export const isFacilityAlertKind = (kind: OrgAlertKind): kind is FacilityAlertKind => (FACILITY_ALERT_KINDS as readonly string[]).includes(kind);
 export const ALERT_STATUSES = ["open", "acknowledged", "resolved"] as const;
 export type OrgAlertStatus = (typeof ALERT_STATUSES)[number];
 export const VISIT_STATUSES = ["open", "completed", "auto_closed", "voided"] as const;
@@ -277,6 +281,17 @@ export interface MonthReport {
 export interface UsageMonth { month: string; patientMonths: number; seatMonths: number; currency: string; patientUnit: number; seatUnit: number; total: number }
 export interface OrgContract { planCode: string; startsOn: string; endsOn: string | null }
 
+/**
+ * Care home (20270201000008, CARE-HOME-API §9): the CHECK list names them all at once; the second block is written by
+ * no path yet. Add-only, after the older actions.
+ */
+export const FACILITY_AUDIT_ACTIONS = [
+  "facility_create", "unit_change", "bed_change", "unit_staff_assign", "unit_staff_remove", "capability_change", "unit_shift_write",
+  "duty_start", "duty_end", "duty_auto_close", "unit_open_mobile", "break_glass_open", "resident_admit", "resident_move", "family_view_change", "facility_membership_drift",
+  "round_view", "order_write", "order_verify", "dose_exception", "witness_confirm", "controlled_count", "handover_ack", "assessment_write", "care_plan_approve", "care_log_void",
+  "incident_open", "incident_review", "incident_close", "incident_family_notify", "resident_absence", "resident_discharge", "resident_death", "resident_file_view",
+  "booking_decide", "request_answer", "announcement_publish", "belonging_move", "inspection_export", "dose_void", "dose_conflict_resolve", "witness_decline", "seen_mark_console",
+] as const;
 export const AUDIT_ACTIONS = [
   "view_dashboard", "view_group", "view_alert", "export_pdf", "export_csv", "ack_alert", "resolve_alert", "group_open_mobile", "patient_create", "patient_update",
   "consent_request", "consent_grant", "consent_decline", "consent_attest",
@@ -286,8 +301,10 @@ export const AUDIT_ACTIONS = [
   /* Gap plan (20270120000001): the CHECK list names them all at once, before the screens that write them. */
   "team_change", "staff_bulk_assign", "staff_bulk_unassign", "patient_import", "staff_load_read",
   "notify_rules_change", "on_call_change", "contacts_read", "emergency_line_change", "org_logo_change",
+  ...FACILITY_AUDIT_ACTIONS,
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
+export const isFacilityAuditAction = (action: AuditAction): boolean => (FACILITY_AUDIT_ACTIONS as readonly string[]).includes(action);
 export interface AuditEntry {
   id: number;
   actorUserId: string | null;

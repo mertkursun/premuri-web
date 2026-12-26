@@ -11,7 +11,7 @@ import { TemplatesDialog } from "../../../components/facility/TemplatesDialog";
 import { Button } from "../../../components/ui/Button";
 import { EmptyState, LoadError, LoadingState } from "../../../components/ui/states";
 import { facilityKeys } from "../../../hooks/facility/keys";
-import { useOverview, useStructure, useTemplates, useTitles, useUnitShifts, useUnitStaff } from "../../../hooks/facility/queries";
+import { useOverview, useStructure, useTemplates, useTitles, useUnitServices, useUnitShifts, useUnitStaff } from "../../../hooks/facility/queries";
 import { facilityHref, useFacility } from "../../../hooks/facility/useFacility";
 import { useStaff } from "../../../hooks/orgQueries";
 import { useNow } from "../../../hooks/useNow";
@@ -50,6 +50,8 @@ function Roster({ facility }: { facility: Facility }) {
   const titles = useTitles(orgId);
   const templates = useTemplates(orgId);
   const overview = useOverview(orgId, facility.id);
+  /* The ratio limit of the unit; unreadable (a server without the column) = no ratio warning, the grid stays. */
+  const services = useUnitServices(orgId);
   const shifts = useUnitShifts(orgId, unit?.id ?? null, monday, startOfDay(monday, timeZone).toISOString(), startOfDay(addDays(monday, 7), timeZone).toISOString());
   const [open, setOpen] = useState<Open | null>(null);
   const reads = [structure, staff, links, titles, templates, overview, ...(unit ? [shifts] : [])];
@@ -72,7 +74,9 @@ function Roster({ facility }: { facility: Facility }) {
   });
   const people = [...assigned, ...extra].sort((a, b) => a.name.localeCompare(b.name, "tr"));
   const present = overview.data.find((row) => row.unitId === unit.id)?.residentsPresent ?? 0;
-  const summary = summarizeDays(days, week, present, (userId) => people.find((person) => person.userId === userId)?.title ?? null, timeZone);
+  const limit = services.data?.find((item) => item.unitId === unit.id)?.ratioLimit ?? null;
+  const summary = summarizeDays(days, week, present, (userId) => people.find((person) => person.userId === userId)?.title ?? null, timeZone, limit);
+  const limitNote = limit === null ? (services.error ? t("facility.roster.limitUnread") : null) : t("facility.roster.limitNote", { limit });
   return (
     <>
       <div className="pc-pagebar pc-rosterbar">
@@ -92,7 +96,7 @@ function Roster({ facility }: { facility: Facility }) {
       ) : (
         <section className="pc-card pc-panel" aria-label={t("facility.roster.caption", { unit: unit.name })}>
           <RosterGrid unitName={unit.name} days={days} people={people} shifts={week} templates={templates.data} summary={summary} timeZone={timeZone} isBusy={false} onAdd={(person, day) => setOpen({ kind: "add", person, day })} onCancel={(shift, person) => setOpen({ kind: "cancel", shift, person })} />
-          <p className="pc-caption">{t("facility.roster.ratioNote", { count: present })}</p>
+          <p className="pc-caption">{t("facility.roster.ratioNote", { count: present })}{limitNote ? ` ${limitNote}` : ""}</p>
         </section>
       )}
       {open?.kind === "add" && open.person.memberId ? <ShiftDialog unitId={unit.id} unitName={unit.name} memberId={open.person.memberId} name={open.person.name} day={open.day} templates={templates.data.filter((template) => template.facilityId === facility.id)} timeZone={timeZone} onClose={() => setOpen(null)} /> : null}

@@ -5,11 +5,11 @@ import { useGroupDetail } from "../../hooks/orgQueries";
 import type { AlertActions } from "../../hooks/useAlertActions";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { nextAction } from "../../lib/alertsModel";
-import { kindOfAlert } from "../../lib/overviewModel";
+import { alertChipKey, kindOfAlert } from "../../lib/overviewModel";
 import { panelFade } from "../../motion";
 import { PATHS } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
-import type { OrgAlert } from "../../types/org";
+import { isFacilityAlertKind, type OrgAlert } from "../../types/org";
 import { Button } from "../ui/Button";
 import { PriorityChip } from "../ui/PriorityChip";
 import { LoadError, LoadingState } from "../ui/states";
@@ -27,11 +27,11 @@ export function AlertDetail({ alert, actions, now, nameOf, onClose }: AlertDetai
   const { t } = useTranslation("console");
   const { format } = useOrgScope();
   const action = nextAction(alert);
-  const patient = alert.patientName ?? t("alerts.unknownPatient");
+  const patient = alert.patientName ?? t(isFacilityAlertKind(alert.kind) ? "alerts.unitAlert" : "alerts.unknownPatient");
   return (
     <motion.section key={alert.id} className="pc-card pc-alert-detail" aria-label={t("alerts.detail")} variants={panelFade} initial="hidden" animate="shown">
       <div className="pc-alert-detail__head">
-        <PriorityChip kind={kindOfAlert(alert.kind)} />
+        <PriorityChip kind={kindOfAlert(alert.kind)} label={t(alertChipKey(alert.kind))} />
         <span className="pc-caption pc-num">{format.ago(alert.occurredAt, now)}</span>
         <button type="button" className="pc-icon-btn" aria-label={t("alerts.close")} onClick={onClose}>
           <X size={18} aria-hidden="true" />

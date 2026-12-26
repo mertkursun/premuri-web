@@ -16,8 +16,8 @@ import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useStaffNames } from "../../hooks/useStaffNames";
 import { countByStatus, unseenAlerts, visibleAlerts } from "../../lib/alertsModel";
-import { kindOfAlert } from "../../lib/overviewModel";
-import { ALERT_KINDS, type OrgAlert, type OrgAlertKind, type OrgAlertStatus } from "../../types/org";
+import { alertNameKey } from "../../lib/overviewModel";
+import { ALERT_KINDS, isFacilityAlertKind, type OrgAlert, type OrgAlertKind, type OrgAlertStatus } from "../../types/org";
 import { goTo, useConsoleLocation } from "../location";
 import { PATHS, withQuery } from "../paths";
 
@@ -73,7 +73,7 @@ export function AlertsPage() {
         />
         <NotifyButton />
       </div>
-      <KindFilter value={kind} onChange={setKind} />
+      <KindFilter value={kind} present={alerts} onChange={setKind} />
       {live.recovered === null ? null : (
         <Notice tone="success" action={<button type="button" className="pc-link" onClick={live.dismissRecovered}>{t("common.close")}</button>}>
           {t("live.recovered", { count: live.recovered })}
@@ -88,7 +88,7 @@ export function AlertsPage() {
           ) : !source.data ? (
             <LoadingState />
           ) : shown.length === 0 ? (
-            <EmptyState icon={Siren} tone={kind ? "plain" : "success"} title={kind ? t("alerts.noMatch", { kind: t(`overview.kpi.${kindOfAlert(kind)}`) }) : t(`alerts.empty.${status}`)} action={kind ? <Button variant="soft" size="sm" onClick={() => setKind(null)}>{t("overview.clearFilters")}</Button> : undefined} />
+            <EmptyState icon={Siren} tone={kind ? "plain" : "success"} title={kind ? t("alerts.noMatch", { kind: t(alertNameKey(kind)) }) : t(`alerts.empty.${status}`)} action={kind ? <Button variant="soft" size="sm" onClick={() => setKind(null)}>{t("overview.clearFilters")}</Button> : undefined} />
           ) : (
             <AlertFeed key={`${status}-${kind}`} alerts={shown} selectedId={selected?.id ?? null} newIds={fresh} actions={actions} format={format} now={now} nameOf={names.byUser} onSelect={select} />
           )}
@@ -114,16 +114,18 @@ function NewItems({ count, onShow }: { count: number; onShow: () => void }) {
   );
 }
 
-function KindFilter({ value, onChange }: { value: OrgAlertKind | null; onChange: (kind: OrgAlertKind | null) => void }) {
+/** The home care kinds always; a care home kind only while the list holds such an alert (or it is the chosen one). */
+function KindFilter({ value, present, onChange }: { value: OrgAlertKind | null; present: readonly OrgAlert[]; onChange: (kind: OrgAlertKind | null) => void }) {
   const { t } = useTranslation("console");
+  const kinds = ALERT_KINDS.filter((kind) => !isFacilityAlertKind(kind) || kind === value || present.some((alert) => alert.kind === kind));
   return (
     <div className="pc-filters" role="group" aria-label={t("alerts.kinds")}>
       <button type="button" className="pc-filter" aria-pressed={value === null} onClick={() => onChange(null)}>
         {t("alerts.allKinds")}
       </button>
-      {ALERT_KINDS.map((kind) => (
+      {kinds.map((kind) => (
         <button key={kind} type="button" className="pc-filter" aria-pressed={value === kind} onClick={() => onChange(value === kind ? null : kind)}>
-          {t(`overview.kpi.${kindOfAlert(kind)}`)}
+          {t(alertNameKey(kind))}
         </button>
       ))}
     </div>

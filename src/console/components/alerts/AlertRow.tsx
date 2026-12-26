@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import type { AlertActions } from "../../hooks/useAlertActions";
 import { nextAction } from "../../lib/alertsModel";
 import type { Formatter } from "../../lib/format";
-import { kindOfAlert } from "../../lib/overviewModel";
+import { alertChipKey, kindOfAlert } from "../../lib/overviewModel";
 import { feedRow } from "../../motion";
-import type { OrgAlert } from "../../types/org";
+import { isFacilityAlertKind, type OrgAlert } from "../../types/org";
 import { Button } from "../ui/Button";
 import { KindIcon } from "../ui/PriorityChip";
 
@@ -25,7 +25,8 @@ interface AlertRowProps {
 export function AlertRow({ alert, isSelected, isNew, actions, format, now, nameOf, onOpen }: AlertRowProps) {
   const { t } = useTranslation("console");
   const kind = kindOfAlert(alert.kind);
-  const patient = alert.patientName ?? t("alerts.unknownPatient");
+  /* A care home alert may belong to a unit and to no resident: it gets a neutral name, not "patient group". */
+  const patient = alert.patientName ?? t(isFacilityAlertKind(alert.kind) ? "alerts.unitAlert" : "alerts.unknownPatient");
   const action = nextAction(alert);
   return (
     <motion.li className="pc-alert" data-selected={isSelected || undefined} data-new={isNew || undefined} layout="position" variants={feedRow} initial={isNew ? "hidden" : false} animate="shown" exit="gone">
@@ -34,7 +35,7 @@ export function AlertRow({ alert, isSelected, isNew, actions, format, now, nameO
       </span>
       <div className="pc-alert__text">
         <button type="button" className="pc-row-link pc-alert__open" data-alert={alert.id} aria-current={isSelected || undefined} onClick={onOpen}>
-          {t("alerts.rowTitle", { kind: t(`priority.${kind}`), patient })}
+          {t("alerts.rowTitle", { kind: t(alertChipKey(alert.kind)), patient })}
         </button>
         <p className="pc-cell-sub">
           {isNew ? <span className="pc-alert__new">{t("alerts.new")}</span> : null}

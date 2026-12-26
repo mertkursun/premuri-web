@@ -16,6 +16,7 @@ import { usePatients, useStaff } from "../../hooks/orgQueries";
 import { keys } from "../../hooks/queryKeys";
 import { useAuditText } from "../../hooks/useAuditText";
 import { useDayRange } from "../../hooks/useDayRange";
+import { useFacilityMode } from "../../hooks/facility/useFacilityMode";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useStaffNames } from "../../hooks/useStaffNames";
@@ -28,7 +29,7 @@ import { verifyChain } from "../../services/auditChain";
 import { MAX_ROWS, orThrow } from "../../services/call";
 import type { OrgError } from "../../services/errors";
 import { logExport } from "../../services/exportAudit";
-import { AUDIT_ACTIONS, type AuditAction, type AuditEntry, type ChainResult } from "../../types/org";
+import { AUDIT_ACTIONS, isFacilityAuditAction, type AuditAction, type AuditEntry, type ChainResult } from "../../types/org";
 import { goTo, useConsoleLocation } from "../location";
 import { PATHS, withQuery } from "../paths";
 
@@ -63,6 +64,8 @@ function AuditLog() {
   const [actor, setActor] = useState("");
   const [patient, setPatient] = useState("");
   const [action, setAction] = useState<AuditAction | "">("");
+  /* The care home actions are offered only to an organisation in facility mode; every row is translated either way. */
+  const { isOn: isFacility } = useFacilityMode();
   const [broken, setBroken] = useState<number | null>(null);
   const [isCsvOpen, setIsCsvOpen] = useState(false);
 
@@ -133,7 +136,7 @@ function AuditLog() {
           <RangeFilter id="audit" state={range} />
           <SelectField id="audit-actor" label={t("audit.col.actor")} value={actor} options={[{ value: "", label: t("audit.allActors") }, ...(staff.data ?? []).map((member) => ({ value: member.userId, label: names.label(member) }))]} onChange={setActor} />
           <SelectField id="audit-patient" label={t("audit.col.patient")} value={patient} options={[{ value: "", label: t("visits.allPatients") }, ...(patients.data ?? []).map((item) => ({ value: item.id, label: item.displayName }))]} onChange={setPatient} />
-          <SelectField<AuditAction | ""> id="audit-action" label={t("audit.col.action")} value={action} options={[{ value: "", label: t("audit.allActions") }, ...AUDIT_ACTIONS.map((value) => ({ value, label: t(`audit.action.${value}`) }))]} onChange={setAction} />
+          <SelectField<AuditAction | ""> id="audit-action" label={t("audit.col.action")} value={action} options={[{ value: "", label: t("audit.allActions") }, ...AUDIT_ACTIONS.filter((value) => isFacility || !isFacilityAuditAction(value)).map((value) => ({ value, label: t(`audit.action.${value}`) }))]} onChange={setAction} />
           {isFiltered || broken !== null ? <Button variant="ghost" onClick={clear}>{t("visits.clear")}</Button> : null}
           <Button className="pc-push-end" variant="outline" disabled={entries.length === 0} onClick={() => setIsCsvOpen(true)}>
             <Download size={16} aria-hidden="true" />

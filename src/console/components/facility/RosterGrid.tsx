@@ -73,6 +73,7 @@ export function RosterGrid({ unitName, days, people, shifts, templates, summary,
             {summary.map((day) => (
               <td key={day.day} className="pc-num">
                 {day.ratio === null ? <span className="pc-cell-warning"><TriangleAlert size={14} aria-hidden="true" /> {t("facility.roster.nobody")}</span> : t("facility.roster.ratioValue", { ratio: format.number(day.ratio), staff: day.staff })}
+                {day.overRatio ? <p className="pc-cell-warning"><TriangleAlert size={14} aria-hidden="true" /> {t("facility.roster.overRatio", { count: day.overRatio.staff, ratio: format.number(day.overRatio.ratio), limit: day.overRatio.limit })}</p> : null}
               </td>
             ))}
           </tr>

@@ -3,7 +3,7 @@ import en from "../../i18n/locales/en/console.json";
 import tr from "../../i18n/locales/tr/console.json";
 import { DETAIL_KEYS, VIEW_KINDS } from "../lib/auditModel";
 import { ORG_ERROR_CODES } from "../services/errors";
-import { AUDIT_ACTIONS } from "../types/org";
+import { ALERT_KINDS, AUDIT_ACTIONS, FACILITY_ALERT_KINDS, FACILITY_AUDIT_ACTIONS } from "../types/org";
 
 /** The enterprise migrations of the app repository beside this one; a checkout without it skips the comparison.
  * 20270115–17 are the app's own features (password check, baby timer, referral): the console never calls them. */
@@ -31,6 +31,9 @@ describe("texts for what the server can say", () => {
     expect(Object.keys(texts.audit.action).sort()).toEqual([...AUDIT_ACTIONS].sort());
     expect(Object.keys(texts.audit.detail).sort()).toEqual([...DETAIL_KEYS].sort());
     expect(Object.keys(texts.audit.kind).sort()).toEqual([...VIEW_KINDS].sort());
+    expect(Object.keys(texts.alerts.source).sort()).toEqual([...ALERT_KINDS].sort());
+    expect(Object.keys(texts.alerts.started).sort()).toEqual([...ALERT_KINDS].sort());
+    expect(Object.keys(texts.alerts.kind).sort()).toEqual([...FACILITY_ALERT_KINDS].sort());
   });
 });
 
@@ -43,8 +46,10 @@ describe.skipIf(sql === "")("the lists against the migrations", () => {
   });
 
   it("knows exactly the audit actions of the latest CHECK list", () => {
-    const list = [...sql.matchAll(/check \(action in \(([^)]+)\)/g)].at(-1)?.[1] ?? "";
-    expect([...list.matchAll(/'(\w+)'/g)].map((match) => match[1]).sort()).toEqual([...AUDIT_ACTIONS].sort());
+    /* The care home files (20270201*) replace the list once more; a checkout without them has the list before that. */
+    const list = [...`${sql}\n${facilitySql}`.matchAll(/check \(action in \(([^)]+)\)/g)].at(-1)?.[1] ?? "";
+    const expected = facilitySql === "" ? AUDIT_ACTIONS.filter((action) => !(FACILITY_AUDIT_ACTIONS as readonly string[]).includes(action)) : [...AUDIT_ACTIONS];
+    expect([...list.matchAll(/'(\w+)'/g)].map((match) => match[1]).sort()).toEqual(expected.sort());
   });
 
   it("knows exactly the kinds of record the app can report", () => {
@@ -61,15 +66,20 @@ describe.skipIf(sql === "")("the lists against the migrations", () => {
 /* ---- Care-home (facility) mode: the 20270201* migrations against `services/facility` ---- */
 import { FACILITY_ERROR_CODES } from "../services/facility/call";
 import { defaultCapabilities } from "../lib/facility/staff";
-import { CAPABILITIES, CLINICAL_TITLES } from "../types/facility";
+import { ALERT_PRIORITY } from "../lib/alertsModel";
+import { OPENABLE_MODULES } from "../lib/facility/profile";
+import { CAPABILITIES, CARE_PROFILES, CLINICAL_TITLES, FACILITY_KINDS, OVERRIDE_MODULES, SERVICE_TYPES } from "../types/facility";
 
 const FACILITY_FILES = import.meta.glob<string>("../../../../premuri/supabase/migrations/20270201*.sql", { query: "?raw", import: "default", eager: true });
 const facilitySql = Object.keys(FACILITY_FILES).sort().map((path) => FACILITY_FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
 const SERVICES = import.meta.glob<string>("../services/facility/*.ts", { query: "?raw", import: "default", eager: true });
 const serviceCode = Object.values(SERVICES).join("\n");
 
-/** Older functions the facility services also call; their contract is checked by the tests of their own module. */
-const OLDER_RPCS: readonly string[] = ["org_log_export"];
+/**
+ * Older functions the facility services also call and the facility files do not define. None today: `org_log_export`
+ * is redefined by 20270201000013 (the kind `duty_sessions`), so its parameters are checked here like the rest.
+ */
+const OLDER_RPCS: readonly string[] = [];
 /** Raised by the facility migrations only where the console never goes. */
 const FACILITY_NOT_FOR_CONSOLE: readonly string[] = Object.values(NOT_FOR_CONSOLE).flat();
 
@@ -148,5 +158,63 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
       const mine = defaultCapabilities(title);
       CAPABILITIES.forEach((key, index) => expect(mine[key], `${title}.${key}`).toBe(columns[index] === "false" ? false : isHealth));
     }
+  });
+
+  /* ---- 20270201000008, …13 and …14: what the console wired after the first slice ---- */
+  const body = (name: string): string => [...facilitySql.matchAll(new RegExp(`create (?:or replace )?function public\\.${name}\\s*\\([\\s\\S]*?\\$\\$([\\s\\S]*?)\\$\\$`, "gi"))].at(-1)?.[1] ?? "";
+  const quoted = (text: string): string[] => [...text.matchAll(/'(\w+)'/g)].map((match) => match[1] ?? "");
+
+  it("asks for the duty CSV with a kind the server accepts in facility mode", () => {
+    expect(serviceCode).toMatch(/rpc\("org_log_export", \{ p_org_id: orgId, p_kind: "duty_sessions", p_count: count \}\)/);
+    expect(body("org_log_export")).toMatch(/p_kind = 'duty_sessions'[\s\S]*?org_facility_enabled\(\)[\s\S]*?facility_mode_from <= now\(\)/);
+  });
+
+  it("reads the shifts nobody started by the columns the function returns", () => {
+    const returns = /function public\.org_duty_missed_shifts\s*\([^)]*\)\s*returns table \(([^)]+)\)/i.exec(facilitySql)?.[1] ?? "";
+    expect(returns.split(",").map((part) => part.trim().split(" ")[0])).toEqual(["shift_id", "unit_id", "caregiver_user_id", "starts_at", "ends_at"]);
+    for (const column of ["shift_id", "unit_id", "caregiver_user_id", "starts_at", "ends_at"]) expect(SERVICES["../services/facility/duty.ts"]).toContain(`r.${column}`);
+  });
+
+  it("keeps a unit's care level when nothing is sent and clears it with an empty text", () => {
+    expect(body("org_unit_save")).toMatch(/when p_default_care_level is null then u\.default_care_level\s+else nullif\(btrim\(p_default_care_level\), ''\)/);
+  });
+
+  it("sends only patch keys the two update functions accept, and none of the family controls", () => {
+    const keysOf = (name: string): string[] => quoted(/c_keys constant text\[\] := array\[([^\]]+)\]/.exec(body(name))?.[1] ?? "");
+    const sent = (type: string): string[] => [...(new RegExp(`export interface ${type} \\{([^}]+)\\}`).exec(serviceCode)?.[1] ?? "").matchAll(/(\w+)\?:/g)].map((match) => match[1] ?? "");
+    expect(sent("FacilityPatch").sort()).toEqual(keysOf("org_facility_update").sort());
+    expect(sent("ResidentPatch").length).toBeGreaterThan(4);
+    expect(sent("ResidentPatch").filter((key) => !keysOf("org_resident_update").includes(key))).toEqual([]);
+    /* Family restriction is on hold: the console writes neither key. */
+    expect(sent("ResidentPatch").filter((key) => key === "family_view" || key === "checkin_enabled")).toEqual([]);
+  });
+
+  it("knows the words of the 20270201000014 columns it reads", () => {
+    const listOf = (column: string): string[] => quoted(new RegExp(`check \\(${column} in \\(([^)]+)\\)`).exec(facilitySql.slice(facilitySql.indexOf("add column kind text")))?.[1] ?? "");
+    expect(listOf("kind").sort()).toEqual([...FACILITY_KINDS].sort());
+    expect(listOf("service_type").sort()).toEqual([...SERVICE_TYPES].sort());
+    expect(listOf("care_profile").sort()).toEqual([...CARE_PROFILES].sort());
+    for (const column of ["module_overrides", "seen_deadline", "night_check_time", "ratio_limit", "wander_risk", "notify_family_on_sos"]) expect(facilitySql).toMatch(new RegExp(`add column ${column} `));
+  });
+
+  it("offers exactly the modules a facility may open for a profile", () => {
+    const table = body("facility_profile_modules");
+    for (const profile of CARE_PROFILES) {
+      const cells = new RegExp(`when '${profile}' then jsonb_build_object\\(([\\s\\S]*?)\\)\\s*(?:when|end)`).exec(table)?.[1] ?? "";
+      const values = new Map([...cells.matchAll(/'(\w+)', '(\w+)'/g)].map((match) => [match[1] ?? "", match[2] ?? ""]));
+      expect(values.size, profile).toBeGreaterThan(10);
+      expect([...OPENABLE_MODULES[profile]].sort(), profile).toEqual(OVERRIDE_MODULES.filter((module) => ["off", "optional"].includes(values.get(module) ?? "")).sort());
+    }
+    expect(quoted(/m\.key not in \(([^)]+)\)/.exec(body("facility_module_overrides_valid"))?.[1] ?? "").sort()).toEqual([...OVERRIDE_MODULES].sort());
+  });
+
+  it("knows exactly the alert kinds of the CHECK list, in the server's order of priority", () => {
+    const kinds = quoted(/org_alerts_kind_check check \(kind in \(([^)]+)\)/.exec(facilitySql)?.[1] ?? "");
+    expect(kinds.sort()).toEqual([...ALERT_KINDS].sort());
+    const priority = body("org_alert_priority");
+    const server = new Map([...priority.matchAll(/when '(\w+)' then (\d+)/g)].map((match) => [match[1] ?? "", Number(match[2])]));
+    /* An incident is 90 when severe and 45 otherwise; the console reads no severity. */
+    expect(/when 'incident_open' then case when [^\n]+ then 90 else 45 end/.test(priority)).toBe(true);
+    expect({ ...Object.fromEntries(server), incident_open: 45 }).toEqual(ALERT_PRIORITY);
   });
 });

@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { visitMs } from "../../lib/detailModel";
 import type { Formatter } from "../../lib/format";
-import { kindOfAlert } from "../../lib/overviewModel";
+import { alertChipKey, kindOfAlert } from "../../lib/overviewModel";
 import { PATHS, withQuery } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
 import type { GroupAlert, GroupShift, GroupVisit } from "../../types/org";
@@ -18,7 +18,7 @@ export function GroupAlerts({ alerts, format, now }: { alerts: readonly GroupAle
       <ul className="pc-lines">
         {alerts.map((alert) => (
           <li key={alert.id}>
-            <PriorityChip kind={kindOfAlert(alert.kind)} />
+            <PriorityChip kind={kindOfAlert(alert.kind)} label={t(alertChipKey(alert.kind))} />
             <span className="pc-num">{format.dayTime(alert.occurredAt, now)}</span>
             <span className="pc-lines__grow">{alert.acknowledgedAt ? t("detail.alertHandled", { time: format.time(alert.acknowledgedAt) }) : t("detail.alertOpen")}</span>
             <ConsoleLink className="pc-link" to={withQuery(PATHS.alerts, { id: alert.id })}>{t("detail.openAlert")}</ConsoleLink>

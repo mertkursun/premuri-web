@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
+import { FacilityProfileSection } from "../../../components/facility/FacilityProfileSection";
 import { Button } from "../../../components/ui/Button";
 import { Notice } from "../../../components/ui/Notice";
 import { OrgErrorNotice } from "../../../components/ui/states";
@@ -18,9 +19,18 @@ import { ConsoleLink } from "../../Redirect";
 interface Draft { name: string; capacity: string; licenseRef: string; roundTimes: string; roundGraceMin: string }
 const toDraft = (facility: Facility): Draft => ({ name: facility.name, capacity: String(facility.capacity), licenseRef: facility.licenseRef ?? "", roundTimes: facility.roundTimes.join(", "), roundGraceMin: String(facility.roundGraceMin) });
 
-/** `/console/facility/settings` (CH24): the facility's name, licensed capacity, round times and their tolerance. */
+/** `/console/facility/settings` (CH24): the facility's name, licensed capacity, round times and their tolerance; below, its kind, daily times and opened modules. */
 export function FacilitySettingsPage() {
-  return <FacilityFrame>{(facility) => <SettingsForm key={facility.id} facility={facility} />}</FacilityFrame>;
+  return (
+    <FacilityFrame>
+      {(facility) => (
+        <div className="pc-stack">
+          <SettingsForm key={facility.id} facility={facility} />
+          <FacilityProfileSection key={`profile-${facility.id}`} facility={facility} />
+        </div>
+      )}
+    </FacilityFrame>
+  );
 }
 
 function SettingsForm({ facility }: { facility: Facility }) {

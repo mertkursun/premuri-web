@@ -1,7 +1,16 @@
 import { ALERT_KINDS, type OrgAlert, type OrgAlertKind, type OrgAlertStatus } from "../types/org";
 
 /** Pure rules of the live alert feed (DESIGN-CONSOLE §8.5). */
-const rank = (kind: OrgAlertKind): number => ALERT_KINDS.indexOf(kind);
+/**
+ * The server's order of the list (`org_alert_priority`, 20270201000008); the five home care kinds keep the order they
+ * always had (sos, check-in, visit, dose, stock). The console reads no severity: an incident counts as an ordinary one.
+ */
+export const ALERT_PRIORITY: Record<OrgAlertKind, number> = {
+  sos: 100, checkin_missed: 80, visit_missed: 60, round_late: 60, duty_missed: 55, count_mismatch: 50, witness_declined: 50, access_exception: 45, witness_expired: 45, incident_open: 45,
+  care_gap: 40, dose_late: 40, return_overdue: 35, incident_family_pending: 30, care_plan_due: 20, stock_low: 20,
+};
+/** Equal priorities fall back to the order of the list, so two kinds never swap places between renders. */
+const rank = (kind: OrgAlertKind): number => -ALERT_PRIORITY[kind] * ALERT_KINDS.length + ALERT_KINDS.indexOf(kind);
 
 /** Highest priority first; inside one kind the alert that has waited longest comes first (same order as the panel). */
 export const byPriority = (a: OrgAlert, b: OrgAlert): number => rank(a.kind) - rank(b.kind) || a.occurredAt.localeCompare(b.occurredAt);

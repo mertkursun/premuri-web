@@ -57,8 +57,11 @@ export const admitResident = (facilityId: string, input: AdmitInput): Promise<Or
     parseAdmitted,
   );
 
-/** `care_level` needs a live consent (ORG_CONSENT_REQUIRED); birth year and gender can always be corrected. */
-export interface ResidentPatch { birth_year?: number | null; gender?: Gender | null; care_level?: string | null }
+/**
+ * `care_level`, `wander_risk` and `notify_family_on_sos` need a live consent (ORG_CONSENT_REQUIRED); birth year and
+ * gender can always be corrected. `notify_family_on_sos` is for owner and manager only (a coordinator gets NOT_ALLOWED).
+ */
+export interface ResidentPatch { birth_year?: number | null; gender?: Gender | null; care_level?: string | null; wander_risk?: boolean; notify_family_on_sos?: boolean }
 export const updateResident = (orgPatientId: string, patch: ResidentPatch): Promise<OrgResult<true>> =>
   runFacility(() => getSupabase().rpc("org_resident_update", { p_org_patient_id: orgPatientId, p_patch: patch }), anything);
 

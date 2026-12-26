@@ -4,13 +4,13 @@ import type { OverviewKind } from "../../lib/overviewModel";
 
 const ICONS: Record<OverviewKind, LucideIcon> = { sos: Siren, checkin: Heart, visit: CalendarX, dose: Clock, stock: Package, consent: Shield, ok: Check };
 
-/** Colour + icon + words, never colour alone (DESIGN-CONSOLE §3.2). */
-export function PriorityChip({ kind }: { kind: OverviewKind }) {
+/** Colour + icon + words, never colour alone (DESIGN-CONSOLE §3.2). `label` replaces the words of the kind (care home alerts). */
+export function PriorityChip({ kind, label }: { kind: OverviewKind; label?: string }) {
   const { t } = useTranslation("console");
   return (
     <span className={`pc-chip pc-chip--${kind}`}>
       <KindIcon kind={kind} size={14} />
-      {t(`priority.${kind}`)}
+      {label ?? t(`priority.${kind}`)}
     </span>
   );
 }

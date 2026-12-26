@@ -1,4 +1,4 @@
-import type { Bed, Facility, Room, Structure, Unit, UnitKind, BedStatus } from "../../types/facility";
+import type { Bed, Facility, FacilityKind, ModuleOverrides, Room, Structure, Unit, UnitKind, BedStatus } from "../../types/facility";
 import { BED_STATUSES, UNIT_KINDS } from "../../types/facility";
 import { isRow, num, oneOf, runPaged, str, type PagedResult, type Row } from "../call";
 import type { OrgResult } from "../orgSession";
@@ -61,10 +61,12 @@ export interface FacilityInput { name: string; capacity: number; licenseRef: str
 export const createFacility = (orgId: string, input: FacilityInput): Promise<OrgResult<string>> =>
   runFacility(() => getSupabase().rpc("org_facility_create", { p_org_id: orgId, p_name: input.name, p_capacity: input.capacity, p_license_ref: input.licenseRef }), idOf("facility_id"));
 
-export interface FacilityPatch { name?: string; capacity?: number; license_ref?: string | null; round_times?: string[]; round_grace_min?: number }
+/** Any subset of the keys; `kind`, the two times and `module_overrides` are those of `20270201000014`. */
+export interface FacilityPatch { name?: string; capacity?: number; license_ref?: string | null; round_times?: string[]; round_grace_min?: number; kind?: FacilityKind; seen_deadline?: string; night_check_time?: string; module_overrides?: ModuleOverrides }
 export const updateFacility = (facilityId: string, patch: FacilityPatch): Promise<OrgResult<true>> =>
   runFacility(() => getSupabase().rpc("org_facility_update", { p_facility_id: facilityId, p_patch: patch }), anything);
 
+/** `defaultCareLevel` on an existing unit: null keeps the stored value, an empty string clears it (`…13`). A new unit: null = none. */
 export interface UnitInput { id: string | null; name: string; kind: UnitKind; defaultCareLevel: string | null; sortOrder: number }
 export const saveUnit = (facilityId: string, input: UnitInput): Promise<OrgResult<string>> =>
   runFacility(() => getSupabase().rpc("org_unit_save", { p_facility_id: facilityId, p_unit_id: input.id, p_name: input.name, p_kind: input.kind, p_default_care_level: input.defaultCareLevel, p_sort_order: input.sortOrder }), idOf("unit_id"));

@@ -16,4 +16,8 @@ export const facilityKeys = {
   shifts: (orgId: string, unitId: string, monday: string) => ["pc", "org", orgId, "facility", "shifts", unitId, monday] as const,
   duty: (orgId: string, from: string, to: string) => ["pc", "org", orgId, "facility", "duty", from, to] as const,
   openDuty: (orgId: string) => ["pc", "org", orgId, "facility", "duty-open"] as const,
+  missedDuty: (orgId: string, facilityId: string, from: string, to: string) => ["pc", "org", orgId, "facility", "duty-missed", facilityId, from, to] as const,
+  profile: (orgId: string, facilityId: string) => ["pc", "org", orgId, "facility", "profile", facilityId] as const,
+  unitServices: (orgId: string) => ["pc", "org", orgId, "facility", "unit-services"] as const,
+  residentCare: (orgId: string, orgPatientId: string) => ["pc", "org", orgId, "facility", "resident-care", orgPatientId] as const,
 };

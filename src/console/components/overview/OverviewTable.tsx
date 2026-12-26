@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { AlertActions } from "../../hooks/useAlertActions";
 import type { Formatter } from "../../lib/format";
-import { kindOfAlert, nextSort, type OverviewSort, type PanelRow, type SortState } from "../../lib/overviewModel";
+import { alertNameKey, nextSort, type OverviewSort, type PanelRow, type SortState } from "../../lib/overviewModel";
 import { PATHS } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
 import { Button } from "../ui/Button";
@@ -82,7 +82,7 @@ function EventCell({ row, format, now }: TimedCell) {
   if (row.lastAlert) {
     return (
       <span className="pc-num">
-        {t("overview.event", { kind: t(`overview.kpi.${kindOfAlert(row.lastAlert.kind)}`), ago: format.ago(row.lastAlert.at, now) })}
+        {t("overview.event", { kind: t(alertNameKey(row.lastAlert.kind)), ago: format.ago(row.lastAlert.at, now) })}
       </span>
     );
   }

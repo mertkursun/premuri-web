@@ -1,12 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { orThrow, orThrowPaged, type Paged } from "../../services/call";
 import type { OrgError } from "../../services/errors";
-import { fetchDutySessions, fetchOpenDuty } from "../../services/facility/duty";
+import { fetchDutySessions, fetchMissedShifts, fetchOpenDuty } from "../../services/facility/duty";
+import { fetchFacilityProfile, fetchResidentCare, fetchUnitServices } from "../../services/facility/profile";
 import { fetchContacts, fetchOverview, fetchResidents } from "../../services/facility/residents";
 import { fetchTemplates, fetchUnitShifts } from "../../services/facility/roster";
 import { fetchCapabilities, fetchCoordinatorUnits, fetchTitles, fetchUnitStaff } from "../../services/facility/staff";
 import { fetchFacilities, fetchStructure } from "../../services/facility/structure";
-import type { CoordinatorUnit, DutySession, Facility, Resident, ResidentContact, ShiftTemplate, StaffCapabilityRow, StaffTitle, Structure, UnitOverview, UnitShift, UnitStaffLink } from "../../types/facility";
+import type { CoordinatorUnit, DutySession, Facility, FacilityProfile, MissedShift, Resident, ResidentCare, UnitService, ResidentContact, ShiftTemplate, StaffCapabilityRow, StaffTitle, Structure, UnitOverview, UnitShift, UnitStaffLink } from "../../types/facility";
 import { facilityKeys as keys } from "./keys";
 
 const rows = <T,>(page: Paged<T>): T[] => page.rows;
@@ -29,3 +30,10 @@ export const useUnitShifts = (orgId: string, unitId: string | null, monday: stri
   useQuery<Paged<UnitShift>, OrgError, UnitShift[]>({ queryKey: keys.shifts(orgId, unitId ?? "", monday), queryFn: () => orThrowPaged(fetchUnitShifts(orgId, unitId ?? "", from, to)), select: rows, enabled: unitId !== null });
 export const useDutySessions = (orgId: string, from: string, to: string) => useQuery<Paged<DutySession>, OrgError>({ queryKey: keys.duty(orgId, from, to), queryFn: () => orThrowPaged(fetchDutySessions(orgId, from, to)) });
 export const useOpenDuty = (orgId: string) => useQuery<Paged<DutySession>, OrgError, DutySession[]>({ queryKey: keys.openDuty(orgId), queryFn: () => orThrowPaged(fetchOpenDuty(orgId)), select: rows });
+
+/** Reads of `…13` and `…14`: a failure is shown where the value would be and never retried behind the user's back. */
+const OPTIONAL = { retry: false } as const;
+export const useMissedShifts = (orgId: string, facilityId: string, from: string, to: string) => useQuery<MissedShift[], OrgError>({ queryKey: keys.missedDuty(orgId, facilityId, from, to), queryFn: () => orThrow(fetchMissedShifts(facilityId, from, to)), ...OPTIONAL });
+export const useFacilityProfile = (orgId: string, facilityId: string) => useQuery<FacilityProfile, OrgError>({ queryKey: keys.profile(orgId, facilityId), queryFn: () => orThrow(fetchFacilityProfile(facilityId)), ...OPTIONAL });
+export const useUnitServices = (orgId: string) => useQuery<Paged<UnitService>, OrgError, UnitService[]>({ queryKey: keys.unitServices(orgId), queryFn: () => orThrowPaged(fetchUnitServices(orgId)), select: rows, ...OPTIONAL });
+export const useResidentCare = (orgId: string, orgPatientId: string) => useQuery<ResidentCare, OrgError>({ queryKey: keys.residentCare(orgId, orgPatientId), queryFn: () => orThrow(fetchResidentCare(orgPatientId)), ...OPTIONAL });

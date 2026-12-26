@@ -1,4 +1,4 @@
-import type { GroupOverviewRow, OrgAlert, OrgAlertKind } from "../types/org";
+import { isFacilityAlertKind, type GroupOverviewRow, type OrgAlert, type OrgAlertKind } from "../types/org";
 
 /** Pure rules of the organization panel (DESIGN-CONSOLE §8.4). */
 export const OVERVIEW_FILTERS = ["sos", "checkin", "visit", "dose", "stock", "consent", "ok"] as const;
@@ -7,8 +7,16 @@ export type OverviewFilter = OverviewKind | "problems";
 const PROBLEMS: readonly OverviewKind[] = ["sos", "checkin", "visit", "dose", "stock"];
 const MISSED_VISIT_PRIORITY = 60;
 
-const ALERT_TO_KIND: Record<OrgAlertKind, OverviewKind> = { sos: "sos", checkin_missed: "checkin", visit_missed: "visit", dose_late: "dose", stock_low: "stock" };
+const ALERT_TO_KIND: Record<OrgAlertKind, OverviewKind> = {
+  sos: "sos", checkin_missed: "checkin", visit_missed: "visit", dose_late: "dose", stock_low: "stock",
+  /* Care home kinds borrow the colour and icon of the nearest home care kind; their words are their own (below). */
+  duty_missed: "visit", access_exception: "visit", round_late: "dose", care_gap: "dose", witness_expired: "dose", witness_declined: "dose",
+  return_overdue: "checkin", incident_open: "checkin", care_plan_due: "stock", incident_family_pending: "stock", count_mismatch: "stock",
+};
 export const kindOfAlert = (kind: OrgAlertKind): OverviewKind => ALERT_TO_KIND[kind];
+/** The words of an alert kind: the chip text and the short name. A home care kind answers exactly what it always did. */
+export const alertChipKey = (kind: OrgAlertKind): string => (isFacilityAlertKind(kind) ? `alerts.kind.${kind}` : `priority.${ALERT_TO_KIND[kind]}`);
+export const alertNameKey = (kind: OrgAlertKind): string => (isFacilityAlertKind(kind) ? `alerts.kind.${kind}` : `overview.kpi.${ALERT_TO_KIND[kind]}`);
 
 export interface PanelRow extends GroupOverviewRow {
   /** Everything that applies to the group; the first one is the chip. */

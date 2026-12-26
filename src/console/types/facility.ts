@@ -105,3 +105,25 @@ export interface DutySession {
   isOffline: boolean;
   status: DutyStatus;
 }
+
+/* ---- `20270201000013` and `…14`: facility kind, unit service type, care profile, shifts nobody started ---- */
+export const FACILITY_KINDS = ["rest_home", "care_center", "mixed"] as const;
+export type FacilityKind = (typeof FACILITY_KINDS)[number];
+export const SERVICE_TYPES = ["residential", "care"] as const;
+export type ServiceType = (typeof SERVICE_TYPES)[number];
+export const CARE_PROFILES = ["independent", "assisted", "full_care"] as const;
+export type CareProfile = (typeof CARE_PROFILES)[number];
+/** The modules a facility may open for a profile (CARE-HOME-API §10). */
+export const OVERRIDE_MODULES = ["fluid", "nutrition", "toileting", "bathing", "care_gap", "free_exit", "checkin"] as const;
+export type OverrideModule = (typeof OVERRIDE_MODULES)[number];
+/** `{ "<profile>": { "<module>": true } }`: only what the facility opened. */
+export type ModuleOverrides = Partial<Record<CareProfile, Partial<Record<OverrideModule, true>>>>;
+
+/** The `…14` columns of a facility; the times are "HH:MM" in the facility's time zone. */
+export interface FacilityProfile { kind: FacilityKind; seenDeadline: string; nightCheckTime: string; moduleOverrides: ModuleOverrides }
+/** `ratioLimit`: residents per member of staff on a shift (written by the server from the service type). */
+export interface UnitService { unitId: string; serviceType: ServiceType; ratioLimit: number | null }
+/** The `…14` columns of a resident. The care profile has no writer yet. */
+export interface ResidentCare { careProfile: CareProfile; wanderRisk: boolean; notifyFamilyOnSos: boolean }
+/** A scheduled unit shift whose start passed with no duty session (`org_duty_missed_shifts`). */
+export interface MissedShift { shiftId: string; unitId: string; userId: string | null; startsAt: string; endsAt: string }
