@@ -109,7 +109,7 @@
     "noteCount": "{{used}} / {{max}}",
     "submit": "Send request",
     "sending": "Sending…",
-    "notice": "We use this information to answer your request and delete it after 12 months. Details: <kvkk>KVKK Notice</kvkk> and <privacy>Privacy Policy</privacy>.",
+    "notice": "We use the information in this form (your organisation and contact details, your note) only to answer your request and delete it after 12 months; we do not send marketing messages without your permission. To limit abuse we keep a keyed hash of your IP address for 2 days. Details: <privacy>Privacy Policy</privacy> and <kvkk>KVKK Notice</kvkk>.",
     "outcome": {
       "invalid": "The request could not be sent. Check the fields and try again.",
       "limited": "Too many attempts in a short time. Try again later or write to {{email}}.",
