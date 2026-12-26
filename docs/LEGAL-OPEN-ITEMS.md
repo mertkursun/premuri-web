@@ -44,7 +44,7 @@ Gebelik modülü yayındadır ve sitede normal bir özellik olarak anlatılır: 
 - Silinen veri listesi `delete-user-data` Edge Function'ının gerçek kapsamıyla satır satır karşılaştırılmadı.
 
 ## Güncelleme 2026-12-03 (kullanıcı kararları)
-- Veri sorumlusu: Mustafa Mert Kurşun (şahıs). MERSİS, KEP ve VERBİS satırları kaldırıldı. İletişim: support@premuri.app.
+- Veri sorumlusu: Fabrica BT Danışmanlık Ltd. Şti. (2026-12-26, kullanıcı kararı; önceki: şahıs). MERSİS, ticaret sicil no ve imza yetkilisi uygulama yayına çıkarken eklenecek. İletişim: support@premuri.app.
 - Uygulanacak hukuk, yurt dışı aktarım dayanağı ve GoMarketMe saklama ifadesi `legal.ts` yerine doğrudan metinlere yazıldı (TR/EN). GoMarketMe herkese açık bir saklama süresi yayımlamıyor; metinde sayı yok, "sözleşme süresince" deniyor.
 - Sorumluluk maddesindeki "hukuki inceleme bekliyor" notu kullanıcı beyanıyla (inceleme yapıldı) kaldırıldı.
 - Groq: kullanıcı "saklatmıyoruz" dedi; sözleşmede (ZDR/DPA) doğrulama kaydı yok. Metinde "saklamaz" cümlesi yok.

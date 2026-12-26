@@ -4,7 +4,7 @@
  * (see vite.config.ts) and the pages highlight them. Open items: docs/LEGAL-OPEN-ITEMS.md.
  */
 export const LEGAL = {
-  company: "Mustafa Mert Kurşun",
+  company: "Fabrica BT Danışmanlık Ltd. Şti.",
   email: "support@premuri.app",
 } as const;
 
