@@ -109,7 +109,7 @@
     "noteCount": "{{used}} / {{max}}",
     "submit": "Talebi gönder",
     "sending": "Gönderiliyor…",
-    "notice": "Bu bilgileri talebinizi yanıtlamak için kullanır, 12 ay sonra sileriz. Ayrıntılar: <kvkk>KVKK Aydınlatma Metni</kvkk> ve <privacy>Gizlilik Politikası</privacy>.",
+    "notice": "Bu formdaki bilgileri (kurum ve iletişim bilgileriniz, notunuz) yalnız talebinizi yanıtlamak için kullanır, 12 ay sonra sileriz; izniniz olmadan pazarlama iletisi göndermeyiz. Kötüye kullanımı sınırlamak için IP adresinizin anahtarlı bir özetini 2 gün tutarız. Ayrıntılar: <privacy>Gizlilik Politikası</privacy> ve <kvkk>KVKK Aydınlatma Metni</kvkk>.",
     "outcome": {
       "invalid": "Talep gönderilemedi. Alanları kontrol edip yeniden deneyin.",
       "limited": "Kısa sürede çok fazla deneme yapıldı. Bir süre sonra yeniden deneyin ya da {{email}} adresine yazın.",
