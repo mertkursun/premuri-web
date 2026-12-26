@@ -3,10 +3,12 @@ import { LiveAlertsContext } from "../../hooks/liveContext";
 import { useSosNotifications } from "../../hooks/useAlertNotifications";
 import { useOrgAlertsRealtime } from "../../hooks/useOrgAlertsRealtime";
 import { useOrgScope } from "../../hooks/useOrgScope";
+import { isFacilityPath } from "../facilityPaths";
 import { PATHS } from "../paths";
 import { Redirect } from "../Redirect";
 import { LoadingState } from "../../components/ui/states";
 import { AlertsPage } from "./AlertsPage";
+import { FacilityGate } from "./facility/FacilityGate";
 import { NewPatientPage } from "./NewPatientPage";
 import { NotFoundPage } from "./NotFoundPage";
 import { OverviewPage } from "./OverviewPage";
@@ -56,8 +58,14 @@ export function OrgPage({ path }: { path: string }) {
   );
 }
 
-/** An address without a page says so (E61). */
+/** Facility addresses go through the mode gate; with the mode off they are whatever they were before (`LegacyPageFor`). */
 function PageFor({ path }: { path: string }) {
+  if (isFacilityPath(path)) return <FacilityGate path={path} otherwise={<LegacyPageFor path={path} />} />;
+  return <LegacyPageFor path={path} />;
+}
+
+/** An address without a page says so (E61). */
+function LegacyPageFor({ path }: { path: string }) {
   if (path === PATHS.home) return <OverviewPage />;
   if (path === PATHS.alerts) return <AlertsPage />;
   /* The list of care groups is a view of the overview (DESIGN-CONSOLE §8.6). */

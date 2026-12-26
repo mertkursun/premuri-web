@@ -7,6 +7,7 @@ import { useConsoleLocation } from "../../routes/location";
 import { ConsoleLink } from "../../routes/Redirect";
 import type { ConsoleRole } from "../../types/org";
 import { LogoMark } from "../auth/LogoMark";
+import { FacilityRailSection } from "../facility/FacilityRailSection";
 import { activeItemId, menuForRole, type MenuSection } from "./menu";
 import { OrgSwitcher } from "./OrgSwitcher";
 
@@ -77,6 +78,7 @@ export function RailNav({ role, openAlerts = 0, email, onSignOut, onClose }: Rai
               </div>
             );
           })}
+          <FacilityRailSection role={role} onNavigate={onClose} />
         </motion.div>
       </nav>
       <div className="pc-rail__account">

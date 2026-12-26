@@ -1,0 +1,88 @@
+/* Care-home (facility) screens. Loaded with the facility chunk only; tokens come from tokens.css. */
+
+/* Occupancy (DESIGN-CARE-HOME OccupancyBar): the number is the content, the bar repeats it. */
+.pc-occupancy { display: grid; gap: 6px; min-width: 0; }
+.pc-occupancy__count { margin: 0; font-size: 1.0625rem; font-weight: 600; }
+.pc-occupancy--compact .pc-occupancy__count { font-size: 0.9375rem; }
+.pc-occupancy__track { height: 8px; border-radius: 4px; background: var(--pc-ring-track); overflow: hidden; }
+.pc-occupancy__fill { display: block; height: 100%; border-radius: 4px; background: var(--pc-primary); }
+.pc-occupancy__notes { margin: 0; font-size: 0.8125rem; color: var(--pc-muted); min-height: 1.2em; }
+
+/* Door plate: room · bed */
+.pc-plate { display: inline-block; padding: 2px 8px; border: 1px solid var(--pc-border-strong); border-radius: var(--pc-radius-chip); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.pc-plate--none { border-style: dashed; border-color: var(--pc-border); color: var(--pc-muted); font-weight: 500; }
+
+/* Board */
+.pc-board { display: grid; gap: 16px; min-width: 0; }
+.pc-board__total { display: grid; gap: 12px; padding: 20px; }
+.pc-board__units { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pc-unitcard { display: grid; gap: 12px; padding: 16px; align-content: start; }
+.pc-unitcard__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pc-unitcard__title { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+.pc-unitcard__facts { margin: 0; font-size: 0.875rem; color: var(--pc-muted); }
+.pc-dutynow { display: grid; gap: 12px; padding: 16px; }
+.pc-dutynow__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+/* Bed map */
+.pc-unitbeds { display: grid; gap: 14px; padding: 16px; }
+.pc-unitbeds__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pc-rooms { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.pc-room { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.pc-room__title { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+.pc-room__beds { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pc-bed { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface); min-width: 0; }
+.pc-bed[data-state="free"] { border-style: dashed; border-color: var(--pc-border-strong); }
+.pc-bed[data-state="reserved"] { background: var(--pc-warning-soft); border-color: var(--pc-warning); }
+.pc-bed[data-state="out"] { background: var(--pc-surface-sunk); color: var(--pc-muted); }
+.pc-bed__label { margin: 0; font-size: 0.75rem; font-weight: 600; color: var(--pc-muted); }
+.pc-bed__name { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.pc-bed__meta { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 0.8125rem; color: var(--pc-muted); }
+.pc-bed .pc-btn { justify-self: start; margin-top: 4px; }
+
+/* Structure tree */
+.pc-tree { display: grid; gap: 10px; padding: 16px; }
+.pc-tree__row { display: flex; align-items: center; gap: 6px 12px; flex-wrap: wrap; min-height: 44px; }
+.pc-tree__actions { display: inline-flex; gap: 4px; margin-inline-start: auto; }
+.pc-tree__rooms, .pc-tree__beds { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.pc-tree__room { padding-block: 6px; border-top: 1px solid var(--pc-border); }
+.pc-tree__beds { padding-inline-start: 20px; }
+
+/* Forms that are a page, not a dialog */
+.pc-facility-settings, .pc-admit { max-width: 640px; padding: 20px; }
+.pc-admit > .pc-subtitle:focus { outline: none; }
+
+/* Unit staff grid */
+.pc-staffgrid__unit { text-align: center; }
+.pc-gridcheck { width: 20px; height: 20px; margin: 0; accent-color: var(--pc-primary); }
+.pc-inlineselect { height: var(--pc-control-h); max-width: 220px; padding: 0 10px; border: 1px solid var(--pc-border-strong); border-radius: var(--pc-radius-control); background: var(--pc-surface); color: var(--pc-text); font: inherit; }
+.pc-capcell { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.pc-caps { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.pc-caps .pc-tag { display: inline-flex; align-items: center; gap: 4px; }
+
+/* Roster */
+.pc-rosterbar { flex-wrap: wrap; align-items: flex-end; }
+.pc-weeknav { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.pc-roster th, .pc-roster td { vertical-align: top; }
+.pc-roster__cell { min-width: 112px; }
+.pc-roster__shift { display: flex; align-items: center; gap: 4px; margin-bottom: 4px; padding: 2px 4px 2px 8px; border-radius: var(--pc-radius-chip); background: var(--pc-primary-soft); font-size: 0.8125rem; }
+.pc-roster__shift > span { flex: 1 1 auto; }
+.pc-roster__cancel, .pc-roster__add { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px dashed var(--pc-border-strong); border-radius: var(--pc-radius-chip); background: none; color: var(--pc-muted); cursor: pointer; }
+.pc-roster__cancel { border-color: transparent; color: var(--pc-text); }
+.pc-roster__cancel:disabled, .pc-roster__add:disabled { cursor: default; opacity: 0.5; }
+.pc-roster tfoot th, .pc-roster tfoot td { border-top: 1px solid var(--pc-border); font-size: 0.8125rem; }
+.pc-roster svg { vertical-align: text-bottom; }
+
+@media (hover: hover) {
+  .pc-roster__cancel:hover:not(:disabled), .pc-roster__add:hover:not(:disabled) { background: var(--pc-row-hover); color: var(--pc-text); }
+}
+@media (pointer: coarse) {
+  .pc-roster__cancel, .pc-roster__add { width: 40px; height: 40px; }
+}
+@media (max-width: 900px) {
+  .pc-board__units, .pc-rooms, .pc-dutynow__list { grid-template-columns: minmax(0, 1fr); }
+  .pc-tree__beds { padding-inline-start: 8px; }
+}
+@media (forced-colors: active) {
+  .pc-occupancy__fill { background: Highlight; }
+  .pc-bed, .pc-roster__shift { border: 1px solid CanvasText; }
+}

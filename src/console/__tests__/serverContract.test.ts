@@ -57,3 +57,96 @@ describe.skipIf(sql === "")("the lists against the migrations", () => {
     expect([...list.matchAll(/'(\w+)'/g)].map((match) => match[1]).sort()).toEqual([...DETAIL_KEYS].sort());
   });
 });
+
+/* ---- Care-home (facility) mode: the 20270201* migrations against `services/facility` ---- */
+import { FACILITY_ERROR_CODES } from "../services/facility/call";
+import { defaultCapabilities } from "../lib/facility/staff";
+import { CAPABILITIES, CLINICAL_TITLES } from "../types/facility";
+
+const FACILITY_FILES = import.meta.glob<string>("../../../../premuri/supabase/migrations/20270201*.sql", { query: "?raw", import: "default", eager: true });
+const facilitySql = Object.keys(FACILITY_FILES).sort().map((path) => FACILITY_FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
+const SERVICES = import.meta.glob<string>("../services/facility/*.ts", { query: "?raw", import: "default", eager: true });
+const serviceCode = Object.values(SERVICES).join("\n");
+
+/** Older functions the facility services also call; their contract is checked by the tests of their own module. */
+const OLDER_RPCS: readonly string[] = ["org_log_export"];
+/** Raised by the facility migrations only where the console never goes. */
+const FACILITY_NOT_FOR_CONSOLE: readonly string[] = Object.values(NOT_FOR_CONSOLE).flat();
+
+/** `.rpc("name", { p_a: …, p_b: … })` → name and the parameter names handed over (top level of the object only). */
+function rpcCalls(code: string): { name: string; params: string[] }[] {
+  return [...code.matchAll(/\.rpc\("(\w+)"/g)].map((match) => {
+    const start = (match.index ?? 0) + match[0].length;
+    let depth = 1;
+    let end = start;
+    while (end < code.length && depth > 0) {
+      const char = code[end];
+      if (char === "(" || char === "{" || char === "[") depth += 1;
+      if (char === ")" || char === "}" || char === "]") depth -= 1;
+      end += 1;
+    }
+    return { name: match[1] ?? "", params: [...new Set([...code.slice(start, end).matchAll(/\b(p_\w+)\s*:/g)].map((found) => found[1] ?? ""))] };
+  });
+}
+/** The latest definition of a function: every parameter, and the ones without a default. */
+function sqlParams(name: string): { all: string[]; required: string[] } | null {
+  const found = [...facilitySql.matchAll(new RegExp(`create (?:or replace )?function public\\.${name}\\s*\\(([\\s\\S]*?)\\)\\s*returns`, "gi"))].at(-1);
+  if (!found) return null;
+  const parts = (found[1] ?? "").split(",").map((part) => part.trim()).filter((part) => /^p_\w+/.test(part));
+  const nameOf = (part: string) => /^(p_\w+)/.exec(part)?.[1] ?? "";
+  return { all: parts.map(nameOf), required: parts.filter((part) => !/\bdefault\b/i.test(part)).map(nameOf) };
+}
+
+describe("facility texts", () => {
+  it.each([["tr", tr], ["en", en]] as const)("%s has a text for every facility error code", (_lang, texts) => {
+    expect(Object.keys(texts.facility.errors).sort()).toEqual([...FACILITY_ERROR_CODES].sort());
+  });
+  it("keeps the facility codes out of the shared list", () => {
+    expect(FACILITY_ERROR_CODES.filter((code) => (ORG_ERROR_CODES as readonly string[]).includes(code))).toEqual([]);
+  });
+});
+
+describe.skipIf(facilitySql === "")("the facility services against the 20270201 migrations", () => {
+  const calls = rpcCalls(serviceCode);
+
+  it("calls only functions that exist, with the parameter names of the server", () => {
+    expect(calls.length).toBeGreaterThan(20);
+    const faults = calls.filter((call) => !OLDER_RPCS.includes(call.name)).flatMap((call) => {
+      const server = sqlParams(call.name);
+      if (!server) return [`${call.name}: not in the migrations`];
+      const unknown = call.params.filter((param) => !server.all.includes(param));
+      const missing = server.required.filter((param) => !call.params.includes(param));
+      return [...unknown.map((param) => `${call.name}: ${param} is not a parameter`), ...missing.map((param) => `${call.name}: ${param} is required`)];
+    });
+    expect(faults).toEqual([]);
+  });
+
+  it("reads only tables that exist there or in the older migrations", () => {
+    const tables = [...new Set([...serviceCode.matchAll(/\.from\("(\w+)"\)/g)].map((match) => match[1] ?? ""))];
+    expect(tables.length).toBeGreaterThan(8);
+    const everything = `${sql}\n${facilitySql}`;
+    expect(tables.filter((table) => !new RegExp(`create table (?:if not exists )?public\\.${table}\\b`, "i").test(everything))).toEqual([]);
+  });
+
+  it("knows every error code the facility migrations raise", () => {
+    const raised = [...new Set([...facilitySql.matchAll(/message = '([A-Z_]+)'/g)].map((match) => match[1] ?? ""))];
+    expect(raised.length).toBeGreaterThan(15);
+    const known = new Set<string>([...ORG_ERROR_CODES, ...FACILITY_ERROR_CODES, ...FACILITY_NOT_FOR_CONSOLE]);
+    expect(raised.filter((code) => !known.has(code))).toEqual([]);
+  });
+
+  it("mirrors the default capabilities of a clinical title", () => {
+    const body = /function public\.org_default_capabilities\s*\([\s\S]*?\$\$([\s\S]*?)\$\$/i.exec(facilitySql)?.[1] ?? "";
+    expect(body).not.toBe("");
+    const healthTitles = [...(/p_title in \(([^)]+)\)/i.exec(body)?.[1] ?? "").matchAll(/'(\w+)'/g)].map((match) => match[1] ?? "");
+    expect(healthTitles.length).toBeGreaterThan(0);
+    /* The function answers by position: one column per capability, in the order of CAPABILITIES. */
+    const columns = (/select ([^\n]+)\n/i.exec(body)?.[1] ?? "").split(",").map((part) => part.trim());
+    expect(columns).toHaveLength(CAPABILITIES.length);
+    for (const title of CLINICAL_TITLES) {
+      const isHealth = healthTitles.includes(title);
+      const mine = defaultCapabilities(title);
+      CAPABILITIES.forEach((key, index) => expect(mine[key], `${title}.${key}`).toBe(columns[index] === "false" ? false : isHealth));
+    }
+  });
+});

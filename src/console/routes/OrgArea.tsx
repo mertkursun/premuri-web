@@ -13,6 +13,7 @@ import { IdleDialog } from "../components/shell/IdleDialog";
 import { pageFor } from "../components/shell/menu";
 import { Notice } from "../components/ui/Notice";
 import { LoadingState } from "../components/ui/states";
+import { useFacilityPage } from "../hooks/facility/useFacilityMode";
 import { signOut } from "../services/auth";
 import { goTo, useConsoleLocation } from "./location";
 import { rememberEmail } from "./login/emailMemory";
@@ -26,8 +27,10 @@ export function OrgArea() {
   const { status, currentAal, email } = useAuth();
   const org = useOrg();
   const { path, href } = useConsoleLocation();
-  const page = pageFor(path);
-  const title = t(`menu.items.${page.titleKey}`);
+  /* Null for every organisation that is not in facility mode: then the address is what it always was. */
+  const facilityPage = useFacilityPage(path);
+  const page = facilityPage ?? pageFor(path);
+  const title = t(facilityPage ? facilityPage.titleKey : `menu.items.${page.titleKey}`);
 
   const queryClient = useQueryClient();
   const [isEnding, setIsEnding] = useState(false);
