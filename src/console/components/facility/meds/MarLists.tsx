@@ -21,11 +21,11 @@ export function MarLists({ mar }: { mar: Mar }) {
     { id: "at", header: t("facility.meds.mar.lists.givenAt"), isRowHeader: true, render: (row) => <span className="pc-num">{format.dateTime(row.givenAt)}</span> },
     { id: "medication", header: t("facility.meds.orders.columns.medication"), render: (row) => <>{row.medicationName} {row.isOverLimit ? <Tag tone="danger">{t("facility.meds.mar.lists.overLimit")}</Tag> : null}</> },
     { id: "reason", header: t("facility.meds.mar.detail.reason"), render: (row) => <>{reason(row.reasonCode)}{row.note ? <span className="pc-caption pc-meds__sub">{row.note}</span> : null}</> },
-    { id: "by", header: t("facility.meds.mar.lists.givenBy"), render: (row) => person(row.givenByName) },
+    { id: "by", header: t("facility.meds.mar.lists.givenBy"), render: (row) => <>{person(row.givenByName)}{row.witnessStatus ? <span className="pc-caption pc-meds__sub">{[row.witnessName, t(`facility.meds.witness.${row.witnessStatus}`)].filter(Boolean).join(" · ")}</span> : null}</> },
     {
       id: "followup",
       header: t("facility.meds.mar.lists.followup"),
-      render: (row) => (row.followupAt ? <>{row.followupNote ?? t("facility.meds.mar.lists.followupDone")}<span className="pc-caption pc-meds__sub pc-num">{format.dateTime(row.followupAt)}</span></> : row.followupDueAt ? <Tag tone="warning">{t("facility.meds.mar.lists.followupDue", { at: format.dateTime(row.followupDueAt) })}</Tag> : none),
+      render: (row) => (row.followupAt ? <>{row.followupNote ?? t("facility.meds.mar.lists.followupDone")}<span className="pc-caption pc-meds__sub pc-num">{[row.followupByName, format.dateTime(row.followupAt)].filter(Boolean).join(" · ")}</span></> : row.followupDueAt ? <Tag tone="warning">{t("facility.meds.mar.lists.followupDue", { at: format.dateTime(row.followupDueAt) })}</Tag> : none),
     },
   ];
   const otherColumns: Column<Named<MarOtherDose>>[] = [

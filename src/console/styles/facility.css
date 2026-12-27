@@ -105,6 +105,28 @@
 .pc-meds__group { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 0; padding: 12px 16px 16px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); }
 .pc-meds__group legend { padding: 0 6px; font-size: 0.875rem; font-weight: 600; }
 .pc-meds__setting { padding: 8px 16px; }
+
+/* The tabs of the medication page, and the round status grid: one shape per count; colour only repeats it. */
+.pc-meds__tabs { display: flex; }
+.pc-rounds__table { border-collapse: collapse; font-size: 0.8125rem; min-width: 100%; }
+.pc-rounds__table :is(th, td) { padding: 8px 12px; border-block-end: 1px solid var(--pc-border); border-inline-end: 1px solid var(--pc-border); text-align: start; vertical-align: top; }
+.pc-rounds__table thead th { color: var(--pc-muted); font-weight: 600; background: var(--pc-surface-sunk); white-space: nowrap; }
+.pc-rounds__table :is(thead th, tbody th[scope="row"]):first-child { position: sticky; inset-inline-start: 0; z-index: 1; min-width: 112px; background: var(--pc-surface-sunk); }
+.pc-rounds__table tbody th[scope="row"] { font-weight: 600; }
+.pc-rounds__table td { min-width: 176px; }
+.pc-rounds__counts { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; line-height: 1.4; }
+.pc-rounds__planned { font-weight: 600; }
+.pc-rounds__count { display: flex; align-items: center; gap: 6px; }
+.pc-rounds__count svg { flex: none; color: var(--pc-muted); }
+.pc-rounds__count[data-state="given"] svg { color: var(--pc-success); }
+.pc-rounds__count[data-state="not_given"] svg { color: var(--pc-warning); }
+.pc-rounds__count[data-state="late"] { font-weight: 600; }
+.pc-rounds__count[data-state="late"] svg { color: var(--pc-danger); }
+.pc-rounds__count[data-zero] { color: var(--pc-muted); font-weight: 400; }
+.pc-rounds__count[data-zero] svg { color: var(--pc-muted); }
+.pc-rounds__notes { display: grid; gap: 4px; padding: 0 16px; }
+.pc-rounds__notes p { margin: 0; max-width: 75ch; }
+.pc-mar__scroll:focus-visible { outline: 2px solid var(--pc-focus); outline-offset: 1px; }
 /* The actions at the end of the wristband bars (list and print view). */
 .pc-bands__actions { display: flex; flex-wrap: wrap; gap: 12px; }
 

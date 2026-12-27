@@ -8,6 +8,7 @@ import { DataTable, type Column } from "../../ui/DataTable";
 import { Tag } from "../../ui/Tag";
 import { EmptyState, LoadError, LoadingState } from "../../ui/states";
 import { CountCell } from "./ControlledTable";
+import { BookExportButton } from "./MedExport";
 import { RefreshButton } from "./MedsBits";
 
 /** One medication's register: every line with the balance after it, older lines on request, then the counts. Read only. */
@@ -42,6 +43,7 @@ export function ControlledBook({ med, onClose }: { med: ControlledMed; onClose: 
         </div>
         <div className="pc-actions">
           <RefreshButton isBusy={book.isFetching && !book.isFetchingNextPage} onRefresh={() => void book.refetch()} />
+          <BookExportButton medicationId={med.medicationId} head={med} entries={entries} counts={counts} hasMore={book.hasNextPage} />
           <Button variant="ghost" size="sm" onClick={onClose}><X size={16} aria-hidden="true" />{t("facility.meds.book.close")}</Button>
         </div>
       </div>

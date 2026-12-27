@@ -115,7 +115,7 @@ export interface MarSlot {
   conflicts: number;
 }
 export interface MarDay { day: string; slots: MarSlot[] }
-export interface MarPrn { logId: string; givenAt: string; givenByName: string | null; reasonCode: string | null; note: string | null; isOverLimit: boolean; followupDueAt: string | null; followupAt: string | null; followupNote: string | null }
+export interface MarPrn { logId: string; givenAt: string; givenByName: string | null; reasonCode: string | null; note: string | null; isOverLimit: boolean; followupDueAt: string | null; followupAt: string | null; followupNote: string | null; followupByName: string | null; witnessStatus: WitnessStatus | null; witnessName: string | null }
 export interface MarOtherDose { logId: string; givenAt: string; givenByName: string | null }
 export interface MarMedication {
   medicationId: string;

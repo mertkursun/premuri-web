@@ -4,7 +4,9 @@ import type { OrgError } from "../../services/errors";
 import { fetchControlledBook, fetchControlledMeds } from "../../services/facility/controlled";
 import { fetchHandover, fetchMar, fetchWristbands } from "../../services/facility/medReads";
 import { fetchMedOrders, type OrdersQuery } from "../../services/facility/orders";
+import { fetchRoundStatus } from "../../services/facility/roundStatus";
 import type { ControlledBookPage, ControlledMedList, Handover, Mar, MedOrdersPage, WristbandList } from "../../types/facilityMeds";
+import type { RoundStatus } from "../../types/facilityRounds";
 import { facilityKeys as keys } from "./keys";
 
 /**
@@ -33,6 +35,9 @@ export const useControlledBook = (orgId: string, medicationId: string) =>
   });
 export const useMar = (orgId: string, orgPatientId: string | null, from: string, to: string, isEnabled: boolean) =>
   useQuery<Mar, OrgError>({ queryKey: keys.mar(orgId, orgPatientId ?? "", from, to), queryFn: () => orThrow(fetchMar(orgPatientId ?? "", from, to)), enabled: isEnabled && orgPatientId !== null, ...AUDITED });
+/** Counts per unit and round of one day; `day` null asks for the facility's today. */
+export const useRoundStatus = (orgId: string, facilityId: string, unitId: string | null, day: string | null) =>
+  useQuery<RoundStatus, OrgError>({ queryKey: keys.roundStatus(orgId, facilityId, unitId, day), queryFn: () => orThrow(fetchRoundStatus(facilityId, unitId, day)), ...AUDITED });
 export const useWristbands = (orgId: string, facilityId: string, unitId: string | null) =>
   useQuery<WristbandList, OrgError>({ queryKey: keys.wristbands(orgId, facilityId, unitId), queryFn: () => orThrow(fetchWristbands(facilityId, unitId)), ...AUDITED });
 /** No audit row, but still no timer: the console is not the handover screen of a shift. */

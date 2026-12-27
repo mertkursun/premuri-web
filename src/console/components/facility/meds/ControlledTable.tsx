@@ -19,6 +19,7 @@ export function CountCell({ count }: { count: ControlledCount }) {
       <span className="pc-num">{t("facility.meds.controlled.counted", { counted: count.counted, expected: count.expected })}</span>{" "}
       <Tag tone={COUNT_TONE[count.status]}>{t(`facility.meds.countStatus.${count.status}`)}</Tag>
       <span className="pc-caption pc-meds__sub">{[count.countedByName, format.dateTime(count.createdAt)].filter(Boolean).join(" · ")}</span>
+      {count.witnessName ? <span className="pc-caption pc-meds__sub">{t("facility.meds.controlled.countWitness", { name: count.witnessName })}</span> : null}
     </>
   );
 }

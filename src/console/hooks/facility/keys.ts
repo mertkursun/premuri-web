@@ -26,6 +26,7 @@ export const facilityKeys = {
   controlledMeds: (orgId: string, facilityId: string, unitId: string | null) => ["pc", "org", orgId, "facility", "controlled", facilityId, unitId] as const,
   controlledBook: (orgId: string, medicationId: string) => ["pc", "org", orgId, "facility", "controlled-book", medicationId] as const,
   mar: (orgId: string, orgPatientId: string, from: string, to: string) => ["pc", "org", orgId, "facility", "mar", orgPatientId, from, to] as const,
+  roundStatus: (orgId: string, facilityId: string, unitId: string | null, day: string | null) => ["pc", "org", orgId, "facility", "round-status", facilityId, unitId, day] as const,
   wristbandsOf: (orgId: string) => ["pc", "org", orgId, "facility", "wristbands"] as const,
   wristbands: (orgId: string, facilityId: string, unitId: string | null) => ["pc", "org", orgId, "facility", "wristbands", facilityId, unitId] as const,
   /** The print call. Not under `wristbandsOf`: a refresh of the list must not ask for the codes again. The key never holds a code. */

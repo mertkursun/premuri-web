@@ -3037,6 +3037,7 @@
         },
         "missing": "Order missing",
         "unverified": "Waiting for verification",
+        "enteredBy": "Entered by {{name}}",
         "verified": "Verified",
         "noCapability": "Entering and verifying orders needs the medication order capability. You can only read this list.",
         "emptyTitle": "No medications yet",
@@ -3115,6 +3116,7 @@
         "gap": "Difference {{amount}}",
         "noCount": "No count",
         "counted": "Counted {{counted}} · expected {{expected}}",
+        "countWitness": "Witness: {{name}}",
         "unwitnessed_one": "{{count}} unwitnessed line",
         "unwitnessed_other": "{{count}} unwitnessed lines",
         "noLongerControlled": "Order no longer controlled",
@@ -3265,6 +3267,103 @@
           "conflicts": "Conflicts"
         }
       },
+        "tabs": {
+          "label": "Medication chart view",
+          "status": "Round status",
+          "record": "Resident chart"
+        },
+        "rounds": {
+          "title": "Round status",
+          "dayLabel": "Day",
+          "day": {
+            "yesterday": "Yesterday",
+            "today": "Today",
+            "tomorrow": "Tomorrow"
+          },
+          "gridLabel": "Round status: units and round times",
+          "roundAt": "{{time}} round",
+          "afterLast": "After the last round",
+          "residents_one": "{{count}} resident",
+          "residents_other": "{{count}} residents",
+          "noDose": "No doses",
+          "count": {
+            "planned": "{{count}} planned",
+            "given": "{{count}} given",
+            "not_given": "{{count}} not given (with reason)",
+            "pending": "{{count}} pending",
+            "late": "{{count}} late",
+            "not_expected": "{{count}} not expected",
+            "postponed": "{{count}} postponed"
+          },
+          "alert": {
+            "open": "Late round alert open",
+            "acknowledged": "Late round alert being handled",
+            "resolved": "Late round alert resolved"
+          },
+          "emptyUnitsTitle": "No unit to show",
+          "emptyUnitsBody": "This facility has no unit in your scope that is not archived.",
+          "emptyUnit": "This unit is archived or outside your scope. Choose another unit.",
+          "emptyRoundsTitle": "No round times set",
+          "emptyRoundsBody": "No round time is entered for this facility and no dose is planned on the chosen day.",
+          "scopeNote": "The numbers are the planned doses of the residents who hold a bed in the unit now; residents without consent are not counted. A dose counts towards the first round at or after its own time.",
+          "derivedNote": "\"Not given (with reason)\": the resident declined, or an exception with a reason was recorded. \"Late\" is not read from a record: nothing is recorded and the {{count}}-minute tolerance after the round time has passed. \"Postponed\" doses are still open and are included in pending or late. \"Not expected\": the resident is on leave or in hospital, the order is on hold or stopped, or the resident takes the medication themselves.",
+          "recordHint": "This view holds numbers only. For one resident's record, choose the resident on the \"Resident chart\" tab."
+        },
+        "csv": {
+          "download": "Download CSV",
+          "marFile": "medication-record",
+          "bookFile": "controlled-register",
+          "partial": "This file holds the {{count}} register lines loaded on the page; older lines were not loaded.",
+          "yes": "Yes",
+          "no": "No",
+          "followup": "Effect check {{at}}: {{text}}",
+          "followupDone": "Effect check {{at}}",
+          "kind": {
+            "slot": "Round dose",
+            "prn": "As-needed dose",
+            "other": "Dose outside a round",
+            "void": "Record taken back",
+            "conflict": "Conflict"
+          },
+          "section": {
+            "entry": "Register line",
+            "count": "Count"
+          },
+          "mar": {
+            "resident": "Resident",
+            "kind": "Record type",
+            "day": "Day",
+            "time": "Dose time",
+            "medication": "Medication",
+            "dosage": "Dose",
+            "state": "State",
+            "planned": "Planned time",
+            "reason": "Reason",
+            "note": "Note",
+            "recordedBy": "Recorded by",
+            "recordedAt": "Recorded at",
+            "witness": "Witness",
+            "voidedBy": "Taken back by",
+            "voidedAt": "Taken back at",
+            "detail": "More"
+          },
+          "book": {
+            "resident": "Resident",
+            "medication": "Medication",
+            "dosage": "Dose",
+            "section": "Section",
+            "at": "Date",
+            "kind": "Entry",
+            "quantity": "Quantity",
+            "balanceAfter": "Balance after",
+            "expected": "Expected",
+            "status": "Count result",
+            "actor": "Recorded by",
+            "witness": "Witness",
+            "unwitnessed": "Unwitnessed",
+            "decidedAt": "Decided"
+          }
+        },
       "wristbands": {
         "columns": {
           "band": "Wristband",
@@ -3276,6 +3375,8 @@
         "hasNot": "No code",
         "required": "Scanning the wristband is required to record a dose",
         "requiredHint": "While on, staff cannot record a dose without scanning the resident's wristband.",
+        "notReady": "The mobile app cannot scan wristbands yet; this can be turned on once it can.",
+        "notReadyOn": "The mobile app cannot scan wristbands yet: while this stays on, staff cannot record a dose. Turn it off until scanning is ready.",
         "requiredReader": "The organization's owner and managers change this setting.",
         "truncated": "The list stops at the first 1000 residents. Choose a unit to narrow it.",
         "emptyTitle": "No residents",

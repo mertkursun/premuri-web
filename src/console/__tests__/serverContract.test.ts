@@ -70,6 +70,8 @@ import { ALERT_PRIORITY } from "../lib/alertsModel";
 import { OPENABLE_MODULES } from "../lib/facility/profile";
 import { CAPABILITIES, CARE_PROFILES, CLINICAL_TITLES, FACILITY_KINDS, FAMILY_VIEWS, OVERRIDE_MODULES, SERVICE_TYPES } from "../types/facility";
 import { MAR_MAX_DAYS } from "../lib/facility/mar";
+import { BOOK_CSV_COLUMNS, MAR_CSV_COLUMNS, MAR_CSV_KINDS } from "../lib/facility/medCsv";
+import { ROUND_ALERT_STATUSES, ROUND_COUNT_KEYS, ROUND_DAY_REACH } from "../types/facilityRounds";
 import { BOOK_PAGE_SIZE } from "../services/facility/controlled";
 import { ORDERS_PAGE_SIZE } from "../services/facility/orders";
 import { ADMIN_MODES, BOOK_KINDS, HANDOVER_AUTO_KINDS, HANDOVER_CATEGORIES, MAR_TOTAL_KEYS, ORDER_FILTERS, ORDER_ROUTES, ORDER_STATUSES, SLOT_STATES } from "../types/facilityMeds";
@@ -91,6 +93,8 @@ const FACILITY_NOT_FOR_CONSOLE: readonly string[] = [
   ...Object.values(NOT_FOR_CONSOLE).flat(),
   /* 20270201000018 copies the bodies of the app's own dose functions (give / decline) to add the family gate: mobile only. */
   "OUT_OF_STOCK", "INVALID_SLOT", "TOO_MANY",
+  /* 20270201000026 (§8c): staff record a dose only from the round; raised by the app's own dose functions, which the console never calls. */
+  "FACILITY_ROUND_ONLY",
 ];
 
 /** `.rpc("name", { p_a: …, p_b: … })` → name and the parameter names handed over (top level of the object only). */
@@ -299,10 +303,10 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
 
   /* ---- Faz B: 20270201000019–…25 (orders, dose records, resident tokens, round, handover, checks, console reads) ---- */
   const FAZ_B_CONSOLE_WRITES = ["facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_resident_token", "facility_set_resident_scan"];
-  const FAZ_B_READS = ["org_facility_controlled_book", "org_facility_controlled_meds", "org_facility_mar", "org_facility_med_orders", "org_facility_scan_tokens"];
+  const FAZ_B_READS = ["org_facility_controlled_book", "org_facility_controlled_meds", "org_facility_mar", "org_facility_med_orders", "org_facility_round_status", "org_facility_scan_tokens"];
   const lastArray = (name: string, constant: string): string[] => quoted([...body(name).matchAll(new RegExp(`${constant} constant text\\[\\] := array\\[([^\\]]+)\\]`, "g"))].at(-1)?.[1] ?? "");
 
-  it("calls the five console reads of 20270201000025 and has a text for every code of §11.9", () => {
+  it("calls the five console reads of 20270201000025 and the round status of …28, and has a text for every code of §11.9", () => {
     const names = calls.map((call) => call.name);
     expect(FAZ_B_READS.filter((name) => !names.includes(name))).toEqual([]);
     const seven = ["ORDER_SELF_NOT_ALLOWED", "DOSE_SLOT_ALREADY_RESOLVED", "DOSE_VOID_EXPIRED", "DOSE_VOID_NOT_OWNER", "DOSE_VOID_CONTROLLED", "RESIDENT_MISMATCH", "WITNESS_INVALID"];
@@ -349,6 +353,56 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
     const eager = Object.entries(CONSOLE_CODE).filter(([path, code]) => !path.includes("/wristbands/") && /from "qrcode"|from "[^"]*\/WristbandPrint"/.test(code)).map(([path]) => path);
     expect(eager).toEqual([]);
     expect(CONSOLE_CODE["../routes/org/facility/WristbandsPage.tsx"]).toMatch(/lazy\(\(\) => import\("[^"]*\/WristbandPrint"\)\)/);
+  });
+
+  /* ---- 20270201000026–…29: round only doses, push claims, round status and names, handover client id ---- */
+  it("asks the round status of 20270201000028 with the server's parameters, reads its keys and keeps to its day limit", () => {
+    expect(sqlParams("org_facility_round_status")).toEqual({ all: ["p_facility_id", "p_unit_id", "p_day"], required: ["p_facility_id"] });
+    expect(SERVICES["../services/facility/roundStatus.ts"]).toMatch(/\.rpc\("org_facility_round_status", \{ p_facility_id: facilityId, p_unit_id: unitId, p_day: day \}\)/);
+    const status = body("org_facility_round_status");
+    const answered = [...status.matchAll(/'([a-z_]+)',/g)].map((match) => match[1] ?? "");
+    for (const key of [...ROUND_COUNT_KEYS, "round_time", "alert_status", "unit_id", "unit_name", "residents", "rounds", "day", "today", "timezone", "round_times", "round_grace_min", "units"]) expect(answered, key).toContain(key);
+    /* Today ± 1 day, and nothing older (the residents are those who hold a bed of the unit now). */
+    expect(ROUND_DAY_REACH).toBe(1);
+    expect(status).toMatch(/v_day < v_today - 1 or v_day > v_today \+ 1 then\s+raise exception using errcode = 'P0001', message = 'INVALID_INPUT'/);
+    /* Numbers only: one audit row of the list kind, and no name of a resident, a medication or a person. */
+    expect(status).toMatch(/'view_dashboard'[\s\S]{0,120}'kind', 'round_status'/);
+    expect(answered.filter((key) => /_name$|_by$|^display_name$|^org_patient_id$|^medication_id$/.test(key))).toEqual(["unit_name"]);
+    expect(quoted(/status in \(([^)]+)\)/.exec(/create table (?:if not exists )?public\.org_alerts\s*\(([\s\S]*?)\n\);/.exec(`${sql}\n${facilitySql}`)?.[1] ?? "")?.[1] ?? "").sort()).toEqual([...ROUND_ALERT_STATUSES].sort());
+    for (const texts of [tr, en]) {
+      expect(Object.keys(texts.facility.meds.rounds.count).sort()).toEqual([...ROUND_COUNT_KEYS].sort());
+      expect(Object.keys(texts.facility.meds.rounds.alert).sort()).toEqual([...ROUND_ALERT_STATUSES].sort());
+    }
+  });
+
+  it("reads the names the console reads answer beside the user ids (profiles.full_name; null once the account is gone)", () => {
+    const NAMES: Record<string, [file: string, fields: string[]]> = {
+      org_facility_med_orders: ["../services/facility/orders.ts", ["entered_by_name", "verified_by_name"]],
+      org_facility_controlled_meds: ["../services/facility/medParse.ts", ["counted_by_name", "witness_name"]],
+      org_facility_controlled_book: ["../services/facility/controlled.ts", ["actor_name", "witness_name"]],
+      org_facility_mar: ["../services/facility/marParse.ts", ["recorded_by_name", "witness_name", "given_by_name", "followup_by_name", "voided_by_name", "resolved_by_name"]],
+      org_facility_scan_tokens: ["../services/facility/medReads.ts", ["issued_by_name"]],
+    };
+    for (const [name, [file, fields]] of Object.entries(NAMES)) {
+      for (const field of fields) {
+        expect(body(name).includes(`'${field}'`), `${name} answers ${field}`).toBe(true);
+        expect(SERVICES[file]?.includes(`r.${field}`), `${file} reads ${field}`).toBe(true);
+      }
+    }
+  });
+
+  it("makes the medication CSV files in the browser, since the server has no export log for them (§11.10)", () => {
+    /* The export log knows no medication kind; the day it does, the export must write it before the file is handed over. */
+    expect(quoted(/p_kind not in \(([^)]+)\)/.exec(body("org_log_export"))?.[1] ?? "")).toEqual(["visits", "audit", "bulk_skipped", "staff_load"]);
+    expect(facilitySql).not.toMatch(/'kind', '(mar|controlled_book)', 'format'/);
+    for (const path of ["../lib/facility/medCsv.ts", "../components/facility/meds/MedExport.tsx"]) expect(CONSOLE_CODE[path]).not.toMatch(/\.rpc\(|getSupabase|org_log_export|fetch\(/);
+    /* The file name holds the short internal id and dates; a name of a person never enters it. */
+    expect(CONSOLE_CODE["../components/facility/meds/MedExport.tsx"]).not.toMatch(/save\(`[^`]*(displayName|residentName|fileSlug)/);
+    for (const texts of [tr, en]) {
+      expect(Object.keys(texts.facility.meds.csv.mar).sort()).toEqual([...MAR_CSV_COLUMNS].sort());
+      expect(Object.keys(texts.facility.meds.csv.book).sort()).toEqual([...BOOK_CSV_COLUMNS].sort());
+      expect(Object.keys(texts.facility.meds.csv.kind).sort()).toEqual([...MAR_CSV_KINDS].sort());
+    }
   });
 
   it("knows the states, book kinds, void and conflict words of the chart and the register", () => {

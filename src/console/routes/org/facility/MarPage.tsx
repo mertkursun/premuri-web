@@ -8,9 +8,12 @@ import { MarLegend } from "../../../components/facility/meds/MarMarks";
 import { MarRangeBar } from "../../../components/facility/meds/MarRangeBar";
 import { MarSlotDetail } from "../../../components/facility/meds/MarSlotDetail";
 import { MarTotals } from "../../../components/facility/meds/MarTotals";
+import { MarExportButton } from "../../../components/facility/meds/MedExport";
 import { MedsNotice, RefreshButton, UnitFilter } from "../../../components/facility/meds/MedsBits";
 import { ResidentFilter } from "../../../components/facility/meds/ResidentFilter";
+import { RoundStatusPanel } from "../../../components/facility/meds/RoundStatusPanel";
 import { Button } from "../../../components/ui/Button";
+import { Segment } from "../../../components/ui/Segment";
 import { EmptyState, LoadError, LoadingState } from "../../../components/ui/states";
 import { useMar } from "../../../hooks/facility/medQueries";
 import { useNow } from "../../../hooks/useNow";
@@ -21,9 +24,28 @@ import { localDay } from "../../../lib/format";
 import type { Facility } from "../../../types/facility";
 import type { Mar } from "../../../types/facilityMeds";
 
-/** `/console/meds` (CH56): one resident's medication administration chart, days × times, with what the grid cannot hold. */
+const MED_TABS = ["status", "record"] as const;
+type MedTab = (typeof MED_TABS)[number];
+
+/**
+ * `/console/meds` (CH56, DESIGN-CARE-HOME §6.3): how the rounds of the day stand, and one resident's medication
+ * administration chart (days × times, with what the grid cannot hold). Only the open tab asks the server.
+ */
 export function MarPage() {
-  return <FacilityFrame>{(facility) => <Chart key={facility.id} facility={facility} />}</FacilityFrame>;
+  return <FacilityFrame>{(facility) => <MedTabs key={facility.id} facility={facility} />}</FacilityFrame>;
+}
+
+function MedTabs({ facility }: { facility: Facility }) {
+  const { t } = useTranslation("console");
+  const [tab, setTab] = useState<MedTab>("status");
+  return (
+    <>
+      <div className="pc-meds__tabs pc-noprint">
+        <Segment label={t("facility.meds.tabs.label")} value={tab} options={MED_TABS.map((value) => ({ value, label: t(`facility.meds.tabs.${value}`) }))} onChange={setTab} />
+      </div>
+      {tab === "status" ? <RoundStatusPanel facility={facility} /> : <Chart facility={facility} />}
+    </>
+  );
 }
 
 function Chart({ facility }: { facility: Facility }) {
@@ -43,6 +65,7 @@ function Chart({ facility }: { facility: Facility }) {
         </div>
         <div className="pc-actions">
           {orgPatientId ? <RefreshButton isBusy={mar.isFetching} onRefresh={() => void mar.refetch()} /> : null}
+          <MarExportButton mar={mar.data} />
           <Button variant="outline" size="sm" disabled={!mar.data} onClick={() => window.print()}><Printer size={16} aria-hidden="true" />{t("facility.meds.mar.print")}</Button>
         </div>
       </div>

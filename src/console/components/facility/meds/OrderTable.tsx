@@ -46,7 +46,14 @@ export function OrderTable({ rows, canEditOrders, onAction }: OrderTableProps) {
       header: t("facility.meds.orders.columns.verification"),
       render: (row) => {
         if (!row.order) return none;
-        if (!row.order.isVerified) return <span className="pc-meds__mark pc-meds__mark--warn"><ShieldAlert size={16} aria-hidden="true" />{t("facility.meds.orders.unverified")}</span>;
+        if (!row.order.isVerified) {
+          return (
+            <>
+              <span className="pc-meds__mark pc-meds__mark--warn"><ShieldAlert size={16} aria-hidden="true" />{t("facility.meds.orders.unverified")}</span>
+              {row.order.enteredByName ? <span className="pc-caption pc-meds__sub">{t("facility.meds.orders.enteredBy", { name: row.order.enteredByName })}</span> : null}
+            </>
+          );
+        }
         return (
           <>
             <span className="pc-meds__mark"><ShieldCheck size={16} aria-hidden="true" />{t("facility.meds.orders.verified")}</span>

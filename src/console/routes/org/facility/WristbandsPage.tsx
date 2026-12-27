@@ -12,6 +12,7 @@ import { Switch } from "../../../components/ui/Switch";
 import { facilityKeys } from "../../../hooks/facility/keys";
 import { useWristbands } from "../../../hooks/facility/medQueries";
 import { useOrgScope } from "../../../hooks/useOrgScope";
+import { RESIDENT_SCAN_READY } from "../../../lib/facility/constants";
 import { canManageStaff } from "../../../lib/staffModel";
 import { setResidentScan } from "../../../services/facility/medReads";
 import type { Facility } from "../../../types/facility";
@@ -43,6 +44,8 @@ function Wristbands({ facility }: { facility: Facility }) {
   const bands = useWristbands(orgId, facility.id, unitId);
   const list = bands.data;
   const without = (list?.items ?? []).filter((item) => !item.hasToken).length;
+  /* No scanner in the mobile app yet: the requirement cannot be turned on, only off (`RESIDENT_SCAN_READY`). */
+  const canChangeScan = RESIDENT_SCAN_READY || list?.isScanRequired === true;
   const openPrint = () => setIsPrinting(true);
   if (isPrinting) {
     return (
@@ -74,12 +77,13 @@ function Wristbands({ facility }: { facility: Facility }) {
           <div className="pc-meds__setting">
             <Switch
               label={t("facility.meds.wristbands.required")}
-              hint={t(canManageStaff(role) ? "facility.meds.wristbands.requiredHint" : "facility.meds.wristbands.requiredReader")}
+              hint={t(!canManageStaff(role) ? "facility.meds.wristbands.requiredReader" : canChangeScan ? "facility.meds.wristbands.requiredHint" : "facility.meds.wristbands.notReady")}
               isOn={list.isScanRequired}
-              isDisabled={!canManageStaff(role)}
+              isDisabled={!canManageStaff(role) || !canChangeScan}
               onChange={() => setIsAsking(true)}
             />
           </div>
+          {!RESIDENT_SCAN_READY && list.isScanRequired ? <Notice tone="error">{t("facility.meds.wristbands.notReadyOn")}</Notice> : null}
           {without > 0 ? (
             <Notice tone="info" action={<Button variant="outline" size="sm" onClick={openPrint}>{t("facility.meds.wristbands.withoutAction")}</Button>}>
               {t("facility.meds.wristbands.withoutHint", { count: without })}
@@ -91,7 +95,7 @@ function Wristbands({ facility }: { facility: Facility }) {
           ) : (
             <WristbandTable rows={list.items} />
           )}
-          {isAsking ? (
+          {isAsking && canChangeScan ? (
             <ConfirmDialog
               title={t(list.isScanRequired ? "facility.meds.wristbands.offTitle" : "facility.meds.wristbands.onTitle")}
               confirmLabel={t(list.isScanRequired ? "facility.meds.wristbands.offConfirm" : "facility.meds.wristbands.onConfirm")}

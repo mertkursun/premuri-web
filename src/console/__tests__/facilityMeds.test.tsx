@@ -5,6 +5,9 @@ import { seedFacility } from "./facilityRows";
 
 let fake = createFake();
 vi.mock("../services/supabase", () => ({ getSupabase: () => fake.client }));
+/* Whether the mobile app can scan a wristband (`RESIDENT_SCAN_READY`): each test says which state it is about. */
+const scan = vi.hoisted(() => ({ isReady: false }));
+vi.mock("../lib/facility/constants", () => ({ get RESIDENT_SCAN_READY() { return scan.isReady; } }));
 const { renderConsole, click, type } = await import("./renderConsole");
 await Promise.all(Object.values(import.meta.glob(["../routes/org/facility/*.tsx"])).map((load) => load()));
 const { FACILITY_PATHS } = await import("../routes/facilityPaths");
@@ -16,7 +19,7 @@ const { parseBookPage } = await import("../services/facility/controlled");
 type Over = Record<string, unknown>;
 const choose = (label: string | RegExp, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
 const lastCall = (name: string) => fake.callsOf(name).at(-1);
-const FAZ_B = /^(org_facility_(med_orders|controlled_meds|controlled_book|mar|scan_tokens)|facility_)/;
+const FAZ_B = /^(org_facility_(med_orders|controlled_meds|controlled_book|mar|scan_tokens|round_status)|facility_)/;
 const fazBCalls = () => fake.state.calls.filter((call) => FAZ_B.test(call.name));
 
 const place = { unit_id: "un-1", unit_name: "1. Kat", room_name: "101", bed_label: "A" };
@@ -34,6 +37,7 @@ const ordersAnswer = (items: unknown[], over: Over = {}) => ({ facility_id: "f1"
 beforeEach(() => {
   fake = createFake();
   seedFacility(fake);
+  scan.isReady = false;
 });
 afterEach(cleanup);
 
@@ -209,6 +213,7 @@ describe("medication chart", () => {
   it("asks only once a resident is chosen, for the last seven days, and names every cell without colour", async () => {
     fake.state.rpcs.org_facility_mar = () => marAnswer();
     await renderConsole(FACILITY_PATHS.meds);
+    fireEvent.click(await screen.findByRole("button", { name: "Sakin çizelgesi" }));
     expect(await screen.findByText("Bir sakin seçin")).toBeTruthy();
     expect(fake.callsOf("org_facility_mar")).toEqual([]);
     await screen.findByRole("option", { name: "Ayten Demir" });
@@ -231,14 +236,16 @@ describe("medication chart", () => {
     expect(screen.getByRole("heading", { name: "Lüzum hâlinde verilen dozlar" })).toBeTruthy();
     expect(screen.getByText("Sınır aşıldı")).toBeTruthy();
     expect(screen.getByText("Kaçırıldı (tahmini)", { selector: "dt" })).toBeTruthy();
-    /* No export is offered: the page prints. */
-    expect(screen.queryByRole("button", { name: /CSV|PDF|Dışa aktar/ })).toBeNull();
+    /* The page prints and hands over a CSV made in the browser (`facilityRounds.test.tsx`); no PDF, no export menu. */
+    expect(screen.getByRole("button", { name: "CSV indir" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /PDF|Dışa aktar/ })).toBeNull();
     expect(screen.getByRole("button", { name: "Yazdır" })).toBeTruthy();
   });
 
   it("does not ask for a range the server would refuse", async () => {
     fake.state.rpcs.org_facility_mar = () => marAnswer();
     await renderConsole(FACILITY_PATHS.meds);
+    fireEvent.click(await screen.findByRole("button", { name: "Sakin çizelgesi" }));
     await screen.findByText("Bir sakin seçin");
     await screen.findByRole("option", { name: "Ayten Demir" });
     choose("Sakin", "p-1");
@@ -276,7 +283,8 @@ describe("order form rules", () => {
 const band = (id: string, name: string, has: boolean) => ({ org_patient_id: `p-${id}`, group_id: `g-${id}`, display_name: name, birth_year: 1944, status: "admitted", ...place, has_token: has, issued_at: has ? "2026-12-20T09:00:00Z" : null, issued_by: null, issued_by_name: has ? "Ece Tan" : null, token: has ? "a".repeat(64) : null });
 
 describe("wristbands", () => {
-  it("lists without asking for the tokens, shows none, and warns before the scan becomes required", async () => {
+  it("lists without asking for the tokens, shows none, and warns before the scan becomes required (scanner ready)", async () => {
+    scan.isReady = true;
     fake.state.rpcs.org_facility_scan_tokens = () => ({ facility_id: "f1", resident_scan_required: false, is_truncated: false, items: [band("1", "Ayten Demir", true), band("2", "Zehra Kılıç", false)] });
     fake.state.rpcs.facility_set_resident_scan = () => ({ status: "saved", resident_scan_required: true });
     await renderConsole(FACILITY_PATHS.wristbands);

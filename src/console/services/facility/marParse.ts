@@ -28,7 +28,7 @@ function parsePrn(r: Row): MarPrn | null {
   const logId = str(r.log_id);
   const givenAt = str(r.given_at);
   if (!logId || !givenAt) return null;
-  return { logId, givenAt, givenByName: str(r.given_by_name), reasonCode: str(r.reason_code), note: str(r.note), isOverLimit: flag(r.is_over_limit), followupDueAt: str(r.followup_due_at), followupAt: str(r.followup_at), followupNote: str(r.followup_note) };
+  return { logId, givenAt, givenByName: str(r.given_by_name), reasonCode: str(r.reason_code), note: str(r.note), isOverLimit: flag(r.is_over_limit), followupDueAt: str(r.followup_due_at), followupAt: str(r.followup_at), followupNote: str(r.followup_note), followupByName: str(r.followup_by_name), witnessStatus: oneOf(WITNESS_STATUSES, r.witness_status), witnessName: str(r.witness_name) };
 }
 
 function parseOther(r: Row): MarOtherDose | null {
