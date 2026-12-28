@@ -1,0 +1,56 @@
+/* Gaps plan 2 (ENTERPRISE-GAPS-2-PLAN): visitors, incidents, daily care, unit chart print, visit tasks, day route, service statement. */
+
+/* A day or a month in a page bar: the look of the filter selects beside it. */
+.pc-dayfield :is(input[type="date"], input[type="month"]) {
+  min-height: 36px; padding: 0 10px; border: 1px solid var(--pc-border-strong); border-radius: var(--pc-radius-control);
+  background: var(--pc-surface); color: var(--pc-text); font: inherit;
+}
+.pc-dayfield input:disabled { background: var(--pc-surface-sunk); color: var(--pc-muted); }
+
+/* Free text as cards (the handover's grid): care records, incident updates. */
+.pc-g2-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; align-items: start; }
+.pc-g2-card { display: grid; gap: 6px; align-content: start; padding: 12px 14px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); }
+.pc-g2-card p { margin: 0; }
+.pc-g2-card[data-voided] { opacity: 0.65; }
+.pc-g2-card[data-voided] .pc-g2-card__body { text-decoration: line-through; }
+.pc-g2-card__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.pc-g2-card__body { line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.pc-g2-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.pc-g2-section { display: grid; gap: 12px; min-width: 0; }
+.pc-g2-section > h3 { margin: 0; font-size: 0.9375rem; line-height: 1.4; }
+.pc-g2-checks { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.pc-g2-more { display: flex; justify-content: center; padding: 12px 20px; }
+.pc-g2-body { display: grid; gap: 16px; padding: 16px 20px 20px; }
+
+/* A care cell: what was done over what was planned, and what went wrong under it. */
+.pc-g2-cell { display: grid; gap: 2px; }
+.pc-g2-cell[data-short] > :first-child { color: var(--pc-warning); font-weight: 600; }
+
+/* Short rows that are not a table of their own: plan items, visit tasks. */
+.pc-g2-rows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pc-g2-rows > li { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); }
+.pc-g2-rows > li[data-archived] { background: var(--pc-surface-sunk); color: var(--pc-muted); }
+.pc-g2-rows p { margin: 0; }
+
+/* Day route: one column per carer, the legs between the stops. */
+.pc-route { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 16px 20px 20px; align-items: start; }
+.pc-route__carer { display: grid; gap: 10px; padding: 14px 16px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); }
+.pc-route__carer h3 { margin: 0; font-size: 0.9375rem; }
+.pc-route__stops { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pc-route__stop { display: grid; gap: 2px; padding: 8px 10px; border-radius: var(--pc-radius-small); background: var(--pc-surface-sunk); }
+.pc-route__leg { display: flex; align-items: center; gap: 8px; padding-inline-start: 10px; font-size: 0.8125rem; color: var(--pc-muted); }
+.pc-route__leg[data-tight] { color: var(--pc-warning); font-weight: 600; }
+
+/* Print views (the report block of records.css carries the paper rules). */
+.pc-report__block { display: grid; gap: 8px; break-inside: avoid; page-break-inside: avoid; }
+.pc-report__block h3 { margin: 0; font-size: 0.9375rem; }
+.pc-report__foot { display: none; }
+.pc-report__total :is(th, td) { font-weight: 600; }
+@media print {
+  .pc:has(.pc-report) .pc-pagebar { display: none !important; }
+  .pc-report--landscape { page: pc-landscape; }
+  /* A fixed block is drawn on every sheet: the line that says what this paper is not. */
+  .pc-report__foot { display: block; position: fixed; inset-inline: 0; bottom: 0; font-size: 0.625rem; }
+  .pc-report--landscape { padding-bottom: 12mm; }
+}
+@page pc-landscape { size: A4 landscape; margin: 10mm 10mm 14mm; }

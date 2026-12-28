@@ -5,10 +5,10 @@ import { useNow } from "../../hooks/useNow";
 import { useOrgAction } from "../../hooks/useOrgAction";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { LIMITS, birthYearError } from "../../lib/facility/forms";
-import { isClinicalOpen } from "../../lib/facility/residents";
+import { isClinicalOpen, nextStatuses } from "../../lib/facility/residents";
 import { PATHS } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
-import { updateResident, type ResidentPatch } from "../../services/facility/residents";
+import { isAway, updateResident, type ResidentPatch } from "../../services/facility/residents";
 import { GENDERS, type Gender, type Resident } from "../../types/facility";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
@@ -19,15 +19,32 @@ import { TextField } from "../ui/TextField";
 import { DoorPlate } from "./DoorPlate";
 import { ResidentCareSection } from "./ResidentCareSection";
 import { ResidentContacts } from "./ResidentContacts";
+import { ResidentAssessmentList } from "./assessments/ResidentAssessmentList";
+import { FamilySummarySwitch } from "./residents/FamilySummarySwitch";
+import { IncidentFamilySwitch } from "./residents/IncidentFamilySwitch";
+import { ReturnDateDialog } from "./residents/ReturnDateDialog";
+import { ResidentStatusDialog } from "./ResidentStatusDialog";
 
 /**
  * A resident's card in the list (CH26): door plate, what can be corrected (birth year, gender; the care level once
  * there is consent), the care profile with its two switches, and the relatives. Without a live consent the clinical
  * records stay locked.
  */
-export function ResidentDialog({ facilityId, resident, onClose }: { facilityId: string; resident: Resident; onClose: () => void }) {
+interface ResidentDialogProps {
+  facilityId: string;
+  resident: Resident;
+  /** The expected return of a resident who is away, when one is set: the date dialog opens with it. */
+  expectedReturnAt?: string | null;
+  onClose: () => void;
+}
+
+export function ResidentDialog({ facilityId, resident, expectedReturnAt = null, onClose }: ResidentDialogProps) {
   const { t } = useTranslation("console");
-  const { orgId } = useOrgScope();
+  const { orgId, role } = useOrgScope();
+  const [isChangingStatus, setIsChangingStatus] = useState(false);
+  const [isChangingReturn, setIsChangingReturn] = useState(false);
+  /* Offered only when this role has somewhere to move the resident to; the server has the last word. */
+  const canChangeStatus = nextStatuses(resident.status, role).length > 0;
   const thisYear = useNow().getFullYear();
   const [birthYear, setBirthYear] = useState(resident.birthYear ? String(resident.birthYear) : "");
   const [gender, setGender] = useState<Gender | "">(resident.gender ?? "");
@@ -52,9 +69,13 @@ export function ResidentDialog({ facilityId, resident, onClose }: { facilityId: 
   return (
     <Dialog title={resident.displayName} onClose={onClose} isLocked={isPending} isWide>
       <div className="pc-stack">
-        <p className="pc-caption">
-          <DoorPlate room={resident.roomName} bed={resident.bedLabel} /> {resident.unitName} · {t(`facility.status.${resident.status}`)}
-        </p>
+        <div className="pc-actions">
+          <p className="pc-caption">
+            <DoorPlate room={resident.roomName} bed={resident.bedLabel} /> {resident.unitName} · {t(`facility.status.${resident.status}`)}
+          </p>
+          {canChangeStatus ? <Button variant="outline" size="sm" disabled={isPending} onClick={() => setIsChangingStatus(true)}>{t("facility.statusChange.open")}</Button> : null}
+          {isAway(resident.status) ? <Button variant="outline" size="sm" disabled={isPending} onClick={() => setIsChangingReturn(true)}>{t("facility.g2b.returnDate.open")}</Button> : null}
+        </div>
         {isClinicalOpen(resident) && resident.groupId ? (
           <ConsoleLink className="pc-link" to={`${PATHS.patients}/${resident.groupId}`}>{t("facility.residents.openRecords")}</ConsoleLink>
         ) : (
@@ -95,11 +116,16 @@ export function ResidentDialog({ facilityId, resident, onClose }: { facilityId: 
           </div>
         </form>
         <ResidentCareSection resident={resident} />
+        <FamilySummarySwitch facilityId={facilityId} resident={resident} />
+        <IncidentFamilySwitch orgPatientId={resident.orgPatientId} />
+        <ResidentAssessmentList orgPatientId={resident.orgPatientId} residentName={resident.displayName} />
         <ResidentContacts resident={resident} />
         <div className="pc-dialog__actions">
           <Button variant="ghost" disabled={isPending} onClick={onClose}>{t("common.close")}</Button>
         </div>
       </div>
+      {isChangingReturn ? <ReturnDateDialog resident={resident} current={expectedReturnAt} onClose={() => setIsChangingReturn(false)} /> : null}
+      {isChangingStatus ? <ResidentStatusDialog facilityId={facilityId} resident={resident} onClose={() => setIsChangingStatus(false)} onDone={onClose} /> : null}
     </Dialog>
   );
 }

@@ -10,6 +10,7 @@ import { FilterSelect } from "../../../components/ui/FilterSelect";
 import { SearchField } from "../../../components/ui/SearchField";
 import { Segment } from "../../../components/ui/Segment";
 import { EmptyState, LoadError, LoadingState } from "../../../components/ui/states";
+import { useExpectedReturns } from "../../../hooks/facility/gaps2Queries";
 import { useResidents } from "../../../hooks/facility/queries";
 import { useOrgScope } from "../../../hooks/useOrgScope";
 import { filterResidents, missingBirthYears, RESIDENT_TABS, tabCounts, type ResidentFilter } from "../../../lib/facility/residents";
@@ -25,13 +26,14 @@ export function ResidentsPage() {
   const { t } = useTranslation("console");
   const { role } = useOrgScope();
   const admit = (facility: Facility) => (canManageStaff(role) ? <ConsoleLink className="pc-btn pc-btn--primary" to={`${FACILITY_PATHS.admit}?facility=${facility.id}`}>{t("facility.residents.admit")}</ConsoleLink> : null);
-  return <FacilityFrame actions={admit}>{(facility) => <Residents facility={facility} admit={admit(facility)} />}</FacilityFrame>;
+  return <FacilityFrame>{(facility) => <Residents facility={facility} admit={admit(facility)} />}</FacilityFrame>;
 }
 
 function Residents({ facility, admit }: { facility: Facility; admit: ReactNode }) {
   const { t } = useTranslation("console");
   const { orgId, role } = useOrgScope();
   const residents = useResidents(orgId, facility.id);
+  const returns = useExpectedReturns(orgId, facility.id, residents.data);
   const [filter, setFilter] = useState<ResidentFilter>(NO_FILTER);
   const [openId, setOpenId] = useState<string | null>(null);
   if (!residents.data) return residents.error ? <LoadError error={residents.error} onRetry={() => void residents.refetch()} /> : <LoadingState />;
@@ -55,15 +57,16 @@ function Residents({ facility, admit }: { facility: Facility; admit: ReactNode }
               {t("facility.residents.missingBirthYear", { count: missing })}
             </FilterChip>
           ) : null}
+          {admit}
         </div>
       </div>
       <p className="pc-sr" role="status">{t("facility.residents.shown", { count: shown.length })}</p>
       {shown.length === 0 ? (
         <EmptyState icon={Contact} title={t("facility.residents.noMatch")} action={<Button variant="outline" size="sm" onClick={() => setFilter(NO_FILTER)}>{t("facility.residents.clearFilters")}</Button>} />
       ) : (
-        <ResidentTable rows={shown} onOpen={(resident) => setOpenId(resident.orgPatientId)} />
+        <ResidentTable rows={shown} returns={returns.data} onOpen={(resident) => setOpenId(resident.orgPatientId)} />
       )}
-      {opened ? <ResidentDialog key={opened.orgPatientId} facilityId={facility.id} resident={opened} onClose={() => setOpenId(null)} /> : null}
+      {opened ? <ResidentDialog key={opened.orgPatientId} facilityId={facility.id} resident={opened} expectedReturnAt={returns.data?.get(opened.orgPatientId) ?? null} onClose={() => setOpenId(null)} /> : null}
     </section>
   );
 }

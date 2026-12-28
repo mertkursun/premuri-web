@@ -1,0 +1,18 @@
+/* Gaps plan 2B: switch cards of the facility settings, the family summary checklist, retention periods. */
+.pc-g2b-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pc-g2b-switch > h2 { margin: 0; }
+.pc-g2b-modules { display: grid; margin: 0; padding: 0; list-style: none; }
+.pc-g2b-modules > li { display: grid; gap: 8px; padding: 12px 0; border-top: 1px solid var(--pc-border); }
+.pc-g2b-modules > li:first-child { padding-top: 0; border-top: 0; }
+.pc-g2b-modules > li:last-child { padding-bottom: 0; }
+.pc-g2b-modules .pc-switchrow { max-width: none; }
+.pc-g2b-time { width: 124px; min-height: 40px; }
+.pc-g2b-time > .pc-field__input { height: 38px; font-variant-numeric: tabular-nums; }
+.pc-g2b-checks { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pc-g2b-checks > li { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-small); color: var(--pc-muted); }
+.pc-g2b-checks > li[data-ok] { color: var(--pc-text); }
+.pc-g2b-checks > li[data-ok] > svg { color: var(--pc-success); }
+.pc-g2b-checks > li > .pc-caption { margin-inline-start: auto; }
+.pc-g2b-ack { display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); }
+.pc-g2b-retention { max-width: 640px; }
+.pc-g2b-retention__head { padding: 16px 20px 0; }

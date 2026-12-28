@@ -1,0 +1,9 @@
+/* Day map (gaps plan 2B, G2-51): screen only, never on paper. */
+.pc-map { display: grid; gap: 12px; padding: 16px 20px 20px; }
+.pc-map__canvas { height: min(62vh, 640px); min-height: 360px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); z-index: 0; }
+.pc-map__pin span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--pc-surface); color: var(--pc-on-person); font-size: 0.75rem; font-weight: 700; box-shadow: var(--pc-shadow-card); }
+.pc-map__legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; }
+.pc-map__legend li { display: inline-flex; align-items: center; gap: 6px; }
+.pc-map__dot { width: 12px; height: 12px; border-radius: 50%; }
+.pc-map .leaflet-container { font: inherit; }
+@media print { .pc-map { display: none !important; } }

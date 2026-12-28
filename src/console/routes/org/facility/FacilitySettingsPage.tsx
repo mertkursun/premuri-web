@@ -2,6 +2,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
 import { FacilityProfileSection } from "../../../components/facility/FacilityProfileSection";
+import { FacilityModulesCard } from "../../../components/facility/settings/FacilityModulesCard";
+import { FamilySummaryCard } from "../../../components/facility/settings/FamilySummaryCard";
+import { RetentionInfo } from "../../../components/facility/settings/RetentionInfo";
 import { Button } from "../../../components/ui/Button";
 import { Notice } from "../../../components/ui/Notice";
 import { OrgErrorNotice } from "../../../components/ui/states";
@@ -24,9 +27,17 @@ export function FacilitySettingsPage() {
   return (
     <FacilityFrame>
       {(facility) => (
-        <div className="pc-stack">
-          <SettingsForm key={facility.id} facility={facility} />
-          <FacilityProfileSection key={`profile-${facility.id}`} facility={facility} />
+        /* Two balanced columns on a wide screen, one below that; the reading order stays the same. */
+        <div className="pc-settingsgrid">
+          <div className="pc-stack">
+            <SettingsForm key={facility.id} facility={facility} />
+            <FacilityProfileSection key={`profile-${facility.id}`} facility={facility} />
+          </div>
+          <div className="pc-stack">
+            <FamilySummaryCard key={`family-summary-${facility.id}`} facility={facility} />
+            <FacilityModulesCard key={`modules-${facility.id}`} facility={facility} />
+            <RetentionInfo />
+          </div>
         </div>
       )}
     </FacilityFrame>

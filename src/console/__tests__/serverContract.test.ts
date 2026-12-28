@@ -302,7 +302,8 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
   });
 
   /* ---- Faz B: 20270201000019–…25 (orders, dose records, resident tokens, round, handover, checks, console reads) ---- */
-  const FAZ_B_CONSOLE_WRITES = ["facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_resident_token", "facility_set_resident_scan"];
+  /* Gaps plan 2B (20270201000043–…47) adds the five switch setters of §13.0. */
+  const FAZ_B_CONSOLE_WRITES = ["facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_resident_token", "facility_set_assessments", "facility_set_care_gap", "facility_set_care_plan_approval", "facility_set_family_summary", "facility_set_incident_family_notify", "facility_set_resident_scan", "facility_set_visitor_desk"];
   const FAZ_B_READS = ["org_facility_controlled_book", "org_facility_controlled_meds", "org_facility_mar", "org_facility_med_orders", "org_facility_round_status", "org_facility_scan_tokens"];
   const lastArray = (name: string, constant: string): string[] => quoted([...body(name).matchAll(new RegExp(`${constant} constant text\\[\\] := array\\[([^\\]]+)\\]`, "g"))].at(-1)?.[1] ?? "");
 

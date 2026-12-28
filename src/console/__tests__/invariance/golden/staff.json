@@ -96,6 +96,16 @@
     ],
     [
       [
+        "rpc",
+        "org_staff_names",
+        {
+          "p_org_id": "org-1",
+          "p_after_member_id": null
+        }
+      ]
+    ],
+    [
+      [
         "from",
         "org_visits"
       ],

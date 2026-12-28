@@ -19,10 +19,8 @@ import { ConsoleLink } from "../../Redirect";
 
 /** `/console/facility/beds` (CH25): every unit's rooms and beds, with the `?unit=` filter the board's unit cards use. */
 export function BedMapPage() {
-  const { t } = useTranslation("console");
-  const { role } = useOrgScope();
   return (
-    <FacilityFrame actions={(facility) => (canManageStaff(role) ? <ConsoleLink className="pc-btn pc-btn--outline" to={`${FACILITY_PATHS.structure}?facility=${facility.id}`}>{t("facility.beds.editStructure")}</ConsoleLink> : null)}>
+    <FacilityFrame>
       {(facility, facilities) => <BedMap facility={facility} facilities={facilities} />}
     </FacilityFrame>
   );
@@ -60,7 +58,11 @@ function BedMap({ facility, facilities }: { facility: Facility; facilities: read
     <>
       <div className="pc-panel__bar">
         <FilterSelect id="beds-unit" label={t("facility.fields.unit")} value={unitId} options={map.map((view) => ({ value: view.unit.id, label: view.unit.name }))} allLabel={t("facility.beds.allUnits")} onChange={(id) => goTo(facilityHref(FACILITY_PATHS.beds, facility, facilities, { unit: id }), { replace: true })} />
-        {total && !unitId ? <OccupancyBar row={total} isCompact /> : null}
+        {/* One row: the filter on the left, the total and the way to the structure on the right. */}
+        <div className="pc-bedmap__end">
+          {total && !unitId ? <OccupancyBar row={total} isCompact /> : null}
+          {canEdit ? <ConsoleLink className="pc-btn pc-btn--outline" to={`${FACILITY_PATHS.structure}?facility=${facility.id}`}>{t("facility.beds.editStructure")}</ConsoleLink> : null}
+        </div>
       </div>
       {shown.map((view) => (
         <UnitBeds

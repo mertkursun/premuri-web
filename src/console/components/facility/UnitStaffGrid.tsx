@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { effectiveCapabilities } from "../../lib/facility/staff";
 import { CLINICAL_TITLES, type ClinicalTitle, type StaffCapabilityRow, type StaffTitle, type Unit, type UnitStaffLink } from "../../types/facility";
@@ -42,15 +43,18 @@ export function UnitStaffGrid({ rows, units, links, titles, capabilities, canMan
             const own = effectiveCapabilities(capabilities.find((item) => item.memberId === row.memberId), title);
             return (
               <tr key={row.memberId}>
-                <th scope="row" className="pc-cell-name">{row.name}</th>
+                <th scope="row"><span className="pc-cell-name">{row.name}</span></th>
                 <td>
                   {canManage ? (
-                    <select className="pc-inlineselect" aria-label={t("facility.staff.titleOf", { name: row.name })} value={title ?? ""} disabled={isBusy} onChange={(event) => onTitle(row, CLINICAL_TITLES.find((item) => item === event.target.value) ?? null)}>
-                      <option value="">{t("facility.title.none")}</option>
-                      {CLINICAL_TITLES.map((item) => (
-                        <option key={item} value={item}>{t(`facility.title.${item}`)}</option>
-                      ))}
-                    </select>
+                    <span className="pc-filterselect__frame pc-inlineselect">
+                      <select aria-label={t("facility.staff.titleOf", { name: row.name })} value={title ?? ""} disabled={isBusy} onChange={(event) => onTitle(row, CLINICAL_TITLES.find((item) => item === event.target.value) ?? null)}>
+                        <option value="">{t("facility.title.none")}</option>
+                        {CLINICAL_TITLES.map((item) => (
+                          <option key={item} value={item}>{t(`facility.title.${item}`)}</option>
+                        ))}
+                      </select>
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </span>
                   ) : (
                     t(title ? `facility.title.${title}` : "facility.title.none")
                   )}

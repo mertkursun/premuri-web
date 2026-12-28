@@ -1,5 +1,5 @@
 /* Shell: night rail, top bar, content (DESIGN-CONSOLE §1, §5, §7). */
-.pc-shell { display: flex; min-height: 100dvh; }
+.pc-shell { display: flex; min-height: 100dvh; background: radial-gradient(900px 420px at 70% -120px, var(--pc-halo), transparent 70%) no-repeat; }
 .pc-skip {
   position: fixed; inset-block-start: 8px; inset-inline-start: 8px; z-index: 50;
   padding: 10px 14px; border-radius: 10px; background: var(--pc-text); color: var(--pc-surface);
@@ -7,68 +7,108 @@
 }
 .pc-skip:focus { transform: none; }
 
+/* The rail floats: a rounded night panel 12 px off the page edge, night-coloured in the light theme too. */
 .pc-rail {
-  position: sticky; top: 0; flex: 0 0 var(--pc-rail-w); width: var(--pc-rail-w); height: 100dvh;
-  display: flex; flex-direction: column; gap: 16px; padding: 20px 12px;
-  background: var(--pc-rail); color: var(--pc-rail-text); border-inline-end: 1px solid var(--pc-rail-line);
-  overflow-y: auto; overscroll-behavior: contain;
+  position: sticky; top: 12px; align-self: flex-start; flex: 0 0 var(--pc-rail-w); width: var(--pc-rail-w); height: calc(100dvh - 24px);
+  margin-block: 12px; margin-inline: 12px 0;
+  display: flex; flex-direction: column; gap: 12px; padding: 16px 12px;
+  background: var(--pc-rail); color: var(--pc-rail-text); border: 1px solid var(--pc-rail-line); border-radius: var(--pc-radius-panel);
+  box-shadow: var(--pc-shadow-card);
+  overflow: hidden;
 }
-.pc-rail__brand { padding: 4px 8px; }
-.pc-rail__nav { flex: 1; }
-.pc-rail__section { display: grid; gap: 4px; margin-bottom: 16px; }
+.pc-rail__brand { padding: 4px 8px; flex: none; }
+/* Only the menu scrolls: the brand above and the fold control below stay in place. */
+.pc-rail__nav { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.pc-rail__account { flex: none; }
+/* Label of a folded item, beside its icon. Fixed, so the scrolling menu does not clip it. */
+.pc-rail__tip { position: fixed; z-index: 60; transform: translateY(-50%); padding: 6px 10px; border-radius: var(--pc-radius-small, 8px); background: var(--pc-rail); color: var(--pc-rail-text); border: 1px solid var(--pc-rail-line); box-shadow: var(--pc-shadow-card); font-size: 0.8125rem; font-weight: 500; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.pc-rail__section { display: grid; gap: 4px; margin-bottom: 14px; }
 .pc-rail__section ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.pc-rail__heading { margin: 0; padding: 0 12px 4px; font-size: 0.875rem; font-weight: 500; color: var(--pc-rail-muted); }
+.pc .pc-rail__heading { margin: 0; padding: 0 12px 4px; font-family: var(--pc-font); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--pc-rail-muted); }
 .pc-rail__item {
   position: relative; display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px;
   border-radius: var(--pc-radius-control); color: var(--pc-rail-muted); font-size: 0.9375rem; font-weight: 500;
   text-decoration: none; isolation: isolate;
 }
 .pc-rail__item[aria-current="page"] { color: var(--pc-rail-text); }
+.pc-rail__item > svg { flex: none; }
+.pc-rail__item[aria-current="page"] > svg { color: var(--pc-rail-accent); }
 @media (hover: hover) { .pc-rail__item:hover { color: var(--pc-rail-text); } }
 .pc-rail__indicator {
   position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: var(--pc-rail-active); box-shadow: inset 3px 0 0 var(--pc-rail-accent);
+  background: var(--pc-rail-active);
 }
 .pc-rail__account { display: grid; gap: 4px; padding-top: 12px; border-top: 1px solid var(--pc-rail-line); }
-.pc-rail__email { margin: 0; padding: 0 12px; font-size: 0.875rem; color: var(--pc-rail-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pc-rail__signout {
   display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px;
   border: 0; border-radius: var(--pc-radius-control); background: transparent; color: var(--pc-rail-text); font-weight: 500;
 }
 
-.pc-switch { position: relative; }
-.pc-switch__trigger, .pc-switch--static {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 10px;
-  border: 1px solid var(--pc-rail-line); border-radius: var(--pc-radius-tile); background: var(--pc-rail-raised); color: var(--pc-rail-text);
-  text-align: start;
+/* Account menu (top bar, far end): the organisation, who is signed in, the other organisations, settings, the way out. */
+.pc-account { position: relative; flex: none; min-width: 0; }
+.pc-account__trigger {
+  display: flex; align-items: center; gap: 10px; max-width: 280px; min-height: 48px; padding: 5px 12px 5px 6px;
+  border: 1px solid var(--pc-border); border-radius: var(--pc-radius-control); background: var(--pc-surface); color: var(--pc-text); box-shadow: var(--pc-shadow-card);
+  text-align: start; position: relative;
 }
-.pc-switch .pc-switch__initials { background: var(--pc-rail-active); color: var(--pc-rail-text); }
-.pc-switch__name { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pc-switch__menu {
-  position: absolute; inset-inline: 0; top: calc(100% + 6px); z-index: 20; display: grid; gap: 2px; padding: 6px;
-  border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile);
-  background: var(--pc-surface); color: var(--pc-text); box-shadow: var(--pc-shadow-popover);
-  transform-origin: top center;
+/* Second line of the card: the organisation kind on the left, the live state on the right. */
+.pc-account__meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
+.pc-account__meta .pc-live { flex: none; gap: 6px; font-size: 0.75rem; line-height: 1.3; }
+.pc-account__meta .pc-live__dot { width: 6px; height: 6px; }
+@media (hover: hover) { .pc-account__trigger:hover { background: var(--pc-row-hover); } }
+.pc-account__trigger[aria-expanded="true"] { background: var(--pc-surface-raised); border-color: var(--pc-border-strong); }
+.pc-account__text { display: grid; min-width: 0; }
+.pc-account__name { font-weight: 600; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-account__chevron { flex: none; color: var(--pc-muted); }
+.pc-account__trigger .pc-orgkind { font-size: 0.8125rem; line-height: 1.3; color: var(--pc-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-account__trigger .pc-orgkind .pc-tag { min-height: 0; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; }
+.pc-account__panel {
+  position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; z-index: 20; display: grid; gap: 8px;
+  width: 320px; max-width: calc(100vw - 32px); max-height: min(70dvh, 640px); padding: 8px; overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--pc-border); border-radius: var(--pc-radius-card); background: var(--pc-surface-raised); color: var(--pc-text); box-shadow: var(--pc-shadow-popover);
+  transform-origin: top right;
 }
-.pc-switch__option {
-  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 8px;
-  border: 0; border-radius: var(--pc-radius-control); background: transparent; text-align: start;
+.pc-account__head { display: flex; align-items: flex-start; gap: 12px; padding: 8px 8px 12px; border-bottom: 1px solid var(--pc-border); }
+.pc-account__who { display: grid; gap: 4px; min-width: 0; justify-items: start; }
+.pc-account__org { margin: 0; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.pc-account__email { margin: 0; font-size: 0.875rem; color: var(--pc-muted); overflow-wrap: anywhere; }
+.pc-account__menu, .pc-account__group { display: grid; gap: 2px; }
+.pc-account__group { padding-bottom: 6px; margin-bottom: 4px; border-bottom: 1px solid var(--pc-border); }
+.pc-account__label { margin: 0; padding: 4px 8px; font-size: 0.8125rem; font-weight: 600; color: var(--pc-muted); }
+.pc-account__item {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 8px;
+  border: 0; border-radius: var(--pc-radius-control); background: transparent; color: var(--pc-text); font-weight: 500; text-align: start; text-decoration: none;
 }
-.pc-switch__menu .pc-switch__initials { background: var(--pc-surface-sunk); color: var(--pc-text); }
-@media (hover: hover) { .pc-switch__option:hover { background: var(--pc-row-hover); } }
-.pc-switch__option-text { display: grid; flex: 1; min-width: 0; }
-.pc-switch__role { font-size: 0.875rem; color: var(--pc-muted); }
-.pc-switch__menu :focus-visible { outline-color: var(--pc-focus); }
+.pc-account__item > svg { flex: none; color: var(--pc-muted); }
+@media (hover: hover) { .pc-account__item:hover { background: var(--pc-row-hover); } }
+.pc-account__item-text { display: grid; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pc-account__role { font-size: 0.875rem; font-weight: 400; color: var(--pc-muted); }
+.pc-account__group .pc-switch__initials { width: 32px; height: 32px; font-size: 0.75rem; }
+.pc-account__trigger .pc-switch__initials { background: var(--pc-primary-soft); color: var(--pc-primary); }
+/* Narrow bars: the avatar alone; the name stays the button's accessible name. */
+@media (max-width: 1023px) {
+  .pc-account__trigger { padding: 5px; }
+  .pc-account__chevron, .pc-account__name, .pc-account__meta .pc-orgkind { display: none; }
+  /* Only the dot stays, on the corner of the avatar; the words remain for screen readers. */
+  .pc-account__meta .pc-live { position: absolute; inset-block-end: 3px; inset-inline-end: 3px; }
+  .pc-account__meta .pc-live__dot { width: 9px; height: 9px; box-shadow: 0 0 0 2px var(--pc-surface); }
+  .pc-account__meta .pc-live__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pc-account__panel { position: fixed; inset-block-start: calc(var(--pc-topbar-h) + 8px); inset-inline: 16px; width: auto; max-width: none; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .pc-account__trigger { max-width: 220px; } }
+@media (forced-colors: active) { .pc-account__panel { border-color: CanvasText; } }
 
 .pc-shell__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .pc-topbar {
   position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: var(--pc-topbar-h); padding: 0 32px;
-  background: var(--pc-surface); border-bottom: 1px solid var(--pc-border);
+  /* Transparent bar: the page colour, slightly see-through, so the halo shows and what scrolls under it stays calm. */
+  background: color-mix(in srgb, var(--pc-background) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.pc-topbar__title { flex: 1; min-width: 0; margin: 0; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
-.pc-shell__main { flex: 1; width: 100%; max-width: 1600px; padding: 24px 32px; scroll-padding-top: var(--pc-topbar-h); }
-.pc-shell__banner { margin-bottom: 16px; }
+.pc .pc-topbar__title { flex: 1; min-width: 0; margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.pc-shell__main { flex: 1; width: 100%; max-width: 1600px; padding: 8px 32px 48px; scroll-padding-top: var(--pc-topbar-h); }
+.pc-shell__banner { margin-bottom: var(--pc-gap); }
 /* Demo organization (§14.13 G63): never closed, on every page. */
 .pc-demo { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); color: var(--pc-text); }
 .pc-demo__icon { flex: none; margin-top: 1px; color: var(--pc-primary); }
@@ -77,30 +117,27 @@
 @media (max-width: 1439px) { .pc-topbar, .pc-shell__main { padding-inline: 24px; } }
 /* 1024–1279: 72 px icon rail; labels stay in the DOM (accessible name) and show as the native tooltip. */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .pc-rail { flex-basis: 72px; width: 72px; padding-inline: 12px; }
-  .pc-rail .pc-wordmark, .pc-rail__heading, .pc-switch__name, .pc-switch__trigger > svg, .pc-rail__email { display: none; }
+  .pc-rail { flex-basis: 72px; width: 72px; padding-inline: 12px; border-radius: var(--pc-radius-card); }
+  .pc-rail .pc-wordmark, .pc-rail__heading { display: none; }
   .pc-rail__item > span:not(.pc-rail__indicator, .pc-rail__badge), .pc-rail__signout > span {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
   .pc-rail__item, .pc-rail__signout { justify-content: center; padding: 0; }
   .pc-rail__item .pc-rail__badge { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
-  .pc-switch__trigger, .pc-switch--static { justify-content: center; padding: 6px; min-height: 52px; }
-  .pc-switch__menu { inset-inline: 0 auto; width: 280px; }
 }
 /* ≥ 1280: the same icon rail when the user folds it (pc.rail); the fold button exists only here. */
 @media (min-width: 1280px) {
   .pc-rail--collapsed .pc-rail__brand { justify-content: center; padding-inline: 0; }
-  .pc-rail--collapsed { flex-basis: 72px; width: 72px; padding-inline: 12px; }
-  .pc-rail--collapsed :is(.pc-wordmark, .pc-rail__heading, .pc-switch__name, .pc-switch__trigger > svg, .pc-rail__email) { display: none; }
+  .pc-rail--collapsed { flex-basis: 72px; width: 72px; padding-inline: 12px; border-radius: var(--pc-radius-card); }
+  .pc-rail--collapsed :is(.pc-wordmark, .pc-rail__heading) { display: none; }
   .pc-rail--collapsed :is(.pc-rail__item > span:not(.pc-rail__indicator, .pc-rail__badge), .pc-rail__signout > span) {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
   .pc-rail--collapsed :is(.pc-rail__item, .pc-rail__signout) { justify-content: center; padding: 0; }
   .pc-rail--collapsed .pc-rail__item .pc-rail__badge { position: absolute; inset-block-start: 0; inset-inline-end: 0; }
-  .pc-rail--collapsed :is(.pc-switch__trigger, .pc-switch--static) { justify-content: center; padding: 6px; min-height: 52px; }
-  .pc-rail--collapsed .pc-switch__menu { inset-inline: 0 auto; width: 280px; }
 }
-@media (max-width: 1279px) { .pc-rail__fold { display: none; } }
+/* Below 1280 the rail cannot be folded by hand: its only bottom control goes, and the line above it with it. */
+@media (max-width: 1279px) { .pc-rail__account { display: none; } }
 .pc-rail__fold { color: var(--pc-rail-muted); }
 @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
   .pc-rail { transition: flex-basis 180ms var(--pc-ease-out), width 180ms var(--pc-ease-out); }
@@ -108,16 +145,17 @@
 @media (max-width: 1279px) {
   .pc-topbar, .pc-shell__main { padding-inline: 20px; }
 }
+@media (max-width: 1023px) { .pc .pc-topbar__title { font-size: 1.5rem; } }
 /* < 1024: the rail lives in a drawer behind the menu button. */
 .pc-topbar > .pc-icon-btn { flex: none; }
 .pc-rail__brand { display: flex; align-items: center; gap: 8px; }
 .pc-rail__close { margin-inline-start: auto; color: var(--pc-rail-text); border-color: var(--pc-rail-line); background: transparent; }
-.pc-drawer .pc-rail { position: static; width: auto; height: auto; border: 0; overflow: visible; }
+.pc-drawer .pc-rail { position: static; width: auto; height: auto; margin: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 
 /* Phones and strong zoom: status and preferences move to a second line instead of pushing the page wider. */
 @media (max-width: 560px) {
   .pc-topbar { flex-wrap: wrap; gap: 4px 12px; padding-block: 8px; }
-  .pc-topbar__title { font-size: 1.25rem; }
+  .pc .pc-topbar__title { font-size: 1.375rem; }
   .pc-topbar__end { flex: 1 0 100%; justify-content: space-between; }
 }
 
@@ -131,11 +169,8 @@
 .pc-drawer--top { inset: 0 0 auto; width: 100%; background: var(--pc-rail); }
 .pc-drawer--end { inset-block: 0; inset-inline: auto 0; width: min(440px, 100%); height: 100dvh; }
 .pc-drawer--end .pc-card { border: 0; border-radius: 0; box-shadow: none; }
-@media (forced-colors: active) { .pc-drawer { border: 1px solid CanvasText; } }
+@media (forced-colors: active) { .pc-drawer, .pc-rail { border: 1px solid CanvasText; } .pc-topbar { background: Canvas; } }
+@media print { .pc-shell { background: none; } }
 
-/* Organisation type under the switcher (facility mode only); on the 72 px icon rail it stays in the DOM, unseen. */
-.pc-rail__kind { margin: -10px 0 0; padding-inline: 10px; }
-.pc-rail__kind .pc-tag { background: var(--pc-rail-active); color: var(--pc-rail-text); }
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .pc-rail__kind { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
+/* Organisation type (facility mode only), read out with its label. */
+.pc-orgkind { display: inline-flex; min-width: 0; }

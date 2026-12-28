@@ -16,7 +16,7 @@ export function AdmitDone({ outcome, facilityId, onAgain }: { outcome: AdmitOutc
   const { t } = useTranslation("console");
   const consentHref = `${PATHS.patients}/${outcome.admitted.groupId}`;
   return (
-    <section className="pc-card pc-form" aria-labelledby="pc-admit-done">
+    <section className="pc-card pc-form pc-admit" aria-labelledby="pc-admit-done">
       <h2 id="pc-admit-done" className="pc-title" tabIndex={-1}>{t("facility.admit.done.title", { name: outcome.name })}</h2>
       <Notice tone="success">{t(outcome.isAttested ? "facility.admit.done.attested" : "facility.admit.done.pending")}</Notice>
       {outcome.code ? (

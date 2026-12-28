@@ -13,7 +13,7 @@
   },
   "brand": {
     "name": "premuri",
-    "product": "konsol",
+    "product": "console",
     "label": "Premuri Konsol"
   },
   "common": {
@@ -221,7 +221,9 @@
       "resets": "Sonraki sıfırlama: {{time}}."
     },
     "collapseRail": "Menüyü daralt",
-    "expandRail": "Menüyü genişlet"
+    "expandRail": "Menüyü genişlet",
+    "planning": "Planlama",
+    "accountMenu": "Kurum ve hesap"
   },
   "menu": {
     "items": {
@@ -569,6 +571,8 @@
     "detail": "Uyarı ayrıntısı",
     "close": "Ayrıntıyı kapat",
     "openPatient": "Hasta grubunu aç",
+    "openIncident": "Olayı aç",
+    "openIncidents": "Açık olayları gör",
     "onSite": "Sahadaki bakıcı",
     "insideSince": "{{name}} · {{time}}'den beri içeride",
     "nobody": "Şu an içeride kimse yok",
@@ -1213,6 +1217,14 @@
   "reports": {
     "title": "Durum raporu",
     "patientCard": "Hasta aylık durum raporu",
+    "resident": {
+      "card": "Sakin aylık durum raporu",
+      "label": "Sakin",
+      "pick": "Sakin seçin",
+      "pickError": "Bir sakin seçin.",
+      "orgBody": "Sakin başına bir satır: doz, İyiyim, SOS, ziyaret ve vardiya. Yalnız rızası olan sakinler yer alır.",
+      "csvSummary": "{{month}} için sakin başına bir satır."
+    },
     "month": "Ay",
     "running": "{{month}} (sürüyor)",
     "create": "Durum raporu oluştur",
@@ -1271,6 +1283,7 @@
     }
   },
   "billing": {
+    "plan": { "trial": "Deneme" },
     "contract": "Sözleşme: {{plan}} · {{from}} – {{to}}",
     "contractOpen": "Sözleşme: {{plan}} · {{from}} tarihinden beri",
     "current": "{{month}} · tahmini (şu ana kadar)",
@@ -1403,7 +1416,8 @@
       "incident_open": "Olay kaydı açtı",
       "incident_review": "Olay kaydını inceledi",
       "incident_close": "Olay kaydını kapattı",
-      "incident_family_notify": "Olayı aileye bildirdi",
+      "incident_family_notify": "Olay için aile bildirimi: istek ya da sonuç",
+      "geo_read": "Hasta konumunu haritada görüntüledi",
       "resident_absence": "Sakinin izin ya da hastane durumunu kaydetti",
       "resident_discharge": "Sakini taburcu etti",
       "resident_death": "Sakinin vefatını kaydetti",
@@ -1416,7 +1430,10 @@
       "dose_void": "Doz kaydını geçersiz kıldı",
       "dose_conflict_resolve": "Çakışan doz kaydını çözdü",
       "witness_decline": "Tanıklığı reddetti",
-      "seen_mark_console": "Sakini panelden görüldü olarak işaretledi"
+      "seen_mark_console": "Sakini panelden görüldü olarak işaretledi",
+      "care_plan_write": "Bakım planını değiştirdi",
+      "visitor_log": "Ziyaretçi giriş ya da çıkışı kaydetti",
+      "visit_task_write": "Ziyaret görevlerini değiştirdi"
     },
     "mobileNote": "Sunucu, bakıcının hastayı ne zaman açtığını kanıtlar. Hangi tür kayda baktığını ise bakıcının uygulaması bildirir; bu bildirim, başka bir kayda bakılmadığını kanıtlamaz.",
     "evidence": { "server": "Sunucu kaydı", "app": "Uygulama bildirdi", "cache": "Çevrimdışı görüntüleme" },
@@ -2324,7 +2341,720 @@
     "retry": "Yeniden dene",
     "back": "Kurumsal sayfaya dön"
   },
+    "visitTasks": {
+      "title": "Ziyaret görevleri",
+      "empty": "Bu hasta için ziyaret görevi tanımlanmadı.",
+      "newLabel": "Yeni görev",
+      "add": "Görev ekle",
+      "archive": "Arşivle",
+      "archiveOf": "{{title}} görevini arşivle",
+      "archiveConfirmTitle": "“{{title}}” görevi arşivlensin mi?",
+      "archiveConfirmBody": "Görev sonraki ziyaretlerde bakıcıya gösterilmez. Önceki ziyaretlerde yapılan işaretler kayıtlarda kalır. Arşivlenen görev geri alınamaz; gerekirse aynı adla yeniden eklersiniz.",
+      "archiveConfirm": "Görevi arşivle",
+      "rename": "Adı düzenle",
+      "renameOf": "{{title}} görevinin adını düzenle",
+      "renameTitle": "Görev adını düzenle",
+      "renameLabel": "Görev adı",
+      "renameHint": "Yeni ad sonraki ziyaretlerde görünür. Önceki ziyaretlerin kayıtları o günkü adla kalır.",
+      "renameSave": "Adı kaydet",
+      "up": "{{title}} görevini yukarı taşı",
+      "down": "{{title}} görevini aşağı taşı",
+      "open": "Görevler",
+      "openOf": "{{patient}}, {{day}} ziyaretinin görevleri",
+      "marksTitle": "Ziyaret görevleri: {{patient}}, {{day}}",
+      "doneOf": "{{done}} / {{total}} yapıldı",
+      "skipped": "Atlandı: {{reason}}",
+      "noneInVisit": "Bu ziyarette işaretlenecek görev yoktu.",
+      "unavailable": "Ziyaret görevleri henüz bu kurumda açılmadı.",
+      "status": {
+        "done": "Yapıldı",
+        "unmarked": "İşaretlenmedi"
+      },
+      "reason": {
+        "refused": "Hasta istemedi",
+        "not_needed": "Gerek yoktu",
+        "no_time": "Süre yetmedi",
+        "other": "Diğer"
+      }
+    },
+    "dayMap": {
+      "title": "Günün ziyaret haritası",
+      "tabs": "Görünüm",
+      "list": "Liste",
+      "map": "Harita",
+      "legend": "Bakıcılar",
+      "visits_one": "{{count}} ziyaret",
+      "visits_other": "{{count}} ziyaret",
+      "empty": "Bu gün için haritada gösterilecek ziyaret yok.",
+      "emptyLimited": "Harita şu an gösterilemiyor.",
+      "limited": "Son bir saatte harita çok kez açıldı. Bir süre sonra yeniden deneyin.",
+      "truncated": "Ziyaretlerin tamamı sığmadı; bir bakıcı seçerek daraltın.",
+      "off": "Harita bu kurumda açık değil.",
+      "managersOnly": "Haritayı yalnız kurum sahibi ve yöneticiler açabilir. Günün rotası liste olarak gösteriliyor.",
+      "unavailable": "Bu özellik henüz bu kurumda açılmadı.",
+      "precision_one": "Konumlar yaklaşık {{count}} m'ye yuvarlanır",
+      "precision_other": "Konumlar yaklaşık {{count}} m'ye yuvarlanır",
+      "withoutGeo_one": "{{count}} ziyaretin konumu yok",
+      "withoutGeo_other": "{{count}} ziyaretin konumu yok",
+      "audited": "Haritanın her açılışı denetim kaydına yazılır",
+      "attribution": "© OpenStreetMap katkıcıları",
+      "settings": {
+        "title": "Ziyaret haritası",
+        "switch": "Ziyaretleri haritada göster",
+        "hint": "Açıkken kurum sahibi ve yöneticiler günün ziyaretlerini haritada görür. Konumlar yuvarlanır, her açılış denetim kaydına yazılır.",
+        "notAllowed": "Henüz kullanıma açılmadı.",
+        "confirmTitle": "Ziyaret haritası açılsın mı?",
+        "confirmBody": "Harita karoları {{provider}} sunucularından yüklenir; hasta adresleri oraya gönderilmez. Haritayı yalnız kurum sahibi ve yöneticiler görür.",
+        "confirm": "Haritayı aç"
+      }
+    },
+  "dayRoute": {
+      "open": "Günlük rota",
+      "title": "Günlük rota",
+      "back": "Haftalık plana dön",
+      "day": "Gün",
+      "allCarers": "Tüm bakıcılar",
+      "unknownCarer": "Adı görünmeyen bakıcı",
+      "empty": "Bu gün için planlı ziyaret yok.",
+      "unavailable": "Günlük rota henüz bu kurumda açılmadı.",
+      "stops_one": "{{count}} ziyaret",
+      "stops_other": "{{count}} ziyaret",
+      "gap_one": "arada {{count}} dk",
+      "gap_other": "arada {{count}} dk",
+      "tight": "Geçiş süresi dar",
+      "noDistance": "Mesafe bilinmiyor",
+      "noGeo": "Adres konumu yok",
+      "band": {
+        "lt1": "1 km'den az",
+        "1_3": "1–3 km",
+        "3_5": "3–5 km",
+        "5_10": "5–10 km",
+        "10_20": "10–20 km",
+        "gt20": "20 km'den fazla"
+      }
+    },
+    "statement": {
+      "title": "Aylık hizmet dökümü",
+      "patient": "Kapsam",
+      "allPatients": "Tüm hastalar",
+      "csv": "CSV",
+      "printPdf": "Yazdır / PDF",
+      "print": "Yazdır",
+      "printTitle": "Hizmet dökümü, {{month}}",
+      "generatedAt": "Oluşturulma: {{time}}",
+      "truncated": "Döküm çok uzun olduğu için tamamı alınamadı; tek hasta seçin.",
+      "empty": "Bu ayda tamamlanan ziyaret yok.",
+      "length": "{{hours}} sa {{minutes}} dk",
+      "patientTotal_one": "{{count}} ziyaret, {{length}}",
+      "patientTotal_other": "{{count}} ziyaret, {{length}}",
+      "corrected": "Düzeltildi",
+      "yes": "Evet",
+      "no": "Hayır",
+      "note": "Süreler uygulama giriş-çıkış kayıtlarına dayanır; düzeltilmiş kayıtlar işaretlidir.",
+      "csvTitle": "Hizmet dökümünü CSV olarak indir",
+      "csvSummary": "{{month}} ayının ziyaretleri, her ziyaret bir satır.",
+      "totals": {
+        "patients": "Hasta",
+        "visits": "Ziyaret",
+        "length": "Toplam süre",
+        "autoClosed": "Kendiliğinden kapanan ziyaret"
+      },
+      "column": {
+        "patient": "Hasta",
+        "ref": "Dosya no",
+        "day": "Gün",
+        "in": "Giriş",
+        "out": "Çıkış",
+        "minutes": "Dakika",
+        "carer": "Bakıcı",
+        "status": "Durum",
+        "corrected": "Düzeltildi"
+      },
+      "status": {
+        "completed": "Tamamlandı",
+        "auto_closed": "Kendiliğinden kapandı"
+      }
+    },
   "facility": {
+    "g2bIncidents": {
+      "missing": {
+        "title": "Sakinin durumu",
+        "check": "Sakinin durumunu 'Kayıp' yap",
+        "checkHint": "İşaretlenirse olay kaydedildikten sonra sakinin durumu Kayıp olur. İşaretlenmezse durum değişmez.",
+        "hint": "Sakinin durumu kendiliğinden değişmez.",
+        "action": "Durumu Kayıp yap",
+        "confirmTitle": "Sakinin durumu Kayıp yapılsın mı?",
+        "confirmBody": "Sakinin durumu Kayıp olarak değişir ve olaya bir kayıt eklenir.",
+        "ok": "Sakinin durumu Kayıp yapıldı.",
+        "already": "Sakin zaten Kayıp durumunda.",
+        "marked": "Sakinin durumu bu olayla Kayıp yapıldı.",
+        "failed": "Durum değiştirilemedi. Olay kaydedildi."
+      },
+      "suggest": {
+        "banner_one": "{{count}} doz çakışması için olay kaydı önerilir.",
+        "banner_other": "{{count}} doz çakışması için olay kaydı önerilir.",
+        "show": "Önerileri göster",
+        "hide": "Önerileri gizle",
+        "caption": "Olay kaydı önerilen doz çakışmaları",
+        "when": "Çakışma zamanı",
+        "noUnit": "Birim yok",
+        "draft": "Taslak aç",
+        "dismiss": "Gerek yok",
+        "draftBadge": "Taslak — kaydedilmedi",
+        "linkFailed": "Olay kaydedildi, ancak öneriye bağlanamadı. Öneri listede kaldı."
+      },
+      "family": {
+        "title": "Aile bilgilendirmesi",
+        "decision": {
+          "none": "Karar verilmedi",
+          "sent": "Aile bildirimi istendi",
+          "skipped": "Aileye bildirilmeyecek"
+        },
+        "delivery": {
+          "pending": "Gönderim bekliyor",
+          "sent": "Aileye gönderildi",
+          "failed": "Gönderilemedi"
+        },
+        "sentTo_one": "{{count}} telefona gönderildi",
+        "sentTo_other": "{{count}} telefona gönderildi",
+        "pendingHint": "Bildirim birkaç dakika içinde gönderilir. Sonuç burada görünür.",
+        "failedHint": "Bildirim hiçbir telefona ulaşmadı. Sunucuda gönderim kapalı olabilir ya da ailenin bildirim alan bir telefonu yok. Aileyi telefonla arayın.",
+        "notify": "Aileye bildir",
+        "skip": "Bildirilmeyecek",
+        "notifyTitle": "Aileye bildirim gönderilsin mi?",
+        "previewLabel": "Aileye gidecek metin",
+        "preview": "{{name}} ile ilgili kurumdan bir bilgilendirme var. Ayrıntı için kurumu arayın.",
+        "recipients_one": "{{count}} aile üyesine gider.",
+        "recipients_other": "{{count}} aile üyesine gider.",
+        "noRecipients": "Bu sakinin grubunda bildirim alacak aile üyesi yok. Bildirim gönderilmedi.",
+        "serverNote": "Sunucuda gönderim kapalıysa bildirim telefona gitmez; sonuç bu olayda \"Gönderilemedi\" olarak görünür.",
+        "skipTitle": "Aileye bildirilmeyecek olarak kaydedilsin mi?",
+        "skipBody": "Bu karar geri alınamaz. Bu olay için sonradan bildirim gönderilemez."
+      },
+      "residentSwitch": {
+        "title": "Olaylarda aileyi bilgilendirme",
+        "hint": "Açıkken yönetici, bu sakinle ilgili bir olayı aileye bildirebilir.",
+        "on": "Açık",
+        "off": "Kapalı"
+      }
+    },
+    "g2bCare": {
+      "gap": {
+        "only": "Yalnız eksikler",
+        "empty": "Bu gün için eksik işaret yok.",
+        "cell_one": "{{count}} işaretlenmedi",
+        "cell_other": "{{count}} işaretlenmedi"
+      },
+      "status": {
+        "draft": "Taslak",
+        "approved": "Yürürlükte",
+        "superseded": "Eski sürüm",
+        "discarded": "Vazgeçildi"
+      },
+      "plan": {
+        "inForce": "Yürürlükteki: Sürüm {{version}}",
+        "noneApproved": "Onaylı sürüm yok",
+        "reviewOn": "Gözden geçirme: {{date}}",
+        "draftWaiting": "Sürüm {{version}} taslağı onay bekliyor",
+        "noItems": "Kalem yok."
+      },
+      "draft": {
+        "create": "Taslak oluştur",
+        "edit": "Taslağı düzenle",
+        "newTitle": "Bakım planı taslağı",
+        "editTitle": "Bakım planı taslağını düzenle",
+        "hint": "Taslak onaylanana kadar yürürlükteki plan değişmez.",
+        "itemN": "Kalem {{n}}",
+        "remove": "Çıkar",
+        "removeN": "Kalem {{n}} çıkar",
+        "count": "{{count}} / {{max}} kalem",
+        "reviewDueOn": "Gözden geçirme tarihi (isteğe bağlı)",
+        "reviewInvalid": "{{from}} ile {{to}} arasında bir tarih seçin.",
+        "save": "Taslağı kaydet",
+        "discard": "Taslaktan vazgeç",
+        "discardAsk": "Taslak silinir, yürürlükteki plan aynı kalır.",
+        "discardConfirm": "Evet, vazgeç"
+      },
+      "approve": {
+        "open": "Onayla",
+        "title": "Sürüm {{version}} onaylansın mı?",
+        "items_one": "Taslakta {{count}} kalem var.",
+        "items_other": "Taslakta {{count}} kalem var.",
+        "archives_one": "Taslakta olmayan {{count}} yürürlükteki kalem arşivlenir.",
+        "archives_other": "Taslakta olmayan {{count}} yürürlükteki kalem arşivlenir.",
+        "archivesNone": "Arşivlenecek kalem yok.",
+        "submit": "Onayla ve yürürlüğe al"
+      },
+      "versions": {
+        "title": "Önceki sürümler",
+        "empty": "Henüz onaylanmış sürüm yok.",
+        "version": "Sürüm",
+        "versionN": "Sürüm {{version}}",
+        "status": "Durum",
+        "approver": "Onaylayan",
+        "date": "Tarih",
+        "items": "Kalem",
+        "view": "Görüntüle"
+      },
+      "view": {
+        "title": "Bakım planı: Sürüm {{version}}",
+        "loading": "Bakım planı sürümü",
+        "approvedBy": "Onaylayan: {{name}}",
+        "createdBy": "Hazırlayan: {{name}}"
+      }
+    },
+    "g2bAssess": {
+      "switchedOff": "Değerlendirme formları bu tesiste kapalı. Tesis ayarlarındaki Modüller bölümünden açılır.",
+      "openSettings": "Tesis ayarlarını aç",
+      "rights": "Yalnız kurumunuzun kendi hazırladığı ya da kullanım hakkına sahip olduğu soruları girin. Lisanslı ölçeklerin metinlerini kopyalamayın.",
+      "disclaimer": "Puan ve etiket kurumunuzun tanımladığı forma göre hesaplanır; tıbbi değerlendirme yerine geçmez.",
+      "noBand": "etiket yok",
+      "none": "—",
+      "caption": "Değerlendirme formları",
+      "showArchived": "Arşivlenenleri göster",
+      "newForm": "Yeni form",
+      "empty": "Henüz form yok",
+      "emptyBody": "Kurumunuzun kendi sorularıyla ilk formu oluşturun.",
+      "versionValue": "v{{version}}",
+      "formName": "{{title}} · v{{version}}",
+      "columns": {
+        "title": "Form",
+        "version": "Sürüm",
+        "status": "Durum",
+        "questions": "Soru",
+        "maxScore": "En yüksek puan",
+        "publishedAt": "Yayın tarihi"
+      },
+      "status": {
+        "draft": "Taslak",
+        "published": "Yayında",
+        "archived": "Arşivlendi"
+      },
+      "actions": {
+        "edit": "Düzenle",
+        "newVersion": "Yeni sürüm",
+        "publish": "Yayınla",
+        "archive": "Arşivle",
+        "of": "{{action}}: {{title}}"
+      },
+      "editor": {
+        "titleNew": "Yeni form",
+        "titleEdit": "Formu düzenle",
+        "titleVersion": "Yeni sürüm",
+        "versionHint": "Kaydedince yeni sürümün taslağı açılır; yayındaki sürüm değişmez.",
+        "title": "Form adı",
+        "description": "Açıklama (isteğe bağlı)",
+        "questions": "Sorular",
+        "question": "Soru {{n}}",
+        "option": "Seçenek {{option}}",
+        "score": "Puan",
+        "scoreOf": "Soru {{question}}, seçenek {{option}} puanı",
+        "removeOption": "Soru {{question}}, seçenek {{option}} sil",
+        "removeQuestion": "Soru {{n}} sil",
+        "addOption": "Seçenek ekle",
+        "addOptionTo": "Soru {{n}} için seçenek ekle",
+        "addQuestion": "Soru ekle",
+        "bands": "Puan aralıkları (isteğe bağlı)",
+        "bandsHint": "Toplam puanın hangi aralıkta hangi etiketi alacağını kurumunuz belirler.",
+        "addBand": "Aralık ekle",
+        "bandMin": "En az",
+        "bandMax": "En çok",
+        "bandLabel": "Etiket",
+        "bandMinOf": "Aralık {{n}} en az puan",
+        "bandMaxOf": "Aralık {{n}} en çok puan",
+        "bandLabelOf": "Aralık {{n}} etiketi",
+        "removeBand": "Aralık {{n}} sil",
+        "maxScore": "En yüksek puan: {{score}}",
+        "sample": "Örnek hesap",
+        "sampleFirst": "Hep ilk seçenek: {{total}} ({{band}})",
+        "sampleHighest": "Hep en yüksek seçenek: {{total}} ({{band}})",
+        "save": "Taslağı kaydet"
+      },
+      "validation": {
+        "required": "Bu alan gerekli.",
+        "questionCount": "1 ile 30 arasında soru olmalı.",
+        "optionCount": "Her soruda 2 ile 8 arasında seçenek olmalı.",
+        "score": "0 ile 20 arasında tam sayı girin.",
+        "range": "0 ile 600 arasında, en az değeri en çok değerini geçmeyen bir aralık girin.",
+        "overlap": "Bu aralık başka bir aralıkla çakışıyor."
+      },
+      "publish": {
+        "title": "“{{title}}” yayınlansın mı?",
+        "body": "Yayınlanan form sakinlere uygulanabilir; soruları sonradan yalnız yeni sürümle değişir.",
+        "ack": "Soruları kurumumuz hazırladı ya da kullanım hakkına sahibiz."
+      },
+      "archive": {
+        "title": "“{{title}}” arşivlensin mi?",
+        "body": "Arşivlenen form yeni değerlendirmelerde seçilemez. Eski değerlendirmeler durur."
+      },
+      "result": {
+        "score": "Puan: {{total}} / {{max}}",
+        "band": "Etiket: {{label}}"
+      },
+      "view": {
+        "title": "{{title}} · v{{version}}",
+        "loading": "Değerlendirme",
+        "meta": "{{time}} · {{name}}",
+        "answers": "Yanıtlar",
+        "answer": "{{label}} ({{score}})",
+        "note": "Not: {{note}}",
+        "void": "İptal et",
+        "voidYes": "Değerlendirmeyi iptal et",
+        "voidConfirm": "Bu değerlendirme iptal edilsin mi? Kayıt silinmez, iptal edildi olarak işaretlenir."
+      },
+      "fill": {
+        "title": "Yeni değerlendirme: {{name}}",
+        "form": "Form",
+        "chooseForm": "Form seçin",
+        "noForms": "Yayınlanmış form yok.",
+        "note": "Not (isteğe bağlı)",
+        "total": "Toplam: {{total}} / {{max}}",
+        "saved": "Değerlendirme kaydedildi."
+      },
+      "resident": {
+        "title": "Değerlendirmeler",
+        "new": "Yeni değerlendirme",
+        "empty": "Henüz değerlendirme yok.",
+        "caption": "{{name}} için değerlendirmeler",
+        "voided": "İptal edildi",
+        "view": "Görüntüle",
+        "scoreValue": "{{total}} / {{max}}",
+        "columns": {
+          "form": "Form",
+          "score": "Puan",
+          "band": "Etiket",
+          "date": "Tarih",
+          "assessor": "Değerlendiren",
+          "state": "Durum"
+        }
+      }
+    },
+    "g2b": {
+      "switches": {
+        "title": "Modüller",
+        "on": "Açık",
+        "off": "Kapalı",
+        "incidentFamily": { "title": "Olaylarda aileyi bilgilendirme", "hint": "Aileye haber verilip verilmeyeceği her olayda ayrıca kararlaştırılır." },
+        "carePlanApproval": { "title": "Bakım planında onay", "hint": "Bakım planı yalnız onaylanan taslakla değişir." },
+        "assessments": { "title": "Değerlendirme formları", "hint": "Kurumunuzun kendi hazırladığı puanlı formlar." },
+        "visitorDesk": { "title": "Mobilde ziyaretçi kaydı", "hint": "Nöbetteki personel ziyaretçiyi telefondan kaydeder." },
+        "careGap": {
+          "title": "Eksik bakım işareti uyarısı",
+          "hint": "İşaretlenmemiş bakım için seçilen saatte uyarı açılır.",
+          "time": "Denetim saati",
+          "timeHint": "{{min}} ile {{max}} arasında, tesisin saatiyle ({{zone}}).",
+          "saveTime": "Saati kaydet"
+        }
+      },
+      "returnDate": {
+        "open": "Dönüş tarihini değiştir",
+        "title": "{{name}} · beklenen dönüş",
+        "field": "Yeni beklenen dönüş",
+        "hint": "En çok {{days}} gün sonrası. Boş bırakılırsa tarih kaldırılır.",
+        "clear": "Tarihi kaldır"
+      },
+      "visitorDesk": {
+        "source": "Kaynak",
+        "sources": { "console": "Panel", "mobile": "Mobil" }
+      },
+      "alerts": { "openCare": "Günlük bakımı aç" },
+      "readiness": {
+        "title": "Açmadan önce gerekenler",
+        "ok": "tamam",
+        "missing": "eksik",
+        "rows": {
+          "allowed": "Özellik Premuri tarafından açıldı",
+          "ack": "Kurum sahibinin aileleri bilgilendirme beyanı",
+          "dpa": "Güncel veri işleme sözleşmesi",
+          "residents": "Onayı olan sakin",
+          "lastPush": "Son gönderim"
+        },
+        "ackBy": "{{name}} · {{date}}",
+        "residentCount_one": "{{count}} sakin",
+        "residentCount_other": "{{count}} sakin",
+        "neverSent": "Henüz gönderilmedi",
+        "ackText": "Sakinlerin yakınlarını günlük özet bildirimi hakkında bilgilendirdiğimizi beyan ederim.",
+        "ackSave": "Beyanı kaydet",
+        "blocked": "Açmak için yukarıdaki koşulların tamamlanması gerekir."
+      },
+      "retention": {
+        "title": "Kayıt saklama süreleri",
+        "record": "Kayıt",
+        "period": "Süre",
+        "pruneOn": "Süresi dolan kayıtlar siliniyor",
+        "pruneOff": "Otomatik silme kapalı",
+        "kinds": {
+          "dose_records": "Doz kayıtları",
+          "controlled": "Kontrole tabi ilaç defteri",
+          "handover": "Devir teslim",
+          "orders": "İlaç talimatları",
+          "assessments": "Değerlendirmeler",
+          "care_plans": "Bakım planı sürümleri",
+          "incidents": "Olay kayıtları",
+          "care_logs": "Günlük bakım kayıtları",
+          "visitors": "Ziyaretçi defteri"
+        }
+      }
+    },
+      "g2": {
+        "actions": "İşlemler",
+        "resident": "Sakin",
+        "chooseResident": "Sakin seçin",
+        "choose": "Seçin",
+        "all": "Tümü",
+        "day": "Gün",
+        "from": "Başlangıç",
+        "to": "Bitiş",
+        "month": "Ay",
+        "more": "Daha fazla göster",
+        "print": "Yazdır",
+        "printPdf": "Yazdır / PDF",
+        "csv": "CSV",
+        "save": "Kaydet",
+        "edit": "Düzenle",
+        "truncated": "Liste çok uzun olduğu için tamamı gösterilemedi; süzgeci daraltın.",
+        "unavailable": "Bu özellik henüz bu kurumda açılmadı.",
+        "generatedAt": "Oluşturulma: {{time}}"
+      },
+      "visitors": {
+        "add": "Ziyaretçi girişi",
+        "openOnly": "İçeridekiler",
+        "inside": "İçeride",
+        "autoClosed": "Çıkış kaydı yok",
+        "checkOut": "Çıkış",
+        "empty": "Bu gün için ziyaretçi kaydı yok.",
+        "emptyOpen": "Şu anda içeride ziyaretçi yok.",
+        "columns": {
+          "visitor": "Ziyaretçi",
+          "resident": "Sakin",
+          "in": "Giriş",
+          "out": "Çıkış"
+        },
+        "dialog": {
+          "title": "Ziyaretçi girişi",
+          "contact": "Kayıtlı yakın",
+          "otherVisitor": "Kayıtlı olmayan ziyaretçi",
+          "name": "Ziyaretçinin adı soyadı",
+          "relation": "Yakınlığı (isteğe bağlı)",
+          "submit": "Girişi kaydet"
+        }
+      },
+      "incidents": {
+        "allKinds": "Tüm türler",
+        "allStatuses": "Tüm durumlar",
+        "add": "Olay kaydet",
+        "open": "Aç",
+        "empty": "Bu aralıkta olay kaydı yok.",
+        "nobodyNotified": "Kimseye haber verilmedi",
+        "rangeTooLong": "En çok 92 günlük bir aralık seçebilirsiniz.",
+        "columns": {
+          "when": "Zaman",
+          "kind": "Tür",
+          "severity": "Önem",
+          "status": "Durum",
+          "notified": "Haber verilenler",
+          "reporter": "Kaydeden"
+        },
+        "kind": {
+          "fall": "Düşme",
+          "injury": "Yaralanma",
+          "missing": "Kayıp",
+          "medication_error": "İlaç hatası",
+          "other": "Diğer"
+        },
+        "severity": {
+          "minor": "Hafif",
+          "moderate": "Orta",
+          "severe": "Ağır"
+        },
+        "place": {
+          "room": "Oda",
+          "corridor": "Koridor",
+          "bathroom": "Banyo",
+          "dining": "Yemekhane",
+          "garden": "Bahçe",
+          "outside": "Tesis dışı",
+          "other": "Diğer"
+        },
+        "notified": {
+          "family": "Aile",
+          "doctor": "Hekim",
+          "ambulance": "Ambulans",
+          "manager": "Yönetici",
+          "police": "Polis"
+        },
+        "status": {
+          "open": "Açık",
+          "closed": "Kapalı"
+        },
+        "source": {
+          "mobile": "Uygulama",
+          "console": "Panel"
+        },
+        "updateKind": {
+          "note": "Not",
+          "notified": "Haber verildi",
+          "closed": "Kapatıldı",
+          "status_missing": "Durum Kayıp yapıldı",
+          "family_requested": "Aile bildirimi istendi",
+          "family_sent": "Aileye gönderildi",
+          "family_failed": "Aileye gönderilemedi",
+          "family_skipped": "Aileye bildirilmeyecek"
+        },
+        "fields": {
+          "occurredAt": "Olay zamanı",
+          "place": "Yer",
+          "placeNote": "Yer ayrıntısı (isteğe bağlı)",
+          "description": "Ne oldu?",
+          "actionTaken": "Ne yapıldı? (isteğe bağlı)",
+          "notified": "Haber verilenler"
+        },
+        "validation": {
+          "occurredAt": "Şimdiden ileri ya da 7 günden eski bir zaman seçilemez."
+        },
+        "dialog": {
+          "title": "Olay kaydet",
+          "submit": "Olayı kaydet"
+        },
+        "detail": {
+          "title": "Olay: {{name}}",
+          "loading": "Olay",
+          "reportedBy": "Kaydeden: {{name}} ({{source}})",
+          "told": "Haber verildi: {{who}}",
+          "closed": "Olayı {{name}} kapattı. {{time}}"
+        },
+        "update": {
+          "title": "Ek bilgi",
+          "body": "Not",
+          "empty": "Bir not yazın ya da haber verilen birini seçin.",
+          "submit": "Ek bilgiyi kaydet"
+        },
+        "close": {
+          "open": "Olayı kapat",
+          "title": "Olayı kapat",
+          "note": "Kapanış notu",
+          "hint": "Kapatılan olaya sonradan ek bilgi yazılamaz.",
+          "submit": "Olayı kapat"
+        },
+        "report": {
+          "open": "Aylık rapor",
+          "title": "Olay raporu, {{month}}",
+          "empty": "Bu ayda olay kaydı yok.",
+          "noUnit": "Birim yok",
+          "total": "Toplam",
+          "severe": "Ağır",
+          "note": "Rapor olay açıklamalarını içermez. Her rapor denetim kaydına yazılır.",
+          "csvTitle": "Olay raporunu CSV olarak indir",
+          "csvSummary": "{{month}} ayının olayları; açıklama sütunu yoktur.",
+          "columns": {
+            "when": "Zaman",
+            "resident": "Sakin",
+            "unit": "Birim",
+            "kind": "Tür",
+            "severity": "Önem",
+            "status": "Durum",
+            "place": "Yer",
+            "actionTaken": "Yapılan",
+            "notified": "Haber verilenler",
+            "reporter": "Kaydeden"
+          }
+        },
+        "csv": {
+          "file": "olay-raporu",
+          "occurredAt": "Zaman",
+          "resident": "Sakin",
+          "unit": "Birim",
+          "kind": "Tür",
+          "severity": "Önem",
+          "status": "Durum",
+          "place": "Yer",
+          "placeNote": "Yer ayrıntısı",
+          "actionTaken": "Yapılan",
+          "notified": "Haber verilenler",
+          "reporter": "Kaydeden",
+          "source": "Kaynak",
+          "updates": "Ek bilgi sayısı"
+        }
+      },
+      "dailyCare": {
+        "open": "Ayrıntı",
+        "empty": "Bu gün için gösterilecek sakin yok.",
+        "noPlan": "Plan yok",
+        "doneOfPlanned": "{{done}} / {{planned}}",
+        "mlOfTarget": "{{total}} / {{target}} ml",
+        "ml": "{{total}} ml",
+        "short_one": "{{count}} yapılmadı",
+        "short_other": "{{count}} yapılmadı",
+        "noLogs": "Bu gün için bakım kaydı yok.",
+        "voided": "İptal edildi",
+        "category": {
+          "nutrition": "Beslenme",
+          "hygiene": "Hijyen",
+          "mobilization": "Mobilizasyon",
+          "fluid": "Sıvı"
+        },
+        "outcome": {
+          "done": "Yapıldı",
+          "partial": "Kısmen yapıldı",
+          "refused": "Reddetti",
+          "not_done": "Yapılmadı"
+        },
+        "meal": {
+          "breakfast": "Kahvaltı",
+          "lunch": "Öğle",
+          "dinner": "Akşam",
+          "snack": "Ara öğün"
+        },
+        "detail": {
+          "title": "Bakım: {{name}}",
+          "view": "Görünüm",
+          "logs": "Günün kayıtları",
+          "plan": "Bakım planı"
+        },
+        "plan": {
+          "empty": "Bu sakin için bakım planı kalemi yok.",
+          "add": "Kalem ekle",
+          "addTitle": "Bakım planı kalemi ekle",
+          "editTitle": "Bakım planı kalemini düzenle",
+          "archive": "Arşivle",
+          "archived": "Arşivde",
+          "category": "Kategori",
+          "title": "Başlık",
+          "timesPerDay": "Günde kaç kez",
+          "targetMl": "Günlük hedef (ml)",
+          "note": "Not (isteğe bağlı)",
+          "times_one": "Günde {{count}} kez",
+          "times_other": "Günde {{count}} kez",
+          "timesInvalid": "{{timesMin}} ile {{timesMax}} arasında bir tam sayı girin.",
+          "targetInvalid": "{{mlMin}} ile {{mlMax}} arasında bir tam sayı girin."
+        }
+      },
+      "familySummary": {
+        "title": "Aileye günlük özet",
+        "enabled": "Yakınlara günlük özet bildirimi gönder",
+        "enabledHint": "Açıkken, özeti açılan sakinlerin yakınlarına her gün seçilen saatte bildirim gider.",
+        "managersOnly": "Bu ayarı yalnız kurum sahibi ve yöneticiler değiştirebilir.",
+        "time": "Gönderim saati",
+        "timeHint": "{{min}} ile {{max}} arasında, tesisin saatiyle ({{zone}}).",
+        "timeInvalid": "{{min}} ile {{max}} arasında bir saat seçin.",
+        "note": "Bu özelliği açmadan önce avukat onayı ve personel ile aile uygulamalarının güncel sürümü gerekir.",
+        "resident": "Bu sakinin yakınlarına günlük özet gönder",
+        "residentHint": "Özet yalnız bildirim olarak gider; içinde sağlık ayrıntısı yoktur.",
+        "facilityOff": "Tesis ayarlarında günlük özet kapalı.",
+        "needsConsent": "Özeti açmak için sakinin onayı gerekir."
+      },
+      "unitMar": {
+        "open": "Birim çizelgesini yazdır",
+        "back": "İlaç çizelgesine dön",
+        "title": "{{unit}} ilaç çizelgesi",
+        "noUnit": "Çizelgesini yazdırmak için ilaç çizelgesinden bir birim seçin.",
+        "empty": "Bu birimde bu gün için sakin yok.",
+        "noMedications": "Bu gün için ilaç yok.",
+        "medication": "İlaç",
+        "prn": "Gerektiğinde",
+        "controlled": "Kontrollü",
+        "disclaimer": "Bu çıktı resmî ilaç defterinin yerine geçmez."
+      },
     "serviceType": {
       "residential": "Konaklama",
       "care": "Bakım"
@@ -2413,7 +3143,12 @@
       "orders": "İstemler",
       "controlled": "Kontrollü ilaçlar",
       "handover": "Devir",
-      "wristbands": "Bileklikler"
+      "wristbands": "Bileklikler",
+      "incidents": "Olaylar",
+      "care": "Günlük bakım",
+      "visitors": "Ziyaretçiler",
+      "medsPrint": "Birim ilaç çizelgesi",
+      "assessmentForms": "Değerlendirme formları"
     },
     "common": {
       "save": "Kaydet",
@@ -2452,7 +3187,10 @@
       "DOSE_VOID_NOT_OWNER": "Dozu yalnızca kaydeden kişi geri alabilir.",
       "DOSE_VOID_CONTROLLED": "Tanıklı ya da kontrollü ilaç dozu geri alınamaz.",
       "RESIDENT_MISMATCH": "Okutulan bileklik bu sakine ait değil ya da bileklik okutulmadı. Sakinin bilekliğini okutup yeniden deneyin.",
-      "WITNESS_INVALID": "Seçilen tanık uygun değil. Görevde olan ve tanıklık yetkinliği bulunan başka birini seçin."
+      "WITNESS_INVALID": "Seçilen tanık uygun değil. Görevde olan ve tanıklık yetkinliği bulunan başka birini seçin.",
+      "RESIDENT_NOT_FOUND": "Bu sakin bulunamadı ya da artık kapsamınızda değil. Listeyi yenileyip yeniden deneyin.",
+      "RESIDENT_STATUS_INVALID": "Sakin bu duruma geçirilemiyor. Durumu başka biri değiştirmiş olabilir; listeyi yenileyip yeniden deneyin.",
+      "INCIDENT_CLOSED": "Bu olay kapatılmış; kapalı olaya ek bilgi yazılamaz."
     },
     "validation": {
       "required": "Bu alan gerekli.",
@@ -2519,6 +3257,12 @@
       "out_of_service": "Kullanım dışı"
     },
     "occupancy": {
+      "label": {
+        "free": "Boş",
+        "reserved": "Ayrılmış",
+        "out": "Kullanım dışı"
+      },
+      "ringCaption": "yatak dolu",
       "count": "{{occupied}} / {{usable}} yatak dolu",
       "reserved_one": "{{count}} ayrılmış",
       "reserved_other": "{{count}} ayrılmış",
@@ -2551,7 +3295,23 @@
       "licensed_other": "Ruhsatlı kapasite: {{count}}",
       "alertsTitle": "Uyarılar",
       "noAlerts": "Açık uyarı yok.",
-      "toAlerts": "Uyarıları aç"
+      "toAlerts": "Uyarıları aç",
+      "stats": {
+        "label": "Tesis özeti",
+        "residents": "Sakin",
+        "residentsNote": "{{present}} tesiste · {{away}} dışarıda",
+        "rate": "Doluluk",
+        "rateNote": "{{occupied}} / {{usable}} yatak",
+        "free": "Boş yatak",
+        "freeNote_one": "{{count}} birimde",
+        "freeNote_other": "{{count}} birimde",
+        "staff": "Personel",
+        "staffNote": "Birimlere atanmış",
+        "onDuty": "Vardiyada",
+        "onDutyNote": "{{staff}} personelden",
+        "alerts": "Açık uyarı",
+        "alertsNote": "İlgilenilmeyi bekliyor"
+      }
     },
     "beds": {
       "editStructure": "Yapıyı düzenle",
@@ -2654,6 +3414,8 @@
       "admit": "Sakin kabul et",
       "born": "Doğum yılı {{year}}",
       "noBirthYear": "Doğum yılı eksik",
+      "returnAt": "Dönüş: {{time}}",
+      "returnLate": "Dönüş gecikti: {{time}}",
       "search": "Sakin ara",
       "shown_one": "{{count}} sakin gösteriliyor",
       "shown_other": "{{count}} sakin gösteriliyor",
@@ -2929,7 +3691,8 @@
         "minutes": "Süre (dk)",
         "status": "Durum",
         "marks": "İşaretler"
-      }
+      },
+      "overrun": "Planlanan süre doldu"
     },
     "meds": {
       "notice": "Bu kayıt, mevzuatın öngördüğü ilaç takip defterinin yerine geçmez.",
@@ -3125,7 +3888,9 @@
         "emptyTitle": "Kontrollü ilaç yok",
         "emptyBody": "İstemi kontrollü olarak işaretlenen ilaçlar ve defterleri burada listelenir.",
         "emptyUnit": "Bu birimde kontrollü ilaç yok. Başka bir birim seçin ya da tüm birimlere bakın.",
-        "truncated": "Liste ilk 500 ilaçla sınırlandı. Bir birim seçerek daraltın."
+        "truncated": "Liste ilk 500 ilaçla sınırlandı. Bir birim seçerek daraltın.",
+        "mismatch_one": "{{count}} ilaçta defter ile stok uyuşmuyor. Tabloda “Fark” yazan satırı açıp defteri kontrol edin.",
+        "mismatch_other": "{{count}} ilaçta defter ile stok uyuşmuyor. Tabloda “Fark” yazan satırları açıp defteri kontrol edin."
       },
       "book": {
         "title": "{{medication}} defteri",
@@ -3295,6 +4060,15 @@
             "not_expected": "{{count}} beklenmiyor",
             "postponed": "{{count}} ertelendi"
           },
+          "summaryLabel": "Günün özeti",
+          "dayBar": "Günün dozları",
+          "barLabel": "{{given}} verildi, {{notGiven}} verilmedi, {{pending}} bekliyor, {{late}} gecikti",
+          "kpi": {
+            "given": "Verildi",
+            "not_given": "Verilmedi",
+            "pending": "Bekliyor",
+            "late": "Gecikti"
+          },
           "alert": {
             "open": "Geciken tur uyarısı açık",
             "acknowledged": "Geciken tur uyarısıyla ilgileniliyor",
@@ -3378,6 +4152,7 @@
         "notReady": "Mobil uygulamada okutma henüz yok; hazır olduğunda açılabilir.",
         "notReadyOn": "Mobil uygulamada okutma henüz yok: zorunluluk açık kaldıkça personel doz kaydedemez. Okutma hazır olana kadar kapatın.",
         "requiredReader": "Bu ayarı kurum sahibi ve yöneticiler değiştirir.",
+        "appVersionNote": "Bileklik okutmak için personel uygulamasının güncel sürümü gerekir.",
         "truncated": "Liste ilk 1000 sakinle sınırlandı. Bir birim seçerek daraltın.",
         "emptyTitle": "Sakin yok",
         "emptyBody": "Tesiste yaşayan sakinler kabul edilince burada listelenir.",
@@ -3464,6 +4239,32 @@
         },
         "notRead": "Okumadı"
       }
+    },
+    "statusChange": {
+      "open": "Durumu değiştir",
+      "title": "{{name}}: durumu değiştir",
+      "current": "Şimdiki durum: {{status}}",
+      "next": "Yeni durum",
+      "choose": "Durum seçin",
+      "note": "Not (isteğe bağlı)",
+      "noteHint": "{{used}} / {{max}} karakter. Not, sakinin olay geçmişine yazılır.",
+      "ends": {
+        "discharged": "Sakinin kaydı kapanır ve yatağı boşalır. Sakin bu listede artık görünmez.",
+        "deceased": "Sakinin kaydı vefat olarak kapanır ve yatağı boşalır. Sakin bu listede artık görünmez."
+      },
+      "returnAt": "Beklenen dönüş (isteğe bağlı)",
+      "returnHint": "En çok {{days}} gün sonrası. Dönüş gecikirse uyarı açılır.",
+      "returnError": {
+        "past": "Şimdiden sonraki bir zaman seçin.",
+        "tooFar": "En çok {{days}} gün sonrasını seçebilirsiniz."
+      },
+      "returnsWithoutBed": "Sakin tesise yataksız döner. Eski yatağı geri verilmez; sonra yatak haritasından bir yatağa yerleştirin.",
+      "submit": "Durumu değiştir",
+      "submitEnd": {
+        "discharged": "Kaydı kapat ve yatağı boşalt",
+        "deceased": "Vefatı kaydet ve yatağı boşalt"
+      },
+      "unavailable": "Durum değişikliği bu sunucuda henüz açılmadı. Hiçbir şey değişmedi; biraz sonra yeniden deneyin."
     }
   }
 }

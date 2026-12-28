@@ -2,6 +2,8 @@
 export const facilityKeys = {
   mode: (orgId: string) => ["pc", "org", orgId, "facility-mode"] as const,
   all: (orgId: string) => ["pc", "org", orgId, "facility"] as const,
+  /** Whether the organisation has home-care patients too (the rail and the home address read it). */
+  homeCare: (orgId: string) => ["pc", "org", orgId, "facility", "home-care"] as const,
   facilities: (orgId: string) => ["pc", "org", orgId, "facility", "facilities"] as const,
   structure: (orgId: string, facilityId: string) => ["pc", "org", orgId, "facility", "structure", facilityId] as const,
   overview: (orgId: string, facilityId: string) => ["pc", "org", orgId, "facility", "overview", facilityId] as const,
@@ -32,4 +34,19 @@ export const facilityKeys = {
   /** The print call. Not under `wristbandsOf`: a refresh of the list must not ask for the codes again. The key never holds a code. */
   wristbandPrint: (orgId: string, facilityId: string, unitId: string | null) => ["pc", "org", orgId, "facility", "wristbandPrint", facilityId, unitId] as const,
   handover: (orgId: string, unitId: string) => ["pc", "org", orgId, "facility", "handover", unitId] as const,
+  /* Gaps plan 2 (CARE-HOME-API §12). Ids, days and filter names only. */
+  expectedReturnsOf: (orgId: string) => ["pc", "org", orgId, "facility", "expected-returns"] as const,
+  expectedReturns: (orgId: string, facilityId: string, away: string) => ["pc", "org", orgId, "facility", "expected-returns", facilityId, away] as const,
+  visitorsOf: (orgId: string) => ["pc", "org", orgId, "facility", "visitors"] as const,
+  visitors: (orgId: string, facilityId: string, day: string | null, unitId: string | null, isOpenOnly: boolean) => ["pc", "org", orgId, "facility", "visitors", facilityId, day, unitId, isOpenOnly] as const,
+  incidentsOf: (orgId: string) => ["pc", "org", orgId, "facility", "incidents"] as const,
+  incidents: (orgId: string, facilityId: string, from: string, to: string, unitId: string | null, kind: string | null, status: string | null) => ["pc", "org", orgId, "facility", "incidents", facilityId, from, to, unitId, kind, status] as const,
+  incident: (orgId: string, incidentId: string) => ["pc", "org", orgId, "facility", "incident", incidentId] as const,
+  careDayOf: (orgId: string) => ["pc", "org", orgId, "facility", "care-day"] as const,
+  careDay: (orgId: string, facilityId: string, unitId: string | null, day: string | null) => ["pc", "org", orgId, "facility", "care-day", facilityId, unitId, day] as const,
+  carePlan: (orgId: string, orgPatientId: string) => ["pc", "org", orgId, "facility", "care-plan", orgPatientId] as const,
+  familySummary: (orgId: string, facilityId: string) => ["pc", "org", orgId, "facility", "family-summary", facilityId] as const,
+  residentFamilySummary: (orgId: string, orgPatientId: string) => ["pc", "org", orgId, "facility", "family-summary-resident", orgPatientId] as const,
+  /** The print view's own read: never kept after the view closes. */
+  unitMar: (orgId: string, facilityId: string, unitId: string, day: string) => ["pc", "org", orgId, "facility", "unit-mar", facilityId, unitId, day] as const,
 };

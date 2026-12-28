@@ -83,6 +83,7 @@ function Wristbands({ facility }: { facility: Facility }) {
               onChange={() => setIsAsking(true)}
             />
           </div>
+          <p className="pc-caption pc-meds__notice">{t("facility.meds.wristbands.appVersionNote")}</p>
           {!RESIDENT_SCAN_READY && list.isScanRequired ? <Notice tone="error">{t("facility.meds.wristbands.notReadyOn")}</Notice> : null}
           {without > 0 ? (
             <Notice tone="info" action={<Button variant="outline" size="sm" onClick={openPrint}>{t("facility.meds.wristbands.withoutAction")}</Button>}>

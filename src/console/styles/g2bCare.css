@@ -1,0 +1,15 @@
+/* Care: gaps filter and plan versions (gaps plan 2B, G2-57 / G2-58). Colours come from the theme only. */
+.pc-g2b-gap { display: block; font-size: 0.8125rem; font-weight: 600; line-height: 1.3; color: var(--pc-warning); }
+
+.pc-g2b-planhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pc-g2b-subtitle { margin: 4px 0 0; font-size: 0.9375rem; font-weight: 600; }
+
+.pc-g2b-draftrows { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pc-g2b-draftrow { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); }
+.pc-g2b-draftrow__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pc-g2b-draftrow__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: start; }
+.pc-g2b-draftfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.pc-g2b-review { max-width: 260px; }
+
+/* The care detail holds the table of plan versions (six columns): wider than a form dialog, so no column is cut. */
+.pc-dialog:has(.pc-g2b-caredetail) { width: min(760px, calc(100% - 32px)); }

@@ -1,5 +1,6 @@
 import { matches } from "../format";
 import type { Resident, ResidentStatus } from "../../types/facility";
+import type { ConsoleRole } from "../../types/org";
 import { doorPlate } from "./bedMap";
 
 /** The residents list: who is shown under which tab, and in which order. */
@@ -42,3 +43,36 @@ export function filterResidents(residents: readonly Resident[], filter: Resident
 /** Clinical records open only with a live consent. */
 export const isClinicalOpen = (resident: Resident): boolean => resident.consent === "granted" && resident.groupId !== null;
 export const missingBirthYears = (residents: readonly Resident[]): number => residents.filter((resident) => isLiving(resident) && resident.birthYear === null).length;
+
+/** The longest note a status change takes (`org_resident_set_status`, 20270201000031). */
+export const STATUS_NOTE_MAX = 280;
+
+/**
+ * Where a status may go, by hand: the server's `org_resident_next_statuses`, without the steps `org_resident_set_status`
+ * has no event for (an applicant or a waiting-list entry is not moved here). Only to offer choices; the server decides.
+ */
+const NEXT_STATUSES: Readonly<Record<ResidentStatus, readonly ResidentStatus[]>> = {
+  applicant: [],
+  waitlisted: [],
+  pending_consent: ["admitted", "discharged"],
+  admitted: ["on_leave", "in_hospital", "missing", "discharged", "deceased"],
+  on_leave: ["admitted", "in_hospital", "missing", "discharged", "deceased"],
+  in_hospital: ["admitted", "missing", "discharged", "deceased"],
+  missing: ["admitted", "in_hospital", "discharged", "deceased"],
+  discharged: [],
+  deceased: ["admitted"],
+};
+
+/** Discharge and death end the stay: the bed is freed. */
+export const endsStay = (status: ResidentStatus): boolean => ENDED.includes(status);
+
+/** An absence and the way back from one: the only steps a coordinator may take. */
+const isAbsenceStep = (from: ResidentStatus, to: ResidentStatus): boolean => AWAY.includes(to) || (to === "admitted" && AWAY.includes(from));
+
+/** The statuses this role may choose next. Taking a death back is the owner's alone; ending a stay and admitting need owner or manager. */
+export function nextStatuses(from: ResidentStatus, role: ConsoleRole): ResidentStatus[] {
+  return NEXT_STATUSES[from].filter((to) => {
+    if (from === "deceased") return role === "owner";
+    return role !== "coordinator" || isAbsenceStep(from, to);
+  });
+}

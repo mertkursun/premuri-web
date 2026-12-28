@@ -51,7 +51,7 @@ export function CoordinatorScope({ people, units, scopes }: { people: readonly P
   if (people.length === 0) return null;
   const unitIdsOf = (memberId: string) => scopes.filter((row) => row.memberId === memberId).map((row) => row.unitId);
   return (
-    <section className="pc-card pc-panel" aria-labelledby="pc-scope-title">
+    <section className="pc-card pc-block" aria-labelledby="pc-scope-title">
       <h2 id="pc-scope-title" className="pc-subtitle">{t("facility.staff.scope.heading")}</h2>
       <ul className="pc-lines">
         {people.map((person) => {

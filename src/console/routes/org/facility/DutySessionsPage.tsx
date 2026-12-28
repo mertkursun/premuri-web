@@ -1,4 +1,4 @@
-import { Download, Timer, UserX } from "lucide-react";
+import { Download, Timer, TimerOff, UserX } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
@@ -17,7 +17,7 @@ import { useStaffNames } from "../../../hooks/useStaffNames";
 import { toCsv, type CsvSeparator } from "../../../lib/csv";
 import { rangeSpan } from "../../../lib/dateRange";
 import { downloadCsv } from "../../../lib/download";
-import { dutyCsvRows, dutyLengthMs, dutyRows, missedCsvRow, rowMarks, type DutyRow } from "../../../lib/facility/duty";
+import { dutyCsvRows, dutyLengthMs, dutyRows, isOverrun, missedCsvRow, rowMarks, type DutyRow } from "../../../lib/facility/duty";
 import { localDay } from "../../../lib/format";
 import { toLocalInput } from "../../../lib/visitsModel";
 import { logDutyExport } from "../../../services/facility/duty";
@@ -70,7 +70,7 @@ function Sessions({ facility }: { facility: Facility }) {
     { id: "unit", header: t("facility.fields.unit"), render: (row) => unitName(row.unitId) },
     { id: "planned", header: t("facility.duty.columns.planned"), render: (row) => (row.plannedStart && row.plannedEnd ? `${format.time(row.plannedStart)}–${format.time(row.plannedEnd)}` : <span className="pc-cell-muted">{t("facility.duty.unplanned")}</span>) },
     { id: "started", header: t("facility.duty.columns.started"), render: (row) => (row.session ? format.dateTime(row.session.startedAt) : none) },
-    { id: "ended", header: t("facility.duty.columns.ended"), render: (row) => (!row.session ? none : row.session.endedAt ? format.dateTime(row.session.endedAt) : <Tag tone="success">{t("facility.duty.status.open")}</Tag>) },
+    { id: "ended", header: t("facility.duty.columns.ended"), render: (row) => (!row.session ? none : row.session.endedAt ? format.dateTime(row.session.endedAt) : isOverrun(row.session, now) ? <Tag tone="warning"><TimerOff size={14} aria-hidden="true" />{t("facility.duty.overrun")}</Tag> : <Tag tone="success">{t("facility.duty.status.open")}</Tag>) },
     { id: "length", header: t("facility.duty.columns.length"), render: (row) => (row.session ? format.duration(dutyLengthMs(row.session, now)) : none) },
     { id: "marks", header: t("facility.duty.columns.marks"), render: (row) => rowMarks(row).map((mark) => <Tag key={mark} tone="warning">{mark === "not_started" ? <UserX size={14} aria-hidden="true" /> : null}{t(`facility.duty.mark.${mark}`)}</Tag>) },
   ];

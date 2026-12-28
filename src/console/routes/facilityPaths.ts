@@ -21,6 +21,13 @@ export const FACILITY_PATHS = {
   controlled: `${CONSOLE_BASE}/meds/controlled`,
   wristbands: `${CONSOLE_BASE}/residents/wristbands`,
   handover: `${CONSOLE_BASE}/handover`,
+  /* Gaps plan 2 (ENTERPRISE-GAPS-2-PLAN §3–§6). */
+  incidents: `${CONSOLE_BASE}/incidents`,
+  care: `${CONSOLE_BASE}/care`,
+  visitors: `${CONSOLE_BASE}/visitors`,
+  medsPrint: `${CONSOLE_BASE}/meds/print`,
+  /* Gaps plan 2B (CARE-HOME-API §13.8): the facility's own assessment forms. */
+  assessmentForms: `${CONSOLE_BASE}/facility/assessments`,
 } as const;
 export type FacilityPageId = keyof typeof FACILITY_PATHS;
 
@@ -55,8 +62,19 @@ export const FACILITY_PAGES: readonly FacilityPage[] = [
   page("controlled", ALL, true),
   page("handover", ALL, true),
   page("wristbands", ALL, true),
+  /* Every console role reads them in scope (CARE-HOME-API §12); closing an incident is the server's answer (`can_close`). */
+  page("incidents", ALL, true),
+  page("care", ALL, true),
+  page("visitors", ALL, true),
+  page("medsPrint", ALL, false),
+  /* In the rail only while the facility's switch is on: `GATED_MENU_IDS` and the rail ask the server. */
+  page("assessmentForms", OWNER_MANAGER, true),
 ];
 
 export const facilityPageFor = (path: string): FacilityPage | null => FACILITY_PAGES.find((item) => item.path === path) ?? null;
 export const isFacilityPath = (path: string): boolean => facilityPageFor(path) !== null;
-export const facilityMenuFor = (role: ConsoleRole): FacilityPage[] => FACILITY_PAGES.filter((item) => item.isInMenu && item.roles.includes(role));
+/** Menu pages that are shown only when the server says their feature is switched on. */
+export const GATED_MENU_IDS: readonly FacilityPageId[] = ["assessmentForms"];
+/** The rail pages of a role. A gated page is in the list only when its id is in `open`. */
+export const facilityMenuFor = (role: ConsoleRole, open: readonly FacilityPageId[] = []): FacilityPage[] =>
+  FACILITY_PAGES.filter((item) => item.isInMenu && item.roles.includes(role) && (!GATED_MENU_IDS.includes(item.id) || open.includes(item.id)));

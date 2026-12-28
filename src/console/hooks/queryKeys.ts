@@ -5,6 +5,10 @@ export const keys = {
   /** Under `overview`, so everything that invalidates the overview reaches every filtered list too. */
   overviewPages: (orgId: string, teamId: string | null, area: string | null, status: string | null, search: string) => ["pc", "org", orgId, "overview", "pages", teamId, area, status, search] as const,
   alerts: (orgId: string) => ["pc", "org", orgId, "alerts"] as const,
+  /* Gaps plan 2 (CARE-HOME-API §12.8, §12.10). */
+  visitTasks: (orgId: string, orgPatientId: string) => ["pc", "org", orgId, "visit-tasks", orgPatientId] as const,
+  visitTaskMarks: (orgId: string, visitId: string) => ["pc", "org", orgId, "visit-task-marks", visitId] as const,
+  dayRoute: (orgId: string, day: string, caregiverUserId: string | null) => ["pc", "org", orgId, "day-route", day, caregiverUserId] as const,
   liveAlerts: (orgId: string) => ["pc", "org", orgId, "alerts", "live"] as const,
   resolvedAlerts: (orgId: string, day: string) => ["pc", "org", orgId, "alerts", "resolved", day] as const,
   patients: (orgId: string) => ["pc", "org", orgId, "patients"] as const,

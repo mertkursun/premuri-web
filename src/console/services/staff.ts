@@ -57,18 +57,24 @@ interface DirectoryEntry { memberId: string; name: string | null; email: string 
 const DIRECTORY_PAGE = 500;
 const DIRECTORY_MAX_PAGES = 40;
 
-const parseDirectoryEntry = (r: Row): DirectoryEntry | null => {
+type DirectorySource = "org_staff_directory" | "org_staff_names";
+
+/** The address is read from the directory only: the names-only list never carries one into the console. */
+const parseDirectoryEntry = (source: DirectorySource) => (r: Row): DirectoryEntry | null => {
   const memberId = str(r.member_id);
-  return memberId ? { memberId, name: str(r.full_name), email: str(r.email) } : null;
+  return memberId ? { memberId, name: str(r.full_name), email: source === "org_staff_directory" ? str(r.email) : null } : null;
 };
 
-/** Names and addresses of the active staff (owner and manager). The next page starts after the last member id. */
-async function fetchDirectory(orgId: string): Promise<OrgResult<DirectoryEntry[]>> {
+/**
+ * The active staff, page by page (the next page starts after the last member id). `org_staff_directory` gives owner and
+ * manager names and addresses; `org_staff_names` gives a coordinator the names and nothing else.
+ */
+async function fetchDirectory(orgId: string, source: DirectorySource): Promise<OrgResult<DirectoryEntry[]>> {
   let entries: DirectoryEntry[] = [];
   let after: string | null = null;
   for (let page = 0; page < DIRECTORY_MAX_PAGES; page += 1) {
     const cursor: string | null = after;
-    const result: OrgResult<DirectoryEntry[]> = await run(() => getSupabase().rpc("org_staff_directory", { p_org_id: orgId, p_after_member_id: cursor }), (data) => (Array.isArray(data) ? list(data, parseDirectoryEntry) : null));
+    const result: OrgResult<DirectoryEntry[]> = await run(() => getSupabase().rpc(source, { p_org_id: orgId, p_after_member_id: cursor }), (data) => (Array.isArray(data) ? list(data, parseDirectoryEntry(source)) : null));
     if (!result.ok) return result;
     entries = [...entries, ...result.data];
     after = result.data.at(-1)?.memberId ?? null;
@@ -77,12 +83,10 @@ async function fetchDirectory(orgId: string): Promise<OrgResult<DirectoryEntry[]
   return { ok: true, data: entries };
 }
 
-const NO_DIRECTORY: OrgResult<DirectoryEntry[]> = { ok: true, data: [] };
-
 /**
- * Members of the organization. Owners and managers get names and addresses of active staff from the directory. Coordinators
- * and former staff are not in its reach: their name comes from the profiles this user may see, else from the newest visit
- * record, else it stays null. A failed name read never hides the list.
+ * Members of the organization. Owners and managers get names and addresses of active staff from the directory; a
+ * coordinator gets the names only (no address reaches them). Former staff are in neither: their name comes from the
+ * profiles this user may see, else from the newest visit record, else it stays null. A failed name read never hides the list.
  */
 export async function fetchStaff(orgId: string, canReadDirectory: boolean): Promise<OrgResult<StaffMember[]>> {
   const members = await runPaged(
@@ -90,7 +94,7 @@ export async function fetchStaff(orgId: string, canReadDirectory: boolean): Prom
     parseMemberRow,
   );
   if (!members.ok) return members;
-  const [directory, profiles, visits] = await Promise.all([canReadDirectory ? fetchDirectory(orgId) : NO_DIRECTORY, fetchVisibleNames(members.data.map((m) => m.userId)), fetchRecentVisitNames(orgId)]);
+  const [directory, profiles, visits] = await Promise.all([fetchDirectory(orgId, canReadDirectory ? "org_staff_directory" : "org_staff_names"), fetchVisibleNames(members.data.map((m) => m.userId)), fetchRecentVisitNames(orgId)]);
   const visitList = visits.ok ? visits.data : [];
   return {
     ok: true,

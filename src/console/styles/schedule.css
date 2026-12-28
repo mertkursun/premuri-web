@@ -3,27 +3,27 @@
 .pc-week { width: 100%; min-width: 960px; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
 .pc-week th, .pc-week td { border-bottom: 1px solid var(--pc-border); text-align: start; font-weight: 400; }
 .pc-week thead th { position: sticky; top: 0; z-index: 2; height: 44px; padding: 0 8px; background: var(--pc-surface); color: var(--pc-muted); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
-.pc-week tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; width: 176px; padding: 8px 12px 8px 16px; background: var(--pc-surface); border-inline-end: 1px solid var(--pc-border); overflow-wrap: anywhere; }
+.pc-week tr > :first-child { position: sticky; inset-inline-start: 0; z-index: 1; width: 176px; padding: 8px 12px 8px 20px; background: var(--pc-surface); border-inline-end: 1px solid var(--pc-border); overflow-wrap: anywhere; }
 .pc-week thead tr > :first-child { z-index: 3; }
-.pc-week thead th[data-today] { color: var(--pc-text); font-weight: 600; background: var(--pc-row-hover); }
-.pc-week td[data-today] { background: var(--pc-row-hover); }
-.pc-week__today { margin-inline-start: 4px; padding: 2px 5px; border-radius: 999px; background: var(--pc-primary-soft); color: var(--pc-primary); font-weight: 600; }
+.pc-week thead th[data-today] { color: var(--pc-text); font-weight: 600; background: var(--pc-primary-soft); }
+.pc-week td[data-today] { background: var(--pc-primary-soft); }
+.pc-week__today { margin-inline-start: 4px; padding: 2px 6px; border-radius: 999px; background: var(--pc-primary); color: var(--pc-on-primary); font-weight: 600; }
 .pc-week td { vertical-align: top; padding: 0; }
 .pc-week__cell { display: grid; align-content: start; gap: 4px; min-height: 60px; padding: 4px; }
 .pc-week__closed { padding: 0 12px !important; vertical-align: middle !important; height: 56px; background: var(--pc-surface-sunk); color: var(--pc-muted); font-size: 0.875rem; }
 .pc-week__who { display: grid; min-width: 0; }
 .pc-week__who strong { font-weight: 600; }
 
-.pc-week__add { display: grid; place-items: center; width: 100%; min-height: 32px; border: 1px dashed transparent; border-radius: var(--pc-radius-chip); background: transparent; color: var(--pc-muted); opacity: 0.55; }
+.pc-week__add { display: grid; place-items: center; width: 100%; min-height: 32px; border: 1px dashed transparent; border-radius: var(--pc-radius-small); background: transparent; color: var(--pc-muted); opacity: 0.55; }
 .pc-week__cell > .pc-week__add:only-child { min-height: 52px; }
 .pc-week__add:focus-visible { opacity: 1; }
 @media (hover: hover) { .pc-week__add:hover { opacity: 1; border-color: var(--pc-border-strong); color: var(--pc-text); } }
 @media (pointer: coarse) { .pc-week__add { min-height: 44px; opacity: 1; } }
 
 /* The slot keeps the place of a lifted block. */
-.pc-shift__slot { position: relative; border-radius: var(--pc-radius-chip); }
+.pc-shift__slot { position: relative; border-radius: var(--pc-radius-small); }
 .pc-shift__slot[data-lifted] { outline: 2px dashed var(--pc-border-strong); outline-offset: -2px; }
-.pc-shift { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; width: 100%; min-height: 52px; align-content: center; padding: 6px 8px; border: 1px solid transparent; border-radius: var(--pc-radius-chip); color: var(--pc-on-person); font: 500 0.875rem/1.29 var(--pc-font); text-align: start; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+.pc-shift { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; width: 100%; min-height: 52px; align-content: center; padding: 6px 8px; border: 1px solid transparent; border-radius: var(--pc-radius-small); color: var(--pc-on-person); font: 500 0.875rem/1.29 var(--pc-font); text-align: start; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
 .pc-shift--0 { background: var(--pc-person-0); }
 .pc-shift--1 { background: var(--pc-person-1); }
 .pc-shift--2 { background: var(--pc-person-2); }

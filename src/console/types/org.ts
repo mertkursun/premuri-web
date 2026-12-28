@@ -291,6 +291,10 @@ export const FACILITY_AUDIT_ACTIONS = [
   "round_view", "order_write", "order_verify", "dose_exception", "witness_confirm", "controlled_count", "handover_ack", "assessment_write", "care_plan_approve", "care_log_void",
   "incident_open", "incident_review", "incident_close", "incident_family_notify", "resident_absence", "resident_discharge", "resident_death", "resident_file_view",
   "booking_decide", "request_answer", "announcement_publish", "belonging_move", "inspection_export", "dose_void", "dose_conflict_resolve", "witness_decline", "seen_mark_console",
+  /* Gaps plan 2 (20270201000032). */
+  "care_plan_write", "visitor_log", "visit_task_write",
+  /* Gaps plan 2B (20270201000040). */
+  "geo_read",
 ] as const;
 export const AUDIT_ACTIONS = [
   "view_dashboard", "view_group", "view_alert", "export_pdf", "export_csv", "ack_alert", "resolve_alert", "group_open_mobile", "patient_create", "patient_update",

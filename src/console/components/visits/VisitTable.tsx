@@ -14,9 +14,11 @@ interface VisitTableProps {
   now: Date;
   onCorrect: (visit: OrgVisit) => void;
   onHistory: (visit: OrgVisit) => void;
+  /** Opens the task marks of a visit (gaps plan 2); without it the button is not drawn. */
+  onTasks?: (visit: OrgVisit) => void;
 }
 
-export function VisitTable({ visits, format, now, onCorrect, onHistory }: VisitTableProps) {
+export function VisitTable({ visits, format, now, onCorrect, onHistory, onTasks }: VisitTableProps) {
   const { t } = useTranslation("console");
   const none = <span className="pc-cell-muted">{t("common.none")}</span>;
   const patientOf = (visit: OrgVisit) => visit.patientName ?? t("schedule.unknownPatient");
@@ -51,6 +53,7 @@ export function VisitTable({ visits, format, now, onCorrect, onHistory }: VisitT
       isHeaderHidden: true,
       render: (visit) => (
         <span className="pc-cell-action">
+          {onTasks ? <Button variant="ghost" size="sm" aria-label={t("visitTasks.openOf", { patient: patientOf(visit), day: format.date(visit.checkInAt) })} onClick={() => onTasks(visit)}>{t("visitTasks.open")}</Button> : null}
           <Button variant={visit.status === "auto_closed" && !visit.isCorrected ? "soft" : "ghost"} size="sm" aria-label={t("visits.correctOf", { patient: patientOf(visit), day: format.date(visit.checkInAt) })} onClick={() => onCorrect(visit)}>{t("visits.correct")}</Button>
         </span>
       ),

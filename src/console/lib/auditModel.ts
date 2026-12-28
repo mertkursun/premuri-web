@@ -22,6 +22,8 @@ const KINDS: Record<AuditAction, AuditKind> = {
   incident_open: "alert", incident_review: "alert", incident_close: "alert", incident_family_notify: "alert",
   resident_absence: "change", resident_discharge: "change", resident_death: "change", booking_decide: "change", request_answer: "change", announcement_publish: "change", belonging_move: "change",
   dose_void: "change", dose_conflict_resolve: "change", witness_decline: "change", seen_mark_console: "change",
+  care_plan_write: "change", visitor_log: "change", visit_task_write: "change",
+  geo_read: "view",
 };
 export const auditKind = (action: AuditAction | null): AuditKind => (action ? KINDS[action] : "change");
 

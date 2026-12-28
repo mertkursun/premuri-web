@@ -53,6 +53,20 @@ describe("staff directory", () => {
     expect(fake.callsOf("org_staff_directory")).toEqual([]);
   });
 
+  it("gives a coordinator the names from the names-only list, and never an address", async () => {
+    fake.state.rpcs.org_staff_names = () => [{ member_id: "m-burak", full_name: "Burak Tekin" }, { member_id: "m-selin", full_name: "Selin Akın", email: "sizmamali@kurum.com.tr" }];
+    const result = await fetchStaff("o1", false);
+    expect(fake.callsOf("org_staff_names")).toEqual([{ p_org_id: "o1", p_after_member_id: null }]);
+    expect(fake.callsOf("org_staff_directory")).toEqual([]);
+    expect(result.ok && result.data.filter((m) => m.status === "active").map((m) => m.name).sort()).toEqual(["Burak Tekin", "Selin Akın"]);
+    expect(result.ok && result.data.every((m) => m.email === null)).toBe(true);
+  });
+
+  it("keeps the code for a coordinator while the server has no names-only list yet", async () => {
+    const result = await fetchStaff("o1", false);
+    expect(result.ok && result.data.find((m) => m.memberId === "m-selin")?.name).toBeNull();
+  });
+
   it("keeps the list when the directory fails", async () => {
     delete fake.state.rpcs.org_staff_directory;
     await renderConsole("/console/staff");

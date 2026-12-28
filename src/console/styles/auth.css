@@ -73,7 +73,7 @@
 .pc-otp__cell {
   /* width, not only flex-basis: an empty cell has no content, so the max-content box would collapse (Safari). */
   display: grid; place-items: center; flex: 0 1 56px; width: 56px; min-width: 0; height: 64px;
-  border: 1px solid var(--pc-border-strong); border-radius: 12px; background: var(--pc-surface);
+  border: 1px solid var(--pc-border-strong); border-radius: var(--pc-radius-tile); background: var(--pc-surface);
   font-size: 1.75rem; line-height: 1.21; font-weight: 600; font-variant-numeric: tabular-nums;
 }
 .pc-otp__cell.is-group { margin-inline-start: 12px; }
@@ -94,7 +94,7 @@
   background: var(--pc-primary-soft); color: var(--pc-primary); font-size: 0.875rem; font-weight: 600;
 }
 .pc-qr { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
-.pc-qr__tile { padding: 16px; border-radius: 12px; background: #FFFFFF; border: 1px solid var(--pc-border); }
+.pc-qr__tile { padding: 16px; border-radius: var(--pc-radius-tile); background: #FFFFFF; border: 1px solid var(--pc-border); }
 .pc-qr__tile img { width: 176px; height: 176px; }
 .pc-qr__side { display: grid; gap: 8px; justify-items: start; min-width: 0; flex: 1 1 160px; }
 .pc-qr__key { margin: 0; font-weight: 600; letter-spacing: 0.04em; overflow-wrap: anywhere; }
@@ -103,7 +103,7 @@
 .pc-codes { display: grid; gap: 12px; }
 .pc-codes__list {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px;
-  margin: 0; padding: 16px 16px 16px 40px; border-radius: 12px; background: var(--pc-surface-sunk);
+  margin: 0; padding: 16px 16px 16px 40px; border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk);
   font-size: 1.0625rem; line-height: 1.41; font-weight: 600; letter-spacing: 0.04em;
 }
 .pc-codes__list li::marker { color: var(--pc-muted); font-weight: 500; }
@@ -114,21 +114,21 @@
   [data-print-only] { position: absolute; inset: 0 auto auto 0; background: #FFFFFF; color: #000000; }
 }
 
-.pc-pledge { display: grid; gap: 8px; margin: 0; padding: 16px 16px 16px 36px; border-radius: 12px; background: var(--pc-surface-sunk); list-style: disc; }
+.pc-pledge { display: grid; gap: 8px; margin: 0; padding: 16px 16px 16px 36px; border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); list-style: disc; }
 
 /* Organization choice */
 .pc-orgs { display: grid; gap: 12px; }
 .pc-orgs__list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .pc-org {
   display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 12px 14px;
-  border: 1px solid var(--pc-border); border-radius: 12px; background: var(--pc-surface); color: var(--pc-text);
+  border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface); color: var(--pc-text);
   text-align: start; transition: background-color var(--pc-quick) var(--pc-ease-out);
 }
 @media (hover: hover) { .pc-org:not([aria-disabled="true"]):hover { background: var(--pc-row-hover); } }
 .pc-org[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 .pc-org__initials, .pc-switch__initials {
   display: grid; place-items: center; flex: none; width: 40px; height: 40px;
-  border-radius: 10px; background: var(--pc-surface-sunk); font-weight: 600; font-size: 0.875rem;
+  border-radius: var(--pc-radius-control); background: var(--pc-surface-sunk); font-weight: 600; font-size: 0.875rem;
 }
 .pc-org__text { display: grid; flex: 1; min-width: 0; }
 .pc-org__name { font-weight: 600; overflow-wrap: anywhere; }

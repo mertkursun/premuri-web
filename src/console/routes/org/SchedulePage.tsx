@@ -1,7 +1,8 @@
-import { CalendarDays, Check, CircleDot, Clock, Copy, Pencil, Plus, WifiOff } from "lucide-react";
+import { CalendarDays, Check, CircleDot, Clock, Copy, Pencil, Plus, Route, WifiOff } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CopyResult, CopyWeekDialog } from "../../components/schedule/CopyWeek";
+import { DayRouteView } from "../../components/schedule/DayRouteView";
 import { ScheduleGrid } from "../../components/schedule/ScheduleGrid";
 import { ShiftDialog } from "../../components/schedule/ShiftDialog";
 import { ShiftRecordDialog } from "../../components/schedule/ShiftRecordDialog";
@@ -29,8 +30,13 @@ const DEFAULT_HOURS = { from: "09:00", to: "13:00" } as const;
 const ISTANBUL = "Europe/Istanbul";
 interface Editing { draft: ShiftDraft; original: LiveShift | null }
 
-/** `/console/schedule` (E37): `?week=<Monday>&view=carer`, and `?new=<groupId>` opens the form for a patient. */
+/** `/console/schedule` (E37): `?week=<Monday>&view=carer`, and `?new=<groupId>` opens the form for a patient; `?view=route` is the day route. */
 export function SchedulePage() {
+  const { query } = useConsoleLocation();
+  return query.get("view") === "route" ? <DayRouteView /> : <WeekSchedule />;
+}
+
+function WeekSchedule() {
   const { t } = useTranslation("console");
   const { timeZone, format } = useOrgScope();
   const { query } = useConsoleLocation();
@@ -91,6 +97,10 @@ export function SchedulePage() {
       <div className="pc-pagebar">
         <p className="pc-caption pc-num">{zone}</p>
         <div className="pc-actions">
+          <Button variant="outline" onClick={() => goTo(withQuery(PATHS.schedule, { view: "route" }))}>
+            <Route size={16} aria-hidden="true" />
+            {t("dayRoute.open")}
+          </Button>
           <Button variant="outline" disabled={!data || data.shifts.length === 0} onClick={() => setIsCopying(true)}>
             <Copy size={16} aria-hidden="true" />
             {t("schedule.copy")}

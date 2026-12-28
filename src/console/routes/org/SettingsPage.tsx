@@ -6,6 +6,7 @@ import { EmergencyLineSection } from "../../components/settings/EmergencyLine";
 import { OrgInfo } from "../../components/settings/OrgInfo";
 import { AppearanceSection, NotificationSection } from "../../components/settings/Personal";
 import { DpaSection, RetentionSection } from "../../components/settings/Policy";
+import { VisitMapCard } from "../../components/settings/VisitMapCard";
 import { SecuritySection } from "../../components/settings/Security";
 import { Notice } from "../../components/ui/Notice";
 import { LoadError, LoadingState } from "../../components/ui/states";
@@ -37,6 +38,7 @@ export function SettingsPage() {
             <OrgInfo {...shared} />
             <TimeZoneSection {...shared} />
             <LocationSection {...shared} />
+            <VisitMapCard />
             <AiSection {...shared} />
           </>
         ) : settings.error ? (

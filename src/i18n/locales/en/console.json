@@ -221,7 +221,9 @@
       "resets": "Next reset: {{time}}."
     },
     "collapseRail": "Collapse menu",
-    "expandRail": "Expand menu"
+    "expandRail": "Expand menu",
+    "planning": "Planning",
+    "accountMenu": "Organization and account"
   },
   "menu": {
     "items": {
@@ -569,6 +571,8 @@
     "detail": "Alert details",
     "close": "Close details",
     "openPatient": "Open care group",
+    "openIncident": "Open the incident",
+    "openIncidents": "See open incidents",
     "onSite": "Caregiver on site",
     "insideSince": "{{name}} · on site since {{time}}",
     "nobody": "Nobody is on site",
@@ -1213,6 +1217,14 @@
   "reports": {
     "title": "Status report",
     "patientCard": "Monthly patient status report",
+    "resident": {
+      "card": "Monthly resident status report",
+      "label": "Resident",
+      "pick": "Choose a resident",
+      "pickError": "Choose a resident.",
+      "orgBody": "One line per resident: doses, check-ins, SOS, visits and shifts. Only residents with consent are included.",
+      "csvSummary": "One row per resident for {{month}}."
+    },
     "month": "Month",
     "running": "{{month}} (running)",
     "create": "Create status report",
@@ -1271,6 +1283,7 @@
     }
   },
   "billing": {
+    "plan": { "trial": "Trial" },
     "contract": "Contract: {{plan}} · {{from}} – {{to}}",
     "contractOpen": "Contract: {{plan}} · since {{from}}",
     "current": "{{month}} · estimate (so far)",
@@ -1403,7 +1416,8 @@
       "incident_open": "Opened an incident",
       "incident_review": "Reviewed an incident",
       "incident_close": "Closed an incident",
-      "incident_family_notify": "Told the family about an incident",
+      "incident_family_notify": "Family notice of an incident: request or result",
+      "geo_read": "Viewed a patient's location on the map",
       "resident_absence": "Recorded a resident's leave or hospital stay",
       "resident_discharge": "Discharged a resident",
       "resident_death": "Recorded a resident's death",
@@ -1416,7 +1430,10 @@
       "dose_void": "Voided a dose record",
       "dose_conflict_resolve": "Resolved a dose conflict",
       "witness_decline": "Declined to witness",
-      "seen_mark_console": "Marked a resident as seen from the console"
+      "seen_mark_console": "Marked a resident as seen from the console",
+      "care_plan_write": "Changed a care plan",
+      "visitor_log": "Recorded a visitor's entry or exit",
+      "visit_task_write": "Changed the visit tasks"
     },
     "mobileNote": "The server proves when a caregiver opened a patient. Which kinds of record they looked at is reported by their app; that report does not prove that nothing else was viewed.",
     "evidence": { "server": "Server record", "app": "Reported by the app", "cache": "Viewed offline" },
@@ -2324,7 +2341,720 @@
     "retry": "Try again",
     "back": "Back to the organizations page"
   },
+    "visitTasks": {
+      "title": "Visit tasks",
+      "empty": "No visit task is set for this patient.",
+      "newLabel": "New task",
+      "add": "Add task",
+      "archive": "Archive",
+      "archiveOf": "Archive the task {{title}}",
+      "archiveConfirmTitle": "Archive the task “{{title}}”?",
+      "archiveConfirmBody": "The task is no longer shown to the carer in later visits. Marks made in earlier visits stay on record. An archived task cannot be brought back; add it again with the same name if needed.",
+      "archiveConfirm": "Archive task",
+      "rename": "Edit name",
+      "renameOf": "Edit the name of the task {{title}}",
+      "renameTitle": "Edit task name",
+      "renameLabel": "Task name",
+      "renameHint": "The new name shows in later visits. Records of earlier visits keep the name of their day.",
+      "renameSave": "Save name",
+      "up": "Move the task {{title}} up",
+      "down": "Move the task {{title}} down",
+      "open": "Tasks",
+      "openOf": "Tasks of the visit to {{patient}} on {{day}}",
+      "marksTitle": "Visit tasks: {{patient}}, {{day}}",
+      "doneOf": "{{done}} / {{total}} done",
+      "skipped": "Skipped: {{reason}}",
+      "noneInVisit": "This visit had no task to mark.",
+      "unavailable": "Visit tasks are not open for this organization yet.",
+      "status": {
+        "done": "Done",
+        "unmarked": "Not marked"
+      },
+      "reason": {
+        "refused": "The patient did not want it",
+        "not_needed": "Not needed",
+        "no_time": "Not enough time",
+        "other": "Other"
+      }
+    },
+    "dayMap": {
+      "title": "Map of the day's visits",
+      "tabs": "View",
+      "list": "List",
+      "map": "Map",
+      "legend": "Carers",
+      "visits_one": "{{count}} visit",
+      "visits_other": "{{count}} visits",
+      "empty": "No visit to show on the map for this day.",
+      "emptyLimited": "The map cannot be shown right now.",
+      "limited": "The map was opened too often in the last hour. Try again later.",
+      "truncated": "Not every visit fits; choose a carer to narrow it down.",
+      "off": "The map is not on for this organisation.",
+      "managersOnly": "Only the owner and managers can open the map. The day's route is shown as a list.",
+      "unavailable": "This feature is not open for this organisation yet.",
+      "precision_one": "Positions are rounded to about {{count}} m",
+      "precision_other": "Positions are rounded to about {{count}} m",
+      "withoutGeo_one": "{{count}} visit has no position",
+      "withoutGeo_other": "{{count}} visits have no position",
+      "audited": "Every opening of the map is written to the audit log",
+      "attribution": "© OpenStreetMap contributors",
+      "settings": {
+        "title": "Visit map",
+        "switch": "Show visits on a map",
+        "hint": "While on, the owner and managers see the day's visits on a map. Positions are rounded and every opening is written to the audit log.",
+        "notAllowed": "Not available yet.",
+        "confirmTitle": "Turn on the visit map?",
+        "confirmBody": "Map tiles load from the servers of {{provider}}; patient addresses are not sent there. Only the owner and managers see the map.",
+        "confirm": "Turn on the map"
+      }
+    },
+  "dayRoute": {
+      "open": "Day route",
+      "title": "Day route",
+      "back": "Back to the week plan",
+      "day": "Day",
+      "allCarers": "All carers",
+      "unknownCarer": "A carer whose name is not shown",
+      "empty": "No planned visit for this day.",
+      "unavailable": "The day route is not open for this organization yet.",
+      "stops_one": "{{count}} visit",
+      "stops_other": "{{count}} visits",
+      "gap_one": "{{count}} min between",
+      "gap_other": "{{count}} min between",
+      "tight": "Tight transition",
+      "noDistance": "Distance unknown",
+      "noGeo": "No address location",
+      "band": {
+        "lt1": "Under 1 km",
+        "1_3": "1–3 km",
+        "3_5": "3–5 km",
+        "5_10": "5–10 km",
+        "10_20": "10–20 km",
+        "gt20": "Over 20 km"
+      }
+    },
+    "statement": {
+      "title": "Monthly service statement",
+      "patient": "Scope",
+      "allPatients": "All patients",
+      "csv": "CSV",
+      "printPdf": "Print / PDF",
+      "print": "Print",
+      "printTitle": "Service statement, {{month}}",
+      "generatedAt": "Generated: {{time}}",
+      "truncated": "The statement is too long to get in full; choose one patient.",
+      "empty": "No completed visit in this month.",
+      "length": "{{hours}} h {{minutes}} min",
+      "patientTotal_one": "{{count}} visit, {{length}}",
+      "patientTotal_other": "{{count}} visits, {{length}}",
+      "corrected": "Corrected",
+      "yes": "Yes",
+      "no": "No",
+      "note": "Durations are based on the app's check-in and check-out records; corrected records are marked.",
+      "csvTitle": "Download the service statement as CSV",
+      "csvSummary": "The visits of {{month}}, one line per visit.",
+      "totals": {
+        "patients": "Patients",
+        "visits": "Visits",
+        "length": "Total duration",
+        "autoClosed": "Visits closed automatically"
+      },
+      "column": {
+        "patient": "Patient",
+        "ref": "File no.",
+        "day": "Day",
+        "in": "In",
+        "out": "Out",
+        "minutes": "Minutes",
+        "carer": "Carer",
+        "status": "Status",
+        "corrected": "Corrected"
+      },
+      "status": {
+        "completed": "Completed",
+        "auto_closed": "Closed automatically"
+      }
+    },
   "facility": {
+    "g2bIncidents": {
+      "missing": {
+        "title": "Resident status",
+        "check": "Set the resident's status to 'Missing'",
+        "checkHint": "If ticked, the resident's status becomes Missing after the incident is saved. If not, the status stays as it is.",
+        "hint": "The resident's status does not change by itself.",
+        "action": "Set status to Missing",
+        "confirmTitle": "Set the resident's status to Missing?",
+        "confirmBody": "The resident's status changes to Missing and an entry is added to the incident.",
+        "ok": "The resident's status is now Missing.",
+        "already": "The resident's status is already Missing.",
+        "marked": "The resident's status was set to Missing from this incident.",
+        "failed": "The status could not be changed. The incident is saved."
+      },
+      "suggest": {
+        "banner_one": "An incident record is suggested for {{count}} dose conflict.",
+        "banner_other": "An incident record is suggested for {{count}} dose conflicts.",
+        "show": "Show suggestions",
+        "hide": "Hide suggestions",
+        "caption": "Dose conflicts an incident record is suggested for",
+        "when": "Conflict time",
+        "noUnit": "No unit",
+        "draft": "Open draft",
+        "dismiss": "Not needed",
+        "draftBadge": "Draft — not saved",
+        "linkFailed": "The incident is saved, but it could not be linked to the suggestion. The suggestion is still listed."
+      },
+      "family": {
+        "title": "Family notice",
+        "decision": {
+          "none": "No decision yet",
+          "sent": "Family notice requested",
+          "skipped": "Family will not be notified"
+        },
+        "delivery": {
+          "pending": "Waiting to be sent",
+          "sent": "Sent to the family",
+          "failed": "Could not be sent"
+        },
+        "sentTo_one": "Sent to {{count}} phone",
+        "sentTo_other": "Sent to {{count}} phones",
+        "pendingHint": "The notice is sent within a few minutes. The result appears here.",
+        "failedHint": "The notice reached no phone. Sending may be off on the server, or the family has no phone that receives notifications. Please call the family.",
+        "notify": "Notify family",
+        "skip": "Will not notify",
+        "notifyTitle": "Send a notice to the family?",
+        "previewLabel": "Text the family receives",
+        "preview": "There is a notice from the facility about {{name}}. Please call the facility for details.",
+        "recipients_one": "It goes to {{count}} family member.",
+        "recipients_other": "It goes to {{count}} family members.",
+        "noRecipients": "No family member in this resident's group can receive a notice. Nothing was sent.",
+        "serverNote": "If sending is off on the server, the notice does not reach the phone; this incident then shows \"Could not be sent\".",
+        "skipTitle": "Record that the family will not be notified?",
+        "skipBody": "This decision cannot be undone. No notice can be sent for this incident later."
+      },
+      "residentSwitch": {
+        "title": "Family notice for incidents",
+        "hint": "While on, a manager can notify the family about an incident of this resident.",
+        "on": "On",
+        "off": "Off"
+      }
+    },
+    "g2bCare": {
+      "gap": {
+        "only": "Gaps only",
+        "empty": "Nothing left unmarked for this day.",
+        "cell_one": "{{count}} not marked",
+        "cell_other": "{{count}} not marked"
+      },
+      "status": {
+        "draft": "Draft",
+        "approved": "In force",
+        "superseded": "Earlier version",
+        "discarded": "Discarded"
+      },
+      "plan": {
+        "inForce": "In force: Version {{version}}",
+        "noneApproved": "No approved version",
+        "reviewOn": "Review: {{date}}",
+        "draftWaiting": "Version {{version}} draft awaits approval",
+        "noItems": "No items."
+      },
+      "draft": {
+        "create": "Create draft",
+        "edit": "Edit draft",
+        "newTitle": "Care plan draft",
+        "editTitle": "Edit care plan draft",
+        "hint": "The plan in force stays as it is until the draft is approved.",
+        "itemN": "Item {{n}}",
+        "remove": "Remove",
+        "removeN": "Remove item {{n}}",
+        "count": "{{count}} / {{max}} items",
+        "reviewDueOn": "Review date (optional)",
+        "reviewInvalid": "Choose a date between {{from}} and {{to}}.",
+        "save": "Save draft",
+        "discard": "Discard draft",
+        "discardAsk": "The draft is deleted; the plan in force stays the same.",
+        "discardConfirm": "Yes, discard"
+      },
+      "approve": {
+        "open": "Approve",
+        "title": "Approve version {{version}}?",
+        "items_one": "The draft has {{count}} item.",
+        "items_other": "The draft has {{count}} items.",
+        "archives_one": "{{count}} item in force that is not in the draft will be archived.",
+        "archives_other": "{{count}} items in force that are not in the draft will be archived.",
+        "archivesNone": "No item will be archived.",
+        "submit": "Approve and put in force"
+      },
+      "versions": {
+        "title": "Earlier versions",
+        "empty": "No approved version yet.",
+        "version": "Version",
+        "versionN": "Version {{version}}",
+        "status": "Status",
+        "approver": "Approved by",
+        "date": "Date",
+        "items": "Items",
+        "view": "View"
+      },
+      "view": {
+        "title": "Care plan: Version {{version}}",
+        "loading": "Care plan version",
+        "approvedBy": "Approved by {{name}}",
+        "createdBy": "Prepared by {{name}}"
+      }
+    },
+    "g2bAssess": {
+      "switchedOff": "Assessment forms are switched off for this facility. They are switched on under Modules in the facility settings.",
+      "openSettings": "Open facility settings",
+      "rights": "Enter only questions your organisation wrote itself or has the right to use. Do not copy the text of licensed scales.",
+      "disclaimer": "The score and the label are calculated from the form your organisation defined; they do not replace a medical assessment.",
+      "noBand": "no label",
+      "none": "—",
+      "caption": "Assessment forms",
+      "showArchived": "Show archived",
+      "newForm": "New form",
+      "empty": "No forms yet",
+      "emptyBody": "Create the first form with your organisation's own questions.",
+      "versionValue": "v{{version}}",
+      "formName": "{{title}} · v{{version}}",
+      "columns": {
+        "title": "Form",
+        "version": "Version",
+        "status": "Status",
+        "questions": "Questions",
+        "maxScore": "Highest score",
+        "publishedAt": "Published"
+      },
+      "status": {
+        "draft": "Draft",
+        "published": "Published",
+        "archived": "Archived"
+      },
+      "actions": {
+        "edit": "Edit",
+        "newVersion": "New version",
+        "publish": "Publish",
+        "archive": "Archive",
+        "of": "{{action}}: {{title}}"
+      },
+      "editor": {
+        "titleNew": "New form",
+        "titleEdit": "Edit form",
+        "titleVersion": "New version",
+        "versionHint": "Saving opens a draft of the next version; the published version does not change.",
+        "title": "Form name",
+        "description": "Description (optional)",
+        "questions": "Questions",
+        "question": "Question {{n}}",
+        "option": "Option {{option}}",
+        "score": "Score",
+        "scoreOf": "Question {{question}}, option {{option}} score",
+        "removeOption": "Remove question {{question}}, option {{option}}",
+        "removeQuestion": "Remove question {{n}}",
+        "addOption": "Add option",
+        "addOptionTo": "Add option to question {{n}}",
+        "addQuestion": "Add question",
+        "bands": "Score ranges (optional)",
+        "bandsHint": "Your organisation decides which label a total gets in which range.",
+        "addBand": "Add range",
+        "bandMin": "From",
+        "bandMax": "To",
+        "bandLabel": "Label",
+        "bandMinOf": "Range {{n}} lowest score",
+        "bandMaxOf": "Range {{n}} highest score",
+        "bandLabelOf": "Range {{n}} label",
+        "removeBand": "Remove range {{n}}",
+        "maxScore": "Highest score: {{score}}",
+        "sample": "Sample calculation",
+        "sampleFirst": "Always the first option: {{total}} ({{band}})",
+        "sampleHighest": "Always the highest option: {{total}} ({{band}})",
+        "save": "Save draft"
+      },
+      "validation": {
+        "required": "This field is required.",
+        "questionCount": "There must be 1 to 30 questions.",
+        "optionCount": "Each question needs 2 to 8 options.",
+        "score": "Enter a whole number from 0 to 20.",
+        "range": "Enter a range from 0 to 600 whose lowest value is not above its highest.",
+        "overlap": "This range overlaps another range."
+      },
+      "publish": {
+        "title": "Publish “{{title}}”?",
+        "body": "A published form can be used for residents; its questions change only with a new version.",
+        "ack": "Our organisation wrote the questions or has the right to use them."
+      },
+      "archive": {
+        "title": "Archive “{{title}}”?",
+        "body": "An archived form cannot be chosen for new assessments. Earlier assessments stay."
+      },
+      "result": {
+        "score": "Score: {{total}} / {{max}}",
+        "band": "Label: {{label}}"
+      },
+      "view": {
+        "title": "{{title}} · v{{version}}",
+        "loading": "Assessment",
+        "meta": "{{time}} · {{name}}",
+        "answers": "Answers",
+        "answer": "{{label}} ({{score}})",
+        "note": "Note: {{note}}",
+        "void": "Void",
+        "voidYes": "Void assessment",
+        "voidConfirm": "Void this assessment? The record is not deleted; it is marked as voided."
+      },
+      "fill": {
+        "title": "New assessment: {{name}}",
+        "form": "Form",
+        "chooseForm": "Choose a form",
+        "noForms": "There is no published form.",
+        "note": "Note (optional)",
+        "total": "Total: {{total}} / {{max}}",
+        "saved": "Assessment saved."
+      },
+      "resident": {
+        "title": "Assessments",
+        "new": "New assessment",
+        "empty": "No assessments yet.",
+        "caption": "Assessments for {{name}}",
+        "voided": "Voided",
+        "view": "View",
+        "scoreValue": "{{total}} / {{max}}",
+        "columns": {
+          "form": "Form",
+          "score": "Score",
+          "band": "Label",
+          "date": "Date",
+          "assessor": "Assessed by",
+          "state": "State"
+        }
+      }
+    },
+    "g2b": {
+      "switches": {
+        "title": "Modules",
+        "on": "On",
+        "off": "Off",
+        "incidentFamily": { "title": "Telling the family about incidents", "hint": "Whether the family is told is decided for each incident." },
+        "carePlanApproval": { "title": "Care plan approval", "hint": "The care plan changes only through an approved draft." },
+        "assessments": { "title": "Assessment forms", "hint": "Scored forms your organisation writes itself." },
+        "visitorDesk": { "title": "Visitor log on mobile", "hint": "Staff on duty record visitors on their phone." },
+        "careGap": {
+          "title": "Unmarked care alert",
+          "hint": "An alert opens at the chosen hour for care that is not marked.",
+          "time": "Check time",
+          "timeHint": "Between {{min}} and {{max}}, on the facility's clock ({{zone}}).",
+          "saveTime": "Save the hour"
+        }
+      },
+      "returnDate": {
+        "open": "Change return date",
+        "title": "{{name}} · expected return",
+        "field": "New expected return",
+        "hint": "At most {{days}} days ahead. Left empty, the date is removed.",
+        "clear": "Remove the date"
+      },
+      "visitorDesk": {
+        "source": "Source",
+        "sources": { "console": "Console", "mobile": "Mobile" }
+      },
+      "alerts": { "openCare": "Open daily care" },
+      "readiness": {
+        "title": "Needed before switching on",
+        "ok": "done",
+        "missing": "missing",
+        "rows": {
+          "allowed": "Feature opened by Premuri",
+          "ack": "The owner's statement that families were informed",
+          "dpa": "Current data processing agreement",
+          "residents": "Residents with consent",
+          "lastPush": "Last sent"
+        },
+        "ackBy": "{{name}} · {{date}}",
+        "residentCount_one": "{{count}} resident",
+        "residentCount_other": "{{count}} residents",
+        "neverSent": "Not sent yet",
+        "ackText": "I state that we have informed the residents' relatives about the daily summary notification.",
+        "ackSave": "Save the statement",
+        "blocked": "The conditions above must be met before switching on."
+      },
+      "retention": {
+        "title": "Record retention periods",
+        "record": "Record",
+        "period": "Period",
+        "pruneOn": "Expired records are being deleted",
+        "pruneOff": "Automatic deletion is off",
+        "kinds": {
+          "dose_records": "Dose records",
+          "controlled": "Controlled medication book",
+          "handover": "Handover",
+          "orders": "Medication orders",
+          "assessments": "Assessments",
+          "care_plans": "Care plan versions",
+          "incidents": "Incident records",
+          "care_logs": "Daily care records",
+          "visitors": "Visitor log"
+        }
+      }
+    },
+      "g2": {
+        "actions": "Actions",
+        "resident": "Resident",
+        "chooseResident": "Choose a resident",
+        "choose": "Choose",
+        "all": "All",
+        "day": "Day",
+        "from": "From",
+        "to": "To",
+        "month": "Month",
+        "more": "Show more",
+        "print": "Print",
+        "printPdf": "Print / PDF",
+        "csv": "CSV",
+        "save": "Save",
+        "edit": "Edit",
+        "truncated": "The list is too long to show in full; narrow the filter.",
+        "unavailable": "This feature is not open for this organization yet.",
+        "generatedAt": "Generated: {{time}}"
+      },
+      "visitors": {
+        "add": "Visitor entry",
+        "openOnly": "Inside now",
+        "inside": "Inside",
+        "autoClosed": "No exit recorded",
+        "checkOut": "Exit",
+        "empty": "No visitor record for this day.",
+        "emptyOpen": "No visitor is inside right now.",
+        "columns": {
+          "visitor": "Visitor",
+          "resident": "Resident",
+          "in": "Entry",
+          "out": "Exit"
+        },
+        "dialog": {
+          "title": "Visitor entry",
+          "contact": "Registered contact",
+          "otherVisitor": "A visitor who is not registered",
+          "name": "Visitor's full name",
+          "relation": "Relation (optional)",
+          "submit": "Record entry"
+        }
+      },
+      "incidents": {
+        "allKinds": "All kinds",
+        "allStatuses": "All statuses",
+        "add": "Record incident",
+        "open": "Open",
+        "empty": "No incident in this range.",
+        "nobodyNotified": "Nobody was told",
+        "rangeTooLong": "You can choose a range of 92 days at most.",
+        "columns": {
+          "when": "Time",
+          "kind": "Kind",
+          "severity": "Severity",
+          "status": "Status",
+          "notified": "Told",
+          "reporter": "Recorded by"
+        },
+        "kind": {
+          "fall": "Fall",
+          "injury": "Injury",
+          "missing": "Missing",
+          "medication_error": "Medication error",
+          "other": "Other"
+        },
+        "severity": {
+          "minor": "Minor",
+          "moderate": "Moderate",
+          "severe": "Severe"
+        },
+        "place": {
+          "room": "Room",
+          "corridor": "Corridor",
+          "bathroom": "Bathroom",
+          "dining": "Dining hall",
+          "garden": "Garden",
+          "outside": "Outside the facility",
+          "other": "Other"
+        },
+        "notified": {
+          "family": "Family",
+          "doctor": "Doctor",
+          "ambulance": "Ambulance",
+          "manager": "Manager",
+          "police": "Police"
+        },
+        "status": {
+          "open": "Open",
+          "closed": "Closed"
+        },
+        "source": {
+          "mobile": "App",
+          "console": "Console"
+        },
+        "updateKind": {
+          "note": "Note",
+          "notified": "Told",
+          "closed": "Closed",
+          "status_missing": "Status set to Missing",
+          "family_requested": "Family notice requested",
+          "family_sent": "Sent to the family",
+          "family_failed": "Could not be sent to the family",
+          "family_skipped": "Family will not be notified"
+        },
+        "fields": {
+          "occurredAt": "Time of the incident",
+          "place": "Place",
+          "placeNote": "Place detail (optional)",
+          "description": "What happened?",
+          "actionTaken": "What was done? (optional)",
+          "notified": "Told"
+        },
+        "validation": {
+          "occurredAt": "Choose a time that is not in the future and not older than 7 days."
+        },
+        "dialog": {
+          "title": "Record incident",
+          "submit": "Record incident"
+        },
+        "detail": {
+          "title": "Incident: {{name}}",
+          "loading": "Incident",
+          "reportedBy": "Recorded by: {{name}} ({{source}})",
+          "told": "Told: {{who}}",
+          "closed": "{{name}} closed the incident. {{time}}"
+        },
+        "update": {
+          "title": "Update",
+          "body": "Note",
+          "empty": "Write a note or choose somebody who was told.",
+          "submit": "Save update"
+        },
+        "close": {
+          "open": "Close incident",
+          "title": "Close incident",
+          "note": "Closing note",
+          "hint": "Nothing can be added to a closed incident.",
+          "submit": "Close incident"
+        },
+        "report": {
+          "open": "Monthly report",
+          "title": "Incident report, {{month}}",
+          "empty": "No incident in this month.",
+          "noUnit": "No unit",
+          "total": "Total",
+          "severe": "Severe",
+          "note": "The report does not hold the descriptions. Every report is written to the audit log.",
+          "csvTitle": "Download the incident report as CSV",
+          "csvSummary": "The incidents of {{month}}; there is no description column.",
+          "columns": {
+            "when": "Time",
+            "resident": "Resident",
+            "unit": "Unit",
+            "kind": "Kind",
+            "severity": "Severity",
+            "status": "Status",
+            "place": "Place",
+            "actionTaken": "Action taken",
+            "notified": "Told",
+            "reporter": "Recorded by"
+          }
+        },
+        "csv": {
+          "file": "incident-report",
+          "occurredAt": "Time",
+          "resident": "Resident",
+          "unit": "Unit",
+          "kind": "Kind",
+          "severity": "Severity",
+          "status": "Status",
+          "place": "Place",
+          "placeNote": "Place detail",
+          "actionTaken": "Action taken",
+          "notified": "Told",
+          "reporter": "Recorded by",
+          "source": "Source",
+          "updates": "Updates"
+        }
+      },
+      "dailyCare": {
+        "open": "Details",
+        "empty": "No resident to show for this day.",
+        "noPlan": "No plan",
+        "doneOfPlanned": "{{done}} / {{planned}}",
+        "mlOfTarget": "{{total}} / {{target}} ml",
+        "ml": "{{total}} ml",
+        "short_one": "{{count}} not done",
+        "short_other": "{{count}} not done",
+        "noLogs": "No care record for this day.",
+        "voided": "Voided",
+        "category": {
+          "nutrition": "Nutrition",
+          "hygiene": "Hygiene",
+          "mobilization": "Mobilization",
+          "fluid": "Fluid"
+        },
+        "outcome": {
+          "done": "Done",
+          "partial": "Partly done",
+          "refused": "Refused",
+          "not_done": "Not done"
+        },
+        "meal": {
+          "breakfast": "Breakfast",
+          "lunch": "Lunch",
+          "dinner": "Dinner",
+          "snack": "Snack"
+        },
+        "detail": {
+          "title": "Care: {{name}}",
+          "view": "View",
+          "logs": "Records of the day",
+          "plan": "Care plan"
+        },
+        "plan": {
+          "empty": "This resident has no care plan item.",
+          "add": "Add item",
+          "addTitle": "Add care plan item",
+          "editTitle": "Edit care plan item",
+          "archive": "Archive",
+          "archived": "Archived",
+          "category": "Category",
+          "title": "Title",
+          "timesPerDay": "Times a day",
+          "targetMl": "Daily target (ml)",
+          "note": "Note (optional)",
+          "times_one": "{{count}} time a day",
+          "times_other": "{{count}} times a day",
+          "timesInvalid": "Enter a whole number between {{timesMin}} and {{timesMax}}.",
+          "targetInvalid": "Enter a whole number between {{mlMin}} and {{mlMax}}."
+        }
+      },
+      "familySummary": {
+        "title": "Daily summary for the family",
+        "enabled": "Send relatives a daily summary notification",
+        "enabledHint": "While on, the relatives of the residents whose summary is switched on get a notification every day at the chosen hour.",
+        "managersOnly": "Only the owner and managers can change this setting.",
+        "time": "Sending hour",
+        "timeHint": "Between {{min}} and {{max}}, on the facility's clock ({{zone}}).",
+        "timeInvalid": "Choose an hour between {{min}} and {{max}}.",
+        "note": "Before switching this on you need your lawyer's approval and the current version of the staff and family apps.",
+        "resident": "Send this resident's relatives the daily summary",
+        "residentHint": "The summary goes as a notification only; it holds no health detail.",
+        "facilityOff": "The daily summary is off in the facility settings.",
+        "needsConsent": "Switching the summary on needs the resident's consent."
+      },
+      "unitMar": {
+        "open": "Print unit chart",
+        "back": "Back to the medication chart",
+        "title": "{{unit}} medication chart",
+        "noUnit": "Choose a unit on the medication chart to print its chart.",
+        "empty": "No resident in this unit for this day.",
+        "noMedications": "No medication for this day.",
+        "medication": "Medication",
+        "prn": "As needed",
+        "controlled": "Controlled",
+        "disclaimer": "This printout does not replace the official medication book."
+      },
     "serviceType": {
       "residential": "Residential",
       "care": "Care"
@@ -2413,7 +3143,12 @@
       "orders": "Orders",
       "controlled": "Controlled medications",
       "handover": "Handover",
-      "wristbands": "Wristbands"
+      "wristbands": "Wristbands",
+      "incidents": "Incidents",
+      "care": "Daily care",
+      "visitors": "Visitors",
+      "medsPrint": "Unit medication chart",
+      "assessmentForms": "Assessment forms"
     },
     "common": {
       "save": "Save",
@@ -2452,7 +3187,10 @@
       "DOSE_VOID_NOT_OWNER": "Only the person who recorded the dose can undo it.",
       "DOSE_VOID_CONTROLLED": "A witnessed or controlled dose cannot be undone.",
       "RESIDENT_MISMATCH": "The scanned wristband does not belong to this resident, or no wristband was scanned. Scan the resident's wristband and try again.",
-      "WITNESS_INVALID": "The chosen witness is not eligible. Choose someone else who is on duty and has the witness capability."
+      "WITNESS_INVALID": "The chosen witness is not eligible. Choose someone else who is on duty and has the witness capability.",
+      "RESIDENT_NOT_FOUND": "This resident was not found or is no longer in your scope. Refresh the list and try again.",
+      "RESIDENT_STATUS_INVALID": "The resident cannot be moved to this status. Somebody else may have changed it; refresh the list and try again.",
+      "INCIDENT_CLOSED": "This incident is closed; nothing can be added to a closed incident."
     },
     "validation": {
       "required": "This field is required.",
@@ -2519,6 +3257,12 @@
       "out_of_service": "Out of service"
     },
     "occupancy": {
+      "label": {
+        "free": "Free",
+        "reserved": "Reserved",
+        "out": "Out of service"
+      },
+      "ringCaption": "beds occupied",
       "count": "{{occupied}} of {{usable}} beds occupied",
       "reserved_one": "{{count}} reserved",
       "reserved_other": "{{count}} reserved",
@@ -2551,7 +3295,23 @@
       "licensed_other": "Licensed capacity: {{count}}",
       "alertsTitle": "Alerts",
       "noAlerts": "No open alerts.",
-      "toAlerts": "Open alerts"
+      "toAlerts": "Open alerts",
+      "stats": {
+        "label": "Facility summary",
+        "residents": "Residents",
+        "residentsNote": "{{present}} on site · {{away}} away",
+        "rate": "Occupancy",
+        "rateNote": "{{occupied}} / {{usable}} beds",
+        "free": "Free beds",
+        "freeNote_one": "in {{count}} unit",
+        "freeNote_other": "in {{count}} units",
+        "staff": "Staff",
+        "staffNote": "Assigned to units",
+        "onDuty": "On duty",
+        "onDutyNote": "of {{staff}} staff",
+        "alerts": "Open alerts",
+        "alertsNote": "Waiting for attention"
+      }
     },
     "beds": {
       "editStructure": "Edit structure",
@@ -2654,6 +3414,8 @@
       "admit": "Admit a resident",
       "born": "Born {{year}}",
       "noBirthYear": "Birth year missing",
+      "returnAt": "Return: {{time}}",
+      "returnLate": "Return overdue: {{time}}",
       "search": "Search residents",
       "shown_one": "{{count}} resident shown",
       "shown_other": "{{count}} residents shown",
@@ -2929,7 +3691,8 @@
         "minutes": "Length (min)",
         "status": "Status",
         "marks": "Marks"
-      }
+      },
+      "overrun": "Planned time is over"
     },
     "meds": {
       "notice": "This record does not replace the medication register required by regulation.",
@@ -3125,7 +3888,9 @@
         "emptyTitle": "No controlled medications",
         "emptyBody": "Medications whose order is marked controlled, and their registers, are listed here.",
         "emptyUnit": "This unit has no controlled medication. Choose another unit or look at all units.",
-        "truncated": "The list stops at the first 500 medications. Choose a unit to narrow it."
+        "truncated": "The list stops at the first 500 medications. Choose a unit to narrow it.",
+        "mismatch_one": "The book and the stock do not match for {{count}} medication. Open the row marked “Difference” and check the book.",
+        "mismatch_other": "The book and the stock do not match for {{count}} medications. Open the rows marked “Difference” and check the book."
       },
       "book": {
         "title": "Register of {{medication}}",
@@ -3295,6 +4060,15 @@
             "not_expected": "{{count}} not expected",
             "postponed": "{{count}} postponed"
           },
+          "summaryLabel": "Summary of the day",
+          "dayBar": "Doses of the day",
+          "barLabel": "{{given}} given, {{notGiven}} not given, {{pending}} pending, {{late}} late",
+          "kpi": {
+            "given": "Given",
+            "not_given": "Not given",
+            "pending": "Pending",
+            "late": "Late"
+          },
           "alert": {
             "open": "Late round alert open",
             "acknowledged": "Late round alert being handled",
@@ -3378,6 +4152,7 @@
         "notReady": "The mobile app cannot scan wristbands yet; this can be turned on once it can.",
         "notReadyOn": "The mobile app cannot scan wristbands yet: while this stays on, staff cannot record a dose. Turn it off until scanning is ready.",
         "requiredReader": "The organization's owner and managers change this setting.",
+        "appVersionNote": "Scanning a wristband needs the current version of the staff app.",
         "truncated": "The list stops at the first 1000 residents. Choose a unit to narrow it.",
         "emptyTitle": "No residents",
         "emptyBody": "Residents living in the facility are listed here once they are admitted.",
@@ -3464,6 +4239,32 @@
         },
         "notRead": "Not read"
       }
+    },
+    "statusChange": {
+      "open": "Change status",
+      "title": "{{name}}: change status",
+      "current": "Current status: {{status}}",
+      "next": "New status",
+      "choose": "Choose a status",
+      "note": "Note (optional)",
+      "noteHint": "{{used}} / {{max}} characters. The note is written to the resident's event history.",
+      "ends": {
+        "discharged": "The resident's stay is closed and the bed is freed. The resident no longer appears in this list.",
+        "deceased": "The resident's stay is closed as a death and the bed is freed. The resident no longer appears in this list."
+      },
+      "returnAt": "Expected return (optional)",
+      "returnHint": "At most {{days}} days ahead. An alert opens if the return is overdue.",
+      "returnError": {
+        "past": "Choose a time after now.",
+        "tooFar": "You can choose at most {{days}} days ahead."
+      },
+      "returnsWithoutBed": "The resident returns to the facility without a bed. The old bed is not given back; place the resident in a bed from the bed map afterwards.",
+      "submit": "Change status",
+      "submitEnd": {
+        "discharged": "Close stay and free bed",
+        "deceased": "Record death and free bed"
+      },
+      "unavailable": "Changing the status is not switched on for this server yet. Nothing was changed; try again a little later."
     }
   }
 }

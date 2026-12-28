@@ -104,3 +104,9 @@ export function initials(name: string): string {
 const PERSON_SLOTS = 4;
 /** A stable colour slot for a person; the colour is never the only sign of who it is. */
 export const personSlot = (id: string): number => [...id].reduce((sum, char) => sum + char.charCodeAt(0), 0) % PERSON_SLOTS;
+
+/** "Aralık 2026" for a month given as `YYYY-MM` or as a day of it; what was given comes back when it is not a month. */
+export function monthName(month: string, locale: string): string {
+  const at = new Date(`${month.slice(0, 7)}-01T00:00:00Z`);
+  return Number.isNaN(at.getTime()) ? month : new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(at);
+}

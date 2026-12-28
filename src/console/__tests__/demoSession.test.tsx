@@ -203,7 +203,11 @@ describe("the account steps for the shared demo account", () => {
 });
 
 describe("leaving the console", () => {
-  const signOutButton = async () => (await screen.findAllByRole("button", { name: "Çıkış yap" }))[0];
+  /* The way out is in the account menu of the top bar. */
+  const signOutButton = async () => {
+    fireEvent.click(await screen.findByRole("button", { name: /^Kurum ve hesap/ }));
+    return screen.findByRole("menuitem", { name: "Çıkış yap" });
+  };
 
   it("signs a demo visitor out of this tab only and lands on 'the demo has ended'", async () => {
     noteDemoOpened();

@@ -1,3 +1,4 @@
+import { useIsFacilityRail } from "../../hooks/facility/useOrgMix";
 import { Download, FileText, Printer } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -26,6 +27,7 @@ export function PatientReport({ patients, openGroups, initialGroup, words, child
   const [hasError, setHasError] = useState(false);
   const [made, setMade] = useState<Made | null>(null);
   const action = useOrgAction();
+  const isFacility = useIsFacilityRail();
   const pick = (next: () => void) => {
     next();
     setMade(null);
@@ -43,7 +45,7 @@ export function PatientReport({ patients, openGroups, initialGroup, words, child
   return (
     <>
       <section className="pc-card pc-block pc-col-6 pc-noprint" aria-labelledby="report-patient-title">
-        <h2 className="pc-subtitle" id="report-patient-title">{t("reports.patientCard")}</h2>
+        <h2 className="pc-subtitle" id="report-patient-title">{t(isFacility ? "reports.resident.card" : "reports.patientCard")}</h2>
         <form
           className="pc-form"
           noValidate
@@ -52,7 +54,7 @@ export function PatientReport({ patients, openGroups, initialGroup, words, child
             void create();
           }}
         >
-          <SelectField id="report-patient" label={t("schedule.patient")} value={groupId} disabled={action.isPending} error={hasError ? t("reports.pickPatientError") : null} options={[{ value: "", label: t("schedule.pickPatient") }, ...patients.map((patient) => ({ value: patient.groupId ?? "", label: openGroups.has(patient.groupId ?? "") ? patient.displayName : t("schedule.waiting", { name: patient.displayName }), isDisabled: !openGroups.has(patient.groupId ?? "") }))]} onChange={(value) => pick(() => setGroupId(value))} />
+          <SelectField id="report-patient" label={t(isFacility ? "reports.resident.label" : "schedule.patient")} value={groupId} disabled={action.isPending} error={hasError ? t(isFacility ? "reports.resident.pickError" : "reports.pickPatientError") : null} options={[{ value: "", label: t(isFacility ? "reports.resident.pick" : "schedule.pickPatient") }, ...patients.map((patient) => ({ value: patient.groupId ?? "", label: openGroups.has(patient.groupId ?? "") ? patient.displayName : t("schedule.waiting", { name: patient.displayName }), isDisabled: !openGroups.has(patient.groupId ?? "") }))]} onChange={(value) => pick(() => setGroupId(value))} />
           <SelectField id="report-month" label={t("reports.month")} value={month} disabled={action.isPending} options={months.map((value) => ({ value, label: words.monthLabel(value) }))} onChange={(value) => pick(() => setMonth(value))} />
           <div className="pc-actions">
             <Button type="submit" isLoading={action.isPending} loadingLabel={t("reports.preparing")}>

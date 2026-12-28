@@ -1,16 +1,17 @@
-import { Check, CircleAlert, Clock, Info, Lock, Smartphone, WifiOff, type LucideIcon } from "lucide-react";
+import { Check, CircleAlert, Clock, Info, Lock, Smartphone, TriangleAlert, WifiOff, type LucideIcon } from "lucide-react";
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
 import { noticeEnter } from "../../motion";
 
-export type NoticeTone = "info" | "error" | "lock" | "success";
-export type NoticeIcon = "info" | "error" | "lock" | "success" | "clock" | "offline" | "phone";
+export type NoticeTone = "info" | "error" | "lock" | "success" | "warning";
+export type NoticeIcon = "info" | "error" | "lock" | "success" | "warning" | "clock" | "offline" | "phone";
 
 const ICONS: Record<NoticeIcon, LucideIcon> = {
   info: Info,
   error: CircleAlert,
   lock: Lock,
   success: Check,
+  warning: TriangleAlert,
   clock: Clock,
   offline: WifiOff,
   phone: Smartphone,

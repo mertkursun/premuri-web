@@ -12,6 +12,7 @@ import { Segment } from "../../ui/Segment";
 import { EmptyState, LoadError, LoadingState } from "../../ui/states";
 import { MedsNotice, RefreshButton, UnitFilter } from "./MedsBits";
 import { RoundGrid } from "./RoundGrid";
+import { RoundSummary } from "./RoundSummary";
 
 const DAY_LABELS = ["yesterday", "today", "tomorrow"] as const;
 
@@ -74,6 +75,7 @@ function RoundBody({ status, isOneUnit }: { status: RoundStatus; isOneUnit: bool
   return (
     <div className="pc-mar__body">
       {head}
+      <RoundSummary status={status} />
       <RoundGrid status={status} />
       <div className="pc-rounds__notes">
         <p className="pc-caption">{t("facility.meds.rounds.scopeNote")}</p>

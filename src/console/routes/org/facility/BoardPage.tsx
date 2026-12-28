@@ -1,8 +1,9 @@
-import { Building2 } from "lucide-react";
+import { Building2, CircleCheck, Siren } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { BoardStats } from "../../../components/facility/BoardStats";
 import { DutyNowList } from "../../../components/facility/DutyNowList";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
-import { OccupancyBar } from "../../../components/facility/OccupancyBar";
+import { OccupancyRing } from "../../../components/facility/OccupancyRing";
 import { UnitCard } from "../../../components/facility/UnitCard";
 import { EmptyState, LoadError, LoadingState } from "../../../components/ui/states";
 import { facilityHref } from "../../../hooks/facility/useFacility";
@@ -57,10 +58,11 @@ function Board({ facility, facilities }: { facility: Facility; facilities: reado
   const alerts = total?.openAlerts ?? 0;
   return (
     <div className="pc-board">
-      <div className="pc-stack">
+      {total ? <BoardStats total={total} unitCount={units.length} hrefOf={(path) => facilityHref(path, facility, facilities)} /> : null}
+      <div className="pc-stack pc-board__top" data-many={units.length > 2 ? "" : undefined}>
         <section className="pc-card pc-board__total" aria-label={t("facility.board.occupancyTitle")}>
           <h2 className="pc-subtitle">{facility.name}</h2>
-          {total ? <OccupancyBar row={total} /> : null}
+          {total ? <OccupancyRing row={total} /> : null}
           <p className="pc-caption pc-num">{t("facility.board.licensed", { count: facility.capacity })}</p>
         </section>
         <div className="pc-board__units">
@@ -69,11 +71,14 @@ function Board({ facility, facilities }: { facility: Facility; facilities: reado
           ))}
         </div>
       </div>
-      <div className="pc-stack">
+      <div className="pc-stack pc-board__bottom">
         <DutyNowList units={structure.data?.units ?? []} />
         <section className="pc-card pc-dutynow" aria-labelledby="pc-board-alerts">
           <h2 id="pc-board-alerts" className="pc-subtitle">{t("facility.board.alertsTitle")}</h2>
-          <p className={alerts > 0 ? "pc-cell-warning pc-num" : "pc-caption"}>{alerts > 0 ? t("facility.board.openAlerts", { count: alerts }) : t("facility.board.noAlerts")}</p>
+          <div className="pc-softrow" data-tone={alerts > 0 ? "warning" : "success"}>
+            <span className="pc-softrow__icon" aria-hidden="true">{alerts > 0 ? <Siren size={18} /> : <CircleCheck size={18} />}</span>
+            <p className={alerts > 0 ? "pc-cell-warning pc-num" : "pc-caption"}>{alerts > 0 ? t("facility.board.openAlerts", { count: alerts }) : t("facility.board.noAlerts")}</p>
+          </div>
           <ConsoleLink className="pc-link" to={PATHS.alerts}>{t("facility.board.toAlerts")}</ConsoleLink>
         </section>
       </div>

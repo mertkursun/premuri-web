@@ -5,7 +5,7 @@ import { useRowWindow } from "../../hooks/useRowWindow";
 import type { SortState } from "../../lib/overviewModel";
 
 /** Kept equal to --pc-row-h in tokens.css. */
-const ROW_HEIGHTS: Record<Density, number> = { comfortable: 56, compact: 44 };
+const ROW_HEIGHTS: Record<Density, number> = { comfortable: 60, compact: 48 };
 
 export interface Column<T, S extends string = string> {
   id: string;

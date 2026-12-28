@@ -3,7 +3,9 @@ import { motion } from "motion/react";
 import { useTranslation } from "react-i18next";
 import { useGroupDetail } from "../../hooks/orgQueries";
 import type { AlertActions } from "../../hooks/useAlertActions";
+import { useAlertSource } from "../../hooks/useAlertSource";
 import { useOrgScope } from "../../hooks/useOrgScope";
+import { alertRecordLink } from "../../lib/alertRecord";
 import { nextAction } from "../../lib/alertsModel";
 import { alertChipKey, kindOfAlert } from "../../lib/overviewModel";
 import { panelFade } from "../../motion";
@@ -25,8 +27,11 @@ interface AlertDetailProps {
 /** The opened alert. Who is on site comes from the audited group read, so opening it is itself written to the log. */
 export function AlertDetail({ alert, actions, now, nameOf, onClose }: AlertDetailProps) {
   const { t } = useTranslation("console");
-  const { format } = useOrgScope();
+  const { orgId, format } = useOrgScope();
   const action = nextAction(alert);
+  /* The record the alert came from; until it is read, and when it cannot be, the link goes to the list. */
+  const source = useAlertSource(orgId, alert);
+  const record = alertRecordLink(alert.kind, source.data ?? null);
   const patient = alert.patientName ?? t(isFacilityAlertKind(alert.kind) ? "alerts.unitAlert" : "alerts.unknownPatient");
   return (
     <motion.section key={alert.id} className="pc-card pc-alert-detail" aria-label={t("alerts.detail")} variants={panelFade} initial="hidden" animate="shown">
@@ -53,6 +58,11 @@ export function AlertDetail({ alert, actions, now, nameOf, onClose }: AlertDetai
         {alert.groupId ? (
           <ConsoleLink className="pc-btn pc-btn--ghost" to={`${PATHS.patients}/${alert.groupId}`}>
             {t("alerts.openPatient")}
+          </ConsoleLink>
+        ) : null}
+        {record ? (
+          <ConsoleLink className="pc-btn pc-btn--ghost" to={record.href}>
+            {t(record.labelKey)}
           </ConsoleLink>
         ) : null}
       </div>

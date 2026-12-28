@@ -1,0 +1,37 @@
+/* Gaps plan 2B: the facility's own assessment forms (editor, fill dialog, view). */
+.pc-dialog:has(.pc-assess-editor) { width: min(860px, calc(100% - 32px)); }
+
+.pc-assess-bar .pc-actions { margin-inline-start: auto; }
+
+.pc-assess-rights { display: flex; gap: 10px; align-items: flex-start; margin: 0; padding: 10px 12px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); font-size: 0.875rem; line-height: 1.45; }
+.pc-assess-rights svg { flex: none; margin-top: 2px; color: var(--pc-muted); }
+
+.pc-assess-group { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.pc-assess-group > legend, .pc-assess-head h3 { margin: 0; padding: 0; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+.pc-assess-rowend { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.pc-assess-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+.pc-assess-question { display: grid; gap: 10px; padding: 12px 14px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); }
+.pc-assess-question__top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; }
+.pc-assess-row { display: grid; grid-template-columns: minmax(0, 1fr) 96px auto; gap: 8px; align-items: end; }
+.pc-assess-row--band { grid-template-columns: 96px 96px minmax(0, 1fr) auto; }
+.pc-assess-row .pc-field__error, .pc-assess-question__top .pc-field__error { font-size: 0.8125rem; }
+.pc-assess-remove { align-self: end; margin-bottom: 4px; }
+
+.pc-assess-sums { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 10px 12px; border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); font-size: 0.875rem; }
+.pc-assess-sums > * { margin: 0; }
+.pc-assess-sums strong { font-weight: 600; }
+
+.pc-assess-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 16px; }
+.pc-assess-choice { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: 0.9375rem; cursor: pointer; }
+.pc-assess-choice input { width: 18px; height: 18px; margin: 0; accent-color: var(--pc-primary); }
+
+.pc-assess-answers { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.pc-assess-answers > li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 8px 12px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); }
+.pc-assess-answers p { margin: 0; }
+.pc-assess-note { margin: 0; font-size: 0.8125rem; color: var(--pc-muted); line-height: 1.45; }
+
+@media (max-width: 560px) {
+  .pc-assess-row, .pc-assess-row--band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pc-assess-row > :first-child, .pc-assess-row--band > :nth-child(3) { grid-column: 1 / -1; }
+}

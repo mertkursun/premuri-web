@@ -12,7 +12,7 @@ const { orgKindOf } = await import("../hooks/facility/useFacilityKind");
 const HOME = "/console/teams";
 const KIND_LABELS = ["Huzurevi", "Bakım merkezi", "Karma tesis"];
 const withKind = (kind: string, over: Record<string, unknown> = {}) => facilityRow({ kind, seen_deadline: "11:00:00", night_check_time: "23:00:00", module_overrides: {}, ...over });
-const label = () => document.querySelector(".pc-rail__kind");
+const label = () => document.querySelector(".pc-account__trigger .pc-orgkind");
 const modeReads = () => fake.state.reads.filter((table) => table === "organizations").length;
 const facilityReads = () => fake.state.reads.filter((table) => (FACILITY_TABLES as readonly string[]).includes(table));
 const railReady = () => screen.findByText("Tesis", { selector: ".pc-rail__heading" });

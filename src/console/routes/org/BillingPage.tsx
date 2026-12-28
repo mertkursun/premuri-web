@@ -39,7 +39,7 @@ export function BillingPage() {
 
   return (
     <div className="pc-stack">
-      {inForce ? <p className="pc-caption pc-num">{t(inForce.endsOn ? "billing.contract" : "billing.contractOpen", { plan: inForce.planCode, from: format.day(inForce.startsOn), to: inForce.endsOn ? format.day(inForce.endsOn) : "" })}</p> : null}
+      {inForce ? <p className="pc-caption pc-num">{t(inForce.endsOn ? "billing.contract" : "billing.contractOpen", { plan: t(`billing.plan.${inForce.planCode}`, { defaultValue: inForce.planCode }), from: format.day(inForce.startsOn), to: inForce.endsOn ? format.day(inForce.endsOn) : "" })}</p> : null}
       <CurrentUsage title={t("billing.current", { month: monthLabel(estimate.data?.usage?.month ?? current) })} usage={estimate.data?.usage} error={estimate.error} isLoading={estimate.isLoading} onRetry={() => void estimate.refetch()} money={money} number={format.number} />
       <section className="pc-card pc-panel pc-usage-months" aria-labelledby="usage-title">
         <div className="pc-panel__bar">

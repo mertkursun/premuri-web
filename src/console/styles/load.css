@@ -61,7 +61,7 @@
 .pc-notify__panel {
   position: absolute; inset-block-start: calc(100% + 8px); inset-inline-end: 0; z-index: 20; display: grid; gap: 12px;
   width: 420px; max-width: calc(100vw - 32px); max-height: min(70dvh, 640px); padding: 16px; overflow-y: auto; overscroll-behavior: contain;
-  border: 1px solid var(--pc-border); border-radius: var(--pc-radius-panel); background: var(--pc-surface); color: var(--pc-text); box-shadow: var(--pc-shadow-popover);
+  border: 1px solid var(--pc-border); border-radius: var(--pc-radius-card); background: var(--pc-surface-raised); color: var(--pc-text); box-shadow: var(--pc-shadow-popover);
 }
 @media (max-width: 1023px) { .pc-notify__panel { position: fixed; inset-block-start: calc(var(--pc-topbar-h) + 8px); inset-inline: 16px; width: auto; max-width: none; } }
 .pc-notify__list { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }

@@ -1,16 +1,16 @@
-import { Ban, BellRing, Check, CircleDashed, Clock, Minus, TriangleAlert, type LucideIcon } from "lucide-react";
+import { BellRing } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { cellOf, roundColumns, roundKey } from "../../../lib/facility/rounds";
 import { ROUND_MAIN_KEYS, type RoundAlertStatus, type RoundCell, type RoundCountKey, type RoundStatus } from "../../../types/facilityRounds";
 import { Tag } from "../../ui/Tag";
+import { ROUND_COUNT_ICON } from "./roundIcons";
+import { StackedBar } from "./StackedBar";
 
-/** One shape per count: the grid reads without colour. */
-const COUNT_ICON: Record<Exclude<RoundCountKey, "planned">, LucideIcon> = { given: Check, not_given: Ban, pending: CircleDashed, late: TriangleAlert, not_expected: Minus, postponed: Clock };
 const ALERT_TONE: Record<RoundAlertStatus, "danger" | "warning" | "neutral"> = { open: "danger", acknowledged: "warning", resolved: "neutral" };
 
 function Count({ id, count }: { id: Exclude<RoundCountKey, "planned">; count: number }) {
   const { t } = useTranslation("console");
-  const Icon = COUNT_ICON[id];
+  const Icon = ROUND_COUNT_ICON[id];
   return (
     <li className="pc-rounds__count" data-state={id} data-zero={count === 0 ? "" : undefined}>
       <Icon size={14} aria-hidden="true" />
@@ -26,6 +26,7 @@ function RoundCellView({ cell }: { cell: RoundCell | null }) {
   return (
     <ul className="pc-rounds__counts">
       <li className="pc-rounds__planned pc-num">{t("facility.meds.rounds.count.planned", { count: cell.counts.planned })}</li>
+      <li className="pc-rounds__bar"><StackedBar counts={cell.counts} /></li>
       {ROUND_MAIN_KEYS.map((id) => <Count key={id} id={id} count={cell.counts[id]} />)}
       {cell.counts.not_expected > 0 ? <Count id="not_expected" count={cell.counts.not_expected} /> : null}
       {cell.counts.postponed > 0 ? <Count id="postponed" count={cell.counts.postponed} /> : null}

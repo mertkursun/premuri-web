@@ -1,0 +1,283 @@
+{
+  "roles": {
+    "caregiver": "Care staff"
+  },
+  "menu": {
+    "items": {
+      "patients": "Care groups",
+      "patientDetail": "Care group"
+    }
+  },
+  "errors": {
+    "org": {
+      "ORG_STAFF_CONSENT_SUBJECT": "This account is recorded as the person who gave consent in one of the organization's resident groups, so it can't join as staff. The organization must first withdraw that consent or get it from someone else.",
+      "ORG_STEP_RESET_BLOCKED": "This person is an owner or a staff member in another organization, so their two-step verification can't be reset here. They need to write to support@premuri.app.",
+      "ORG_CONSENT_REQUIRED": "This care group has no consent yet. Clinical details stay closed until consent arrives.",
+      "ORG_DPA_REQUIRED": "Before opening a care group, the organization owner needs to accept the data processing agreement in Settings.",
+      "ORG_GROUP_MANAGED": "Your organization manages this care group; this action is available only in the console.",
+      "ORG_ID_IMMUTABLE": "A care group's organization can't be changed.",
+      "ORG_PERSON_PROTECTED": "This person can't be removed from the group: they are the resident, the person who created the group, or the person whose consent was requested or given.",
+      "ORG_SEAT_CONSENT_SUBJECT": "This person gave the resident's consent. Withdraw the consent on the resident group page first, then remove the family access.",
+      "ORG_SEAT_LIMIT": "All care staff seats in your contract are taken. Add seats or turn off a staff member's access.",
+      "ORG_SHIFT_CAREGIVER_NOT_ASSIGNED": "This staff member isn't assigned to this care group. Assign the staff member to the group first.",
+      "ORG_SHIFT_OVERLAP": "This staff member already has a shift at this time. Change the time or edit the other shift.",
+      "PATIENT_EXISTS": "This group already has a resident account. Choose another role."
+    }
+  },
+  "groupRole": {
+    "caregiver": "Care provider",
+    "patient": "Resident"
+  },
+  "manage": {
+    "truncated": "The list reads at most {{max}} records and that limit was reached. Some care groups may not appear here.",
+    "title": "Care group records",
+    "consentTitle": "Care groups awaiting consent",
+    "noMatch": "No care group matches “{{query}}”.",
+    "noneWaiting": "No care group is awaiting consent.",
+    "noneActive": "No active care groups."
+  },
+  "alerts": {
+    "unknownPatient": "Care group",
+    "openPatient": "Open care group",
+    "onSite": "Staff member on duty"
+  },
+  "detail": {
+    "notFound": "Care group not found"
+  },
+  "revoke": {
+    "purge": "Care records stay in the group. If no resident or family member is in the group, care records and files are permanently deleted after 90 days."
+  },
+  "familyInvite": {
+    "roles": {
+      "caregiver": "Family care provider",
+      "patient": "Resident"
+    }
+  },
+  "staff": {
+    "seats": "Care staff seats {{used}} / {{limit}}",
+    "seatsUsed_one": "Care staff seats in use: {{count}}",
+    "seatsUsed_other": "Care staff seats in use: {{count}}",
+    "emptyBody": "Invite care staff and coordinators by email. They appear here once they accept."
+  },
+  "staffDetail": {
+    "group": "Care group",
+    "assignments": "Assigned care groups",
+    "noAssignments": "Not assigned to any care group."
+  },
+  "assign": {
+    "title": "Assign {{name}} to a care group?",
+    "search": "Search resident or reference",
+    "group": "Care group",
+    "none": "No care group is available.",
+    "noMatch": "No care group matches the search.",
+    "pick": "Choose a care group.",
+    "roleHint": {
+      "admin": "Also manages the group's medications and appointments."
+    }
+  },
+  "step": {
+    "about": {
+      "enrolled": "This person opens the organization's residents in the mobile app with a security code.",
+      "missing": "This person has not set up the security code in the mobile app yet. Opening a resident group in the app starts the setup.",
+      "oldApp": "No app version that knows the security code has been seen for this person yet. Ask them to update the app and open a resident group.",
+      "renewing": "This person reset the code and has not set up a new one. Once they do, they wait for your confirmation; until then they can't reach resident information.",
+      "waiting": "This person's code was reset and a new one was set up. They can't reach resident information until someone confirms them."
+    },
+    "waitingBody": "Anyone waiting can't reach resident information. They may be waiting at a resident's side right now.",
+    "joins": {
+      "title": "Recently joined the resident groups",
+      "unnamedPatient": "Resident without a visible name",
+      "removeBody": "{{person}} will no longer see the care information of {{patient}}. They are notified, and this is written to the audit log.",
+      "limits": "Lists people who joined as family or resident since 7 days before the code was reset. People who joined and already left, and groups this staff member no longer works in, are not shown here."
+    },
+    "confirmScope": "Confirming only opens access to your organization's residents; it gives no access to the person's account or password. Your confirmation is written to the audit log.",
+    "confirmed": "{{name}} confirmed. They can open the resident group in the app again."
+  },
+  "familySeats": {
+    "body": "{{name}} can also see these residents because the family invited them. This access is outside the organization's shift and consent rules. The person may be a real relative; ask them or the family before you remove it.",
+    "bodyLeft": "{{name}} has left the organization but can still see these residents because the family invited them. The person may be a real relative; ask the family before you remove it.",
+    "consentFirst": "Gave the consent. Withdraw it on the resident group page first.",
+    "removeBody": "{{name}} will no longer see the care information of {{patient}} as a family member. The person is notified and the action is written to the audit log.",
+    "notice_one": "{{count}} person also has family access to some residents. This access is outside the organization's shift and consent rules; the person may be a real relative. Open the name for details.",
+    "notice_other": "{{count}} people also have family access to some residents. This access is outside the organization's shift and consent rules; they may be real relatives. Open a name for details."
+  },
+  "offboard": {
+    "removeSeatsHint": "The person can no longer see these residents' care information as a family member either. If they really are a relative, the family can invite them again later.",
+    "keepSeatsHint": "Even after leaving the organization the person keeps seeing these residents' care information as a family member. You can remove it later on the staff page.",
+    "doneSeatsRemoved_one": "Organization access was closed for {{name}}; family access in {{count}} resident group was removed too.",
+    "doneSeatsRemoved_other": "Organization access was closed for {{name}}; family access in {{count}} resident groups was removed too.",
+    "familySeats_one": "Family access to {{count}} resident group stays; remove it separately afterwards if needed.",
+    "familySeats_other": "Family access to {{count}} resident groups stays; remove it separately afterwards if needed.",
+    "doneWithSeats_one": "{{name}} no longer has organization access. Family access to {{count}} resident group remains.",
+    "doneWithSeats_other": "{{name}} no longer has organization access. Family access to {{count}} resident groups remains.",
+    "access": "Access to the console and care groups ends right away.",
+    "groups_one": "Removed from {{count}} care group.",
+    "groups_other": "Removed from {{count}} care groups."
+  },
+  "reports": {
+    "patientCard": "Monthly resident status report",
+    "pickPatientError": "Choose a resident.",
+    "orgBody": "One line per resident: doses, check-ins, SOS, visits and shifts. Only groups with consent are included.",
+    "orgMeta_one": "{{month}} · {{count}} resident",
+    "orgMeta_other": "{{month}} · {{count}} residents",
+    "orgEmpty": "No resident to report for this month. There is no group with consent.",
+    "csvSummary": "One line per resident for {{month}}.",
+    "column": {
+      "patient": "Resident"
+    }
+  },
+  "billing": {
+    "patients": "Active residents",
+    "patientMonths": "Billed resident months",
+    "units": "Unit (resident / seat)"
+  },
+  "audit": {
+    "col": {
+      "patient": "Resident"
+    },
+    "action": {
+      "view_group": "Opened resident details",
+      "group_open_mobile": "Opened the resident group on mobile",
+      "patient_create": "Created a resident group",
+      "patient_update": "Edited a resident record",
+      "family_person_remove": "Person removed from a resident group",
+      "patient_import": "Imported residents from a file",
+      "geo_read": "Viewed a resident's location on the map"
+    },
+    "mobileNote": "The server proves when a staff member opened a resident. Which kinds of record they looked at is reported by their app; that report does not prove that nothing else was viewed."
+  },
+  "settings": {
+    "location": {
+      "lead": "The location is read once, only when the staff member taps check-in or check-out; raw coordinates are not stored."
+    },
+    "dpa": {
+      "lead": "The owner must accept the current version before resident groups can be created."
+    },
+    "notify": {
+      "lead": "While the console is open, a new SOS shows a browser notification. It does not name the resident."
+    }
+  },
+  "consentRequest": {
+    "role": {
+      "patient": "Resident",
+      "caregiver": "Family member (care provider) · answers as legal representative"
+    },
+    "how": "The person sees the request in the Premuri app and answers there. If you choose someone other than the resident, make sure they are the legal representative."
+  },
+  "patientEdit": {
+    "open": "Edit resident record",
+    "title": "Edit resident record",
+    "geoStored": "A location is stored for this resident; for security it isn't shown here. To change it, enter the new latitude and longitude. If you leave them empty, the stored location stays.",
+    "geoNone": "No location is stored for this resident. You can enter a latitude and longitude to measure the distance to the address at visit check-in.",
+    "done": "The resident record was updated."
+  },
+  "history": {
+    "emptyPatient": "No assignment or removal is recorded for this resident."
+  },
+  "bulk": {
+    "title": {
+      "select": {
+        "assign": "Select staff and residents",
+        "unassign": "Select the staff and residents to remove assignments from"
+      }
+    },
+    "patients": {
+      "title": "Residents",
+      "search": "Search by resident or organization no.",
+      "all_one": "{{open}} selectable of the {{count}} resident listed",
+      "all_other": "{{open}} selectable of the {{count}} residents listed",
+      "empty": "No residents can be assigned. Residents with active consent are listed here.",
+      "noMatch": "No residents match this search and filter."
+    },
+    "staffMeta_one": "{{count}} resident",
+    "staffMeta_other": "{{count}} residents",
+    "truncated_one": "Only the first {{count}} resident is listed. Assign a resident that is not listed from its own page.",
+    "truncated_other": "Only the first {{count}} residents are listed. Assign a resident that is not listed from its own page.",
+    "summary": "{{members}} staff × {{patients}} residents = {{pairs}} pairs · at most {{max}}",
+    "problem": {
+      "empty": "Select at least one staff member and one resident first."
+    },
+    "col": {
+      "patient": "Resident"
+    },
+    "reason": {
+      "PLAN_LIMIT_CAREGIVERS": {
+        "help": "This resident's staff limit is reached. Remove a person first.",
+        "helpCounted": "This resident has {{current}} / {{limit}} staff. Remove a person first."
+      }
+    },
+    "preview": {
+      "unassignNote": "{{removed}} assignments will be removed · {{shifts}} upcoming shifts will be cancelled. These people will lose access to these residents' data."
+    }
+  },
+  "teams": {
+    "emptyBody": "A team brings together the staff who work together and the residents they care for. Create a team, then assign it in one step.",
+    "emptyBodyReader": "A team brings together the staff who work together and the residents they care for. Teams are created by the owner and managers.",
+    "col": {
+      "patients": "Residents"
+    },
+    "patientsTitle_one": "Residents · {{count}}",
+    "patientsTitle_other": "Residents · {{count}}",
+    "editPatients": "Edit residents",
+    "noPatients": "This team has no residents yet.",
+    "memberGapLabel": "Assigned to {{assigned}} of {{total}} residents",
+    "applyEmpty": {
+      "patients": "This team has no residents yet. Add residents first."
+    },
+    "pick": {
+      "patientsTitle": "{{name}} · edit residents",
+      "noPatients": "No residents can be added to the team."
+    },
+    "flash": {
+      "patients": "Residents of the {{name}} team were updated."
+    }
+  },
+  "load": {
+    "col": {
+      "patients": "Residents"
+    },
+    "reason": {
+      "patients": "number of residents"
+    },
+    "noShifts": "No shifts are planned, so the level is calculated from the number of residents only.",
+    "thresholds": {
+      "summary": "Weekly shifts above {{hoursHigh}} h are High, above {{hoursOver}} h Over · Residents {{patientsHigh}} / {{patientsOver}} · Night share {{night}}% ({{nightFrom}}–{{nightTo}}) · at least {{rest}} h rest. The numbers come from work records only.",
+      "patientsHigh": {
+        "label": "Residents · High",
+        "unit": "residents ({{min}}–{{max}})"
+      },
+      "patientsOver": {
+        "label": "Residents · Over",
+        "unit": "residents ({{min}}–{{max}})"
+      }
+    }
+  },
+  "notify": {
+    "all": {
+      "lead": "Everything the notification rules sent to anyone in the organization. Rows carry no resident name, medication name or note."
+    }
+  },
+  "lines": {
+    "lead": "The number your organization answers around the clock. Residents and their families see it above their emergency contacts.",
+    "rule": "When both a team line and the general line apply to a resident, the team line is shown.",
+    "closeBody_one": "The line leaves the families' phones in {{formatted}} resident group at once. You can open it again whenever you want.",
+    "closeBody_other": "The line leaves the families' phones in {{formatted}} resident groups at once. You can open it again whenever you want.",
+    "col": {
+      "groups": "Resident groups showing it"
+    }
+  },
+  "contacts": {
+    "closedBody": "Open the card to see the organization emergency line this resident group sees. The family's emergency contacts are not shown in the console. Every opening is written to the audit log.",
+    "lockedBody": "You can open this card when the resident or their legal representative gives consent.",
+    "noLine": "No organization emergency line is defined for this resident group."
+  },
+  "schedule": {
+    "patient": "Resident",
+    "pickPatient": "Choose a resident",
+    "unknownPatient": "Resident not on record",
+    "goneCarer": "Staff member with a deleted account"
+  },
+  "visits": {
+    "allPatients": "All residents"
+  }
+}

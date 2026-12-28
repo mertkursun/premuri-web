@@ -1,0 +1,283 @@
+{
+  "roles": {
+    "caregiver": "Bakım personeli"
+  },
+  "menu": {
+    "items": {
+      "patients": "Sakin grupları",
+      "patientDetail": "Sakin grubu"
+    }
+  },
+  "errors": {
+    "org": {
+      "ORG_STAFF_CONSENT_SUBJECT": "Bu hesap, kurumun bir sakin grubunda rızayı veren kişi olarak kayıtlı; bu yüzden personel olarak katılamaz. Kurumunuz önce o rızayı geri almalı ya da başka birinden almalıdır.",
+      "ORG_STEP_RESET_BLOCKED": "Bu kişi başka bir kurumda kurum sahibi ya da personel olduğu için iki adımlı doğrulaması buradan sıfırlanamaz. Kişi support@premuri.app adresine yazmalıdır.",
+      "ORG_CONSENT_REQUIRED": "Bu sakin grubunun rızası henüz yok. Rıza gelene kadar klinik bilgiler kapalı.",
+      "ORG_DPA_REQUIRED": "Sakin grubu açmadan önce kurum sahibinin veri işleme sözleşmesini Ayarlar'dan onaylaması gerekir.",
+      "ORG_GROUP_MANAGED": "Bu sakin grubunu kurum yönetiyor; bu işlem yalnız konsoldan yapılır.",
+      "ORG_ID_IMMUTABLE": "Sakin grubunun kurum bağı değiştirilemez.",
+      "ORG_PERSON_PROTECTED": "Bu kişi gruptan çıkarılamaz: sakinin kendisi, grubu kuran kişi ya da rızası istenen veya alınan kişi.",
+      "ORG_SEAT_CONSENT_SUBJECT": "Bu kişi sakinin rızasını veren kişi. Önce sakin grubu sayfasından rızayı geri alın, sonra aile erişimini kaldırın.",
+      "ORG_SEAT_LIMIT": "Sözleşmenizdeki bakım personeli koltukları doldu. Koltuk sayısını artırın ya da bir personelin erişimini kapatın.",
+      "ORG_SHIFT_CAREGIVER_NOT_ASSIGNED": "Bu personel bu sakin grubuna atanmamış. Önce personeli gruba atayın.",
+      "ORG_SHIFT_OVERLAP": "Bu personelin bu saatte başka bir vardiyası var. Saati değiştirin ya da diğer vardiyayı düzenleyin.",
+      "PATIENT_EXISTS": "Bu grupta zaten bir sakin hesabı var. Başka bir rol seçin."
+    }
+  },
+  "groupRole": {
+    "caregiver": "Bakım veren",
+    "patient": "Sakin"
+  },
+  "manage": {
+    "truncated": "Liste en çok {{max}} kayıt okur ve bu sınıra ulaşıldı. Bazı sakin grupları burada görünmüyor olabilir.",
+    "title": "Sakin grubu kayıtları",
+    "consentTitle": "Rıza bekleyen sakin grupları",
+    "noMatch": "“{{query}}” ile eşleşen sakin grubu yok.",
+    "noneWaiting": "Rıza bekleyen sakin grubu yok.",
+    "noneActive": "Etkin sakin grubu yok."
+  },
+  "alerts": {
+    "unknownPatient": "Sakin grubu",
+    "openPatient": "Sakin grubunu aç",
+    "onSite": "Görevdeki personel"
+  },
+  "detail": {
+    "notFound": "Sakin grubu bulunamadı"
+  },
+  "revoke": {
+    "purge": "Bakım kayıtları grupta kalır. Grupta sakin ya da aileden kimse yoksa bakım kayıtları ve dosyalar 90 gün sonra kalıcı olarak silinir."
+  },
+  "familyInvite": {
+    "roles": {
+      "caregiver": "Aileden bakım veren",
+      "patient": "Sakin"
+    }
+  },
+  "staff": {
+    "seats": "Bakım personeli koltuğu {{used}} / {{limit}}",
+    "seatsUsed_one": "Kullanılan bakım personeli koltuğu: {{count}}",
+    "seatsUsed_other": "Kullanılan bakım personeli koltuğu: {{count}}",
+    "emptyBody": "Bakım personelini ve koordinatörleri e-postayla davet edin. Kabul ettiklerinde burada görünürler."
+  },
+  "staffDetail": {
+    "group": "Sakin grubu",
+    "assignments": "Atandığı sakin grupları",
+    "noAssignments": "Atandığı sakin grubu yok."
+  },
+  "assign": {
+    "title": "{{name}} bir sakin grubuna atansın mı?",
+    "search": "Sakin ya da kurum no ara",
+    "group": "Sakin grubu",
+    "none": "Atanabilecek sakin grubu yok.",
+    "noMatch": "Aramayla eşleşen sakin grubu yok.",
+    "pick": "Bir sakin grubu seçin.",
+    "roleHint": {
+      "admin": "Bakım işlerine ek olarak grubun ilaç ve randevularını yönetir."
+    }
+  },
+  "step": {
+    "about": {
+      "enrolled": "Kişi mobil uygulamada kurumun sakinlerine güvenlik koduyla giriyor.",
+      "missing": "Kişi mobil uygulamada güvenlik kodunu henüz kurmadı. Uygulamada bir sakin grubunu açınca adım adım kurabilir.",
+      "oldApp": "Güvenlik kodunu bilen uygulama sürümü bu kişide henüz görülmedi. Uygulamayı güncelleyip bir sakin grubunu açmasını isteyin.",
+      "renewing": "Kişi kodunu sıfırladı ve yenisini kurmadı. Kurunca onayınızı bekler; o zamana kadar sakinlerin bilgilerine ulaşamaz.",
+      "waiting": "Kişinin kodu sıfırlandı ve yenisi kuruldu. Biri onaylayana kadar sakinlerin bilgilerine ulaşamaz."
+    },
+    "waitingBody": "Onay bekleyen kişi sakinlerin bilgilerine ulaşamaz. Şu anda bir sakinin başında bekliyor olabilir.",
+    "joins": {
+      "title": "Sakin gruplarına son katılanlar",
+      "unnamedPatient": "Adı görünmeyen sakin",
+      "removeBody": "{{person}}, {{patient}} adlı sakinin bakım bilgilerini artık göremez. Kişiye bildirim gider ve işlem denetim kaydına yazılır.",
+      "limits": "Kod sıfırlanmadan 7 gün öncesinden bu yana aile ya da sakin olarak katılanlar listelenir. Katılıp ayrılmış kişiler ve bu personelin artık görevli olmadığı gruplar burada görünmez."
+    },
+    "confirmScope": "Onay yalnız kurumunuzun sakinlerine erişimi açar; kişinin hesabına ya da şifresine erişim vermez. Onayınız denetim kaydına yazılır.",
+    "confirmed": "{{name}} onaylandı. Uygulamada sakin grubunu yeniden açabilir."
+  },
+  "familySeats": {
+    "body": "{{name}} bu sakinlere ailenin davetiyle de erişiyor. Bu erişim kurumun vardiya ve rıza kurallarının dışındadır. Kişi gerçekten bir yakın olabilir; kaldırmadan önce kendisine ya da aileye sorun.",
+    "bodyLeft": "{{name}} kurumdan ayrıldı ama bu sakinlere ailenin davetiyle erişmeye devam ediyor. Kişi gerçekten bir yakın olabilir; kaldırmadan önce aileye sorun.",
+    "consentFirst": "Rızayı veren kişi. Önce sakin grubu sayfasından rızayı geri alın.",
+    "removeBody": "{{name}}, {{patient}} adlı sakinin bakım bilgilerini aile üyesi olarak artık göremez. Kişiye bildirim gider ve işlem denetim kaydına yazılır.",
+    "notice_one": "{{count}} kişinin bazı sakinlere aile erişimi de var. Bu erişim kurumun vardiya ve rıza kurallarının dışındadır; kişi gerçekten bir yakın olabilir. Ayrıntı için adını açın.",
+    "notice_other": "{{count}} kişinin bazı sakinlere aile erişimi de var. Bu erişim kurumun vardiya ve rıza kurallarının dışındadır; kişiler gerçekten birer yakın olabilir. Ayrıntı için adlarını açın."
+  },
+  "offboard": {
+    "removeSeatsHint": "Kişi bu sakinlerin bakım bilgilerini aile üyesi olarak da göremez. Gerçekten bir yakınsa aile onu sonra yeniden davet edebilir.",
+    "keepSeatsHint": "Kişi kurumdan ayrılsa da bu sakinlerin bakım bilgilerini aile üyesi olarak görmeye devam eder. Sonra personel sayfasından kaldırabilirsiniz.",
+    "doneSeatsRemoved_one": "{{name}} için kurum erişimi kapatıldı; {{count}} sakin grubundaki aile erişimi de kaldırıldı.",
+    "doneSeatsRemoved_other": "{{name}} için kurum erişimi kapatıldı; {{count}} sakin grubundaki aile erişimi de kaldırıldı.",
+    "familySeats_one": "{{count}} sakin grubundaki aile erişimi kapanmaz; gerekiyorsa sonra ayrıca kaldırın.",
+    "familySeats_other": "{{count}} sakin grubundaki aile erişimi kapanmaz; gerekiyorsa sonra ayrıca kaldırın.",
+    "doneWithSeats_one": "{{name}} için kurum erişimi kapatıldı. {{count}} sakin grubunda aile erişimi sürüyor.",
+    "doneWithSeats_other": "{{name}} için kurum erişimi kapatıldı. {{count}} sakin grubunda aile erişimi sürüyor.",
+    "access": "Konsol ve sakin grubu erişimi hemen kapanır.",
+    "groups_one": "{{count}} sakin grubundan çıkarılacak.",
+    "groups_other": "{{count}} sakin grubundan çıkarılacak."
+  },
+  "reports": {
+    "patientCard": "Sakin aylık durum raporu",
+    "pickPatientError": "Bir sakin seçin.",
+    "orgBody": "Sakin başına bir satır: doz, İyiyim, SOS, ziyaret ve vardiya. Yalnız rızası olan gruplar yer alır.",
+    "orgMeta_one": "{{month}} · {{count}} sakin",
+    "orgMeta_other": "{{month}} · {{count}} sakin",
+    "orgEmpty": "Bu ay için raporlanacak sakin yok. Rızası olan grup bulunmuyor.",
+    "csvSummary": "{{month}} için sakin başına bir satır.",
+    "column": {
+      "patient": "Sakin"
+    }
+  },
+  "billing": {
+    "patients": "Aktif sakin",
+    "patientMonths": "Faturalanan sakin-ayı",
+    "units": "Birim (sakin / koltuk)"
+  },
+  "audit": {
+    "col": {
+      "patient": "Sakin"
+    },
+    "action": {
+      "view_group": "Sakin detayını açtı",
+      "group_open_mobile": "Sakin grubunu mobilde açtı",
+      "patient_create": "Sakin grubu açtı",
+      "patient_update": "Sakin kaydını düzenledi",
+      "family_person_remove": "Kişi sakin grubundan çıkarıldı",
+      "patient_import": "Sakinleri dosyadan içe aktardı",
+      "geo_read": "Sakin konumunu haritada görüntüledi"
+    },
+    "mobileNote": "Sunucu, personelin sakini ne zaman açtığını kanıtlar. Hangi tür kayda baktığını ise personelin uygulaması bildirir; bu bildirim, başka bir kayda bakılmadığını kanıtlamaz."
+  },
+  "settings": {
+    "location": {
+      "lead": "Personelin konumu yalnız giriş ya da çıkış düğmesine bastığında bir kez okunur; ham koordinat saklanmaz."
+    },
+    "dpa": {
+      "lead": "Sakin grubu açmadan önce kurum sahibinin güncel sürümü onaylaması gerekir."
+    },
+    "notify": {
+      "lead": "Konsol açıkken yeni bir SOS gelince tarayıcı bildirimi gösterilir. Bildirimde sakin adı yazmaz."
+    }
+  },
+  "consentRequest": {
+    "role": {
+      "patient": "Sakin",
+      "caregiver": "Aile üyesi (bakım veren) · yasal temsilci olarak yanıtlar"
+    },
+    "how": "Seçtiğiniz kişi isteği Premuri uygulamasında görür ve orada yanıtlar. Sakin dışında birini seçerseniz yasal temsilci olduğundan emin olun."
+  },
+  "patientEdit": {
+    "open": "Sakin kaydını düzenle",
+    "title": "Sakin kaydını düzenle",
+    "geoStored": "Bu sakin için konum kayıtlı; güvenlik nedeniyle burada gösterilmez. Değiştirmek için yeni enlem ve boylamı girin. Boş bırakırsanız kayıtlı konum değişmez.",
+    "geoNone": "Bu sakin için konum kayıtlı değil. Ziyaret girişinde adrese uzaklığı hesaplamak için enlem ve boylam girebilirsiniz.",
+    "done": "Sakin kaydı güncellendi."
+  },
+  "history": {
+    "emptyPatient": "Bu sakin için kayıtlı atama ya da kaldırma yok."
+  },
+  "bulk": {
+    "title": {
+      "select": {
+        "assign": "Personel ve sakin seçin",
+        "unassign": "Ataması kaldırılacak personel ve sakinleri seçin"
+      }
+    },
+    "patients": {
+      "title": "Sakinler",
+      "search": "Sakin ya da kurum no ara",
+      "all_one": "Listelenen {{count}} sakinden seçilebilen {{open}} sakin",
+      "all_other": "Listelenen {{count}} sakinden seçilebilen {{open}} sakin",
+      "empty": "Atanabilecek sakin yok. Rızası etkin sakin olduğunda burada listelenir.",
+      "noMatch": "Bu aramaya ve süzgece uyan sakin yok."
+    },
+    "staffMeta_one": "{{count}} sakin",
+    "staffMeta_other": "{{count}} sakin",
+    "truncated_one": "Yalnız ilk {{count}} sakin listeleniyor. Listede olmayan sakini kendi sayfasından atayabilirsiniz.",
+    "truncated_other": "Yalnız ilk {{count}} sakin listeleniyor. Listede olmayan sakini kendi sayfasından atayabilirsiniz.",
+    "summary": "{{members}} personel × {{patients}} sakin = {{pairs}} çift · en çok {{max}}",
+    "problem": {
+      "empty": "Önce en az bir personel ve bir sakin seçin."
+    },
+    "col": {
+      "patient": "Sakin"
+    },
+    "reason": {
+      "PLAN_LIMIT_CAREGIVERS": {
+        "help": "Bu sakinde personel tavanı dolu. Önce bir kişiyi çıkarın.",
+        "helpCounted": "Bu sakinde {{current}} / {{limit}} personel var. Önce bir kişiyi çıkarın."
+      }
+    },
+    "preview": {
+      "unassignNote": "{{removed}} atama kaldırılacak · {{shifts}} gelecek vardiya iptal edilecek. Kişiler bu sakinlerin verisine erişemez."
+    }
+  },
+  "teams": {
+    "emptyBody": "Ekip, birlikte çalışan personeli ve baktıkları sakinleri bir araya getirir. Bir ekip kurun, sonra tek işlemle atayın.",
+    "emptyBodyReader": "Ekip, birlikte çalışan personeli ve baktıkları sakinleri bir araya getirir. Ekipleri kurum sahibi ve yöneticiler kurar.",
+    "col": {
+      "patients": "Sakin"
+    },
+    "patientsTitle_one": "Sakinler · {{count}}",
+    "patientsTitle_other": "Sakinler · {{count}}",
+    "editPatients": "Sakinleri düzenle",
+    "noPatients": "Bu ekipte henüz sakin yok.",
+    "memberGapLabel": "{{total}} sakinden {{assigned}} sakine atanmış",
+    "applyEmpty": {
+      "patients": "Bu ekipte henüz sakin yok. Önce sakin ekleyin."
+    },
+    "pick": {
+      "patientsTitle": "{{name}} · sakinleri düzenle",
+      "noPatients": "Ekibe eklenebilecek sakin yok."
+    },
+    "flash": {
+      "patients": "{{name}} ekibinin sakinleri güncellendi."
+    }
+  },
+  "load": {
+    "col": {
+      "patients": "Sakin"
+    },
+    "reason": {
+      "patients": "sakin sayısı"
+    },
+    "noShifts": "Vardiya planlanmadığı için düzey yalnız sakin sayısından hesaplanır.",
+    "thresholds": {
+      "summary": "Haftalık vardiya {{hoursHigh}} sa üstü Yüksek, {{hoursOver}} sa üstü Aşırı · Sakin {{patientsHigh}} / {{patientsOver}} · Gece payı %{{night}} ({{nightFrom}}–{{nightTo}}) · en az {{rest}} sa dinlenme. Sayılar yalnız iş kayıtlarından hesaplanır.",
+      "patientsHigh": {
+        "label": "Sakin sayısı · Yüksek",
+        "unit": "sakin ({{min}}–{{max}})"
+      },
+      "patientsOver": {
+        "label": "Sakin sayısı · Aşırı",
+        "unit": "sakin ({{min}}–{{max}})"
+      }
+    }
+  },
+  "notify": {
+    "all": {
+      "lead": "Bildirim kurallarının kurumdaki herkese gönderdikleri. Satırlarda sakin adı, ilaç adı ve not bulunmaz."
+    }
+  },
+  "lines": {
+    "lead": "Kurumunuzun 7/24 ulaşılan numarası. Sakin ve ailesinin telefonunda acil kişilerin üstünde görünür.",
+    "rule": "Bir sakinde hem ekip hattı hem genel hat geçerliyse ekip hattı gösterilir.",
+    "closeBody_one": "Hat, {{formatted}} sakin grubunda ailelerin telefonundan hemen kalkar. İstediğinizde yeniden açabilirsiniz.",
+    "closeBody_other": "Hat, {{formatted}} sakin grubunda ailelerin telefonundan hemen kalkar. İstediğinizde yeniden açabilirsiniz.",
+    "col": {
+      "groups": "Göründüğü sakin grubu"
+    }
+  },
+  "contacts": {
+    "closedBody": "Bu sakin grubunun gördüğü kurum acil hattını görmek için açın. Ailenin acil kişileri panelde görünmez. Her açış denetim kaydına yazılır.",
+    "lockedBody": "Sakin ya da yasal temsilcisi rıza verdiğinde bu kartı açabilirsiniz.",
+    "noLine": "Bu sakin grubu için tanımlı bir kurum acil hattı yok."
+  },
+  "schedule": {
+    "patient": "Sakin",
+    "pickPatient": "Sakin seçin",
+    "unknownPatient": "Kayıtta olmayan sakin",
+    "goneCarer": "Hesabı silinen personel"
+  },
+  "visits": {
+    "allPatients": "Tüm sakinler"
+  }
+}

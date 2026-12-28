@@ -6,9 +6,9 @@ export function LiveStatus() {
   const { t } = useTranslation("console");
   const { state } = useLiveAlerts();
   return (
-    <p className={`pc-live pc-live--${state}`} role="status">
+    <span className={`pc-live pc-live--${state}`} role="status">
       <span className="pc-live__dot" aria-hidden="true" />
-      {t(`live.${state}`)}
-    </p>
+      <span className="pc-live__label">{t(`live.${state}`)}</span>
+    </span>
   );
 }

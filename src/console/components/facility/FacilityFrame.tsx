@@ -46,7 +46,7 @@ export function FacilityFrame({ actions, children }: FacilityFrameProps) {
     ) : null;
   const bar = actions?.(facility);
   return (
-    <div className="pc-stack">
+    <div className="pc-stack pc-facility">
       {chooser || bar ? (
         <div className="pc-pagebar">
           {chooser ?? <span />}

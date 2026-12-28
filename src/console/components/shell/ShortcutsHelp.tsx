@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useIsFacilityRail } from "../../hooks/facility/useOrgMix";
 import { useDisplayPreferences } from "../../hooks/preferences";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
@@ -17,6 +18,9 @@ export function ShortcutsHelp() {
   const { t } = useTranslation("console");
   const { hasShortcuts } = useDisplayPreferences();
   const [isOpen, setIsOpen] = useState(false);
+  /* The shift plan is not in the rail of a facility without home-care patients: its keys are not listed there. */
+  const isFacilityRail = useIsFacilityRail();
+  const groups = Object.entries(GROUPS).filter(([group]) => !(isFacilityRail && group === "schedule"));
   useEffect(() => {
     if (!hasShortcuts) return undefined;
     const onKey = (event: KeyboardEvent) => {
@@ -34,7 +38,7 @@ export function ShortcutsHelp() {
   if (!isOpen) return null;
   return (
     <Dialog title={t("shortcuts.title")} onClose={() => setIsOpen(false)}>
-      {Object.entries(GROUPS).map(([group, items]) => (
+      {groups.map(([group, items]) => (
         <section key={group} className="pc-shortcuts" aria-label={t(`shortcuts.${group}`)}>
           <h3 className="pc-caption">{t(`shortcuts.${group}`)}</h3>
           <dl>

@@ -21,6 +21,7 @@ import "./styles/data.css";
 import "./styles/screens.css";
 import "./styles/schedule.css";
 import "./styles/records.css";
+import "./styles/gaps2.css";
 import "./styles/settings.css";
 import "./styles/teams.css";
 import "./styles/load.css";

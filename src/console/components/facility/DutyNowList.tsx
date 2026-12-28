@@ -1,11 +1,13 @@
+import { TimerOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useOpenDuty } from "../../hooks/facility/queries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useStaffNames } from "../../hooks/useStaffNames";
-import { dutyLengthMs } from "../../lib/facility/duty";
+import { dutyLengthMs, isOverrun } from "../../lib/facility/duty";
 import type { Unit } from "../../types/facility";
 import { Avatar } from "../ui/Avatar";
+import { Tag } from "../ui/Tag";
 import { LoadError, LoadingState } from "../ui/states";
 
 /** Who is on duty now, by unit: the open duty sessions of this facility's units. */
@@ -35,6 +37,7 @@ export function DutyNowList({ units }: { units: readonly Unit[] }) {
                   <span className="pc-cell-sub pc-num">
                     {units.find((unit) => unit.id === session.unitId)?.name} · {t("facility.board.since", { time: format.time(session.startedAt), length: format.duration(dutyLengthMs(session, now)) })}
                   </span>
+                  {isOverrun(session, now) ? <Tag tone="warning"><TimerOff size={14} aria-hidden="true" />{t("facility.duty.overrun")}</Tag> : null}
                 </span>
               </li>
             );

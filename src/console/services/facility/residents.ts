@@ -1,8 +1,8 @@
-import { CONSENT_STATES, GENDERS, RESIDENT_STATUSES, type ContactInput, type FamilyView, type Gender, type MoveReason, type Resident, type ResidentContact, type UnitOverview } from "../../types/facility";
+import { CONSENT_STATES, GENDERS, RESIDENT_STATUSES, type ContactInput, type FamilyView, type Gender, type MoveReason, type Resident, type ResidentContact, type ResidentStatus, type UnitOverview } from "../../types/facility";
 import { isRow, list, num, oneOf, run, str, strict, type Row } from "../call";
 import type { OrgResult } from "../orgSession";
 import { getSupabase } from "../supabase";
-import { anything, idOf, runFacility } from "./call";
+import { anything, idOf, runFacility, runFacilityMed } from "./call";
 
 /** Residents of a facility (CARE-HOME-API §3). The list writes one audit row per request: read it once, never on a timer. */
 export function parseResident(r: Row): Resident | null {
@@ -69,6 +69,67 @@ export const updateResident = (orgPatientId: string, patch: ResidentPatch): Prom
 
 export const moveResident = (orgPatientId: string, bedId: string, reason: MoveReason): Promise<OrgResult<true>> =>
   runFacility(() => getSupabase().rpc("org_resident_move", { p_org_patient_id: orgPatientId, p_bed_id: bedId, p_reason_code: reason }), anything);
+
+export interface StatusChange { isChanged: boolean; status: ResidentStatus }
+function parseStatusChange(data: unknown): StatusChange | null {
+  if (!isRow(data)) return null;
+  const status = oneOf(RESIDENT_STATUSES, data.resident_status);
+  const outcome = oneOf(["ok", "unchanged"] as const, data.status);
+  return status && outcome ? { isChanged: outcome === "ok", status } : null;
+}
+/**
+ * A resident leaves, comes back, or the stay ends (20270201000031). Discharge and death free the bed; a resident taken
+ * back from "deceased" returns without one. A server that does not have the function yet fails this one call only:
+ * the pages of the earlier migrations stay.
+ */
+export const setResidentStatus = (orgPatientId: string, status: ResidentStatus, note: string | null, expectedReturnAt: string | null = null): Promise<OrgResult<StatusChange>> =>
+  runFacilityMed(
+    /* The fourth parameter (20270201000033) is sent only with a date: a server without it keeps taking the call of three. */
+    () => getSupabase().rpc("org_resident_set_status", { p_org_patient_id: orgPatientId, p_status: status, p_note: note, ...(expectedReturnAt ? { p_expected_return_at: expectedReturnAt } : {}) }),
+    parseStatusChange,
+  );
+
+/** The event that took a resident out, by status (the rule of `org_overdue_returns`). */
+const OUT_KINDS = { on_leave: "leave_out", in_hospital: "hospital_out" } as const;
+export type AwayStatus = keyof typeof OUT_KINDS;
+export const isAway = (status: ResidentStatus): status is AwayStatus => status in OUT_KINDS;
+
+/**
+ * When the residents who are out are expected back: the newest "out" event of each, of the kind their status says,
+ * unless a `return_change` was written after it (CARE-HOME-API §13.2), which then counts, an emptied date included.
+ * Rows arrive newest first; a resident with no date in force is not in the answer.
+ */
+export const RETURN_CHANGE_KIND = "return_change";
+export function expectedReturns(rows: unknown, away: ReadonlyMap<string, AwayStatus>): Map<string, string> {
+  const seen = new Set<string>();
+  const changed = new Map<string, string | null>();
+  const found = new Map<string, string>();
+  for (const row of Array.isArray(rows) ? rows : []) {
+    if (!isRow(row)) continue;
+    const id = str(row.org_patient_id);
+    const status = id ? away.get(id) : undefined;
+    if (!id || !status || seen.has(id)) continue;
+    if (row.kind === RETURN_CHANGE_KIND) {
+      if (!changed.has(id)) changed.set(id, str(row.expected_return_at));
+      continue;
+    }
+    if (row.kind !== OUT_KINDS[status]) continue;
+    seen.add(id);
+    const at = changed.has(id) ? changed.get(id) : str(row.expected_return_at);
+    if (at) found.set(id, at);
+  }
+  return found;
+}
+const RETURN_ROWS_MAX = 1000;
+export const fetchExpectedReturns = (away: ReadonlyMap<string, AwayStatus>): Promise<OrgResult<Map<string, string>>> =>
+  run(
+    () => getSupabase().from("org_resident_events").select("org_patient_id, kind, expected_return_at, occurred_at").in("org_patient_id", [...away.keys()]).in("kind", [...Object.values(OUT_KINDS), RETURN_CHANGE_KIND]).order("occurred_at", { ascending: false }).limit(RETURN_ROWS_MAX),
+    (data) => (Array.isArray(data) ? expectedReturns(data, away) : null),
+  );
+
+/** Owner, manager and a coordinator of the unit (§13.2): a new date, or `null` to take it away, for a resident who is out. */
+export const setExpectedReturn = (orgPatientId: string, expectedReturnAt: string | null): Promise<OrgResult<true>> =>
+  runFacility(() => getSupabase().rpc("org_resident_set_expected_return", { p_org_patient_id: orgPatientId, p_expected_return_at: expectedReturnAt }), anything);
 
 function parseContact(r: Row): ResidentContact | null {
   const id = str(r.id);

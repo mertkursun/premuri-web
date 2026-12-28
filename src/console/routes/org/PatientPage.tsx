@@ -13,6 +13,7 @@ import { AssignmentHistory } from "../../components/staff/AssignmentHistory";
 import { Button } from "../../components/ui/Button";
 import { Notice } from "../../components/ui/Notice";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
+import { VisitTaskEditor } from "../../components/visits/VisitTaskEditor";
 import { useGroupConsents, useGroupDetail, usePatient, usePatientAreas } from "../../hooks/orgQueries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
@@ -79,6 +80,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
       </header>
       {isEditing ? <EditPatientDialog patient={record} groupId={groupId} areas={areas.data} onClose={() => setIsEditing(false)} /> : null}
       {hasAccess ? <WithConsent patient={record} groupId={groupId} consent={consent} /> : <WithoutConsent patient={record} groupId={groupId} consent={consent} />}
+      {record.status === "active" ? <VisitTaskEditor orgPatientId={record.id} /> : null}
       <AssignmentHistory scope={{ orgPatientId: record.id }} />
     </div>
   );

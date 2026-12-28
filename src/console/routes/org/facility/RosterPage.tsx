@@ -96,7 +96,7 @@ function Roster({ facility }: { facility: Facility }) {
       ) : (
         <section className="pc-card pc-panel" aria-label={t("facility.roster.caption", { unit: unit.name })}>
           <RosterGrid unitName={unit.name} days={days} people={people} shifts={week} templates={templates.data} summary={summary} timeZone={timeZone} isBusy={false} onAdd={(person, day) => setOpen({ kind: "add", person, day })} onCancel={(shift, person) => setOpen({ kind: "cancel", shift, person })} />
-          <p className="pc-caption">{t("facility.roster.ratioNote", { count: present })}{limitNote ? ` ${limitNote}` : ""}</p>
+          <p className="pc-caption pc-roster__note">{t("facility.roster.ratioNote", { count: present })}{limitNote ? ` ${limitNote}` : ""}</p>
         </section>
       )}
       {open?.kind === "add" && open.person.memberId ? <ShiftDialog unitId={unit.id} unitName={unit.name} memberId={open.person.memberId} name={open.person.name} day={open.day} templates={templates.data.filter((template) => template.facilityId === facility.id)} timeZone={timeZone} onClose={() => setOpen(null)} /> : null}

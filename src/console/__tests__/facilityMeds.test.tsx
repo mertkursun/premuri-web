@@ -187,6 +187,23 @@ describe("controlled register", () => {
     expect(fake.state.calls.filter((call) => /^facility_controlled/.test(call.name))).toEqual([]);
   });
 
+  it.each([
+    [[controlledMed()], "1 ilaçta defter ile stok uyuşmuyor. Tabloda “Fark” yazan satırı açıp defteri kontrol edin."],
+    [[controlledMed(), controlledMed({ medication_id: "med-5", name: "Morfin" }), controlledMed({ medication_id: "med-6", name: "Fentanil", current_quantity: 20, is_stock_different: false })], "2 ilaçta defter ile stok uyuşmuyor. Tabloda “Fark” yazan satırları açıp defteri kontrol edin."],
+  ])("warns above the table when book and stock differ", async (items, text) => {
+    fake.state.rpcs.org_facility_controlled_meds = () => ({ facility_id: "f1", is_truncated: false, items });
+    await renderConsole(FACILITY_PATHS.controlled);
+    const notice = await screen.findByText(text);
+    expect(notice.closest(".pc-notice--warning")?.getAttribute("role")).toBe("status");
+  });
+
+  it("says nothing above the table when every book matches its stock", async () => {
+    fake.state.rpcs.org_facility_controlled_meds = () => ({ facility_id: "f1", is_truncated: false, items: [controlledMed({ current_quantity: 20, is_stock_different: false })] });
+    await renderConsole(FACILITY_PATHS.controlled);
+    expect(await screen.findByText("Uyuşuyor")).toBeTruthy();
+    expect(document.querySelector(".pc-notice--warning")).toBeNull();
+  });
+
   it("refuses a book with a line it cannot read", () => {
     expect(parseBookPage(bookAnswer([bookEntry(2), { id: 1, kind: "stolen" }], null))).toBeNull();
     expect(parseBookPage(bookAnswer([bookEntry(2)], null))?.entries).toHaveLength(1);

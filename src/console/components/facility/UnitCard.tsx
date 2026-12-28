@@ -24,7 +24,7 @@ export function UnitCard({ row, href }: { row: UnitOverview; href: string }) {
           </span>
         ) : null}
       </header>
-      <OccupancyBar row={row} isCompact />
+      <OccupancyBar row={row} isCompact shape="tiles" />
       <p className="pc-unitcard__facts pc-num">
         <Users size={16} aria-hidden="true" />
         {t("facility.board.present", { count: row.residentsPresent })} · {t("facility.board.onDuty", { count: row.onDuty, staff: row.staff })}

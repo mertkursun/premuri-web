@@ -9,6 +9,13 @@ export type DutyMark = (typeof DUTY_MARKS)[number];
 export const dutyLengthMs = (session: Pick<DutySession, "startedAt" | "endedAt">, now: Date): number =>
   Math.max(0, (session.endedAt ? Date.parse(session.endedAt) : now.getTime()) - Date.parse(session.startedAt));
 
+/**
+ * Still open after its planned end. The server closes such a session on a timed job; until that job has run the
+ * session is not "running" in any useful sense, and the list says so. A session without a plan cannot overrun.
+ */
+export const isOverrun = (session: Pick<DutySession, "endedAt" | "status" | "plannedEnd">, now: Date): boolean =>
+  session.endedAt === null && session.status === "open" && session.plannedEnd !== null && Date.parse(session.plannedEnd) < now.getTime();
+
 export const marksOf = (session: Pick<DutySession, "status" | "isOffline">): DutyMark[] => [...(session.status === "auto_closed" ? (["auto_closed"] as const) : []), ...(session.isOffline ? (["offline"] as const) : [])];
 
 export interface DutyCsvWords {

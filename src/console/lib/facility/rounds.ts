@@ -1,4 +1,4 @@
-import { ROUND_DAY_REACH, type RoundCell, type RoundStatus, type RoundUnit } from "../../types/facilityRounds";
+import { ROUND_DAY_REACH, type RoundCell, type RoundMainKey, type RoundStatus, type RoundUnit } from "../../types/facilityRounds";
 import { addDays } from "../format";
 
 /** The days the round status can be asked for: the facility's yesterday, today and tomorrow, in order. */
@@ -20,3 +20,13 @@ export function roundColumns(status: RoundStatus): (string | null)[] {
 }
 
 export const cellOf = (unit: RoundUnit, roundTime: string | null): RoundCell | null => unit.rounds.find((cell) => cell.roundTime === roundTime) ?? null;
+
+export type RoundMainCounts = Record<RoundMainKey, number>;
+
+/** The four main states of every round of every unit, added up: what the day's summary tiles and bar show. */
+export function dayTotals(status: RoundStatus): RoundMainCounts {
+  const zero: RoundMainCounts = { given: 0, not_given: 0, pending: 0, late: 0 };
+  return status.units
+    .flatMap((unit) => unit.rounds)
+    .reduce<RoundMainCounts>((sum, cell) => ({ given: sum.given + cell.counts.given, not_given: sum.not_given + cell.counts.not_given, pending: sum.pending + cell.counts.pending, late: sum.late + cell.counts.late }), zero);
+}

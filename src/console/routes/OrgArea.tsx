@@ -14,6 +14,7 @@ import { pageFor } from "../components/shell/menu";
 import { Notice } from "../components/ui/Notice";
 import { LoadingState } from "../components/ui/states";
 import { useFacilityPage } from "../hooks/facility/useFacilityMode";
+import { FacilityWords } from "../i18n/FacilityWords";
 import { signOut } from "../services/auth";
 import { goTo, useConsoleLocation } from "./location";
 import { rememberEmail } from "./login/emailMemory";
@@ -21,8 +22,17 @@ import { ForbiddenPage } from "./org/ForbiddenPage";
 import { LiveAlertsProvider, OrgPage } from "./org/OrgPages";
 import { PATHS, withQuery } from "./paths";
 
-/** Every signed-in console page: aal2 → chosen organization + role → shell; idle sign-out after 30 minutes. */
+/** Every signed-in console page, in the words of the chosen organization (see `FacilityWords`). */
 export function OrgArea() {
+  return (
+    <FacilityWords>
+      <OrgAreaPages />
+    </FacilityWords>
+  );
+}
+
+/** aal2 → chosen organization + role → shell; idle sign-out after 30 minutes. */
+function OrgAreaPages() {
   const { t } = useTranslation("console");
   const { status, currentAal, email } = useAuth();
   const org = useOrg();

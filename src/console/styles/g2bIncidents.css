@@ -1,0 +1,25 @@
+/* Gaps plan 2B, incidents (CARE-HOME-API §13.3–§13.5). */
+
+/* The bar of the incidents page: five filters on the left, the actions on the right, on one row from 1280 px up.
+   The labels stay for screen readers only: each select names itself ("Tüm birimler"), the two days read as a range.
+   Narrower, the filters wrap inside their own side and the actions keep their place. */
+.pc-g2b-incbar { gap: 8px 12px; align-items: flex-start; flex-wrap: nowrap; }
+.pc-g2b-incbar .pc-filters { flex: 1 1 0; min-width: 0; gap: 8px; align-items: center; }
+.pc-g2b-incbar .pc-filterselect { gap: 6px; }
+.pc-g2b-incbar .pc-filterselect > label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pc-g2b-incbar .pc-dayfield + .pc-dayfield::before { content: "–"; color: var(--pc-muted); }
+.pc-g2b-incbar .pc-dayfield input[type="date"] { width: 8.25rem; padding: 0 6px; }
+.pc-g2b-incbar .pc-filterselect select { max-width: 9.5rem; }
+.pc-g2b-incbar .pc-actions { flex: none; flex-wrap: nowrap; margin-inline-start: auto; }
+.pc-g2b-iconbtn.pc-btn { width: 36px; min-width: 36px; padding: 0; justify-content: center; }
+
+/* Suggestions: the line above the bar, and the table it opens. */
+.pc-g2b-suggest { display: grid; gap: 0; border-bottom: 1px solid var(--pc-border); }
+.pc-g2b-suggest > .pc-notice { margin: 12px 20px; }
+
+/* What is asked together with the incident, and what follows it in the detail. */
+.pc-g2b-ask { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); }
+.pc-g2b-ask .pc-field__hint { margin: 0; }
+.pc-g2b-row { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.pc-g2b-row p { margin: 0; }
+.pc-g2b-preview { margin: 0; padding: 12px 14px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-tile); background: var(--pc-surface-sunk); line-height: 1.5; }

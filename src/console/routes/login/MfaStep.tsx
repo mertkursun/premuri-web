@@ -22,7 +22,8 @@ export function MfaStep() {
   const { t } = useTranslation("console");
   const { email } = useAuth();
   const steps = useLoginSteps();
-  const headingRef = usePageMeta(t("meta.mfa"));
+  /* This step is one field: focus lands in it, not on the heading, so the code can be typed at once. */
+  const headingRef = usePageMeta(t("meta.mfa"), { focus: false });
   const [factors, setFactors] = useState<FactorSummary | null>(null);
   const [isBackup, setIsBackup] = useState(false);
   const [code, setCode] = useState("");
@@ -37,6 +38,10 @@ export function MfaStep() {
       if (result.ok) setFactors(result.data);
       else setStop(result.failure);
     });
+  }, []);
+
+  useEffect(() => {
+    inputRef.current?.focus({ preventScroll: true });
   }, []);
 
   const fail = (messageKey: string) => {

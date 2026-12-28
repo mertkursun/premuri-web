@@ -9,9 +9,9 @@ import { Redirect } from "../Redirect";
 import { LoadingState } from "../../components/ui/states";
 import { AlertsPage } from "./AlertsPage";
 import { FacilityGate } from "./facility/FacilityGate";
+import { HomeGate } from "./HomeGate";
 import { NewPatientPage } from "./NewPatientPage";
 import { NotFoundPage } from "./NotFoundPage";
-import { OverviewPage } from "./OverviewPage";
 import { PageBoundary } from "./PageBoundary";
 import { PatientPage } from "./PatientPage";
 import { StaffMemberPage } from "./StaffMemberPage";
@@ -66,7 +66,7 @@ function PageFor({ path }: { path: string }) {
 
 /** An address without a page says so (E61). */
 function LegacyPageFor({ path }: { path: string }) {
-  if (path === PATHS.home) return <OverviewPage />;
+  if (path === PATHS.home) return <HomeGate />;
   if (path === PATHS.alerts) return <AlertsPage />;
   /* The list of care groups is a view of the overview (DESIGN-CONSOLE §8.6). */
   if (path === PATHS.patients) return <Redirect to={`${PATHS.home}?view=manage`} />;

@@ -5,16 +5,21 @@ import { NotFoundPage } from "../NotFoundPage";
 import { AdmitPage } from "./AdmitPage";
 import { BedMapPage } from "./BedMapPage";
 import { BoardPage } from "./BoardPage";
+import { CarePage } from "./CarePage";
 import { ControlledPage } from "./ControlledPage";
 import { DutySessionsPage } from "./DutySessionsPage";
 import { FacilitySettingsPage } from "./FacilitySettingsPage";
 import { HandoverPage } from "./HandoverPage";
+import { AssessmentFormsPage } from "./AssessmentFormsPage";
+import { IncidentsPage } from "./IncidentsPage";
 import { MarPage } from "./MarPage";
 import { OrdersPage } from "./OrdersPage";
 import { ResidentsPage } from "./ResidentsPage";
 import { RosterPage } from "./RosterPage";
 import { StructurePage } from "./StructurePage";
+import { UnitMarPrintPage } from "./UnitMarPrintPage";
 import { UnitStaffPage } from "./UnitStaffPage";
+import { VisitorsPage } from "./VisitorsPage";
 import { WristbandsPage } from "./WristbandsPage";
 import "../../../styles/facility.css";
 
@@ -36,5 +41,10 @@ export function FacilityPages({ path }: { path: string }) {
   if (path === FACILITY_PATHS.controlled) return <ControlledPage />;
   if (path === FACILITY_PATHS.wristbands) return <WristbandsPage />;
   if (path === FACILITY_PATHS.handover) return <HandoverPage />;
+  if (path === FACILITY_PATHS.incidents) return <IncidentsPage />;
+  if (path === FACILITY_PATHS.care) return <CarePage />;
+  if (path === FACILITY_PATHS.visitors) return <VisitorsPage />;
+  if (path === FACILITY_PATHS.medsPrint) return <UnitMarPrintPage />;
+  if (path === FACILITY_PATHS.assessmentForms) return <AssessmentFormsPage />;
   return <NotFoundPage />;
 }

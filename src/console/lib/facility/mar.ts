@@ -43,6 +43,10 @@ export const DERIVED_STATES: readonly SlotState[] = ["missed", "not_expected"];
 export const stockGap = (med: Pick<ControlledMed, "currentQuantity" | "balance">): number | null =>
   med.currentQuantity === null || med.balance === null ? null : med.currentQuantity - med.balance;
 
+/** Book and stock disagree: the server's flag, or a gap the two numbers show. */
+export const isMismatched = (med: Pick<ControlledMed, "currentQuantity" | "balance" | "isStockDifferent">): boolean => med.isStockDifferent || (stockGap(med) ?? 0) !== 0;
+export const mismatchCount = (meds: readonly Pick<ControlledMed, "currentQuantity" | "balance" | "isStockDifferent">[]): number => meds.filter(isMismatched).length;
+
 /** Open tasks first, then the newest note. */
 export const sortNotes = (notes: readonly HandoverNote[]): HandoverNote[] =>
   [...notes].sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)) || b.createdAt.localeCompare(a.createdAt));

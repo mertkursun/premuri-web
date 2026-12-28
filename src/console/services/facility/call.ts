@@ -41,6 +41,11 @@ export const FACILITY_ERROR_CODES = [
   "DOSE_VOID_CONTROLLED",
   "RESIDENT_MISMATCH",
   "WITNESS_INVALID",
+  /* Resident status (20270201000031). */
+  "RESIDENT_NOT_FOUND",
+  "RESIDENT_STATUS_INVALID",
+  /* Gaps plan 2 (CARE-HOME-API §12.12). */
+  "INCIDENT_CLOSED",
 ] as const;
 export type FacilityErrorCode = (typeof FACILITY_ERROR_CODES)[number];
 
@@ -54,6 +59,8 @@ const isFacilityCode = (value: string): value is FacilityErrorCode => (FACILITY_
 const field = (error: unknown, name: "code" | "message"): string | null => (isRow(error) ? str(error[name]) : null);
 
 export const isMissingOnServer = (error: unknown): boolean => MISSING_CODES.includes(field(error, "code") ?? "");
+/** The same question about an error that is already mapped (its raw database code is kept). */
+export const isMissingFunction = (error: OrgError | null | undefined): boolean => MISSING_CODES.includes(error?.dbCode ?? "");
 
 /** Maps a PostgREST error to a facility code, or to what the shared mapper makes of it. Never throws. */
 export function toFacilityError(error: unknown): FacilityError {

@@ -3,12 +3,13 @@
 .pc {
   --pc-background: #F2F0FA;
   --pc-surface: #FFFFFF;
-  --pc-surface-sunk: #E9E5F6;
+  --pc-surface-raised: #FFFFFF;
+  --pc-surface-sunk: #ECE8F8;
   --pc-row-hover: #F6F4FC;
   --pc-row-selected: #E6E0FF;
   --pc-text: #14172B;
   --pc-muted: #565B78;
-  --pc-border: #DEDAEE;
+  --pc-border: #E3DFF2;
   --pc-border-strong: #7E7B9C;
   --pc-primary: #5A44D4;
   --pc-primary-hover: #4A36C0;
@@ -50,38 +51,48 @@
   --pc-person-2: #B7A8FF;
   --pc-person-3: #F1A7D6;
   --pc-on-person: #12102A;
-  --pc-row-h: 56px;
+  --pc-row-h: 60px;
   --pc-scrim: rgba(20, 23, 43, 0.55);
   --pc-highlight: transparent;
   --pc-halo-1: #7FA2FF;
   --pc-halo-2: #B7A8FF;
   --pc-halo-3: #F1A7D6;
-  --pc-shadow-card: 0 1px 2px rgba(60, 40, 140, 0.06), 0 6px 16px rgba(60, 40, 140, 0.07);
+  --pc-shadow-card: 0 1px 2px rgba(60, 40, 140, 0.06), 0 10px 28px rgba(60, 40, 140, 0.09);
+  --pc-chart-waiting: #7E7B9C;
+  --pc-halo: rgba(122, 92, 240, 0.14);
   --pc-shadow-popover: 0 4px 8px rgba(20, 23, 43, 0.08), 0 16px 32px rgba(20, 23, 43, 0.14);
   --pc-shadow-dialog: 0 8px 16px rgba(20, 23, 43, 0.1), 0 32px 64px rgba(20, 23, 43, 0.22);
 
   --pc-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --pc-font-door: "Bricolage Grotesque", Inter, system-ui, sans-serif;
-  --pc-radius-chip: 8px;
-  --pc-radius-control: 10px;
-  --pc-radius-tile: 12px;
-  --pc-radius-card: 16px;
-  --pc-radius-panel: 20px;
+  --pc-font-display: var(--pc-font-door);
+  /* "Katmanlı Gece" (DESIGN-CONSOLE-REFRESH §2.1): pill chips, large soft cards; --pc-radius-small is for blocks that hold
+     more than one line (shift blocks, grid cells) and must not turn into a pill. */
+  --pc-radius-small: 8px;
+  --pc-radius-chip: 999px;
+  --pc-radius-control: 12px;
+  --pc-radius-tile: 16px;
+  --pc-radius-card: 20px;
+  --pc-radius-panel: 28px;
+  --pc-pad-card: 24px;
+  --pc-gap: 16px;
+  --pc-enter: 300ms;
   --pc-ease-out: var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
   --pc-quick: 150ms;
   --pc-rail-w: 248px;
-  --pc-topbar-h: 72px;
+  --pc-topbar-h: 88px;
   --pc-control-h: 40px;
   color-scheme: light;
 }
 
 /* Settings › Appearance › density; the row windowing reads the same two numbers (DataTable.tsx). */
-.pc[data-density="compact"] { --pc-row-h: 44px; }
+.pc[data-density="compact"] { --pc-row-h: 48px; }
 
 .pc[data-theme="dark"] {
-  --pc-background: #0B0F1E;
+  --pc-background: #0A0E1C;
   --pc-surface: #131A30;
-  --pc-surface-sunk: #1B2340;
+  --pc-surface-raised: #1A2240;
+  --pc-surface-sunk: #0E1325;
   --pc-row-hover: #18203A;
   --pc-row-selected: #262650;
   --pc-text: #EEF0FA;
@@ -107,12 +118,17 @@
   --pc-ring: #B7A8FF;
   --pc-ring-track: rgba(160, 167, 194, 0.18);
   --pc-focus: #B7A8FF;
-  --pc-rail: #0F1427;
+  --pc-rail: #10162B;
   --pc-rail-line: #1E2642;
   --pc-scrim: rgba(3, 4, 10, 0.7);
   --pc-highlight: rgba(255, 255, 255, 0.06);
-  --pc-shadow-card: none;
+  --pc-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --pc-chart-waiting: #7C86AB;
+  --pc-halo: rgba(122, 92, 240, 0.22);
   --pc-shadow-popover: 0 16px 32px rgba(0, 0, 0, 0.5);
   --pc-shadow-dialog: 0 32px 64px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
+
+/* Below the desktop rail the bar is the old height: the page is short there. */
+@media (max-width: 1023px) { .pc { --pc-topbar-h: 72px; } }

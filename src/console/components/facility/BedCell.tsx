@@ -1,4 +1,5 @@
 import { ArrowRightLeft, Ban, Shield, UserPlus } from "lucide-react";
+import { Avatar } from "../ui/Avatar";
 import { useTranslation } from "react-i18next";
 import type { BedView } from "../../lib/facility/bedMap";
 import { ConsoleLink } from "../../routes/Redirect";
@@ -28,6 +29,7 @@ export function BedCell({ roomName, view, onMove, admitHref }: BedCellProps) {
       </p>
       {resident ? (
         <>
+          <Avatar id={resident.orgPatientId} name={resident.displayName} />
           <p className="pc-bed__name">{resident.displayName}</p>
           <p className="pc-bed__meta pc-num">
             {state === "reserved" ? <Shield size={14} aria-hidden="true" /> : null}

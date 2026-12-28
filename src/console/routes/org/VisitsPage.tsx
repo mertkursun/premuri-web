@@ -9,6 +9,7 @@ import { SelectField } from "../../components/ui/SelectField";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { CorrectionDialog } from "../../components/visits/CorrectionDialog";
 import { CorrectionHistory } from "../../components/visits/CorrectionHistory";
+import { VisitTaskMarks } from "../../components/visits/VisitTaskMarks";
 import { VisitTable } from "../../components/visits/VisitTable";
 import { showFlash } from "../../hooks/flash";
 import { usePatients } from "../../hooks/orgQueries";
@@ -28,7 +29,7 @@ import { fetchVisits } from "../../services/visits";
 import type { OrgVisit } from "../../types/org";
 
 const MINUTE = 60_000;
-type Open = { kind: "correct" | "history"; visit: OrgVisit } | { kind: "csv" } | null;
+type Open = { kind: "correct" | "history" | "tasks"; visit: OrgVisit } | { kind: "csv" } | null;
 
 /** `/console/visits` (E38). */
 export function VisitsPage() {
@@ -70,7 +71,7 @@ export function VisitsPage() {
 
   const body = () => {
     if (!visits.data) return visits.error ? <LoadError error={visits.error} onRetry={() => void visits.refetch()} /> : <LoadingState />;
-    if (rows.length > 0) return <VisitTable visits={rows} format={format} now={now} onCorrect={(visit) => setOpen({ kind: "correct", visit })} onHistory={(visit) => setOpen({ kind: "history", visit })} />;
+    if (rows.length > 0) return <VisitTable visits={rows} format={format} now={now} onCorrect={(visit) => setOpen({ kind: "correct", visit })} onHistory={(visit) => setOpen({ kind: "history", visit })} onTasks={(visit) => setOpen({ kind: "tasks", visit })} />;
     if (isFiltered) return <EmptyState icon={ClipboardCheck} title={t("visits.noMatch", { filter: chosen })} action={<button type="button" className="pc-link" onClick={clear}>{t("visits.clear")}</button>} />;
     return <EmptyState icon={ClipboardCheck} title={t("visits.empty")} body={t("visits.emptyBody")} />;
   };
@@ -93,6 +94,7 @@ export function VisitsPage() {
         {visits.data ? <p className="pc-panel__foot pc-num" role="status">{t("visits.count", { count: rows.length })}</p> : null}
       </section>
       {open?.kind === "correct" ? <CorrectionDialog visit={open.visit} onClose={() => setOpen(null)} /> : null}
+      {open?.kind === "tasks" ? <VisitTaskMarks key={open.visit.id} visit={open.visit} onClose={() => setOpen(null)} /> : null}
       {open?.kind === "history" ? <CorrectionHistory visit={open.visit} onClose={() => setOpen(null)} /> : null}
       {open?.kind === "csv" ? <CsvDialog title={t("visits.csvTitle")} summary={t("visits.csvSummary", { count: rows.length })} onExport={exportCsv} onClose={() => setOpen(null)} /> : null}
     </div>

@@ -13,10 +13,9 @@ import { pageEnter } from "../../motion";
 import { useConsoleLocation } from "../../routes/location";
 import { isConsoleRole } from "../../types/org";
 import { Drawer } from "../ui/Drawer";
-import { Preferences } from "../ui/Preferences";
 import { FlashToast } from "../ui/FlashToast";
-import { LiveStatus } from "../ui/LiveStatus";
 import { NotifyCenter } from "../notify/NotifyCenter";
+import { AccountMenu } from "./AccountMenu";
 import { DemoBanner } from "./DemoBanner";
 import { RailNav } from "./RailNav";
 import { RecoveryBanner } from "./RecoveryBanner";
@@ -47,7 +46,7 @@ export function AppShell({ title, onSignOut, children }: AppShellProps) {
   const pageTitle = selected?.isDemo ? `${t("shell.demo.mark")} · ${namedTitle}` : namedTitle;
   const headingRef = usePageMeta(openAlerts > 0 ? `(${openAlerts}) ${pageTitle}` : pageTitle, { focusKey: path });
   if (!selected || !isConsoleRole(selected.role)) return null;
-  const rail = { role: selected.role, openAlerts, email, onSignOut };
+  const rail = { role: selected.role, openAlerts };
   return (
     <div className="pc-shell">
       <a className="pc-skip" href="#pc-main">
@@ -71,9 +70,8 @@ export function AppShell({ title, onSignOut, children }: AppShellProps) {
             {title}
           </h1>
           <div className="pc-topbar__end">
-            <LiveStatus />
             <NotifyCenter />
-            <Preferences />
+            <AccountMenu email={email} onSignOut={onSignOut} />
           </div>
         </header>
         <main className="pc-shell__main" id="pc-main">

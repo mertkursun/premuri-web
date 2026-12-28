@@ -1,3 +1,4 @@
+import { useIsFacilityRail } from "../../hooks/facility/useOrgMix";
 import { Download } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,6 +22,7 @@ import { OrgSummaryPrint } from "./OrgSummaryPrint";
 /** One line per patient with consent, as PDF or CSV. The server writes the audit row of each download itself. */
 export function OrgSummary({ words }: { words: ReportWordsState }) {
   const { t } = useTranslation("console");
+  const isFacility = useIsFacilityRail();
   const { orgId } = useOrgScope();
   const logoForPdf = useLogoForPdf();
   const months = reportMonths(words.today);
@@ -70,7 +72,7 @@ export function OrgSummary({ words }: { words: ReportWordsState }) {
     <>
     <section className="pc-card pc-block pc-col-6 pc-noprint" aria-labelledby="report-org-title">
       <h2 className="pc-subtitle" id="report-org-title">{t("reports.orgTitle")}</h2>
-      <p className="pc-caption">{t("reports.orgBody")}</p>
+      <p className="pc-caption">{t(isFacility ? "reports.resident.orgBody" : "reports.orgBody")}</p>
       <SelectField id="report-org-month" label={t("reports.month")} value={month} disabled={isBusy} options={months.map((value) => ({ value, label: words.monthLabel(value) }))} onChange={(value) => { setMonth(value); clear(); action.reset(); }} />
       {action.error ? <OrgErrorNotice error={action.error} /> : null}
       {problem ? <Notice tone="info">{t("reports.orgEmpty")}</Notice> : null}
@@ -81,7 +83,7 @@ export function OrgSummary({ words }: { words: ReportWordsState }) {
           {t("csv.open")}
         </Button>
       </div>
-      {isCsvOpen ? <CsvDialog title={t("reports.csvTitle")} summary={t("reports.csvSummary", { month: words.monthLabel(month) })} onExport={makeCsv} onClose={() => setIsCsvOpen(false)} /> : null}
+      {isCsvOpen ? <CsvDialog title={t("reports.csvTitle")} summary={t(isFacility ? "reports.resident.csvSummary" : "reports.csvSummary", { month: words.monthLabel(month) })} onExport={makeCsv} onClose={() => setIsCsvOpen(false)} /> : null}
     </section>
     <div className="pc-col-12" aria-live="polite">{unmade ? <OrgSummaryPrint rows={unmade.rows} month={unmade.month} words={words} /> : null}</div>
     </>

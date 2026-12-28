@@ -23,6 +23,9 @@ import { placeLabel } from "../../../lib/facility/orderForm";
 import { localDay } from "../../../lib/format";
 import type { Facility } from "../../../types/facility";
 import type { Mar } from "../../../types/facilityMeds";
+import { FACILITY_PATHS } from "../../facilityPaths";
+import { goTo } from "../../location";
+import { withQuery } from "../../paths";
 
 const MED_TABS = ["status", "record"] as const;
 type MedTab = (typeof MED_TABS)[number];
@@ -66,6 +69,7 @@ function Chart({ facility }: { facility: Facility }) {
         <div className="pc-actions">
           {orgPatientId ? <RefreshButton isBusy={mar.isFetching} onRefresh={() => void mar.refetch()} /> : null}
           <MarExportButton mar={mar.data} />
+          {unitId ? <Button variant="outline" size="sm" onClick={() => goTo(withQuery(FACILITY_PATHS.medsPrint, { unit: unitId, day: today }))}><Printer size={16} aria-hidden="true" />{t("facility.unitMar.open")}</Button> : null}
           <Button variant="outline" size="sm" disabled={!mar.data} onClick={() => window.print()}><Printer size={16} aria-hidden="true" />{t("facility.meds.mar.print")}</Button>
         </div>
       </div>

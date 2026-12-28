@@ -1,5 +1,5 @@
 import type { createFake } from "./fakeSupabase";
-import { memberRow, minutesAgo } from "./rows";
+import { memberRow, minutesAgo, patientRow } from "./rows";
 
 type Fake = ReturnType<typeof createFake>;
 type Over = Record<string, unknown>;
@@ -14,10 +14,12 @@ export const residentRow = (id: string, name: string, bed: [bed: string, label: 
 });
 export const overviewRow = (unit: [id: string, name: string] | null, over: Over = {}) => ({ unit_id: unit ? `un-${unit[0]}` : null, unit_name: unit ? unit[1] : null, beds_usable: 3, beds_occupied: 1, beds_reserved: 1, beds_out_of_service: 1, residents_present: 1, staff: 2, on_duty: 1, open_alerts: 0, ...over });
 
-/** A facility-mode organisation: one facility, two units, three usable beds (one occupied, one held), one bed out of service. */
+/** A facility-mode organisation that also has a home-care patient: one facility, two units, three usable beds (one occupied, one held), one bed out of service. */
 export function seedFacility(fake: Fake, modeFrom: string | null = "2026-12-01T00:00:00Z"): void {
   const { tables, rpcs } = fake.state;
   tables.organizations = [{ id: "o1", facility_mode_from: modeFrom }];
+  /* One patient looked after at home: a "mixed" organisation, whose rail is the home-care menu plus the facility group. */
+  tables.org_patients = [patientRow("hc", "Evde Bakım Hastası")];
   tables.org_facilities = [facilityRow()];
   tables.org_units = [unitRow("1", "1. Kat"), unitRow("2", "2. Kat")];
   tables.org_rooms = [roomRow("1", "1", "101"), roomRow("2", "1", "102")];

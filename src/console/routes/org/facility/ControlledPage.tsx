@@ -9,6 +9,7 @@ import { Notice } from "../../../components/ui/Notice";
 import { EmptyState, LoadError, LoadingState } from "../../../components/ui/states";
 import { useControlledMeds } from "../../../hooks/facility/medQueries";
 import { useOrgScope } from "../../../hooks/useOrgScope";
+import { mismatchCount } from "../../../lib/facility/mar";
 import type { Facility } from "../../../types/facility";
 import type { ControlledMed } from "../../../types/facilityMeds";
 
@@ -48,6 +49,7 @@ function Controlled({ facility }: { facility: Facility }) {
         ) : (
           <>
             {meds.data.isTruncated ? <Notice tone="info">{t("facility.meds.controlled.truncated")}</Notice> : null}
+            {mismatchCount(meds.data.items) > 0 ? <Notice tone="warning">{t("facility.meds.controlled.mismatch", { count: mismatchCount(meds.data.items) })}</Notice> : null}
             <ControlledTable rows={meds.data.items} openId={open?.medicationId ?? null} onOpen={setOpen} />
           </>
         )}

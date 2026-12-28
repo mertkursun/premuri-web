@@ -7,7 +7,7 @@
 @media (max-width: 560px) { .pc-fields-row > .pc-field { flex: 1 1 130px; min-width: 130px; } }
 @media (max-width: 1360px) {
   .pc-visits .pc-table :is(th, td) { padding-inline: 7px; }
-  .pc-visits .pc-table tr > :first-child { padding-inline-start: 16px; }
+  .pc-visits .pc-table tr > :first-child { padding-inline-start: 20px; }
   .pc-visits__carer { display: block; max-width: 140px; white-space: normal; }
 }
 /* The correct button stays in view while a wide table scrolls. */
@@ -43,7 +43,7 @@
 .pc-report__table thead th { color: var(--pc-muted); font-weight: 600; }
 
 @media print {
-  .pc:has(.pc-report) { background: none; --pc-text: #000; --pc-muted: #444; --pc-border: #bbb; --pc-primary: #000; color: #000; }
+  .pc:has(.pc-report) { background: none; --pc-text: #000; --pc-muted: #444; --pc-border: #bbb; --pc-primary: #000; --pc-surface-raised: #fff; --pc-halo: transparent; --pc-shadow-card: none; color: #000; }
   .pc:has(.pc-report) :is(.pc-rail, .pc-topbar, .pc-skip, .pc-toasts, .pc-noprint, .pc-shell__banner) { display: none !important; }
   .pc:has(.pc-report) .pc-shell__main { padding: 0; }
   .pc-report { border: 0; box-shadow: none; background: none; }
@@ -57,7 +57,7 @@
 .pc-usage { display: flex; flex-wrap: wrap; gap: 16px 40px; }
 .pc-usage dt { color: var(--pc-muted); font-size: 0.875rem; }
 .pc-usage dd { font-size: 1.0625rem; font-weight: 500; line-height: 1.6; }
-.pc-usage .pc-usage__total { font-size: 1.375rem; font-weight: 600; line-height: 1.27; }
+.pc-usage .pc-usage__total { font-family: var(--pc-font-display); font-size: 1.75rem; font-weight: 700; line-height: 1.2; }
 
 /* Audit log */
 .pc-chain { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 32px; font-size: 0.875rem; }
