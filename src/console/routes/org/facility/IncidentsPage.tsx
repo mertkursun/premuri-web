@@ -23,6 +23,7 @@ import { incidentRange, isIncidentRange } from "../../../lib/facility/gaps2";
 import { endsStay } from "../../../lib/facility/residents";
 import { localDay } from "../../../lib/format";
 import { canManageStaff } from "../../../lib/staffModel";
+import { isDemoRefusal } from "../../../services/errors";
 import { isMissingFunction } from "../../../services/facility/call";
 import { linkIncidentConflict } from "../../../services/facility/incidentSuggestions";
 import "../../../styles/g2bIncidents.css";
@@ -97,7 +98,7 @@ function IncidentsOf({ facility }: { facility: Facility }) {
       </div>
       {unlinked ? (
         <Notice tone="error" action={<Button size="sm" variant="outline" isLoading={link.isPending} onClick={() => void relink()}>{t("common.retry")}</Button>}>
-          {t("facility.g2bIncidents.suggest.linkFailed")}
+          {t(isDemoRefusal(link.error) ? link.error.messageKey : "facility.g2bIncidents.suggest.linkFailed")}
         </Notice>
       ) : null}
       {!isRangeOk ? <Notice tone="warning">{t("facility.incidents.rangeTooLong")}</Notice> : null}

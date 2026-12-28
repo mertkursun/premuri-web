@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import type { AlertAction } from "../lib/alertsModel";
 import { acknowledgeAlert, resolveAlert } from "../services/alerts";
+import { isDemoRefusal } from "../services/errors";
 import type { OrgAlert } from "../types/org";
 import { keys } from "./queryKeys";
 
@@ -14,7 +15,7 @@ export interface AlertActions {
   pendingId: string | null;
   /** The alert whose last action failed; the message stands in its row. */
   failedId: string | null;
-  /** The text of that failure: "no longer there" when the server answered NOT_FOUND, the plain retry line otherwise. */
+  /** The text of that failure: "no longer there" when the server answered NOT_FOUND, "nothing is saved" in a demo organization, the plain retry line otherwise. */
   failedKey: string;
   act: (alertId: string, action: AlertAction) => Promise<boolean>;
 }
@@ -33,7 +34,7 @@ export function useAlertActions(orgId: string, userId: string | null): AlertActi
       setPendingId(null);
       if (!result.ok) {
         const isGone = result.error.code === "NOT_FOUND";
-        setFailedKey(isGone ? GONE_KEY : FAILED_KEY);
+        setFailedKey(isGone ? GONE_KEY : isDemoRefusal(result.error) ? result.error.messageKey : FAILED_KEY);
         setFailedId(alertId);
         /* The list on screen is older than the server's answer: read it again. */
         if (isGone) void client.invalidateQueries({ queryKey: keys.liveAlerts(orgId) });

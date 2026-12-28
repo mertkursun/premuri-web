@@ -21,6 +21,7 @@ import { SearchField } from "../ui/SearchField";
 import { Segment } from "../ui/Segment";
 import { EmptyState, LoadError, LoadingState, OrgErrorNotice } from "../ui/states";
 import { KpiStrip } from "./KpiStrip";
+import { ImportEntry } from "../import/ImportEntry";
 import { NewPatientLink } from "./NewPatientLink";
 import { OverviewTable } from "./OverviewTable";
 
@@ -70,7 +71,7 @@ export function OperationsView() {
     if (overview.error.code === "INVALID_INPUT" && (isScoped || isNarrowed)) return <OrgErrorNotice error={overview.error} action={<Button variant="outline" size="sm" onClick={clearServerFilters}>{t("overview.clearFilters")}</Button>} />;
     return <LoadError error={overview.error} onRetry={() => void overview.refetch()} />;
   }
-  if (rows?.length === 0 && !isScoped && !isNarrowed && searchText === "") return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<NewPatientLink />} />;
+  if (rows?.length === 0 && !isScoped && !isNarrowed && searchText === "") return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<div className="pc-actions"><NewPatientLink /><ImportEntry kind="patients" /></div>} />;
 
   const shown = rows ? sortRows(filterRows(rows, filter), sort) : [];
   const segment = filter === null ? "all" : filter === "problems" || filter === "consent" ? filter : null;

@@ -1,0 +1,8 @@
+﻿Unit,Unit type,Room,Room capacity,Bed
+Block A,Block,101,3,1
+Block A,Block,101,3,2
+Block A,Block,101,3,3
+Block A,Block,102,2,1
+Block A,Block,102,2,2
+High care ward,Ward,201,2,1
+High care ward,Ward,201,2,2

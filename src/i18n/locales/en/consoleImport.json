@@ -1,0 +1,754 @@
+{
+  "kinds": {
+    "structure": "Units, rooms and beds",
+    "residents": "Residents",
+    "patients": "Patients",
+    "contacts": "Contacts",
+    "staff": "Staff"
+  },
+  "fields": {
+    "unit": "Unit",
+    "unit_kind": "Unit type",
+    "service_type": "Service type",
+    "room": "Room",
+    "room_capacity": "Room capacity",
+    "bed": "Bed",
+    "bed_count": "Number of beds",
+    "full_name": "Full name",
+    "first_name": "First name",
+    "last_name": "Last name",
+    "external_ref": "Reference number",
+    "birth_year": "Birth year",
+    "gender": "Gender",
+    "address": "Address",
+    "area": "Area",
+    "contact1_name": "Contact 1 name",
+    "contact1_relation": "Contact 1 relationship",
+    "contact1_phone": "Contact 1 phone",
+    "contact2_name": "Contact 2 name",
+    "contact2_relation": "Contact 2 relationship",
+    "contact2_phone": "Contact 2 phone",
+    "person_ref": "Person's reference number",
+    "person_name": "Person's name",
+    "contact_name": "Contact name",
+    "relation": "Relationship",
+    "phone": "Phone",
+    "is_primary": "Primary contact",
+    "email": "Email",
+    "role": "Role"
+  },
+  "person": {
+    "home": {
+      "accusative": "patients"
+    },
+    "facility": {
+      "accusative": "residents"
+    }
+  },
+  "fileErrors": {
+    "FILE_TOO_LARGE": "This file is {{size}} MB; the limit is 5 MB. Remove images and unused sheets, then choose it again.",
+    "FILE_UNPACKED_TOO_LARGE": "This file is too large once unpacked. Copy only the sheet you need into a new file.",
+    "FILE_OLD_FORMAT": "This file is in the old .xls format or has a password. Save it in Excel as .xlsx without a password, then choose it again.",
+    "FILE_TYPE": "This file isn't a list. Choose an Excel (.xlsx) or CSV file.",
+    "FILE_EMPTY": "This sheet has no rows. Choose another sheet or file.",
+    "FILE_UNREADABLE": "We couldn't read this file. Open it in Excel and save it as a new .xlsx, or copy and paste the rows.",
+    "FILE_UNSAFE": "This file isn't built like a normal spreadsheet, so it wasn't opened. Copy the rows into a new file.",
+    "FILE_TOO_MANY_SHEETS": "This file has more than 20 sheets. Copy the sheet you need into a new file.",
+    "FILE_TOO_MANY_ROWS": "This sheet has {{count}} rows; you can import up to 2,000 at a time. Split the file.",
+    "FILE_TOO_MANY_COLUMNS": "This sheet has {{count}} columns; the limit is 60. Remove the ones you don't need.",
+    "FILE_TIMEOUT": "Reading this file took too long. Copy only the sheet you need into a new file and try again."
+  },
+  "locks": {
+    "identity": "ID numbers aren't imported. They stay in your file.",
+    "health": "Health details aren't imported. Add them on the resident's page once consent is given.",
+    "note": "Free-text notes aren't imported because they may contain health details.",
+    "finance": "Pay and bank details aren't imported."
+  },
+  "mapHints": {
+    "JOINED_ROOM_BED": "Room and bed seem to share one column. Split them into two columns in Excel and upload again, or match the column to the room only; residents will be created without a bed."
+  },
+  "rowCodes": {
+    "NAME_REQUIRED": "The name is missing. Enter it.",
+    "NAME_TOO_LONG": "Names can be up to 80 characters. Shorten it.",
+    "REF_TOO_LONG": "Reference numbers can be up to 40 characters. Shorten it.",
+    "REF_MATCH": "A record with this reference number already exists. It won't be created again.",
+    "NAME_MATCH": "A record with this name exists. If it's a different person, create a new record.",
+    "DUPLICATE_IN_FILE": "This record appears twice in the file. Correct the row or leave it out.",
+    "NATIONAL_ID_FOUND": "This field contains a national ID number. Remove it; we don't store ID numbers.",
+    "ADDRESS_TOO_LONG": "Addresses can be up to 200 characters. Shorten it.",
+    "AREA_TOO_LONG": "Areas can be up to 40 characters. Shorten it.",
+    "BIRTH_YEAR_INVALID": "The birth year must be between 1900 and this year. Fix it or leave it blank.",
+    "GENDER_INVALID": "We didn't recognize the gender. Choose one or leave it blank.",
+    "UNIT_REQUIRED": "The unit is missing. Enter it.",
+    "UNIT_ARCHIVED": "This unit is archived. Choose another or restore it.",
+    "ROOM_REQUIRED": "There's a bed but no room. Enter the room.",
+    "STRUCTURE_INVALID": "The room or bed details aren't valid. Rooms hold 1–8 people and bed names can be up to 20 characters.",
+    "BED_NOT_FOUND": "This bed doesn't exist. Choose an existing bed or leave it blank.",
+    "BED_CLOSED": "This bed is closed. Choose another.",
+    "FACILITY_BED_OCCUPIED": "This bed is taken. Choose another or leave it blank.",
+    "FACILITY_NO_CAPACITY": "The facility is at its licensed capacity. Check the capacity in facility settings.",
+    "PERSON_REQUIRED": "We can't tell whose contact this is. Enter a reference number or name.",
+    "PERSON_NOT_FOUND": "This person isn't registered. Fix the reference number or import the person first.",
+    "PERSON_AMBIGUOUS": "More than one person has this name. Enter the reference number.",
+    "CONTACT_NAME_REQUIRED": "The contact's name is missing. Enter it.",
+    "CONTACT_MATCH": "This contact already exists. It won't be created again.",
+    "CONTACT_USE_RESIDENT": "Add a facility resident's contacts on the resident's page.",
+    "PHONE_INVALID": "This phone number isn't valid. Enter it with the country code or leave it blank.",
+    "EMAIL_INVALID": "This email address isn't valid. Fix it.",
+    "ROLE_INVALID": "We didn't recognize the role. Choose one from the list.",
+    "INVITE_OPEN": "This person already has an open invitation. They won't be invited again.",
+    "INTERNAL": "This row couldn't be imported. Try again, and contact Premuri if it keeps happening.",
+    "UNKNOWN": "This row couldn't be imported.",
+    "STAFF_MATCH": "This person is already on your staff. They won't be invited again."
+  },
+  "rowVariants": {
+    "DUPLICATE_IN_FILE": {
+      "external_ref": "Row {{row}} has the same reference number. Enter the correct one.",
+      "contact_name": "Row {{row}} has the same contact. Correct the row or leave it out.",
+      "email": "Row {{row}} has the same email address. Correct the row or leave it out.",
+      "unit": "Row {{row}} has the same unit. Leave this row out.",
+      "room": "Row {{row}} has the same room. Correct the room or leave the row out.",
+      "bed": "Row {{row}} has the same bed. Correct the bed or leave the row out."
+    },
+    "FACILITY_BED_OCCUPIED": {
+      "inFile": "Row {{row}} already uses this bed. Choose another or leave it blank."
+    },
+    "NAME_MATCH": {
+      "inFile": "Row {{row}} has the same name. If it's a different person, create a new record.",
+      "exists": "This place already exists. It won't be created again."
+    },
+    "NAME_TOO_LONG": {
+      "contact": "A contact's name can be up to 120 characters. Shorten it.",
+      "relation": "The relationship can be up to 40 characters. Shorten it."
+    },
+    "STRUCTURE_INVALID": {
+      "unit": "A unit name can be up to 60 characters and can't be a date. Correct it.",
+      "unit_kind": "The unit type must be floor, block or ward.",
+      "service_type": "This unit's service type is missing or differs from another row. Choose residential or care.",
+      "room": "A room name can be up to 40 characters. Excel may also have turned it into a date; enter the correct name.",
+      "room_capacity": "Room capacity must be 1–8 and the same on every row of the room.",
+      "bed": "A bed name can be up to 20 characters and a room can't hold more beds than its capacity. Correct it or leave the row out.",
+      "bed_count": "The number of beds must be 1–8, within the room's capacity, and not used together with bed names."
+    },
+    "PHONE_INVALID": {
+      "PHONE_SHORTENED": "Excel shortened this number. Enter it again with the country code or leave it blank."
+    }
+  },
+  "warnings": {
+    "NO_REF": "No reference number. Next time we can only recognize this person by name.",
+    "NO_BED": "No bed. The resident will be created without one.",
+    "NO_CONTACT": "No contact. You can add one later.",
+    "ROLE_DEFAULTED": "We didn't recognize the role, so the default role you chose will be used."
+  },
+  "undoCodes": {
+    "TOUCHED": "This record has been used, so it will stay.",
+    "UNKNOWN": "This record will stay."
+  },
+  "resultStatus": {
+    "created": "Created",
+    "exists": "Already existed",
+    "skipped": "Skipped",
+    "error": "Not created",
+    "notSent": "Not sent"
+  },
+  "resultFile": {
+    "name": "import-result",
+    "row": "Row",
+    "status": "Status",
+    "reason": "Reason"
+  },
+  "steps": {
+    "label": "Import steps",
+    "short": "Step {{n}} of {{total}}",
+    "done": "done",
+    "kind": "Data type",
+    "file": "File",
+    "columns": "Columns",
+    "preview": "Preview",
+    "confirm": "Confirm",
+    "result": "Result"
+  },
+  "nav": {
+    "back": "Back",
+    "retry": "Try again"
+  },
+  "count": {
+    "rows_one": "{{count}} row",
+    "rows_other": "{{count}} rows",
+    "columns_one": "{{count}} column",
+    "columns_other": "{{count}} columns",
+    "units_one": "{{count}} unit",
+    "units_other": "{{count}} units",
+    "rooms_one": "{{count}} room",
+    "rooms_other": "{{count}} rooms",
+    "beds_one": "{{count}} bed",
+    "beds_other": "{{count}} beds"
+  },
+  "noun": {
+    "structure_one": "structure from {{count}} row",
+    "structure_other": "structure from {{count}} rows",
+    "residents_one": "{{count}} resident",
+    "residents_other": "{{count}} residents",
+    "patients_one": "{{count}} patient",
+    "patients_other": "{{count}} patients",
+    "contacts_one": "{{count}} contact",
+    "contacts_other": "{{count}} contacts",
+    "staff_one": "{{count}} draft invitation",
+    "staff_other": "{{count}} draft invitations"
+  },
+  "options": {
+    "gender": {
+      "female": "Female",
+      "male": "Male",
+      "other": "Other"
+    },
+    "service_type": {
+      "care": "Care",
+      "residential": "Residential"
+    },
+    "unit_kind": {
+      "floor": "Floor",
+      "block": "Block",
+      "ward": "Ward"
+    }
+  },
+  "kind": {
+    "title": "Which list are you importing?",
+    "lead": "Upload your list, match its columns and review the rows. Nothing is created until you confirm.",
+    "next": "Suggested first step",
+    "oneList": "Only have one list? If your resident list has unit, room and bed columns, start with Residents.",
+    "needPeople": "Import {{people}} first",
+    "start": "Choose file",
+    "startNamed": "Choose file: {{kind}}",
+    "none": "No records yet",
+    "has": {
+      "structure": "{{units}}, {{rooms}}, {{beds}} registered",
+      "residents_one": "{{count}} resident registered",
+      "residents_other": "{{count}} residents registered",
+      "patients_one": "{{count}} patient registered",
+      "patients_other": "{{count}} patients registered",
+      "staff_one": "{{count}} caregiver registered",
+      "staff_other": "{{count}} caregivers registered"
+    },
+    "holds": {
+      "structure": "Units, their rooms and beds",
+      "residents": "Name, reference number, birth year, bed and contacts",
+      "patients": "Name, reference number, address, area and contacts",
+      "contacts": "Adds names, relations and phone numbers to registered people",
+      "staff": "Email and role; you send the invitations later"
+    },
+    "sample": {
+      "structure": "Sample structure file",
+      "residents": "Sample resident file",
+      "patients": "Sample patient file",
+      "contacts": "Sample contact file",
+      "staff": "Sample staff file"
+    }
+  },
+  "mixed": {
+    "title": "Who is this import for?",
+    "facility": "Facility residents",
+    "home": "Home care patients"
+  },
+  "history": {
+    "title": "Recent imports",
+    "empty": "No imports yet.",
+    "name": "{{kind}} · {{rows}}",
+    "open": "Open result",
+    "openNamed": "Open result: {{name}}",
+    "undo": "Undo",
+    "undoNamed": "Undo: {{name}}",
+    "status": {
+      "open": "Unfinished",
+      "finished": "Finished",
+      "undone": "Undone",
+      "undone_partly": "Partly undone"
+    },
+    "noNames": "We don't keep the names and values of an import; only row numbers, outcomes and reasons are shown."
+  },
+  "open": {
+    "text": "{{kind}} import unfinished: {{done}} rows done, {{left}} waiting. Choose the same file again to continue.",
+    "close": "Finish for now"
+  },
+  "noFacility": {
+    "title": "Add your facility first",
+    "body": "Units and residents are imported into a facility. You can already import your staff list.",
+    "add": "Add facility"
+  },
+  "demo": {
+    "try": "You're in the demo organization. You can try a list up to the confirm step; nothing is created.",
+    "notice": "You can't import files in the demo organization. Download the sample to see which columns you need."
+  },
+  "never": "Never imported: ID and passport numbers, diagnoses, medicines, allergies, blood type and free-text notes.",
+  "file": {
+    "title": {
+      "structure": "Choose your list of units, rooms and beds",
+      "residents": "Choose your resident list",
+      "patients": "Choose your patient list",
+      "contacts": "Choose your contact list",
+      "staff": "Choose your staff list"
+    },
+    "drop": "Drop your file here or choose one",
+    "choose": "Choose file",
+    "limits": "Excel (.xlsx) or CSV · up to 5 MB and 2,000 rows",
+    "paste": "Or copy from Excel and paste here",
+    "readPasted": "Read the pasted rows",
+    "pasted": "Pasted rows",
+    "reading": "Reading {{name}}…",
+    "cancel": "Cancel",
+    "oneOnly": "Choose one file at a time.",
+    "continue": "Continue with this file",
+    "seen": "This file was imported on {{date}}. If you continue, existing records won't be created again.",
+    "resume": "{{done}} rows of this file are done and {{left}} are waiting. Fixes you hadn't sent weren't kept.",
+    "resumeAction_one": "Continue with {{count}} row",
+    "resumeAction_other": "Continue with {{count}} rows",
+    "resumeWait": "Loading the earlier import. Try again in a moment."
+  },
+  "guide": {
+    "title": "What should the file contain?",
+    "required": "Required",
+    "suggested": "Recommended",
+    "optional": "Optional",
+    "csv": "As CSV",
+    "structure": {
+      "required": "Unit name",
+      "suggested": "Room and bed, or room and number of beds",
+      "optional": "Unit type, service type, room capacity"
+    },
+    "residents": {
+      "required": "Full name",
+      "suggested": "Reference number; unit, room and bed",
+      "optional": "Birth year, gender, up to two contacts"
+    },
+    "patients": {
+      "required": "Full name",
+      "suggested": "Reference number, address",
+      "optional": "Area, up to two contacts"
+    },
+    "contacts": {
+      "required": "The person's reference number or name; the contact's name",
+      "suggested": "Phone",
+      "optional": "Relation, primary contact"
+    },
+    "staff": {
+      "required": "Email",
+      "suggested": "Role",
+      "optional": "Full name; only shown in the preview, never sent"
+    }
+  },
+  "map": {
+    "title": "Match the columns",
+    "lead": "Check what each column of your file means in Premuri.",
+    "status": {
+      "matched": "Matched",
+      "suggested": "Suggested",
+      "unknown": "Not recognized",
+      "locked": "Not imported"
+    },
+    "column": "Column in your file",
+    "samples": "First three values",
+    "match": "Match",
+    "field": "Premuri field",
+    "fieldFor": "Premuri field for the {{column}} column",
+    "accept": "Accept",
+    "acceptNamed": "Accept: {{column}}, {{field}}",
+    "acceptAll_one": "Accept {{count}} suggestion",
+    "acceptAll_other": "Accept {{count}} suggestions",
+    "skip": "Don't import this column",
+    "taken": "{{field}} (in the {{column}} column)",
+    "hidden": "Values are hidden",
+    "empty": "Empty",
+    "unnamed": "Unnamed column {{n}}",
+    "yearOnly": "We only take the year; the day and month never leave your browser.",
+    "missing": "No column is matched to {{field}}. Choose one from the list.",
+    "conflict": "{{fields}} can't be used together. Leave one of them out.",
+    "pending_one": "Accept or change {{count}} suggestion.",
+    "pending_other": "Accept or change {{count}} suggestions.",
+    "headerMissing": "Choose the header row first.",
+    "noRows": "There are no rows to import here. Choose another sheet or header row.",
+    "moved": "{{field}} moved here; the {{column}} column is now empty.",
+    "size": "{{rows}}, {{columns}}",
+    "sheet": "Sheet",
+    "header": "Header row",
+    "headerChoose": "Choose",
+    "headerOption": "Row {{n}}: {{text}}",
+    "blankRow": "blank",
+    "defaultRole": "If no role is given",
+    "changeFile": "Change file",
+    "summary": "{{count}} of {{total}} columns matched",
+    "openSummary_one": "{{count}} suggestion waiting for you",
+    "openSummary_other": "{{count}} suggestions waiting for you",
+    "next_one": "Preview {{count}} row",
+    "next_other": "Preview {{count}} rows",
+    "group": "{{status}} ({{count}})",
+    "lockedHealthHome": "Health details aren't imported. Add them on the patient's page once consent is given."
+  },
+  "discard": {
+    "title": "Discard your fixes?",
+    "body_one": "Your fixes in {{count}} row will be lost.",
+    "body_other": "Your fixes in {{count}} rows will be lost.",
+    "confirm": "Discard fixes"
+  },
+  "preview": {
+    "title_one": "Review {{count}} row",
+    "title_other": "Review {{count}} rows",
+    "lead": "Rows with errors stay out; they don't stop you importing the rest.",
+    "tabsLabel": "Row status",
+    "tabs": {
+      "error": "Has errors",
+      "similar": "Similar",
+      "ready": "Ready",
+      "exists": "Already exists"
+    },
+    "tabSpoken": "{{tab}}, {{rows}}",
+    "empty": {
+      "error": "No rows with errors.",
+      "similar": "No similar records.",
+      "ready": "No rows are ready.",
+      "exists": "No rows that already exist."
+    },
+    "who": {
+      "structure": "Unit",
+      "residents": "Resident",
+      "patients": "Patient",
+      "contacts": "Contact",
+      "staff": "Email"
+    },
+    "detail": {
+      "structure": "Room and bed",
+      "residents": "Place",
+      "patients": "Address",
+      "contacts": "Belongs to",
+      "staff": "Role"
+    },
+    "fix": "Problem and fix",
+    "note": "Note",
+    "noName": "No name",
+    "checking": "Checked {{done}} of {{total}} rows…",
+    "kept": "Your fixes are kept.",
+    "checkFirst": "The rows couldn't be checked. Try again.",
+    "waiting": "We'll continue when the check is done…",
+    "allReady": "All rows are ready.",
+    "allError": "Every row has an error. Check that the columns are matched correctly.",
+    "nothing": "There are no rows to import.",
+    "approveFirst": "Confirm the managers you want to invite.",
+    "toColumns": "Back to columns",
+    "csv": "Download list (CSV)",
+    "removed": "Row {{row}} left out.",
+    "excluded_one": "{{count}} row left out.",
+    "excluded_other": "{{count}} rows left out.",
+    "restoreAll": "Restore all",
+    "bulk_one": "{{count}} row has the same field wrong: {{field}}",
+    "bulk_other": "{{count}} rows have the same field wrong: {{field}}",
+    "clearAll": "Leave all blank",
+    "clearAllNamed": "Leave all blank: {{field}}",
+    "skipAll": "Skip all",
+    "createAll": "Create new records for all",
+    "managers_one": "{{count}} person to invite as a manager",
+    "managers_other": "{{count}} people to invite as managers",
+    "managersWhy": "Managers see the whole organization. Anyone you don't confirm isn't invited.",
+    "openRecord": "Open the existing record",
+    "newTab": "(opens in a new tab)",
+    "editLabel": "Row {{row}}, {{field}}",
+    "choose": "Choose",
+    "chooseFrom": "Choose (file says: {{value}})",
+    "fixed": "Fixed. This row is ready.",
+    "moved": {
+      "similar": "Fixed. This row is now under Similar.",
+      "exists": "Fixed. This record already exists."
+    },
+    "clear": "Leave blank",
+    "clearNamed": "Row {{row}}, leave blank: {{field}}",
+    "remove": "Leave out",
+    "removeNamed": "Leave out row {{row}}",
+    "restore": "Undo",
+    "revertNamed": "Undo the fix in row {{row}}",
+    "decide": "Decision for row {{row}}",
+    "skip": "Skip",
+    "create": "Create new record",
+    "afterStructure": "The bed will be created with the structure.",
+    "shown": "First {{shown}} of {{total}} rows",
+    "more": "Show more",
+    "summary_one": "{{count}} row will be imported",
+    "summary_other": "{{count}} rows will be imported",
+    "summaryLeft_one": "{{count}} row will be imported, {{left}} will stay out",
+    "summaryLeft_other": "{{count}} rows will be imported, {{left}} will stay out",
+    "next": "Continue to confirm"
+  },
+  "structure": {
+    "missing": "Not registered yet: {{parts}} from your file",
+    "accepted": "This import will create {{parts}}",
+    "why": "If these are created first, residents go straight to their beds.",
+    "create": "Create these first",
+    "skip": "Import without beds",
+    "cancel": "Cancel",
+    "change": "Change",
+    "withoutBeds": "Residents whose bed isn't registered will be imported without a bed.",
+    "capacity": "Your licensed capacity is {{cap}}, but {{people}} people would be in a bed. Update the capacity or import residents without beds.",
+    "openSettings": "Open facility settings",
+    "recheck": "Check again",
+    "serviceOf": "Service type of {{unit}}",
+    "serviceFirst": "Choose a service type for every unit.",
+    "answerFirst": "Choose whether to create the beds first or import residents without beds.",
+    "faulty_one": "{{count}} row of the structure has an error and won't be created. Fix the unit, room or bed.",
+    "faulty_other": "{{count}} rows of the structure have errors and won't be created. Fix the unit, room or bed."
+  },
+  "confirm": {
+    "title": "Confirm the import",
+    "lead": "Records are created after this step.",
+    "order": "Created in this order",
+    "orderOne": "What will be created",
+    "out": "Rows that will stay out",
+    "good": "Good to know",
+    "left": {
+      "error_one": "{{count}} row with an error",
+      "error_other": "{{count}} rows with errors",
+      "skip_one": "{{count}} row already exists or was skipped",
+      "skip_other": "{{count}} rows already exist or were skipped",
+      "managers_one": "{{count}} unconfirmed manager",
+      "managers_other": "{{count}} unconfirmed managers",
+      "excluded_one": "{{count}} row you left out",
+      "excluded_other": "{{count}} rows you left out"
+    },
+    "check": "I'm authorized to store these people's data, and we'll inform their contacts.",
+    "checkStaff": "I'm authorized to invite these people.",
+    "checkStructure": "I'm authorized to change the facility's structure.",
+    "checkFirst": "Confirm that you're authorized before importing.",
+    "noMessage": "No one gets a message",
+    "noInvite": "Invitation emails are sent in a separate step",
+    "noCharge": "No charge until consent is given",
+    "undo": "You can undo this within 7 days",
+    "daily": "You can create {{left}} more people today. Continue with the other {{rest}} tomorrow, using the same file.",
+    "seats": "Free caregiver seats: {{seats}}. The list has {{people}} caregivers; once the seats are full, the rest can't accept.",
+    "actionWithStructure_one": "Import the structure and {{count}} resident",
+    "actionWithStructure_other": "Import the structure and {{count}} residents",
+    "action": {
+      "structure_one": "Create structure from {{count}} row",
+      "structure_other": "Create structure from {{count}} rows",
+      "residents_one": "Import {{count}} resident",
+      "residents_other": "Import {{count}} residents",
+      "patients_one": "Import {{count}} patient",
+      "patients_other": "Import {{count}} patients",
+      "contacts_one": "Import {{count}} contact",
+      "contacts_other": "Import {{count}} contacts",
+      "staff_one": "Prepare {{count}} invitation",
+      "staff_other": "Prepare {{count}} invitations"
+    }
+  },
+  "run": {
+    "title": {
+      "structure": "Creating the structure",
+      "residents": "Creating residents",
+      "patients": "Creating patients",
+      "contacts": "Creating contacts",
+      "staff": "Preparing invitations"
+    },
+    "stage": {
+      "structure": "Creating the structure",
+      "residents": "Creating residents",
+      "patients": "Creating patients",
+      "contacts": "Creating contacts",
+      "staff": "Preparing invitations",
+      "end": "Finishing"
+    },
+    "stageState": {
+      "done": "done",
+      "now": "in progress",
+      "later": "waiting"
+    },
+    "progress": "Import progress",
+    "of": "of {{total}} rows",
+    "spoken": "{{done}} of {{total}} rows done",
+    "created": "Created",
+    "exists": "Already existed",
+    "failed": "Failed",
+    "waiting": "Waiting",
+    "keepOpen": "Keep this tab open. If it closes, finished rows are safe and you can continue with the same file.",
+    "stop": "Stop import",
+    "stopping": "Stopping…",
+    "later": "Finish for now",
+    "resume_one": "Continue with {{count}} row",
+    "resume_other": "Continue with {{count}} rows",
+    "lost": "Connection lost. {{done}} of {{total}} rows are done and {{left}} are waiting.",
+    "bedless_one": "Part of the structure couldn't be created. If you continue, {{count}} resident will have no bed.",
+    "bedless_other": "Part of the structure couldn't be created. If you continue, {{count}} residents will have no bed.",
+    "goOnBedless": "Continue without beds",
+    "passed": "Already existed or skipped"
+  },
+  "result": {
+    "title": "Import finished",
+    "titleStopped": "Import unfinished",
+    "all": {
+      "people": "Created: {{made}}.",
+      "staff": "{{made}} ready. No emails have been sent yet."
+    },
+    "partial": {
+      "people_one": "Created: {{made}}. {{count}} row stayed out.",
+      "people_other": "Created: {{made}}. {{count}} rows stayed out.",
+      "staff_one": "{{made}} ready, {{count}} row stayed out. No emails have been sent yet.",
+      "staff_other": "{{made}} ready, {{count}} rows stayed out. No emails have been sent yet."
+    },
+    "interrupted": "{{done}} rows are done and {{left}} are waiting.",
+    "none_one": "{{count}} row couldn't be imported. Nothing changed in your organization.",
+    "none_other": "None of the {{count}} rows could be imported. Nothing changed in your organization.",
+    "nothingNew": "No new records; the rows already existed or were skipped.",
+    "leftOut": "Stayed out",
+    "leftCaption": "Rows that stayed out",
+    "loss": "Names and values are lost when you leave this page. Download the results now if you need them.",
+    "fix": "Fix these rows",
+    "whyWaiting": "Not sent yet.",
+    "whyOut": "You left this row out.",
+    "next": "What's next?",
+    "download": "Download results (CSV)",
+    "undo": "Undo import",
+    "another": "Import another list"
+  },
+  "todo": {
+    "nothing": "Nothing left to do.",
+    "done": "Done",
+    "names": "Show names",
+    "see": {
+      "structure": "Open the bed map",
+      "contacts": "Open the list of people"
+    },
+    "consent": {
+      "name": "Resident consent",
+      "text_one": "{{count}} resident is waiting for consent",
+      "text_other": "{{count}} residents are waiting for consent",
+      "action": "Open consents"
+    },
+    "consentHome": {
+      "name": "Patient consent",
+      "text_one": "{{count}} patient is waiting for consent",
+      "text_other": "{{count}} patients are waiting for consent",
+      "action": "Open consents"
+    },
+    "bed": {
+      "name": "Beds",
+      "text_one": "{{count}} resident has no bed",
+      "text_other": "{{count}} residents have no bed",
+      "action": "Open bed map"
+    },
+    "contact": {
+      "name": "Contacts",
+      "text_one": "{{count}} resident has no contact",
+      "text_other": "{{count}} residents have no contact",
+      "action": "Open residents"
+    },
+    "contactHome": {
+      "name": "Contacts",
+      "text_one": "{{count}} patient has no contact",
+      "text_other": "{{count}} patients have no contact",
+      "action": "Open patients"
+    },
+    "family": {
+      "name": "Family invitations",
+      "text_one": "The family of {{count}} patient hasn't been invited",
+      "text_other": "The families of {{count}} patients haven't been invited",
+      "action": "Open patients"
+    },
+    "carer": {
+      "name": "Caregiver assignment",
+      "text_one": "{{count}} patient has no caregiver",
+      "text_other": "{{count}} patients have no caregiver",
+      "action": "Assign in bulk"
+    },
+    "profile": {
+      "name": "Care profiles",
+      "text_one": "{{count}} resident was set to full care; review the profile",
+      "text_other": "{{count}} residents were set to full care; review the profiles",
+      "action": "Open residents"
+    }
+  },
+  "invite": {
+    "title": "Send the invitations",
+    "role": "{{role}}: {{count}}",
+    "send_one": "Send {{count}} invitation",
+    "send_other": "Send {{count}} invitations",
+    "later": "Send later",
+    "laterNote": "The invitations stay as drafts. Open this result from recent imports to send them.",
+    "sending": "{{done}} of {{total}} invitations done…",
+    "done_one": "{{count}} invitation sent. It's valid for 14 days.",
+    "done_other": "{{count}} invitations sent. They're valid for 14 days.",
+    "allKnown": "These people already have an open invitation or are on your staff.",
+    "partial_one": "{{count}} invitation sent, {{failed}} failed.",
+    "partial_other": "{{count}} invitations sent, {{failed}} failed.",
+    "retry_one": "Retry {{count}} invitation",
+    "retry_other": "Retry {{count}} invitations",
+    "daily_one": "You've reached today's invitation limit. Send the remaining {{count}} tomorrow.",
+    "daily_other": "You've reached today's invitation limit. Send the remaining {{count}} tomorrow.",
+    "noEmail": "Invitation emails can't be sent right now. The invitations stay as drafts.",
+    "none": "There are no invitations to send.",
+    "toStaff": "Go to staff"
+  },
+  "undo": {
+    "title": "Undo this import",
+    "until": "You can undo this until {{date}}.",
+    "removed": "What will be deleted",
+    "kept": "Records that will stay",
+    "keptRow": "Row {{row}}: {{why}}",
+    "keptMore_one": "and {{count}} more record",
+    "keptMore_other": "and {{count}} more records",
+    "nothing": "Every record from this import has been used, so there's nothing to undo.",
+    "forever": "Deleted records can't be restored. You can import the same file again.",
+    "staff": "Only unsent invitations are deleted. Cancel sent invitations on the Staff page.",
+    "item": {
+      "units_one": "{{count}} unit",
+      "units_other": "{{count}} units",
+      "rooms_one": "{{count}} room",
+      "rooms_other": "{{count}} rooms",
+      "beds_one": "{{count}} bed",
+      "beds_other": "{{count}} beds",
+      "contacts_one": "{{count}} contact",
+      "contacts_other": "{{count}} contacts",
+      "drafts_one": "{{count}} draft invitation",
+      "drafts_other": "{{count}} draft invitations"
+    },
+    "people": {
+      "facility_one": "{{count}} resident",
+      "facility_other": "{{count}} residents",
+      "home_one": "{{count}} patient",
+      "home_other": "{{count}} patients"
+    },
+    "confirm_one": "Delete {{count}} record",
+    "confirm_other": "Delete {{count}} records",
+    "rest": "Delete the rest",
+    "running": "{{done}} of {{total}} records deleted…",
+    "done": "The import was undone."
+  },
+  "leave": {
+    "running": "The import is running. If you leave, finished rows stay and you can continue with the same file.",
+    "result": "You haven't downloaded the results. If you leave, the names and values are lost.",
+    "file": "Your file hasn't been imported yet. If you leave, the file and your fixes are lost."
+  },
+  "contacts": {
+    "title": "Contacts (organization record)",
+    "note": "Only your organization sees these people. They aren't called in an SOS; the family manages its own emergency contacts in the app.",
+    "empty": "No contacts yet.",
+    "add": "Add contact",
+    "addTitle": "Add contact",
+    "edit": "Edit",
+    "editNamed": "Edit: {{name}}",
+    "editTitle": "Edit contact",
+    "primary": "Primary",
+    "isPrimary": "Primary contact",
+    "optional": "Optional",
+    "phoneHint": "Optional. Include the country code.",
+    "save": "Save",
+    "delete": "Delete contact",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteBody": "This only deletes your organization's record; the family's emergency contacts don't change."
+  },
+  "request": {
+    "NOT_AUTHENTICATED": "You've been signed out. Sign in again; finished rows are safe.",
+    "NOT_ALLOWED": "Only owners and managers can import.",
+    "IMPORT_DISABLED": "Importing is turned off right now. Existing records are safe.",
+    "ORG_DPA_REQUIRED": "The owner needs to accept the data processing agreement in Settings before you can import.",
+    "ORG_CONTRACT_INACTIVE": "Your organization's contract isn't active. The owner should contact Premuri.",
+    "INVALID_INPUT": "These rows couldn't be sent. Refresh the page and choose the file again.",
+    "NOT_FOUND": "We couldn't find this import. Choose one from recent imports.",
+    "IMPORT_DAILY_LIMIT": "You can create up to 5,000 people a day. {{left}} rows are left; continue tomorrow with the same file.",
+    "IMPORT_CLOSED": "This import is finished. Start a new one for more rows.",
+    "IMPORT_UNDO_EXPIRED": "The time to undo ended on {{date}}."
+  }
+}

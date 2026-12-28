@@ -134,6 +134,12 @@ describe("incident suggestions (§13.4)", () => {
     expect(await screen.findByText("Olay kaydedildi, ancak öneriye bağlanamadı. Öneri listede kaldı.")).toBeTruthy();
     expect(fake.callsOf("org_incident_save")).toHaveLength(1);
     expect(screen.getByText("1 doz çakışması için olay kaydı önerilir.")).toBeTruthy();
+    /* Asked again, a demo organization says why instead of offering the same retry line. */
+    fake.state.rpcs.org_incident_link_conflict = () => { throw new DbError("ORG_DEMO_READ_ONLY"); };
+    const line = screen.getByText("Olay kaydedildi, ancak öneriye bağlanamadı. Öneri listede kaldı.").closest(".pc-notice") as HTMLElement;
+    fireEvent.click(within(line).getByRole("button"));
+    expect(await screen.findByText("Demo kurumunda değişiklik kaydedilmez.")).toBeTruthy();
+    expect(screen.queryByText("Olay kaydedildi, ancak öneriye bağlanamadı. Öneri listede kaldı.")).toBeNull();
   });
 
   it("dismisses a suggestion with \"Gerek yok\"", async () => {

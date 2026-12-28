@@ -3,7 +3,7 @@ import { useState } from "react";
 import { addDays } from "../lib/format";
 import { planCopy, type SkippedShift } from "../lib/schedule/copyWeek";
 import { WEEK_DAYS } from "../lib/schedule/week";
-import type { OrgError } from "../services/errors";
+import { isDemoRefusal, type OrgError } from "../services/errors";
 import { createShift, fetchShiftsBetween } from "../services/shifts";
 import type { OrgShift } from "../types/org";
 import { keys } from "./queryKeys";
@@ -40,6 +40,13 @@ export function useCopyWeek(data: ScheduleData | null, monday: string, today: st
     for (let index = 0; index < plan.create.length; index += PARALLEL) {
       const part = plan.create.slice(index, index + PARALLEL);
       const answers = await Promise.all(part.map((item) => createShift(orgId, item.input)));
+      /* A demo organization refuses every shift for the same reason: say it once instead of listing them all. */
+      const demo = answers.find((answer) => !answer.ok && isDemoRefusal(answer.error));
+      if (demo && !demo.ok) {
+        setError(demo.error);
+        setIsPending(false);
+        return false;
+      }
       refused = [...refused, ...part.flatMap((item, at): SkippedShift[] => {
         const answer = answers[at];
         return answer && !answer.ok ? [{ shift: item.shift, input: item.input, reason: answer.error.code === "ORG_SHIFT_OVERLAP" ? "overlap" : "failed" }] : [];

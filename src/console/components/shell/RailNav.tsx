@@ -6,6 +6,7 @@ import { useRailCollapsed } from "../../hooks/useRailCollapsed";
 import { useRailTip } from "../../hooks/useRailTip";
 import { railItem, railItems, SPRING } from "../../motion";
 import { useConsoleLocation } from "../../routes/location";
+import { importRailPath } from "../../routes/importPath";
 import { ConsoleLink } from "../../routes/Redirect";
 import type { ConsoleRole } from "../../types/org";
 import { LogoMark } from "../auth/LogoMark";
@@ -29,6 +30,8 @@ interface RailNavProps {
 export function RailNav({ role, openAlerts = 0, onClose }: RailNavProps) {
   const { t } = useTranslation("console");
   const { path, query } = useConsoleLocation();
+  /* The list import has no item of its own: the page it fills stays lit. */
+  const at = importRailPath(path, query);
   const items = menuForRole(role);
   /* A facility without home-care patients gets its own three groups; everybody else the rail they always had. */
   const isFacilityRail = useIsFacilityRail();
@@ -36,7 +39,7 @@ export function RailNav({ role, openAlerts = 0, onClose }: RailNavProps) {
   const sections: RailSection[] = isFacilityRail
     ? facilityRail(role, hasAssessmentForms ? ["assessmentForms"] : [])
     : SECTIONS.map((id) => ({ id, items: items.filter((item) => item.section === id).map((item) => ({ id: item.id, labelKey: `menu.items.${item.labelKey}`, href: item.href, icon: item.icon })) }));
-  const active = isFacilityRail ? activeRailId(sections, path) : activeItemId(items, path, query.get("view"));
+  const active = isFacilityRail ? activeRailId(sections, at.path) : activeItemId(items, at.path, at.view);
   const { isCollapsed, toggleCollapsed } = useRailCollapsed();
   // The drawer (< 1024 px) always shows the full menu.
   const isFolded = isCollapsed && !onClose;

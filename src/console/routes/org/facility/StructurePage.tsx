@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ConfirmDialog } from "../../../components/facility/ConfirmDialog";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
+import { ImportEntry } from "../../../components/import/ImportEntry";
 import { StructureDialog, type StructureTarget } from "../../../components/facility/StructureDialog";
 import { StructureTree, type TreeActions } from "../../../components/facility/StructureTree";
 import { Button } from "../../../components/ui/Button";
@@ -52,15 +53,19 @@ function Structure({ facility }: { facility: Facility }) {
       {t("facility.structure.addUnit")}
     </Button>
   );
+  const entry = <ImportEntry kind="structure" facility={facility.id} />;
   return (
     <>
       {map.length === 0 ? (
-        <EmptyState icon={Layers} title={t("facility.structure.emptyTitle")} body={t("facility.structure.emptyBody")} action={addUnit} />
+        <EmptyState icon={Layers} title={t("facility.structure.emptyTitle")} body={t("facility.structure.emptyBody")} action={<div className="pc-actions">{addUnit}{entry}</div>} />
       ) : (
         <>
           <div className="pc-pagebar">
             <p className="pc-caption">{t("facility.structure.note")}</p>
-            {addUnit}
+            <div className="pc-actions">
+              {entry}
+              {addUnit}
+            </div>
           </div>
           <StructureTree units={map} actions={actions} />
         </>

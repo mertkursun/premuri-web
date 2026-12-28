@@ -1,0 +1,9 @@
+{
+  "about": "Text rules shared by the browser (lib/import/normalize.ts) and SQL (org_import_text, _fold, _key, _phone, _has_national_id). Both sides must give exactly these answers.",
+  "text": [["  Ayşe \t Yılmaz ", "Ayşe Yılmaz"], ["Ays\u0327e", "Ayşe"], ["Ali\u200BCan", "AliCan"], ["Kat\u00A01", "Kat 1"], ["satır\r\nsonu", "satır sonu"], ["\uFEFFad", "ad"], [" \u200B ", ""]],
+  "fold": [["AYŞE  Yılmaz", "ayseyilmaz"], ["İSMAİL IŞIK", "ismailisik"], ["ismail ışık", "ismailisik"], ["Çağla-Nur Öztürk", "caglanurozturk"], ["Âdem Kâmil", "ademkamil"], ["D'Angelo, José", "dangelojose"], ["Yakın Adı / Soyadı:", "yakinadisoyadi"], ["", ""]],
+  "key": [["1. KAT", "1. kat"], ["  1.  Kat ", "1. kat"], ["1-1", "1-1"], ["11", "11"], ["YATAK İ", "yatak i"], ["Dosya/42", "dosya/42"]],
+  "phoneTr": [["0532 123 45 67", "+905321234567"], ["532 123 45 67", "+905321234567"], ["(0212) 555-01-23", "+902125550123"], ["0090 532 123 45 67", "+905321234567"], ["+90 532 123 45 67", "+905321234567"], ["90 532 123 45 67", "+905321234567"], ["+1 202 555 0101", "+12025550101"], ["5,32E+09", null], ["532 123 45", null], ["0532 123 45 67 / 0533 123 45 67", null], ["+90 0532 123 45 67", null], ["dahili 12", null], ["", null]],
+  "phoneOther": [["0532 123 45 67", null], ["+49 30 901820", "+4930901820"], ["0049 30 901820", "+4930901820"]],
+  "nationalId": [["10000000146", true], ["100 000 001 46", true], ["TC: 10000000146 Ayşe", true], ["10000000147", false], ["05321234567", false], ["110000000146", false], ["A-1024", false]]
+}

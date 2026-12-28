@@ -1,6 +1,7 @@
 import { UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ImportEntry } from "../../components/import/ImportEntry";
 import { BulkInviteDialog } from "../../components/staff/BulkInviteDialog";
 import { FamilyNotice } from "../../components/staff/FamilyNotice";
 import { PendingInvites } from "../../components/staff/PendingInvites";
@@ -64,6 +65,7 @@ export function StaffPage() {
       <div className="pc-pagebar">
         {staff.data ? <SeatMeter used={used} limit={limit} /> : <span />}
         <div className="pc-actions">
+          <ImportEntry kind="staff" />
           <ConsoleLink className="pc-btn pc-btn--outline pc-btn--md" to={PATHS.staffAssign}>{t("menu.items.staffAssign")}</ConsoleLink>
           <Button onClick={() => setIsInviting(true)}>
             <UserPlus size={16} aria-hidden="true" />

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import en from "../../i18n/locales/en/console.json";
+import enImport from "../../i18n/locales/en/consoleImport.json";
 import tr from "../../i18n/locales/tr/console.json";
+import trImport from "../../i18n/locales/tr/consoleImport.json";
 
 type Tree = { [key: string]: string | Tree };
 
@@ -34,6 +36,21 @@ describe("console i18n", () => {
     const asked = Object.values(CODE).flatMap((raw) => [...raw.matchAll(/\bt\("([A-Za-z_][\w.-]*)"/g)].map((match) => match[1] ?? ""));
     expect(asked.length).toBeGreaterThan(200);
     expect([...new Set(asked)].filter((key) => !known.has(key))).toEqual([]);
+  });
+
+  it("defines every text of the list import, in both languages and without an empty one", () => {
+    expect(keys(enImport as Tree).sort()).toEqual(keys(trImport as Tree).sort());
+    expect(JSON.stringify([trImport, enImport])).not.toContain('""');
+    const known = new Set(keys(trImport as Tree).map((key) => key.replace(/_(one|other)$/, "")));
+    const asked = Object.values(CODE).flatMap((raw) => [...raw.matchAll(/\btx\("([A-Za-z_][\w.-]*)"/g)].map((match) => match[1] ?? ""));
+    expect(asked.length).toBeGreaterThan(100);
+    expect([...new Set(asked)].filter((key) => !known.has(key))).toEqual([]);
+  });
+
+  it("asks for no family of import texts that does not exist", () => {
+    const known = keys(trImport as Tree);
+    const families = Object.values(CODE).flatMap((raw) => [...raw.matchAll(/\btx\((?:[^)`{]*)`([A-Za-z_][\w.]*)\$\{/g)].map((match) => match[1] ?? ""));
+    expect([...new Set(families)].filter((family) => !known.some((key) => key.startsWith(family)))).toEqual([]);
   });
 
   it("keeps user-facing text out of the components", () => {

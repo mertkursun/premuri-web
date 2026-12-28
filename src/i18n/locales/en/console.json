@@ -1,4 +1,7 @@
 {
+  "importEntry": {
+    "open": "Import from a list"
+  },
   "meta": {
     "invite": "Invite code",
     "suffix": "Premuri Console",
@@ -242,6 +245,7 @@
       "settings": "Settings",
       "patientsNew": "New patient",
       "patientDetail": "Care group",
+      "import": "Import from a list",
       "notFound": "Page not found",
       "staffLoad": "Staff workload"
     }
@@ -320,6 +324,16 @@
       "ORG_DEMO_READ_ONLY": "Changes aren't saved in the demo organization.",
       "ORG_LOGO_NOT_FOUND": "The uploaded file wasn't found. Upload the logo again.",
       "ORG_LOGO_PATH_INVALID": "Unable to save the logo. Upload the file again.",
+      "IMPORT_DISABLED": "Importing is turned off right now. Existing records are safe.",
+      "IMPORT_TOO_MANY_ROWS": "You can import up to 2,000 rows at a time. Split the file.",
+      "IMPORT_DAILY_LIMIT": "You can create up to 5,000 people a day. Continue with the remaining rows tomorrow, using the same file.",
+      "IMPORT_CLOSED": "This import is finished. Start a new one for more rows.",
+      "IMPORT_UNDO_EXPIRED": "The time to undo this import has ended. You can still edit the records one by one.",
+      "CONTACT_USE_RESIDENT": "Add a facility resident's contacts on the resident's page.",
+      "CONTACT_NAME_REQUIRED": "The contact's name is missing. Enter it.",
+      "PHONE_INVALID": "This phone number isn't valid. Enter it with the country code or leave it blank.",
+      "NAME_TOO_LONG": "The name or relationship is too long: up to 120 characters for the name and 40 for the relationship.",
+      "NATIONAL_ID_FOUND": "This field contains a national ID number. Remove it; we don't store ID numbers.",
       "CODE_GENERATION_FAILED": "Unable to create an invite code. Try again.",
       "INVALID_INPUT": "One of the values wasn't accepted. Check the fields and try again.",
       "INVALID_ROLE": "This role can't be given here. Choose another role.",

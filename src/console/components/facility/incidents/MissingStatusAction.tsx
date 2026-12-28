@@ -4,6 +4,7 @@ import { facilityKeys } from "../../../hooks/facility/keys";
 import { useOrgAction } from "../../../hooks/useOrgAction";
 import { useOrgScope } from "../../../hooks/useOrgScope";
 import { markIncidentMissing } from "../../../services/facility/incidentSuggestions";
+import { isDemoRefusal } from "../../../services/errors";
 import type { MarkMissingResult } from "../../../types/facilityG2bIncidents";
 import { Button } from "../../ui/Button";
 import { Notice } from "../../ui/Notice";
@@ -39,7 +40,7 @@ export function MissingStatusAction({ incidentId, hasFailed = false }: MissingSt
     <section className="pc-g2-section" aria-label={t("facility.g2bIncidents.missing.title")}>
       {isFailed ? (
         <Notice tone="error" action={<Button size="sm" variant="outline" isLoading={isPending} onClick={() => void run(mark, refresh)}>{t("common.retry")}</Button>}>
-          {t("facility.g2bIncidents.missing.failed")}
+          {t(isDemoRefusal(error) ? error.messageKey : "facility.g2bIncidents.missing.failed")}
         </Notice>
       ) : (
         <div className="pc-g2b-row">
@@ -47,7 +48,7 @@ export function MissingStatusAction({ incidentId, hasFailed = false }: MissingSt
           <Button size="sm" variant="outline" onClick={() => setIsAsking(true)}>{t("facility.g2bIncidents.missing.action")}</Button>
         </div>
       )}
-      {isFailed && error ? <OrgErrorNotice error={error} /> : null}
+      {isFailed && error && !isDemoRefusal(error) ? <OrgErrorNotice error={error} /> : null}
       {isAsking ? (
         <ConfirmDialog title={t("facility.g2bIncidents.missing.confirmTitle")} confirmLabel={t("facility.g2bIncidents.missing.action")} refresh={refresh} onConfirm={mark} onClose={() => setIsAsking(false)}>
           <p>{t("facility.g2bIncidents.missing.confirmBody")}</p>

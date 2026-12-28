@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { ManageView } from "../../components/overview/ManageView";
+import { ImportEntry } from "../../components/import/ImportEntry";
 import { NewPatientLink } from "../../components/overview/NewPatientLink";
 import { OperationsView } from "../../components/overview/OperationsView";
 import { StepWaiting } from "../../components/staff/StepWaiting";
@@ -29,7 +30,10 @@ export function OverviewPage() {
           ]}
           onChange={(next) => goTo(withQuery(PATHS.home, { view: next === "operations" ? null : next }))}
         />
-        <NewPatientLink />
+        <div className="pc-actions">
+          <ImportEntry kind="patients" />
+          <NewPatientLink />
+        </div>
       </div>
       {view === "operations" ? <OperationsView /> : <ManageView key={view} onlyWaiting={view === "consent"} />}
     </div>

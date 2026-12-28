@@ -25,4 +25,9 @@ describe("Content-Security-Policy in render.yaml", () => {
   it("names the host of the day map's default tile provider (a provider set at build time needs its host here too)", () => {
     expect(sources("img-src")).toContain(new URL(MAP_TILE_URL.replace(/\{[xyz]\}/g, "0")).origin);
   });
+
+  it("needs nothing for the list import's worker: it comes from the site itself, never from a blob:", () => {
+    expect(sources("worker-src")).toBeUndefined();
+    expect(policies[0]).not.toMatch(/(script|child|default)-src[^;]*blob:/);
+  });
 });

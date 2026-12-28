@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { setLeaveGuard } from "../routes/location";
 
-/** Asks before leaving while a section has unsaved changes: in-console links and closing or reloading the tab. */
-export function useUnsavedGuard(): (section: string, isDirty: boolean) => void {
+/** Asks before leaving while a section has unsaved changes: in-console links and closing or reloading the tab. `text`: another question than "you have unsaved changes". */
+export function useUnsavedGuard(text?: string): (section: string, isDirty: boolean) => void {
   const { t } = useTranslation("console");
   const dirty = useRef(new Set<string>());
-  const question = t("settings.leave");
+  const question = text ?? t("settings.leave");
   useEffect(() => {
     const onUnload = (event: BeforeUnloadEvent) => {
       if (dirty.current.size > 0) event.preventDefault();

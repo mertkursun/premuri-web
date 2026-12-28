@@ -61,4 +61,10 @@ export const keys = {
   emergencyLines: (orgId: string) => ["pc", "org", orgId, "emergencyLines"] as const,
   workPhones: (orgId: string) => ["pc", "org", orgId, "workPhones"] as const,
   lastVisits: (orgId: string, userId: string) => ["pc", "org", orgId, "lastVisits", userId] as const,
+  /* List import (CONSOLE-IMPORT-PLAN §7). */
+  importState: (orgId: string) => ["pc", "org", orgId, "import", "state"] as const,
+  importPeople: (orgId: string, facilityId: string | null) => ["pc", "org", orgId, "import", "people", facilityId] as const,
+  importCountry: (orgId: string) => ["pc", "org", orgId, "import", "country"] as const,
+  importReport: (orgId: string, importId: string) => ["pc", "org", orgId, "import", "report", importId] as const,
+  orgContacts: (orgId: string, orgPatientId: string) => ["pc", "org", orgId, "org-contacts", orgPatientId] as const,
 };

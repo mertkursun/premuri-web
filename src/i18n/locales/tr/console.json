@@ -1,4 +1,7 @@
 {
+  "importEntry": {
+    "open": "Listeden aktar"
+  },
   "meta": {
     "invite": "Davet kodu",
     "suffix": "Premuri Konsol",
@@ -242,6 +245,7 @@
       "settings": "Ayarlar",
       "patientsNew": "Yeni hasta",
       "patientDetail": "Hasta grubu",
+      "import": "Listeden aktar",
       "notFound": "Sayfa bulunamadı",
       "staffLoad": "Personel yükü"
     }
@@ -320,6 +324,16 @@
       "ORG_DEMO_READ_ONLY": "Demo kurumunda değişiklik kaydedilmez.",
       "ORG_LOGO_NOT_FOUND": "Yüklenen dosya bulunamadı. Logoyu yeniden yükleyin.",
       "ORG_LOGO_PATH_INVALID": "Logo kaydedilemedi. Dosyayı yeniden yükleyin.",
+      "IMPORT_DISABLED": "Listeden aktarma şu an kapalı. Açılmış kayıtlar yerinde.",
+      "IMPORT_TOO_MANY_ROWS": "Tek seferde en çok 2.000 satır aktarılır. Dosyayı bölün.",
+      "IMPORT_DAILY_LIMIT": "Bugün en çok 5.000 kişi açılabilir. Kalan satırları yarın aynı dosyayla sürdürün.",
+      "IMPORT_CLOSED": "Bu aktarım tamamlandı. Yeni satırlar için yeni bir aktarım başlatın.",
+      "IMPORT_UNDO_EXPIRED": "Bu aktarımın geri alma süresi doldu. Kayıtları tek tek düzenleyebilirsiniz.",
+      "CONTACT_USE_RESIDENT": "Tesis sakininin yakını, sakinin kendi sayfasından eklenir.",
+      "CONTACT_NAME_REQUIRED": "Yakının adı boş. Adını yazın.",
+      "PHONE_INVALID": "Telefon geçersiz. Ülke koduyla yeniden yazın ya da boş bırakın.",
+      "NAME_TOO_LONG": "Ad ya da yakınlık çok uzun: ad en çok 120, yakınlık en çok 40 karakter olabilir.",
+      "NATIONAL_ID_FOUND": "Bu alanda kimlik numarası var. Silin; kimlik numarası kaydedilmez.",
       "CODE_GENERATION_FAILED": "Davet kodu oluşturulamadı. Yeniden deneyin.",
       "INVALID_INPUT": "Girilen bilgilerden biri kabul edilmedi. Alanları kontrol edip yeniden deneyin.",
       "INVALID_ROLE": "Bu rol burada verilemez. Başka bir rol seçin.",

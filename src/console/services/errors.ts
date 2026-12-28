@@ -84,6 +84,17 @@ export const ORG_ERROR_CODES = [
   "ORG_DEMO_READ_ONLY",
   "ORG_LOGO_NOT_FOUND",
   "ORG_LOGO_PATH_INVALID",
+  /* List import and the relatives an organisation writes down (CONSOLE-IMPORT-PLAN §7). */
+  "IMPORT_DISABLED",
+  "IMPORT_TOO_MANY_ROWS",
+  "IMPORT_DAILY_LIMIT",
+  "IMPORT_CLOSED",
+  "IMPORT_UNDO_EXPIRED",
+  "CONTACT_USE_RESIDENT",
+  "CONTACT_NAME_REQUIRED",
+  "PHONE_INVALID",
+  "NAME_TOO_LONG",
+  "NATIONAL_ID_FOUND",
 ] as const;
 
 export type KnownOrgErrorCode = (typeof ORG_ERROR_CODES)[number];
@@ -114,6 +125,9 @@ function readField(error: unknown, field: "code" | "message"): string | null {
 
 /** An error this client raises itself, in the same shape as a mapped server error. */
 export const orgError = (code: KnownOrgErrorCode): OrgError => ({ code, messageKey: `errors.org.${code}`, dbCode: null });
+
+/** A demo organization refuses every write: trying again cannot help, so a screen with its own "try again" text shows the message of this error instead. */
+export const isDemoRefusal = (error: OrgError | null | undefined): error is OrgError => error?.code === "ORG_DEMO_READ_ONLY";
 
 /** Maps a PostgREST / RPC error (or anything thrown) to a known enterprise code. Never throws. */
 export function toOrgError(error: unknown): OrgError {

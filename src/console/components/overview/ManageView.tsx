@@ -15,6 +15,7 @@ import { ScopeBar } from "../ui/ScopeBar";
 import { SearchField } from "../ui/SearchField";
 import { EmptyState, LoadError, LoadingState } from "../ui/states";
 import { Tag, type TagTone } from "../ui/Tag";
+import { ImportEntry } from "../import/ImportEntry";
 import { NewPatientLink } from "./NewPatientLink";
 
 const CONSENT_TONE: Record<ConsentLabel, TagTone> = { granted: "success", attested: "success", pending: "primary", none: "primary", declined: "warning", revoked: "neutral" };
@@ -36,7 +37,7 @@ export function ManageView({ onlyWaiting }: { onlyWaiting: boolean }) {
 
   if (!all && error) return <LoadError error={error} onRetry={() => [patients, consents, links].forEach((read) => void read.refetch())} />;
   if (!all) return <LoadingState />;
-  if (all.length === 0) return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<NewPatientLink />} />;
+  if (all.length === 0) return <EmptyState icon={UserRound} title={t("overview.emptyTitle")} body={t("overview.emptyBody")} action={<div className="pc-actions"><NewPatientLink /><ImportEntry kind="patients" /></div>} />;
 
   const rows = filterManage(all, { query, onlyWaiting, showClosed }).filter((row) => scope.matchesPatient(row.patient.id));
   const columns: Column<ManageRow>[] = [

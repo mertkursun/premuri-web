@@ -87,6 +87,16 @@ describe("alerts page", () => {
     await waitFor(() => expect(fake.callsOf("resolve_org_alert")).toEqual([{ p_alert_id: "1" }]));
   });
 
+  it("shows the demo message instead of a retry line when a demo organization refuses the write", async () => {
+    await open();
+    fake.state.rpcs.acknowledge_org_alert = () => {
+      throw new DbError("ORG_DEMO_READ_ONLY");
+    };
+    click("Hatice Yıldırım: ilgileniyorum");
+    expect(await screen.findByText("Demo kurumunda değişiklik kaydedilmez.")).toBeTruthy();
+    expect(screen.queryByText("İşaretlenemedi. Yeniden deneyin.")).toBeNull();
+  });
+
   it("says that the record is gone when the server answers NOT_FOUND (a unit alert outside the coordinator's units)", async () => {
     const UNIT = { ...alertRow("9", "duty_missed", "x", { occurred_at: minutesAgo(40) }), group_id: null, org_patients: null };
     fake.state.tables.org_alerts = [DOSE, SOS, UNIT];

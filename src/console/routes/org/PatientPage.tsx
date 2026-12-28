@@ -1,5 +1,5 @@
 import { ArrowLeft, Eye, FileText, Pencil, Plus, UserRound } from "lucide-react";
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GroupAlerts, ShiftList, VisitList } from "../../components/patient/ActivityCards";
 import { CheckinStrip } from "../../components/patient/CheckinStrip";
@@ -15,6 +15,7 @@ import { Notice } from "../../components/ui/Notice";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
 import { VisitTaskEditor } from "../../components/visits/VisitTaskEditor";
 import { useGroupConsents, useGroupDetail, usePatient, usePatientAreas } from "../../hooks/orgQueries";
+import { useImportState } from "../../hooks/useImportState";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useStaffNames } from "../../hooks/useStaffNames";
@@ -24,6 +25,9 @@ import type { GroupConsent, GroupDetail, OrgPatient } from "../../types/org";
 import { PATHS, withQuery } from "../paths";
 import { ConsoleLink } from "../Redirect";
 
+/* Comes with the list import: its texts and the card load only while that is switched on. */
+const OrgContactsCard = lazy(() => import("../../components/import/OrgContactsCard").then((module) => ({ default: module.OrgContactsCard })));
+
 /** `/console/patients/:groupId` (E33). Register and consent first; the clinical read runs only for a group with consent. */
 export function PatientPage({ groupId }: { groupId: string }) {
   const { t } = useTranslation("console");
@@ -31,6 +35,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
   const patient = usePatient(orgId, groupId);
   const consents = useGroupConsents(orgId, groupId);
   const areas = usePatientAreas(orgId);
+  const hasOrgContacts = useImportState(orgId).data?.isOpen === true;
   const [isEditing, setIsEditing] = useState(false);
   const error = patient.error ?? consents.error;
   if ((!patient.data || !consents.data) && error) return <LoadError error={error} onRetry={() => [patient, consents].forEach((read) => void read.refetch())} />;
@@ -80,6 +85,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
       </header>
       {isEditing ? <EditPatientDialog patient={record} groupId={groupId} areas={areas.data} onClose={() => setIsEditing(false)} /> : null}
       {hasAccess ? <WithConsent patient={record} groupId={groupId} consent={consent} /> : <WithoutConsent patient={record} groupId={groupId} consent={consent} />}
+      {hasOrgContacts ? <Suspense fallback={null}><OrgContactsCard orgPatientId={record.id} canEdit={canEdit} /></Suspense> : null}
       {record.status === "active" ? <VisitTaskEditor orgPatientId={record.id} /> : null}
       <AssignmentHistory scope={{ orgPatientId: record.id }} />
     </div>

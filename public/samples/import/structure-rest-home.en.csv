@@ -1,0 +1,8 @@
+﻿Unit,Unit type,Room,Room capacity,Bed
+Ground floor,Floor,G01,2,A
+Ground floor,Floor,G01,2,B
+Ground floor,Floor,G02,1,A
+First floor,Floor,101,2,A
+First floor,Floor,101,2,B
+First floor,Floor,102,2,A
+First floor,Floor,102,2,B

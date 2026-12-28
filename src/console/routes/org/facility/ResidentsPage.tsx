@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
 import { ResidentDialog } from "../../../components/facility/ResidentDialog";
+import { ImportEntry } from "../../../components/import/ImportEntry";
 import { ResidentTable } from "../../../components/facility/ResidentTable";
 import { Button } from "../../../components/ui/Button";
 import { FilterChip } from "../../../components/ui/FilterChip";
@@ -17,6 +18,7 @@ import { filterResidents, missingBirthYears, RESIDENT_TABS, tabCounts, type Resi
 import { canManageStaff } from "../../../lib/staffModel";
 import type { Facility } from "../../../types/facility";
 import { FACILITY_PATHS } from "../../facilityPaths";
+import { useConsoleLocation } from "../../location";
 import { ConsoleLink } from "../../Redirect";
 
 const NO_FILTER: ResidentFilter = { tab: "all", unitId: null, search: "", isMissingBirthYear: false };
@@ -32,14 +34,16 @@ export function ResidentsPage() {
 function Residents({ facility, admit }: { facility: Facility; admit: ReactNode }) {
   const { t } = useTranslation("console");
   const { orgId, role } = useOrgScope();
+  const { query } = useConsoleLocation();
   const residents = useResidents(orgId, facility.id);
   const returns = useExpectedReturns(orgId, facility.id, residents.data);
-  const [filter, setFilter] = useState<ResidentFilter>(NO_FILTER);
+  const [filter, setFilter] = useState<ResidentFilter>(() => ({ ...NO_FILTER, tab: RESIDENT_TABS.find((tab) => tab === query.get("tab")) ?? NO_FILTER.tab }));
   const [openId, setOpenId] = useState<string | null>(null);
   if (!residents.data) return residents.error ? <LoadError error={residents.error} onRetry={() => void residents.refetch()} /> : <LoadingState />;
   const all = residents.data;
+  const entry = <ImportEntry kind="residents" facility={facility.id} />;
   const counts = tabCounts(all);
-  if (counts.all === 0) return <EmptyState icon={Contact} title={t("facility.residents.emptyTitle")} body={t(canManageStaff(role) ? "facility.residents.emptyBody" : "facility.residents.emptyBodyReader")} action={admit ?? undefined} />;
+  if (counts.all === 0) return <EmptyState icon={Contact} title={t("facility.residents.emptyTitle")} body={t(canManageStaff(role) ? "facility.residents.emptyBody" : "facility.residents.emptyBodyReader")} action={admit ? <div className="pc-actions">{admit}{entry}</div> : undefined} />;
   const shown = filterResidents(all, filter);
   const units = [...new Map(all.flatMap((resident) => (resident.unitId && resident.unitName ? [[resident.unitId, resident.unitName] as const] : []))).entries()].map(([value, label]) => ({ value, label }));
   const missing = missingBirthYears(all);
@@ -57,6 +61,7 @@ function Residents({ facility, admit }: { facility: Facility; admit: ReactNode }
               {t("facility.residents.missingBirthYear", { count: missing })}
             </FilterChip>
           ) : null}
+          {entry}
           {admit}
         </div>
       </div>

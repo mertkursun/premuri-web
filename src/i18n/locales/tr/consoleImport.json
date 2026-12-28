@@ -1,0 +1,754 @@
+{
+  "kinds": {
+    "structure": "Birim, oda, yatak",
+    "residents": "Sakinler",
+    "patients": "Hastalar",
+    "contacts": "Yakınlar",
+    "staff": "Personel"
+  },
+  "fields": {
+    "unit": "Birim",
+    "unit_kind": "Birim türü",
+    "service_type": "Hizmet türü",
+    "room": "Oda",
+    "room_capacity": "Oda kapasitesi",
+    "bed": "Yatak",
+    "bed_count": "Yatak sayısı",
+    "full_name": "Ad soyad",
+    "first_name": "Ad",
+    "last_name": "Soyad",
+    "external_ref": "Kurum no",
+    "birth_year": "Doğum yılı",
+    "gender": "Cinsiyet",
+    "address": "Adres",
+    "area": "Bölge",
+    "contact1_name": "1. yakının adı",
+    "contact1_relation": "1. yakının yakınlığı",
+    "contact1_phone": "1. yakının telefonu",
+    "contact2_name": "2. yakının adı",
+    "contact2_relation": "2. yakının yakınlığı",
+    "contact2_phone": "2. yakının telefonu",
+    "person_ref": "Kişinin kurum no’su",
+    "person_name": "Kişinin adı",
+    "contact_name": "Yakının adı",
+    "relation": "Yakınlık",
+    "phone": "Telefon",
+    "is_primary": "Birincil yakın",
+    "email": "E-posta",
+    "role": "Görev"
+  },
+  "person": {
+    "home": {
+      "accusative": "hastaları"
+    },
+    "facility": {
+      "accusative": "sakinleri"
+    }
+  },
+  "fileErrors": {
+    "FILE_TOO_LARGE": "Dosya {{size}} MB; en çok 5 MB olabilir. Resimleri ve kullanılmayan sayfaları silip yeniden seçin.",
+    "FILE_UNPACKED_TOO_LARGE": "Dosyanın açılmış hâli çok büyük. Yalnız aktaracağınız sayfayı yeni bir dosyaya kopyalayın.",
+    "FILE_OLD_FORMAT": "Bu dosya eski biçimde (.xls) ya da parolalı. Excel'de parolasız .xlsx olarak kaydedip yeniden seçin.",
+    "FILE_TYPE": "Bu dosya bir liste değil. Excel (.xlsx) ya da CSV dosyası seçin.",
+    "FILE_EMPTY": "Bu sayfada satır yok. Başka bir sayfa ya da dosya seçin.",
+    "FILE_UNREADABLE": "Dosya okunamadı. Excel'de açıp yeni bir .xlsx olarak kaydedin ya da satırları kopyalayıp yapıştırın.",
+    "FILE_UNSAFE": "Dosyanın yapısı beklenenden farklı, bu yüzden açılmadı. Satırları kopyalayıp yeni bir dosyaya yapıştırın.",
+    "FILE_TOO_MANY_SHEETS": "Dosyada 20'den çok sayfa var. Aktaracağınız sayfayı yeni bir dosyaya kopyalayın.",
+    "FILE_TOO_MANY_ROWS": "Bu sayfada {{count}} satır var; tek seferde en çok 2.000 satır aktarılır. Dosyayı bölün.",
+    "FILE_TOO_MANY_COLUMNS": "Bu sayfada {{count}} sütun var; en çok 60 olabilir. Gereksiz sütunları silin.",
+    "FILE_TIMEOUT": "Dosyanın okunması çok uzun sürdü. Yalnız aktaracağınız sayfayı yeni bir dosyaya kopyalayıp yeniden deneyin."
+  },
+  "locks": {
+    "identity": "Kimlik numarası alınmaz. Dosyanızda kalır.",
+    "health": "Sağlık bilgisi listeden alınmaz. Rıza geldikten sonra sakinin sayfasına girilir.",
+    "note": "Serbest notlar alınmaz; içinde sağlık bilgisi olabilir.",
+    "finance": "Maaş ve banka bilgisi alınmaz."
+  },
+  "mapHints": {
+    "JOINED_ROOM_BED": "Oda ve yatak tek sütunda görünüyor. Excel’de iki sütuna ayırıp yeniden yükleyin ya da yalnız oda olarak eşleyin; sakinler yataksız açılır."
+  },
+  "rowCodes": {
+    "NAME_REQUIRED": "Ad soyad boş. Adı yazın.",
+    "NAME_TOO_LONG": "Ad en çok 80 karakter olabilir. Kısaltın.",
+    "REF_TOO_LONG": "Kurum no en çok 40 karakter olabilir. Kısaltın.",
+    "REF_MATCH": "Bu kurum no ile kayıt zaten var. Yeniden açılmaz.",
+    "NAME_MATCH": "Aynı adda bir kayıt var. Aynı kişi değilse yeni kayıt açın.",
+    "DUPLICATE_IN_FILE": "Bu kayıt dosyada ikinci kez geçiyor. Satırı düzeltin ya da çıkarın.",
+    "NATIONAL_ID_FOUND": "Bu alanda kimlik numarası var. Silin; kimlik numarası kaydedilmez.",
+    "ADDRESS_TOO_LONG": "Adres en çok 200 karakter olabilir. Kısaltın.",
+    "AREA_TOO_LONG": "Bölge en çok 40 karakter olabilir. Kısaltın.",
+    "BIRTH_YEAR_INVALID": "Doğum yılı 1900 ile bu yıl arasında olmalı. Düzeltin ya da boş bırakın.",
+    "GENDER_INVALID": "Cinsiyet anlaşılamadı. Listeden seçin ya da boş bırakın.",
+    "UNIT_REQUIRED": "Birim boş. Birimi yazın.",
+    "UNIT_ARCHIVED": "Bu birim arşivde. Başka bir birim seçin ya da arşivden çıkarın.",
+    "ROOM_REQUIRED": "Yatak var ama oda boş. Odayı yazın.",
+    "STRUCTURE_INVALID": "Oda ya da yatak bilgisi kurala uymuyor. Oda kapasitesi 1–8, yatak adı en çok 20 karakter olmalı.",
+    "BED_NOT_FOUND": "Bu yatak kayıtlı değil. Var olan bir yatak seçin ya da boş bırakın.",
+    "BED_CLOSED": "Bu yatak kullanıma kapalı. Başka bir yatak seçin.",
+    "FACILITY_BED_OCCUPIED": "Bu yatak dolu. Başka bir yatak seçin ya da boş bırakın.",
+    "FACILITY_NO_CAPACITY": "Tesisin ruhsatlı kapasitesi doldu. Tesis ayarlarından kapasiteyi kontrol edin.",
+    "PERSON_REQUIRED": "Yakının kime ait olduğu belli değil. Kurum no ya da ad yazın.",
+    "PERSON_NOT_FOUND": "Bu kişi kayıtlı değil. Kurum no'yu düzeltin ya da önce kişiyi aktarın.",
+    "PERSON_AMBIGUOUS": "Aynı adda birden çok kişi var. Kurum no yazın.",
+    "CONTACT_NAME_REQUIRED": "Yakının adı boş. Adını yazın.",
+    "CONTACT_MATCH": "Bu yakın zaten kayıtlı. Yeniden açılmaz.",
+    "CONTACT_USE_RESIDENT": "Tesis sakininin yakını, sakinin kendi sayfasından eklenir.",
+    "PHONE_INVALID": "Telefon geçersiz. Ülke koduyla yeniden yazın ya da boş bırakın.",
+    "EMAIL_INVALID": "E-posta geçersiz. Düzeltin.",
+    "ROLE_INVALID": "Görev anlaşılamadı. Listeden seçin.",
+    "INVITE_OPEN": "Bu kişinin açık bir daveti var. Yeniden davet edilmez.",
+    "INTERNAL": "Satır aktarılamadı. Yeniden deneyin; sürerse Premuri'ye yazın.",
+    "UNKNOWN": "Satır aktarılamadı.",
+    "STAFF_MATCH": "Bu kişi zaten personelinizde. Yeniden davet edilmez."
+  },
+  "rowVariants": {
+    "DUPLICATE_IN_FILE": {
+      "external_ref": "Bu kurum no {{row}}. satırda da var. Doğru numarayı yazın.",
+      "contact_name": "Bu yakın {{row}}. satırda da var. Satırı düzeltin ya da çıkarın.",
+      "email": "Bu e-posta {{row}}. satırda da var. Satırı düzeltin ya da çıkarın.",
+      "unit": "Bu birim {{row}}. satırda da var. Satırı çıkarın.",
+      "room": "Bu oda {{row}}. satırda da var. Oda adını düzeltin ya da satırı çıkarın.",
+      "bed": "Bu yatak {{row}}. satırda da var. Yatak adını düzeltin ya da satırı çıkarın."
+    },
+    "FACILITY_BED_OCCUPIED": {
+      "inFile": "Bu yatak {{row}}. satırdaki kişiye verilmiş. Başka bir yatak seçin ya da boş bırakın."
+    },
+    "NAME_MATCH": {
+      "inFile": "{{row}}. satırda aynı adda biri var. Aynı kişi değilse yeni kayıt açın.",
+      "exists": "Bu yer zaten kayıtlı. Yeniden açılmaz."
+    },
+    "NAME_TOO_LONG": {
+      "contact": "Yakının adı en çok 120 karakter olabilir. Kısaltın.",
+      "relation": "Yakınlık en çok 40 karakter olabilir. Kısaltın."
+    },
+    "STRUCTURE_INVALID": {
+      "unit": "Birim adı en çok 60 karakter olabilir ve tarih olamaz. Düzeltin.",
+      "unit_kind": "Birim türü kat, blok ya da servis olmalı.",
+      "service_type": "Bu birimin hizmet türü belli değil ya da başka bir satırla çelişiyor. Huzurevi ya da bakım seçin.",
+      "room": "Oda adı en çok 40 karakter olabilir. Excel odayı tarihe çevirmiş de olabilir; doğru adı yazın.",
+      "room_capacity": "Oda kapasitesi 1–8 arasında ve odanın bütün satırlarında aynı olmalı.",
+      "bed": "Yatak adı en çok 20 karakter olabilir ve oda kapasitesini aşamaz. Düzeltin ya da satırı çıkarın.",
+      "bed_count": "Yatak sayısı 1–8 arasında olmalı, oda kapasitesini aşmamalı ve yatak adıyla birlikte yazılmamalı."
+    },
+    "PHONE_INVALID": {
+      "PHONE_SHORTENED": "Excel telefonu kısaltmış. Ülke koduyla yeniden yazın ya da boş bırakın."
+    }
+  },
+  "warnings": {
+    "NO_REF": "Kurum no yok; sonraki aktarımda bu kişiyi yalnız adından tanırız.",
+    "NO_BED": "Yatak yok; sakin yataksız açılır.",
+    "NO_CONTACT": "Yakın yok; sonra ekleyebilirsiniz.",
+    "ROLE_DEFAULTED": "Görev anlaşılamadı; seçilen varsayılan görev kullanılacak."
+  },
+  "undoCodes": {
+    "TOUCHED": "Üzerinde işlem yapıldı, yerinde kalacak.",
+    "UNKNOWN": "Bu kayıt yerinde kalacak."
+  },
+  "resultStatus": {
+    "created": "Açıldı",
+    "exists": "Zaten vardı",
+    "skipped": "Atlandı",
+    "error": "Açılamadı",
+    "notSent": "Gönderilmedi"
+  },
+  "resultFile": {
+    "name": "aktarim-sonucu",
+    "row": "Satır",
+    "status": "Durum",
+    "reason": "Neden"
+  },
+  "steps": {
+    "label": "Aktarım adımları",
+    "short": "Adım {{n}} / {{total}}",
+    "done": "tamamlandı",
+    "kind": "Veri türü",
+    "file": "Dosya",
+    "columns": "Sütunlar",
+    "preview": "Önizleme",
+    "confirm": "Onay",
+    "result": "Sonuç"
+  },
+  "nav": {
+    "back": "Geri",
+    "retry": "Yeniden dene"
+  },
+  "count": {
+    "rows_one": "{{count}} satır",
+    "rows_other": "{{count}} satır",
+    "columns_one": "{{count}} sütun",
+    "columns_other": "{{count}} sütun",
+    "units_one": "{{count}} birim",
+    "units_other": "{{count}} birim",
+    "rooms_one": "{{count}} oda",
+    "rooms_other": "{{count}} oda",
+    "beds_one": "{{count}} yatak",
+    "beds_other": "{{count}} yatak"
+  },
+  "noun": {
+    "structure_one": "{{count}} satırlık yapı",
+    "structure_other": "{{count}} satırlık yapı",
+    "residents_one": "{{count}} sakin",
+    "residents_other": "{{count}} sakin",
+    "patients_one": "{{count}} hasta",
+    "patients_other": "{{count}} hasta",
+    "contacts_one": "{{count}} yakın",
+    "contacts_other": "{{count}} yakın",
+    "staff_one": "{{count}} davet taslağı",
+    "staff_other": "{{count}} davet taslağı"
+  },
+  "options": {
+    "gender": {
+      "female": "Kadın",
+      "male": "Erkek",
+      "other": "Diğer"
+    },
+    "service_type": {
+      "care": "Bakım",
+      "residential": "Konaklama"
+    },
+    "unit_kind": {
+      "floor": "Kat",
+      "block": "Blok",
+      "ward": "Servis"
+    }
+  },
+  "kind": {
+    "title": "Hangi listeyi aktarıyorsunuz?",
+    "lead": "Listenizi yükleyin, sütunları eşleyin, satırları gözden geçirin. Siz onaylayana kadar hiçbir kayıt açılmaz.",
+    "next": "Önerilen ilk adım",
+    "oneList": "Tek listeniz mi var? Sakin listenizde birim, oda ve yatak sütunları varsa doğrudan Sakinler ile başlayın.",
+    "needPeople": "Önce {{people}} aktarın",
+    "start": "Dosya seç",
+    "startNamed": "Dosya seç: {{kind}}",
+    "none": "Henüz kayıt yok",
+    "has": {
+      "structure": "{{units}}, {{rooms}}, {{beds}} kayıtlı",
+      "residents_one": "{{count}} sakin kayıtlı",
+      "residents_other": "{{count}} sakin kayıtlı",
+      "patients_one": "{{count}} hasta kayıtlı",
+      "patients_other": "{{count}} hasta kayıtlı",
+      "staff_one": "{{count}} bakıcı kayıtlı",
+      "staff_other": "{{count}} bakıcı kayıtlı"
+    },
+    "holds": {
+      "structure": "Birimler, odalar ve yatakları",
+      "residents": "Ad, kurum no, doğum yılı, yatak ve yakınlar",
+      "patients": "Ad, kurum no, adres, bölge ve yakınlar",
+      "contacts": "Kayıtlı kişilere ad, yakınlık ve telefon ekler",
+      "staff": "E-posta ve görev; davetleri sonra siz gönderirsiniz"
+    },
+    "sample": {
+      "structure": "Örnek yapı dosyası",
+      "residents": "Örnek sakin dosyası",
+      "patients": "Örnek hasta dosyası",
+      "contacts": "Örnek yakın dosyası",
+      "staff": "Örnek personel dosyası"
+    }
+  },
+  "mixed": {
+    "title": "Kimler için aktarıyorsunuz?",
+    "facility": "Tesis sakinleri",
+    "home": "Evde bakım hastaları"
+  },
+  "history": {
+    "title": "Son aktarımlar",
+    "empty": "Henüz aktarım yok.",
+    "name": "{{kind}} · {{rows}}",
+    "open": "Sonucu aç",
+    "openNamed": "Sonucu aç: {{name}}",
+    "undo": "Geri al",
+    "undoNamed": "Geri al: {{name}}",
+    "status": {
+      "open": "Yarım kaldı",
+      "finished": "Tamamlandı",
+      "undone": "Geri alındı",
+      "undone_partly": "Kısmen geri alındı"
+    },
+    "noNames": "Aktarımdaki adlar ve değerler saklanmaz; yalnız satır no, durum ve neden görünür."
+  },
+  "open": {
+    "text": "{{kind}} aktarımı yarıda kaldı: {{done}} satır işlendi, {{left}} satır bekliyor. Sürdürmek için aynı dosyayı yeniden seçin.",
+    "close": "Şimdilik bitir"
+  },
+  "noFacility": {
+    "title": "Önce tesisi ekleyin",
+    "body": "Birimler ve sakinler bir tesise aktarılır. Personel listesini şimdiden aktarabilirsiniz.",
+    "add": "Tesis ekle"
+  },
+  "demo": {
+    "try": "Demo kurumundasınız. Listeyi onay adımına kadar deneyebilirsiniz; hiçbir kayıt açılmaz.",
+    "notice": "Demo kurumunda dosya aktarılmaz. Örnek dosyayı indirip hangi sütunların gerektiğini görebilirsiniz."
+  },
+  "never": "Aktarılmayanlar: kimlik ve pasaport numarası, tanı, ilaç, alerji, kan grubu ve serbest notlar.",
+  "file": {
+    "title": {
+      "structure": "Birim, oda ve yatak listenizi seçin",
+      "residents": "Sakin listenizi seçin",
+      "patients": "Hasta listenizi seçin",
+      "contacts": "Yakın listenizi seçin",
+      "staff": "Personel listenizi seçin"
+    },
+    "drop": "Dosyayı buraya bırakın ya da seçin",
+    "choose": "Dosya seç",
+    "limits": "Excel (.xlsx) ya da CSV · en çok 5 MB ve 2.000 satır",
+    "paste": "Ya da Excel’den kopyalayıp yapıştırın",
+    "readPasted": "Yapıştırılan satırları oku",
+    "pasted": "Yapıştırılan satırlar",
+    "reading": "{{name}} okunuyor…",
+    "cancel": "Vazgeç",
+    "oneOnly": "Tek seferde bir dosya seçin.",
+    "continue": "Bu dosyayla sürdür",
+    "seen": "Bu dosya {{date}} tarihinde aktarıldı. Sürdürürseniz var olan kayıtlar yeniden açılmaz.",
+    "resume": "Bu dosyanın {{done}} satırı işlenmiş, {{left}} satır bekliyor. Gönderilmemiş düzeltmeler saklanmadı.",
+    "resumeAction_one": "Kalan {{count}} satırla sürdür",
+    "resumeAction_other": "Kalan {{count}} satırla sürdür",
+    "resumeWait": "Önceki aktarımın kaydı yükleniyor. Birazdan yeniden deneyin."
+  },
+  "guide": {
+    "title": "Dosyada neler olmalı?",
+    "required": "Zorunlu",
+    "suggested": "Önerilir",
+    "optional": "İsteğe bağlı",
+    "csv": "CSV olarak",
+    "structure": {
+      "required": "Birim adı",
+      "suggested": "Oda ve yatak; ya da oda ve yatak sayısı",
+      "optional": "Birim türü, hizmet türü, oda kapasitesi"
+    },
+    "residents": {
+      "required": "Ad soyad",
+      "suggested": "Kurum no; birim, oda ve yatak",
+      "optional": "Doğum yılı, cinsiyet, en çok iki yakın"
+    },
+    "patients": {
+      "required": "Ad soyad",
+      "suggested": "Kurum no, adres",
+      "optional": "Bölge, en çok iki yakın"
+    },
+    "contacts": {
+      "required": "Kişinin kurum no’su ya da adı; yakının adı",
+      "suggested": "Telefon",
+      "optional": "Yakınlık, birincil yakın"
+    },
+    "staff": {
+      "required": "E-posta",
+      "suggested": "Görev",
+      "optional": "Ad soyad; yalnız önizlemede görünür, gönderilmez"
+    }
+  },
+  "map": {
+    "title": "Sütunları eşleyin",
+    "lead": "Dosyanızdaki her sütunun Premuri’de neye karşılık geldiğini kontrol edin.",
+    "status": {
+      "matched": "Eşlendi",
+      "suggested": "Öneri",
+      "unknown": "Tanınmadı",
+      "locked": "Aktarılmaz"
+    },
+    "column": "Dosyadaki sütun",
+    "samples": "İlk üç değer",
+    "match": "Eşleşme",
+    "field": "Premuri alanı",
+    "fieldFor": "{{column}} sütunu için Premuri alanı",
+    "accept": "Onayla",
+    "acceptNamed": "Onayla: {{column}}, {{field}}",
+    "acceptAll_one": "{{count}} öneriyi onayla",
+    "acceptAll_other": "{{count}} öneriyi onayla",
+    "skip": "Bu sütunu aktarma",
+    "taken": "{{field}} ({{column}} sütununda)",
+    "hidden": "Değerler gösterilmez",
+    "empty": "Boş",
+    "unnamed": "Adsız sütun {{n}}",
+    "yearOnly": "Yalnız yıl alınır; gün ve ay tarayıcınızdan çıkmaz.",
+    "missing": "{{field}} hiçbir sütuna bağlı değil. Listeden sütununu seçin.",
+    "conflict": "{{fields}} birlikte kullanılamaz. Birini aktarmayın.",
+    "pending_one": "{{count}} öneriyi onaylayın ya da değiştirin.",
+    "pending_other": "{{count}} öneriyi onaylayın ya da değiştirin.",
+    "headerMissing": "Önce başlık satırını seçin.",
+    "noRows": "Bu sayfada aktarılacak satır yok. Başka bir sayfa ya da başlık satırı seçin.",
+    "moved": "{{field}} buraya taşındı; {{column}} sütunu boşaldı.",
+    "size": "{{rows}}, {{columns}}",
+    "sheet": "Sayfa",
+    "header": "Başlık satırı",
+    "headerChoose": "Seçin",
+    "headerOption": "{{n}}. satır: {{text}}",
+    "blankRow": "boş",
+    "defaultRole": "Görevi yazmayanlar",
+    "changeFile": "Dosyayı değiştir",
+    "summary": "{{total}} sütundan {{count}} tanesi eşlendi",
+    "openSummary_one": "{{count}} öneri onayınızı bekliyor",
+    "openSummary_other": "{{count}} öneri onayınızı bekliyor",
+    "next_one": "{{count}} satırı önizle",
+    "next_other": "{{count}} satırı önizle",
+    "group": "{{status}} ({{count}})",
+    "lockedHealthHome": "Sağlık bilgisi listeden alınmaz. Rıza geldikten sonra hastanın sayfasına girilir."
+  },
+  "discard": {
+    "title": "Düzeltmeler silinsin mi?",
+    "body_one": "{{count}} satırdaki düzeltmeniz bu değişiklikle silinir.",
+    "body_other": "{{count}} satırdaki düzeltmeniz bu değişiklikle silinir.",
+    "confirm": "Düzeltmeleri sil"
+  },
+  "preview": {
+    "title_one": "{{count}} satırı gözden geçirin",
+    "title_other": "{{count}} satırı gözden geçirin",
+    "lead": "Hatalı satırlar dışarıda kalır, hazır olanları aktarmanızı engellemez.",
+    "tabsLabel": "Satırların durumu",
+    "tabs": {
+      "error": "Hatalı",
+      "similar": "Benzer",
+      "ready": "Hazır",
+      "exists": "Zaten var"
+    },
+    "tabSpoken": "{{tab}}, {{rows}}",
+    "empty": {
+      "error": "Hatalı satır yok.",
+      "similar": "Benzer kayıt yok.",
+      "ready": "Hazır satır yok.",
+      "exists": "Zaten kayıtlı satır yok."
+    },
+    "who": {
+      "structure": "Birim",
+      "residents": "Sakin",
+      "patients": "Hasta",
+      "contacts": "Yakın",
+      "staff": "E-posta"
+    },
+    "detail": {
+      "structure": "Oda ve yatak",
+      "residents": "Yeri",
+      "patients": "Adres",
+      "contacts": "Kime ait",
+      "staff": "Görev"
+    },
+    "fix": "Sorun ve düzeltme",
+    "note": "Not",
+    "noName": "Adsız",
+    "checking": "{{total}} satırdan {{done}} tanesi denetlendi…",
+    "kept": "Düzeltmeleriniz yerinde.",
+    "checkFirst": "Satırlar denetlenemedi. Yeniden deneyin.",
+    "waiting": "Denetim bitince sürecek…",
+    "allReady": "Bütün satırlar hazır.",
+    "allError": "Bütün satırlar hatalı. Sütunların doğru eşlendiğini kontrol edin.",
+    "nothing": "Aktarılacak satır yok.",
+    "approveFirst": "Davet edilecek yöneticileri onaylayın.",
+    "toColumns": "Sütunlara dön",
+    "csv": "Listeyi indir (CSV)",
+    "removed": "{{row}}. satır çıkarıldı.",
+    "excluded_one": "{{count}} satır çıkarıldı.",
+    "excluded_other": "{{count}} satır çıkarıldı.",
+    "restoreAll": "Hepsini geri al",
+    "bulk_one": "{{count}} satırda aynı alan hatalı: {{field}}",
+    "bulk_other": "{{count}} satırda aynı alan hatalı: {{field}}",
+    "clearAll": "Hepsini boş bırak",
+    "clearAllNamed": "Hepsini boş bırak: {{field}}",
+    "skipAll": "Hepsini atla",
+    "createAll": "Hepsine yeni kayıt aç",
+    "managers_one": "Yönetici olarak davet edilecek {{count}} kişi",
+    "managers_other": "Yönetici olarak davet edilecek {{count}} kişi",
+    "managersWhy": "Yöneticiler bütün kurumu görür. Onaylamadığınız kişi davet edilmez.",
+    "openRecord": "Kayıtlı kişiyi aç",
+    "newTab": "(yeni sekmede açılır)",
+    "editLabel": "{{row}}. satır, {{field}}",
+    "choose": "Seçin",
+    "chooseFrom": "Seçin (dosyada: {{value}})",
+    "fixed": "Düzeltildi, satır hazır.",
+    "moved": {
+      "similar": "Düzeltildi. Satır artık Benzer sekmesinde.",
+      "exists": "Düzeltildi. Bu kayıt zaten var."
+    },
+    "clear": "Boş bırak",
+    "clearNamed": "{{row}}. satır, boş bırak: {{field}}",
+    "remove": "Çıkar",
+    "removeNamed": "{{row}}. satırı çıkar",
+    "restore": "Geri al",
+    "revertNamed": "{{row}}. satırdaki düzeltmeyi geri al",
+    "decide": "{{row}}. satır için karar",
+    "skip": "Atla",
+    "create": "Yeni kayıt aç",
+    "afterStructure": "Yatağı yapıyla birlikte oluşacak.",
+    "shown": "{{total}} satırdan ilk {{shown}} tanesi",
+    "more": "Daha fazla göster",
+    "summary_one": "{{count}} satır aktarılacak",
+    "summary_other": "{{count}} satır aktarılacak",
+    "summaryLeft_one": "{{count}} satır aktarılacak, {{left}} satır dışarıda kalacak",
+    "summaryLeft_other": "{{count}} satır aktarılacak, {{left}} satır dışarıda kalacak",
+    "next": "Onaya geç"
+  },
+  "structure": {
+    "missing": "Dosyadaki {{parts}} henüz yok",
+    "accepted": "{{parts}} bu aktarımla oluşacak",
+    "why": "Önce bunlar oluşursa sakinler doğrudan yataklarına yerleşir.",
+    "create": "Önce bunları oluştur",
+    "skip": "Yataksız aç",
+    "cancel": "Vazgeç",
+    "change": "Değiştir",
+    "withoutBeds": "Kayıtlı olmayan yataktaki sakinler yataksız açılacak.",
+    "capacity": "Ruhsatlı kapasite {{cap}}; bu aktarımla {{people}} kişi yatakta olur. Kapasiteyi güncelleyin ya da sakinleri yataksız açın.",
+    "openSettings": "Tesis ayarlarını aç",
+    "recheck": "Yeniden denetle",
+    "serviceOf": "{{unit}} için hizmet türü",
+    "serviceFirst": "Her birim için hizmet türünü seçin.",
+    "answerFirst": "Yatakları önce oluşturmayı ya da sakinleri yataksız açmayı seçin.",
+    "faulty_one": "Yapının {{count}} satırı hatalı, oluşmayacak. Sakin satırındaki birim, oda ya da yatağı düzeltin.",
+    "faulty_other": "Yapının {{count}} satırı hatalı, oluşmayacak. Sakin satırındaki birim, oda ya da yatağı düzeltin."
+  },
+  "confirm": {
+    "title": "Aktarımı onaylayın",
+    "lead": "Bu adımdan sonra kayıtlar açılır.",
+    "order": "Bu sırayla açılacak",
+    "orderOne": "Açılacaklar",
+    "out": "Dışarıda kalacak satırlar",
+    "good": "Bilmeniz gerekenler",
+    "left": {
+      "error_one": "{{count}} hatalı satır",
+      "error_other": "{{count}} hatalı satır",
+      "skip_one": "{{count}} satır zaten kayıtlı ya da atlandı",
+      "skip_other": "{{count}} satır zaten kayıtlı ya da atlandı",
+      "managers_one": "{{count}} onaylanmamış yönetici",
+      "managers_other": "{{count}} onaylanmamış yönetici",
+      "excluded_one": "{{count}} çıkarılan satır",
+      "excluded_other": "{{count}} çıkarılan satır"
+    },
+    "check": "Bu kişilerin verisini kaydetmeye yetkiliyim; yakınları bilgilendireceğiz.",
+    "checkStaff": "Bu kişileri davet etmeye yetkiliyim.",
+    "checkStructure": "Tesisin yapısını değiştirmeye yetkiliyim.",
+    "checkFirst": "Aktarmak için yetkinizi onaylayın.",
+    "noMessage": "Kimseye mesaj gitmez",
+    "noInvite": "Davet e-postaları ayrı adımda gönderilir",
+    "noCharge": "Rıza gelene dek ücret oluşmaz",
+    "undo": "7 gün içinde geri alabilirsiniz",
+    "daily": "Bugün {{left}} kişi daha açılabilir. Kalan {{rest}} kişiyi yarın aynı dosyayla sürdürürsünüz.",
+    "seats": "Boş bakıcı koltuğu: {{seats}}. Listede {{people}} bakıcı var; koltuk dolunca kalanlar daveti kabul edemez.",
+    "actionWithStructure_one": "Yapıyı ve {{count}} sakini aktar",
+    "actionWithStructure_other": "Yapıyı ve {{count}} sakini aktar",
+    "action": {
+      "structure_one": "{{count}} satırlık yapıyı oluştur",
+      "structure_other": "{{count}} satırlık yapıyı oluştur",
+      "residents_one": "{{count}} sakini aktar",
+      "residents_other": "{{count}} sakini aktar",
+      "patients_one": "{{count}} hastayı aktar",
+      "patients_other": "{{count}} hastayı aktar",
+      "contacts_one": "{{count}} yakını aktar",
+      "contacts_other": "{{count}} yakını aktar",
+      "staff_one": "{{count}} davet hazırla",
+      "staff_other": "{{count}} davet hazırla"
+    }
+  },
+  "run": {
+    "title": {
+      "structure": "Yapı oluşturuluyor",
+      "residents": "Sakinler açılıyor",
+      "patients": "Hastalar açılıyor",
+      "contacts": "Yakınlar açılıyor",
+      "staff": "Davetler hazırlanıyor"
+    },
+    "stage": {
+      "structure": "Yapı oluşturuluyor",
+      "residents": "Sakinler açılıyor",
+      "patients": "Hastalar açılıyor",
+      "contacts": "Yakınlar açılıyor",
+      "staff": "Davetler hazırlanıyor",
+      "end": "Bitiriliyor"
+    },
+    "stageState": {
+      "done": "tamamlandı",
+      "now": "sürüyor",
+      "later": "bekliyor"
+    },
+    "progress": "Aktarımın ilerlemesi",
+    "of": "/ {{total}} satır",
+    "spoken": "{{total}} satırdan {{done}} tanesi işlendi",
+    "created": "Açıldı",
+    "exists": "Zaten vardı",
+    "failed": "Açılamadı",
+    "waiting": "Bekliyor",
+    "keepOpen": "Bu sekmeyi açık tutun. Kapanırsa işlenen satırlar kaybolmaz; aynı dosyayla sürdürürsünüz.",
+    "stop": "Aktarımı durdur",
+    "stopping": "Durduruluyor…",
+    "later": "Şimdilik bitir",
+    "resume_one": "Kalan {{count}} satırı sürdür",
+    "resume_other": "Kalan {{count}} satırı sürdür",
+    "lost": "Bağlantı koptu. {{total}} satırdan {{done}} tanesi işlendi, {{left}} satır bekliyor.",
+    "bedless_one": "Yapının bir bölümü oluşturulamadı. Sürdürürseniz {{count}} sakin yataksız açılır.",
+    "bedless_other": "Yapının bir bölümü oluşturulamadı. Sürdürürseniz {{count}} sakin yataksız açılır.",
+    "goOnBedless": "Yataksız sürdür",
+    "passed": "Zaten vardı ya da atlandı"
+  },
+  "result": {
+    "title": "Aktarım tamamlandı",
+    "titleStopped": "Aktarım yarıda kaldı",
+    "all": {
+      "people": "{{made}} açıldı.",
+      "staff": "{{made}} hazırlandı. Henüz kimseye e-posta gitmedi."
+    },
+    "partial": {
+      "people_one": "{{made}} açıldı, {{count}} satır dışarıda kaldı.",
+      "people_other": "{{made}} açıldı, {{count}} satır dışarıda kaldı.",
+      "staff_one": "{{made}} hazırlandı, {{count}} satır dışarıda kaldı. Henüz kimseye e-posta gitmedi.",
+      "staff_other": "{{made}} hazırlandı, {{count}} satır dışarıda kaldı. Henüz kimseye e-posta gitmedi."
+    },
+    "interrupted": "{{done}} satır işlendi, {{left}} satır bekliyor.",
+    "none_one": "{{count}} satırın hiçbiri açılamadı. Kurumunuzda bir şey değişmedi.",
+    "none_other": "{{count}} satırın hiçbiri açılamadı. Kurumunuzda bir şey değişmedi.",
+    "nothingNew": "Yeni kayıt açılmadı; satırlar zaten kayıtlıydı ya da atlandı.",
+    "leftOut": "Dışarıda",
+    "leftCaption": "Dışarıda kalan satırlar",
+    "loss": "Bu sayfadan ayrılınca adlar ve değerler kaybolur. Gerekirse sonuç dosyasını şimdi indirin.",
+    "fix": "Bu satırları düzelt",
+    "whyWaiting": "Gönderilmedi, bekliyor.",
+    "whyOut": "Siz dışarıda bıraktınız.",
+    "next": "Sırada ne var?",
+    "download": "Sonuç dosyasını indir (CSV)",
+    "undo": "Aktarımı geri al",
+    "another": "Başka bir liste aktar"
+  },
+  "todo": {
+    "nothing": "Yapılacak iş kalmadı.",
+    "done": "Tamamlandı",
+    "names": "Adları göster",
+    "see": {
+      "structure": "Yatak haritasını aç",
+      "contacts": "Kişi listesini aç"
+    },
+    "consent": {
+      "name": "Sakinlerin rızası",
+      "text_one": "{{count}} sakinin rızası bekleniyor",
+      "text_other": "{{count}} sakinin rızası bekleniyor",
+      "action": "Rızaları aç"
+    },
+    "consentHome": {
+      "name": "Hastaların rızası",
+      "text_one": "{{count}} hastanın rızası bekleniyor",
+      "text_other": "{{count}} hastanın rızası bekleniyor",
+      "action": "Rızaları aç"
+    },
+    "bed": {
+      "name": "Yataklar",
+      "text_one": "{{count}} sakinin yatağı yok",
+      "text_other": "{{count}} sakinin yatağı yok",
+      "action": "Yatak haritasını aç"
+    },
+    "contact": {
+      "name": "Yakınlar",
+      "text_one": "{{count}} sakinin yakını eksik",
+      "text_other": "{{count}} sakinin yakını eksik",
+      "action": "Sakinleri aç"
+    },
+    "contactHome": {
+      "name": "Yakınlar",
+      "text_one": "{{count}} hastanın yakını eksik",
+      "text_other": "{{count}} hastanın yakını eksik",
+      "action": "Hastaları aç"
+    },
+    "family": {
+      "name": "Aile davetleri",
+      "text_one": "{{count}} hastanın ailesi davet edilmedi",
+      "text_other": "{{count}} hastanın ailesi davet edilmedi",
+      "action": "Hastaları aç"
+    },
+    "carer": {
+      "name": "Bakıcı ataması",
+      "text_one": "{{count}} hastaya bakıcı atanmadı",
+      "text_other": "{{count}} hastaya bakıcı atanmadı",
+      "action": "Toplu atama yap"
+    },
+    "profile": {
+      "name": "Bakım profilleri",
+      "text_one": "{{count}} sakinin bakım profili tam bakım açıldı, gözden geçirin",
+      "text_other": "{{count}} sakinin bakım profili tam bakım açıldı, gözden geçirin",
+      "action": "Sakinleri aç"
+    }
+  },
+  "invite": {
+    "title": "Davetleri gönderin",
+    "role": "{{role}}: {{count}}",
+    "send_one": "{{count}} daveti gönder",
+    "send_other": "{{count}} daveti gönder",
+    "later": "Sonra gönder",
+    "laterNote": "Davetler taslak olarak duruyor. Son aktarımlardan bu sonucu açıp gönderebilirsiniz.",
+    "sending": "{{total}} davetten {{done}} tanesi işlendi…",
+    "done_one": "{{count}} davet gönderildi. 14 gün geçerli.",
+    "done_other": "{{count}} davet gönderildi. 14 gün geçerli.",
+    "allKnown": "Bu kişilerin zaten açık daveti var ya da kurumda kayıtlılar.",
+    "partial_one": "{{count}} davet gönderildi, {{failed}} davet gönderilemedi.",
+    "partial_other": "{{count}} davet gönderildi, {{failed}} davet gönderilemedi.",
+    "retry_one": "{{count}} daveti yeniden dene",
+    "retry_other": "{{count}} daveti yeniden dene",
+    "daily_one": "Bugünkü davet sınırı doldu. Kalan {{count}} daveti yarın gönderin.",
+    "daily_other": "Bugünkü davet sınırı doldu. Kalan {{count}} daveti yarın gönderin.",
+    "noEmail": "Davet e-postası şu an gönderilemiyor. Davetler taslak olarak duruyor.",
+    "none": "Gönderilecek davet yok.",
+    "toStaff": "Personele git"
+  },
+  "undo": {
+    "title": "Bu aktarımı geri al",
+    "until": "{{date}} tarihine kadar geri alabilirsiniz.",
+    "removed": "Silinecekler",
+    "kept": "Yerinde kalacak kayıtlar",
+    "keptRow": "{{row}}. satır: {{why}}",
+    "keptMore_one": "ve {{count}} kayıt daha",
+    "keptMore_other": "ve {{count}} kayıt daha",
+    "nothing": "Bu aktarımdaki bütün kayıtlar kullanılmış; geri alınacak bir şey yok.",
+    "forever": "Silinen kayıtlar geri getirilemez. Aynı dosyayı yeniden aktarabilirsiniz.",
+    "staff": "Yalnız gönderilmemiş davetler silinir. Gönderilmiş daveti Personel sayfasından iptal edin.",
+    "item": {
+      "units_one": "{{count}} birim",
+      "units_other": "{{count}} birim",
+      "rooms_one": "{{count}} oda",
+      "rooms_other": "{{count}} oda",
+      "beds_one": "{{count}} yatak",
+      "beds_other": "{{count}} yatak",
+      "contacts_one": "{{count}} yakın",
+      "contacts_other": "{{count}} yakın",
+      "drafts_one": "{{count}} davet taslağı",
+      "drafts_other": "{{count}} davet taslağı"
+    },
+    "people": {
+      "facility_one": "{{count}} sakin",
+      "facility_other": "{{count}} sakin",
+      "home_one": "{{count}} hasta",
+      "home_other": "{{count}} hasta"
+    },
+    "confirm_one": "{{count}} kaydı sil",
+    "confirm_other": "{{count}} kaydı sil",
+    "rest": "Kalanı sil",
+    "running": "{{total}} kayıttan {{done}} tanesi silindi…",
+    "done": "Aktarım geri alındı."
+  },
+  "leave": {
+    "running": "Aktarım sürüyor. Çıkarsanız işlenen satırlar kalır, kalanı aynı dosyayla sürdürürsünüz.",
+    "result": "Sonuç dosyasını indirmediniz. Çıkarsanız adlar ve değerler kaybolur.",
+    "file": "Dosyanız henüz aktarılmadı. Çıkarsanız dosya ve düzeltmeler kaybolur."
+  },
+  "contacts": {
+    "title": "Yakınlar (kurum kaydı)",
+    "note": "Bu kişileri yalnız kurumunuz görür. SOS’ta aranmazlar; aile kendi acil kişilerini uygulamadan yönetir.",
+    "empty": "Kayıtlı yakın yok.",
+    "add": "Yakın ekle",
+    "addTitle": "Yakın ekle",
+    "edit": "Düzenle",
+    "editNamed": "Düzenle: {{name}}",
+    "editTitle": "Yakını düzenle",
+    "primary": "Birincil",
+    "isPrimary": "Birincil yakın",
+    "optional": "İsteğe bağlı",
+    "phoneHint": "İsteğe bağlı. Ülke koduyla yazın.",
+    "save": "Kaydet",
+    "delete": "Yakını sil",
+    "deleteTitle": "{{name}} silinsin mi?",
+    "deleteBody": "Kayıt yalnız kurumunuzdan silinir; ailenin acil kişileri değişmez."
+  },
+  "request": {
+    "NOT_AUTHENTICATED": "Oturumunuz kapandı. Yeniden giriş yapın; işlenen satırlar kaybolmaz.",
+    "NOT_ALLOWED": "Aktarımı yalnız kurum sahibi ve yöneticiler yapabilir.",
+    "IMPORT_DISABLED": "Listeden aktarma şu an kapalı. Açılmış kayıtlar yerinde.",
+    "ORG_DPA_REQUIRED": "Aktarım için kurum sahibinin veri işleme sözleşmesini Ayarlar’dan onaylaması gerekir.",
+    "ORG_CONTRACT_INACTIVE": "Kurum sözleşmesi etkin değil. Kurum sahibi Premuri ile iletişime geçmeli.",
+    "INVALID_INPUT": "Bu satırlar gönderilemedi. Sayfayı yenileyip dosyayı yeniden seçin.",
+    "NOT_FOUND": "Bu aktarım bulunamadı. Son aktarımlardan seçin.",
+    "IMPORT_DAILY_LIMIT": "Bugün en çok 5.000 kişi açılabilir. {{left}} satır kaldı; yarın aynı dosyayla sürdürün.",
+    "IMPORT_CLOSED": "Bu aktarım tamamlandı. Yeni satırlar için yeni bir aktarım başlatın.",
+    "IMPORT_UNDO_EXPIRED": "Geri alma süresi {{date}} tarihinde doldu."
+  }
+}

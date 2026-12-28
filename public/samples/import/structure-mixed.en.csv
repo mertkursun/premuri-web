@@ -1,0 +1,6 @@
+﻿Unit,Unit type,Service type,Room,Room capacity,Bed
+First floor,Floor,Residential,101,2,A
+First floor,Floor,Residential,101,2,B
+First floor,Floor,Residential,102,1,A
+Second floor,Floor,Care,201,2,A
+Second floor,Floor,Care,201,2,B

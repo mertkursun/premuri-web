@@ -210,6 +210,19 @@ describe("copy week", () => {
     expect(screen.getByText("Bakıcının bu saatte başka vardiyası var")).toBeTruthy();
     expect(window.location.search).toBe("?week=2026-12-28");
   });
+
+  it("says once that a demo organization saves nothing, instead of listing every shift as refused", async () => {
+    fake.state.onWrite = () => {
+      throw new DbError("ORG_DEMO_READ_ONLY");
+    };
+    await renderConsole(PAGE);
+    await block(/Planlandı$/);
+    click("Haftayı kopyala");
+    const dialog = screen.getByRole("dialog", { name: "Hafta kopyalansın mı?" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Haftayı kopyala" }));
+    expect(await within(dialog).findByText("Demo kurumunda değişiklik kaydedilmez.")).toBeTruthy();
+    expect(screen.queryByText(/vardiya atlandı/)).toBeNull();
+  });
 });
 
 describe("shifts whose caregiver account or patient group is gone", () => {
