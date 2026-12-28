@@ -2391,6 +2391,20 @@
         "other": "Diğer"
       }
     },
+    "carePhotos": {
+      "title": "Bakım notu fotoğrafları",
+      "lead": "Fotoğraf eklenmiş bakım notları. Görüntüleme denetim kaydına yazılır.",
+      "show": "Fotoğrafları göster",
+      "empty": "Fotoğraflı bakım notu yok.",
+      "photo": "Fotoğraf {{index}} / {{total}}",
+      "loading": "Yükleniyor…",
+      "missing": "Fotoğraf açılamadı.",
+      "settings": {
+        "title": "Bakım notlarında fotoğraf",
+        "switch": "Personel bakım notuna fotoğraf ekleyebilsin",
+        "hint": "Not başına en çok 3 fotoğraf. Yalnız uygulama içi kamerayla çekilir, telefonun galerisine kaydedilmez. Fotoğrafı, notu okuyabilen herkes görür; yakınlar da."
+      }
+    },
     "dayMap": {
       "title": "Günün ziyaret haritası",
       "tabs": "Görünüm",

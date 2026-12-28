@@ -24,7 +24,7 @@ export function createFake() {
     writes: [] as { table: string; kind: "insert" | "update"; values: Row; ids: unknown[] }[],
     onWrite: (() => undefined) as (table: string, values: Row) => void | false,
     /** Storage calls land in `calls` as `storage.upload` / `storage.remove`; this answers them (an error object refuses, a throw is a lost connection). */
-    onStorage: (() => null) as (kind: "upload" | "remove", path: string) => unknown,
+    onStorage: (() => null) as (kind: "upload" | "remove" | "download", path: string) => unknown,
     channel: null as null | { filter: Row; change: () => void; status: (value: string) => void },
     removed: 0,
   };
@@ -123,6 +123,11 @@ export function createFake() {
           state.calls.push({ name: "storage.upload", args: { bucket, path, type: file.type, size: file.size, contentType: options?.contentType, upsert: options?.upsert } });
           const error = state.onStorage("upload", path);
           return { data: error ? null : { path }, error };
+        },
+        download: async (path: string) => {
+          state.calls.push({ name: "storage.download", args: { bucket, path } });
+          const error = state.onStorage("download", path);
+          return { data: error ? null : new Blob(["x"], { type: "image/jpeg" }), error };
         },
         remove: async (paths: string[]) => {
           state.calls.push({ name: "storage.remove", args: { bucket, paths } });
