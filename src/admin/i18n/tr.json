@@ -1,0 +1,75 @@
+{
+  "brand": { "name": "Premuri", "product": "Yönetim" },
+  "common": {
+    "loading": "Yükleniyor",
+    "retry": "Yeniden dene",
+    "cancel": "Vazgeç",
+    "signOut": "Çıkış yap",
+    "skip": "İçeriğe geç"
+  },
+  "door": { "slogan": "Yalnız yetkili personel içindir.", "sub": "Bu panel hiçbir sağlık verisi göstermez; her işlem kayda geçer." },
+  "login": {
+    "title": "Yönetim paneline giriş",
+    "lead": "Yönetici hesabınızın e-posta adresine tek kullanımlık bir kod göndeririz.",
+    "email": "E-posta",
+    "emailInvalid": "Geçerli bir e-posta adresi yazın.",
+    "send": "Kod gönder",
+    "codeTitle": "E-postadaki kod",
+    "codeLead": "{{email}} bir yönetici hesabıysa kod birkaç dakika içinde gelir.",
+    "code": "Kod",
+    "verify": "Doğrula",
+    "otherEmail": "Başka adres kullan"
+  },
+  "totp": {
+    "setupLead": "Doğrulayıcı uygulamanızla karekodu okutun, ardından ürettiği 6 haneli kodu yazın. Bu adım zorunludur.",
+    "title": "İki adımlı doğrulama",
+    "lead": "Doğrulayıcı uygulamanızdaki 6 haneli kodu yazın.",
+    "code": "Doğrulama kodu",
+    "qrAlt": "Doğrulayıcı uygulama için karekod",
+    "key": "Karekodu okutamıyorsanız bu anahtarı yazın:"
+  },
+  "reauth": { "title": "Yeniden doğrulayın", "lead": "Bu işlem son 5 dakika içinde girilmiş bir doğrulama kodu ister." },
+  "idle": {
+    "title": "Oturum kapanacak",
+    "body": "İşlem yapılmadığı için {{count}} saniye içinde çıkış yapılacak.",
+    "keep": "Oturumu sürdür"
+  },
+  "notice": {
+    "idle": "15 dakika işlem yapılmadığı için oturum kapatıldı.",
+    "expired": "Oturumun süresi doldu. Yeniden giriş yapın."
+  },
+  "closed": { "title": "Panel kapalı", "body": "Sunucuda yönetim paneli açılmamış. Hiçbir veri okunmadı." },
+  "denied": { "title": "Bu hesap yönetici değil", "body": "Panel için ayrılmış yönetici hesabıyla giriş yapın." },
+  "error": {
+    "generic": "İşlem tamamlanamadı. Yeniden deneyin.",
+    "network": "Sunucuya ulaşılamadı. Bağlantınızı denetleyin.",
+    "config": "Bu derlemede sunucu ayarı yok.",
+    "code": "Kod doğrulanamadı. Yeni bir kod deneyin.",
+    "rate": "Çok fazla deneme yapıldı. Biraz bekleyin."
+  },
+  "nav": { "security": "Güvenlik", "audit": "Denetim kaydı", "menu": "Gezinme" },
+  "confirm": {
+    "phrase": "Onaylamak için {{phrase}} yazın",
+    "reason": "Gerekçe",
+    "reasonHint": "Denetim kaydına yazılır; en çok 500 karakter. Sağlık bilgisi yazmayın."
+  },
+  "audit": {
+    "title": "Denetim kaydı",
+    "filters": "Süzgeçler",
+    "action": "İşlem",
+    "allActions": "Tüm işlemler",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "clear": "Süzgeçleri temizle",
+    "empty": "Henüz kayıt yok.",
+    "noMatch": "Bu süzgeçlere uyan kayıt yok.",
+    "older": "Daha eskileri göster",
+    "shown": "{{count}} kayıt gösteriliyor",
+    "verify": "Zinciri doğrula",
+    "chainOk": "Zincir sağlam: {{count}} kayıt denetlendi.",
+    "chainBroken": "Zincir bozuk: {{id}} numaralı kayıt uyuşmuyor.",
+    "col": { "time": "Zaman", "admin": "Yönetici", "action": "İşlem", "phase": "Durum", "target": "Hedef", "reason": "Gerekçe" },
+    "phase": { "intent": "Başlatıldı", "ok": "Tamamlandı", "failed": "Başarısız", "read": "Görüntülendi" },
+    "name": { "session_me": "Panele giriş", "audit_list": "Kayıt listeleme", "audit_verify": "Zincir doğrulama" }
+  }
+}
