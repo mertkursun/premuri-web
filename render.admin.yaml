@@ -1,0 +1,45 @@
+# Render Blueprint of the admin panel (admin.premuri.app). Not deployed from here. A separate file from render.yaml so
+# that nothing is created until it is added in the dashboard (New > Blueprint, path render.admin.yaml).
+services:
+  - type: web
+    runtime: static
+    name: premuri-admin
+    repo: https://github.com/mertkursun/premuri-web
+    branch: main
+    buildCommand: npm ci && npm run build:admin
+    staticPublishPath: dist-admin
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /admin.html
+    # One rule per header name, all for /*: of two matching rules Render sends only one.
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://usodennqvqbxtjrtwocb.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000; includeSubDomains
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: Cache-Control
+        value: no-store
