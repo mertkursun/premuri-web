@@ -2,6 +2,7 @@ import { ArrowLeft, Eye, FileText, Pencil, Plus, UserRound } from "lucide-react"
 import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { GroupAlerts, ShiftList, VisitList } from "../../components/patient/ActivityCards";
+import { CareNotePhotosCard } from "../../components/patient/CareNotePhotosCard";
 import { CheckinStrip } from "../../components/patient/CheckinStrip";
 import { ConsentPanel } from "../../components/patient/ConsentPanel";
 import { ContactsCard } from "../../components/patient/ContactsCard";
@@ -154,6 +155,7 @@ function ClinicalSections({ detail, groupId }: { detail: GroupDetail; groupId: s
         <FamilyInvitePanel groupId={groupId} />
       </section>
       <ContactsCard groupId={groupId} />
+      <CareNotePhotosCard groupId={groupId} />
     </>
   );
 }

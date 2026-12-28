@@ -2393,6 +2393,20 @@
         "other": "Other"
       }
     },
+    "carePhotos": {
+      "title": "Care note photos",
+      "lead": "Care notes with photos. Viewing them is recorded in the audit log.",
+      "show": "Show photos",
+      "empty": "No care notes with photos.",
+      "photo": "Photo {{index}} of {{total}}",
+      "loading": "Loading…",
+      "missing": "The photo could not be opened.",
+      "settings": {
+        "title": "Photos on care notes",
+        "switch": "Staff can add photos to care notes",
+        "hint": "Up to 3 photos per note. Taken with the in-app camera only and not saved to the phone's gallery. Everyone who can read the note sees them, including relatives."
+      }
+    },
     "dayMap": {
       "title": "Map of the day's visits",
       "tabs": "View",

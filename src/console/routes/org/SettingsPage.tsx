@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { AiSection } from "../../components/settings/AiSection";
+import { CareNotePhotosSetting } from "../../components/settings/CareNotePhotosSetting";
 import { LocationSection, TimeZoneSection } from "../../components/settings/Choices";
 import { NotifyPrefsSection } from "../../components/notify/NotifyPrefs";
 import { NotifyRulesSection } from "../../components/notify/NotifyRules";
@@ -40,6 +41,7 @@ export function SettingsPage() {
             <TimeZoneSection {...shared} />
             <LocationSection {...shared} />
             <VisitMapCard />
+            <CareNotePhotosSetting />
             <AiSection {...shared} />
           </>
         ) : settings.error ? (
