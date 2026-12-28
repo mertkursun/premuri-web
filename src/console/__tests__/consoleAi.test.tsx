@@ -17,7 +17,11 @@ const withAi = (over: Record<string, unknown> = {}) => {
 const consent = (isGiven: boolean) => {
   fake.state.tables.user_consents = isGiven ? [{ user_id: "u-me", kind: "ai", version: "1", granted_at: "2026-12-01T00:00:00Z", withdrawn_at: null }] : [];
 };
-const card = () => screen.findByRole("region", { name: "Sabah brifingi" });
+const trigger = () => screen.findByRole("button", { name: /^Sabah brifingi/ });
+const card = async () => {
+  fireEvent.click(await trigger());
+  return screen.findByRole("dialog", { name: "Sabah brifingi" });
+};
 
 beforeEach(() => {
   fake = createFake();
@@ -32,7 +36,7 @@ describe("server without console AI", () => {
     await renderConsole("/console");
     await screen.findByRole("navigation", { name: /./ });
     await waitFor(() => expect(fake.callsOf("console_ai_state")).toHaveLength(1));
-    expect(screen.queryByRole("region", { name: "Sabah brifingi" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Sabah brifingi/ })).toBeNull();
     expect(screen.queryByRole("link", { name: "Denetim hazırlığı" })).toBeNull();
     expect(fake.callsOf("console_briefing")).toHaveLength(0);
   });
@@ -82,10 +86,11 @@ describe("briefing card", () => {
     withAi();
     consent(false);
     await renderConsole("/console");
+    await card();
     fireEvent.click(await screen.findByRole("button", { name: "Özetle" }));
-    await screen.findByRole("dialog");
+    await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(2));
     click("Şimdi değil");
-    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(1));
     expect(fake.callsOf("org-console-ai")).toHaveLength(0);
   });
 
@@ -94,6 +99,7 @@ describe("briefing card", () => {
     consent(true);
     fake.state.invoke = async () => ({ data: summary(19), error: null });
     await renderConsole("/console");
+    await card();
     fireEvent.click(await screen.findByRole("button", { name: "Özetle" }));
     const draft = await screen.findByRole("region", { name: "Yapay zekâ taslağı" });
     expect(within(draft).getByRole("link", { name: "3 İyiyim gelmedi" })).toBeTruthy();
@@ -109,6 +115,7 @@ describe("briefing card", () => {
     consent(true);
     fake.state.invoke = async () => ({ data: null, error: { context: new Response(JSON.stringify({ error: code }), { status: 502 }) } });
     await renderConsole("/console");
+    await card();
     fireEvent.click(await screen.findByRole("button", { name: "Özetle" }));
     expect(await screen.findByText(text)).toBeTruthy();
     expect(screen.getByRole("button", { name: "Yeniden dene" })).toBeTruthy();
@@ -117,6 +124,7 @@ describe("briefing card", () => {
   it("keeps the button, disabled with its reason, when the allowance is used up", async () => {
     withAi({ ai: "CONSOLE_AI_QUOTA", used: 200 });
     await renderConsole("/console");
+    await card();
     const button = await screen.findByRole("button", { name: "Özetle" });
     expect(button.getAttribute("aria-disabled")).toBe("true");
     expect(screen.getByText(/200 \/ 200\). 1 Ocak’ta yenilenir/)).toBeTruthy();
@@ -127,8 +135,65 @@ describe("briefing card", () => {
   it.each(["CONSOLE_AI_OFF", "ORG_DEMO_READ_ONLY"])("has no button with %s, and the list stays", async (ai) => {
     withAi({ ai });
     await renderConsole("/console");
+    await card();
     expect(await screen.findByRole("link", { name: /açık SOS/ })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Özetle" })).toBeNull();
+  });
+});
+
+describe("briefing button", () => {
+  it("shows the count and an open SOS, and opens nothing by itself", async () => {
+    withAi();
+    await renderConsole("/console");
+    const button = await screen.findByRole("button", { name: "Sabah brifingi, 20 bekleyen iş, açık SOS var" });
+    expect(button.getAttribute("data-urgent")).toBe("true");
+    expect(button.closest(".pc-pagebar")).toBeTruthy();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("link", { name: /açık SOS/ })).toBeNull();
+  });
+
+  it("closes on Escape and gives the focus back", async () => {
+    withAi();
+    await renderConsole("/console");
+    const dialog = await card();
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(document.activeElement).toBe(await trigger());
+  });
+
+  it("closes when a row is followed", async () => {
+    withAi();
+    await renderConsole("/console");
+    const dialog = await card();
+    fireEvent.click(await within(dialog).findByRole("link", { name: /açık SOS/ }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(window.location.search).toContain("code=sos");
+  });
+
+  it("stays open when only the permission question is cancelled", async () => {
+    withAi();
+    consent(false);
+    await renderConsole("/console");
+    await card();
+    fireEvent.click(await screen.findByRole("button", { name: "Özetle" }));
+    await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(2));
+    fireEvent(screen.getAllByRole("dialog")[1] as HTMLElement, new Event("cancel", { cancelable: true, bubbles: false }));
+    await waitFor(() => expect(screen.getAllByRole("dialog")).toHaveLength(1));
+  });
+
+  it("keeps the draft while the dialog is closed", async () => {
+    withAi();
+    consent(true);
+    fake.state.invoke = async () => ({ data: summary(), error: null });
+    await renderConsole("/console");
+    await card();
+    fireEvent.click(await screen.findByRole("button", { name: "Özetle" }));
+    await screen.findByRole("region", { name: "Yapay zekâ taslağı" });
+    fireEvent.click(screen.getAllByRole("button", { name: "Kapat" }).at(-1) as HTMLElement);
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await card();
+    expect(screen.getByRole("region", { name: "Yapay zekâ taslağı" })).toBeTruthy();
+    expect(fake.callsOf("org-console-ai")).toHaveLength(1);
   });
 });
 

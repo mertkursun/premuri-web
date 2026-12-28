@@ -74,7 +74,11 @@
       "clear": "Remove filter",
       "empty": "No open alerts left for this line",
       "error": "The filter could not be applied. Try again or remove the filter."
-    }
+    },
+    "open_one": "Morning briefing, {{count}} item pending",
+    "open_other": "Morning briefing, {{count}} items pending",
+    "openSos_one": "Morning briefing, {{count}} item pending, open SOS",
+    "openSos_other": "Morning briefing, {{count}} items pending, open SOS"
   },
   "errors": {
     "CONSOLE_AI_OFF": "AI is off for your organization. The owner can turn it on in Settings.",

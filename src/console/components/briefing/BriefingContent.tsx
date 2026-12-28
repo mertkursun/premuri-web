@@ -1,6 +1,7 @@
+import { useEffect, useRef } from "react";
 import { AnimatePresence } from "motion/react";
 import { useTranslation } from "react-i18next";
-import { useBriefingSummary } from "../../hooks/useBriefingSummary";
+import type { SummaryFlow } from "../../hooks/useBriefingSummary";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { AI_NS } from "../../i18n/ns";
 import { hasListChanged, hiddenOf, rowHref, sectionsOf, visibleSections, type Briefing } from "../../lib/briefingModel";
@@ -16,17 +17,24 @@ import { BriefingRows } from "./BriefingRows";
 import { SummaryButton } from "./SummaryButton";
 import { useAiMessage } from "./useAiMessage";
 
-interface ContentProps { briefing: Briefing; state: AiState; facilityId: string | null; onStale: () => void }
+interface ContentProps { briefing: Briefing; state: AiState; flow: SummaryFlow }
 
-export function BriefingContent({ briefing, state, facilityId, onStale }: ContentProps) {
+export function BriefingContent({ briefing, state, flow }: ContentProps) {
   const { t } = useTranslation(AI_NS);
   const { format } = useOrgScope();
-  const flow = useBriefingSummary(facilityId, onStale);
   const message = useAiMessage(state);
   const all = sectionsOf(briefing);
   const shown = visibleSections(all);
   const hidden = hiddenOf(briefing, shown);
   const { draft, error } = flow;
+  /* A new draft lands below the fold of the dialog: bring it into view. One kept from before stays where it is. */
+  const listRef = useRef<HTMLDivElement>(null);
+  const seenDraft = useRef(draft?.generatedAt);
+  useEffect(() => {
+    if (draft?.generatedAt === seenDraft.current) return;
+    seenDraft.current = draft?.generatedAt;
+    listRef.current?.querySelector(".pc-aidraft")?.scrollIntoView?.({ block: "nearest" });
+  }, [draft]);
   const sources: AiSource[] = (draft?.items ?? []).flatMap((item) => {
     const kind = item.section;
     const href = rowHref(item.code, kind, item.facilityId);
@@ -45,7 +53,7 @@ export function BriefingContent({ briefing, state, facilityId, onStale }: Conten
         </p>
         <SummaryButton state={state} hasDraft={draft !== null} isWorking={flow.isWorking} onPress={flow.summarize} />
       </div>
-      <div className="pc-briefing__list">
+      <div className="pc-briefing__list" ref={listRef}>
         <BriefingRows sections={shown} hasHeadings={all.length > 1} />
         {hidden.types > 0 || hidden.jobs > 0 ? (
           <p className="pc-caption pc-num">

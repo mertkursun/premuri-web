@@ -11,7 +11,11 @@ const { hasListChanged, rowHref } = await import("../lib/briefingModel");
 const { fetchBriefing } = await import("../services/briefing");
 const { fetchAiState } = await import("../services/consoleAi");
 
-const card = () => screen.findByRole("region", { name: "Sabah brifingi" });
+const trigger = () => screen.findByRole("button", { name: /^Sabah brifingi/ });
+const card = async () => {
+  fireEvent.click(await trigger());
+  return screen.findByRole("dialog", { name: "Sabah brifingi" });
+};
 const settingsRow = { id: "o1", name: "Sarmaşık", legal_name: "Sarmaşık Ltd", timezone: "Europe/Istanbul", controller_contact_email: null, visit_location_mode: "off", ai_enabled: true };
 
 beforeEach(() => {
@@ -89,7 +93,7 @@ describe("briefing card", () => {
     const region = await card();
     expect(await within(region).findByText(/sözleşme/i)).toBeTruthy();
     expect(within(region).queryByText("Brifing yüklenemedi.")).toBeNull();
-    expect(within(region).queryByRole("button")).toBeNull();
+    expect(within(region).getAllByRole("button").map((button) => button.textContent)).toEqual(["Kapat"]);
   });
 });
 

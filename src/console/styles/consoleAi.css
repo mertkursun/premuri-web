@@ -1,8 +1,19 @@
 /* Console AI, wave 1: briefing, draft, settings, audit readiness. Existing tokens only (DESIGN-CONSOLE-AI). */
 
 /* Briefing */
-.pc-briefing { container-type: inline-size; display: grid; gap: 16px; padding: 20px; min-width: 0; }
-.pc-briefing__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.pc-briefing { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; }
+.pc-briefbtn__count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--pc-primary-soft); color: var(--pc-primary); font-size: 0.8125rem; }
+.pc-btn.pc-briefbtn[data-urgent] { border-color: var(--pc-emergency); }
+.pc-briefbtn[data-urgent] > svg { color: var(--pc-emergency); }
+.pc-briefbtn[data-urgent] .pc-briefbtn__count { background: var(--pc-emergency); color: var(--pc-on-emergency); }
+/* A phone's toolbar has no room for the words: icon and count stay, the name is still read out. */
+@media (max-width: 480px) {
+  .pc-pagebar .pc-briefbtn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pc-pagebar .pc-briefbtn { min-width: 44px; padding-inline: 10px; }
+  /* The placeholder of an absent facility picker would cost the toolbar its one line. */
+  .pc-facility > .pc-pagebar > span:empty { display: none; }
+}
+.pc-board__title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; align-self: stretch; }
 .pc-briefing__body { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
 .pc-briefing__side { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .pc-briefing__total { display: flex; flex-direction: column; }

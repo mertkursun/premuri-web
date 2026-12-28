@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { BriefingCard } from "../../components/briefing/BriefingCard";
+import { BriefingButton } from "../../components/briefing/BriefingButton";
 import { ManageView } from "../../components/overview/ManageView";
 import { ImportEntry } from "../../components/import/ImportEntry";
 import { NewPatientLink } from "../../components/overview/NewPatientLink";
@@ -20,7 +20,6 @@ export function OverviewPage() {
   return (
     <div className="pc-stack">
       <StepWaiting />
-      {view === "operations" ? <BriefingCard /> : null}
       <div className="pc-pagebar">
         <Segment
           label={t("overview.views")}
@@ -33,6 +32,7 @@ export function OverviewPage() {
           onChange={(next) => goTo(withQuery(PATHS.home, { view: next === "operations" ? null : next }))}
         />
         <div className="pc-actions">
+          {view === "operations" ? <BriefingButton /> : null}
           <ImportEntry kind="patients" />
           <NewPatientLink />
         </div>

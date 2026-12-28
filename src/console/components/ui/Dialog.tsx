@@ -28,6 +28,8 @@ export function Dialog({ title, onClose, isLocked = false, isWide = false, child
       className={isWide ? "pc-dialog pc-dialog--wide" : "pc-dialog"}
       aria-labelledby={titleId}
       onCancel={(event) => {
+        /* A dialog opened from inside this one cancels itself only. */
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         if (!isLocked) onClose();
       }}

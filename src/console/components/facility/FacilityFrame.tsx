@@ -12,7 +12,7 @@ import { PickSelect } from "./PickSelect";
 
 interface FacilityFrameProps {
   /** Page actions, to the right of the facility chooser. */
-  actions?: (facility: Facility) => ReactNode;
+  actions?: (facility: Facility, facilities: readonly Facility[]) => ReactNode;
   children: (facility: Facility, facilities: readonly Facility[]) => ReactNode;
 }
 
@@ -44,7 +44,7 @@ export function FacilityFrame({ actions, children }: FacilityFrameProps) {
     facilities.length > 1 ? (
       <PickSelect id="facility-choice" label={t("facility.choose")} value={facility.id} options={facilities.map((item) => ({ value: item.id, label: item.name }))} onChange={choose} />
     ) : null;
-  const bar = actions?.(facility);
+  const bar = actions?.(facility, facilities);
   return (
     <div className="pc-stack pc-facility">
       {chooser || bar ? (

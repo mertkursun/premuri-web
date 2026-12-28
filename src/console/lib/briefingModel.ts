@@ -15,6 +15,7 @@ export interface BriefingSection { kind: SectionKind; facilityId: string | null;
 export type RowTone = "sos" | "warning" | "info";
 export const MAX_ROWS = 5;
 const INFO_CODES: readonly string[] = ["consent_pending", "shift_unassigned", "care_plan_due", "incident_family_pending"];
+export const hasOpenSos = (briefing: Briefing): boolean => [briefing.home, ...briefing.facilities.map((item) => item.items)].flat().some((item) => item.code === "sos" && item.count > 0);
 export const toneOf = (code: string): RowTone => (code === "sos" ? "sos" : INFO_CODES.includes(code) ? "info" : "warning");
 
 /** Work that is not an alert is dealt with on its own page; every other line opens the alerts behind it. */

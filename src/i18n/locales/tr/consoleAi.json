@@ -74,7 +74,11 @@
       "clear": "Süzgeci kaldır",
       "empty": "Bu maddede açık uyarı kalmadı",
       "error": "Süzgeç uygulanamadı. Yeniden deneyin ya da süzgeci kaldırın."
-    }
+    },
+    "open_one": "Sabah brifingi, {{count}} bekleyen iş",
+    "open_other": "Sabah brifingi, {{count}} bekleyen iş",
+    "openSos_one": "Sabah brifingi, {{count}} bekleyen iş, açık SOS var",
+    "openSos_other": "Sabah brifingi, {{count}} bekleyen iş, açık SOS var"
   },
   "errors": {
     "CONSOLE_AI_OFF": "Kurumunuzda yapay zekâ kapalı. Kurum sahibi Ayarlar’dan açabilir.",

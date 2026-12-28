@@ -1,6 +1,7 @@
 import { Building2, CircleCheck, Siren } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { BriefingCard } from "../../../components/briefing/BriefingCard";
+import { BriefingButton } from "../../../components/briefing/BriefingButton";
 import { BoardStats } from "../../../components/facility/BoardStats";
 import { DutyNowList } from "../../../components/facility/DutyNowList";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
@@ -21,28 +22,33 @@ import { ConsoleLink } from "../../Redirect";
 export function BoardPage() {
   const { t } = useTranslation("console");
   const { role } = useOrgScope();
+  const canManage = canManageStaff(role);
+  const hasToolbar = (facilities: readonly Facility[]) => canManage || facilities.length > 1;
   return (
     <FacilityFrame
-      actions={(facility) =>
-        canManageStaff(role) ? (
+      actions={(facility, facilities) =>
+        hasToolbar(facilities) ? (
           <>
-            <ConsoleLink className="pc-btn pc-btn--ghost" to={`${FACILITY_PATHS.settings}?facility=${facility.id}`}>{t("facility.menu.settings")}</ConsoleLink>
-            <ConsoleLink className="pc-btn pc-btn--primary" to={`${FACILITY_PATHS.admit}?facility=${facility.id}`}>{t("facility.residents.admit")}</ConsoleLink>
+            <BriefingButton facilityId={facility.id} />
+            {canManage ? (
+              <>
+                <ConsoleLink className="pc-btn pc-btn--ghost" to={`${FACILITY_PATHS.settings}?facility=${facility.id}`}>{t("facility.menu.settings")}</ConsoleLink>
+                <ConsoleLink className="pc-btn pc-btn--primary" to={`${FACILITY_PATHS.admit}?facility=${facility.id}`}>{t("facility.residents.admit")}</ConsoleLink>
+              </>
+            ) : null}
           </>
         ) : null
       }
     >
       {(facility, facilities) => (
-        <>
-          <BriefingCard facilityId={facility.id} />
-          <Board facility={facility} facilities={facilities} />
-        </>
+        /* A reader with one facility has no toolbar: the button then sits in the occupancy card's title row. */
+        <Board facility={facility} facilities={facilities} titleAction={hasToolbar(facilities) ? null : <BriefingButton facilityId={facility.id} />} />
       )}
     </FacilityFrame>
   );
 }
 
-function Board({ facility, facilities }: { facility: Facility; facilities: readonly Facility[] }) {
+function Board({ facility, facilities, titleAction }: { facility: Facility; facilities: readonly Facility[]; titleAction: ReactNode }) {
   const { t } = useTranslation("console");
   const { orgId, role } = useOrgScope();
   const overview = useOverview(orgId, facility.id);
@@ -66,7 +72,10 @@ function Board({ facility, facilities }: { facility: Facility; facilities: reado
     <div className="pc-board">
       <div className="pc-board__summary">
         <section className="pc-card pc-board__total" aria-label={t("facility.board.occupancyTitle")}>
-          <h2 className="pc-subtitle">{facility.name}</h2>
+          <div className="pc-board__title">
+            <h2 className="pc-subtitle">{facility.name}</h2>
+            {titleAction}
+          </div>
           {total ? <OccupancyRing row={total} /> : null}
           <p className="pc-caption pc-num">{t("facility.board.licensed", { count: facility.capacity })}</p>
         </section>
