@@ -20,6 +20,10 @@ import { useStaffNames } from "../../../hooks/useStaffNames";
 import { bySortThenName } from "../../../lib/facility/bedMap";
 import { mondayOf, readMonday, summarizeDays, weekDays } from "../../../lib/facility/roster";
 import { addDays, startOfDay } from "../../../lib/format";
+import { DraftView } from "../../../components/suggest/DraftView";
+import { FacilityFooter } from "../../../components/suggest/FacilityFooter";
+import { useSuggest } from "../../../hooks/useSuggest";
+import { facilityNotes } from "../../../lib/suggest/dayNotes";
 import { canManageStaff } from "../../../lib/staffModel";
 import { cancelUnitShift } from "../../../services/facility/roster";
 import type { Facility, UnitShift } from "../../../types/facility";
@@ -54,6 +58,12 @@ function Roster({ facility }: { facility: Facility }) {
   const services = useUnitServices(orgId);
   const shifts = useUnitShifts(orgId, unit?.id ?? null, monday, startOfDay(monday, timeZone).toISOString(), startOfDay(addDays(monday, 7), timeZone).toISOString());
   const [open, setOpen] = useState<Open | null>(null);
+  const planUrl = facilityHref(FACILITY_PATHS.roster, facility, facilities, { unit: unit?.id ?? null, week: monday });
+  const suggest = useSuggest({
+    weekStart: monday, facilityId: facility.id, unitId: unit?.id ?? null, isPast: monday < mondayOf(now, timeZone), planUrl,
+    draftUrl: facilityHref(FACILITY_PATHS.roster, facility, facilities, { unit: unit?.id ?? null, week: monday, view: "draft" }),
+    onTemplates: canManageStaff(role) ? () => setOpen({ kind: "templates" }) : undefined,
+  });
   const reads = [structure, staff, links, titles, templates, overview, ...(unit ? [shifts] : [])];
   const failed = reads.find((read) => read.error)?.error;
   if (!structure.data || !staff.data || !links.data || !titles.data || !templates.data || !overview.data || (unit && !shifts.data)) {
@@ -77,6 +87,13 @@ function Roster({ facility }: { facility: Facility }) {
   const limit = services.data?.find((item) => item.unitId === unit.id)?.ratioLimit ?? null;
   const summary = summarizeDays(days, week, present, (userId) => people.find((person) => person.userId === userId)?.title ?? null, timeZone, limit);
   const limitNote = limit === null ? (services.error ? t("facility.roster.limitUnread") : null) : t("facility.roster.limitNote", { limit });
+  if (suggest.draft) {
+    const residents = suggest.draft.plan.inputs.units.find((item) => item.id === unit.id)?.residents ?? 0;
+    const titleOf = (userId: string) => people.find((person) => person.userId === userId)?.title ?? null;
+    const footer = { days, unitId: unit.id, residents, limit, titleOf };
+    return <DraftView {...suggest.draft} footer={(items, text) => <FacilityFooter {...footer} items={items} text={text} />} dayNotes={(items, text) => facilityNotes({ ...footer, items, text })} />;
+  }
+
   return (
     <>
       <div className="pc-pagebar pc-rosterbar">
@@ -89,6 +106,7 @@ function Roster({ facility }: { facility: Facility }) {
         <div className="pc-filters">
           {canManageStaff(role) ? <Button variant="outline" size="sm" onClick={() => setOpen({ kind: "templates" })}>{t("facility.roster.templates")}</Button> : null}
           <Button variant="soft" size="sm" onClick={() => setOpen({ kind: "copy" })}>{t("facility.roster.copy")}</Button>
+          {suggest.button}
         </div>
       </div>
       {people.length === 0 ? (
@@ -106,6 +124,7 @@ function Roster({ facility }: { facility: Facility }) {
         </ConfirmDialog>
       ) : null}
       {open?.kind === "copy" ? <CopyWeekDialog unitId={unit.id} unitName={unit.name} monday={monday} onClose={() => setOpen(null)} /> : null}
+      {suggest.dialog}
       {open?.kind === "templates" ? <TemplatesDialog facilityId={facility.id} templates={templates.data.filter((template) => template.facilityId === facility.id)} onClose={() => setOpen(null)} /> : null}
     </>
   );

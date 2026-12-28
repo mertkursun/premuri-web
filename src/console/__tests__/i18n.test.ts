@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 import en from "../../i18n/locales/en/console.json";
 import enAi from "../../i18n/locales/en/consoleAi.json";
 import enImport from "../../i18n/locales/en/consoleImport.json";
+import enSuggest from "../../i18n/locales/en/consoleSuggest.json";
 import tr from "../../i18n/locales/tr/console.json";
 import trAi from "../../i18n/locales/tr/consoleAi.json";
 import trImport from "../../i18n/locales/tr/consoleImport.json";
+import trSuggest from "../../i18n/locales/tr/consoleSuggest.json";
 
 type Tree = { [key: string]: string | Tree };
 
@@ -22,6 +24,10 @@ describe("console i18n", () => {
     expect(keys(en as Tree).sort()).toEqual(keys(tr as Tree).sort());
   });
 
+  it("has the same roster proposal and pattern keys in both languages", () => {
+    expect(keys(enSuggest as Tree).sort()).toEqual(keys(trSuggest as Tree).sort());
+  });
+
   it("has no empty strings", () => {
     const empty = (tree: Tree) => keys(tree).filter((k) => k.split(".").reduce<string | Tree>((node, part) => (node as Tree)[part], tree) === "");
     expect(empty(tr as Tree)).toEqual([]);
@@ -34,7 +40,7 @@ describe("console i18n", () => {
   });
 
   it("defines every key a component or hook asks for by name", () => {
-    const known = new Set([...keys(tr as Tree), ...keys(trAi as Tree)].map((key) => key.replace(/_(one|other)$/, "")));
+    const known = new Set([...keys(tr as Tree), ...keys(trAi as Tree), ...keys(trSuggest as Tree)].map((key) => key.replace(/_(one|other)$/, "")));
     const asked = Object.values(CODE).flatMap((raw) => [...raw.matchAll(/\bt\("([A-Za-z_][\w.-]*)"/g)].map((match) => match[1] ?? ""));
     expect(asked.length).toBeGreaterThan(200);
     expect([...new Set(asked)].filter((key) => !known.has(key))).toEqual([]);

@@ -2,6 +2,7 @@ import { CalendarDays, Check, CircleDot, Clock, Copy, Pencil, Plus, Route, WifiO
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CopyResult, CopyWeekDialog } from "../../components/schedule/CopyWeek";
+import { DraftView } from "../../components/suggest/DraftView";
 import { DayRouteView } from "../../components/schedule/DayRouteView";
 import { ScheduleGrid } from "../../components/schedule/ScheduleGrid";
 import { ShiftDialog } from "../../components/schedule/ShiftDialog";
@@ -17,6 +18,7 @@ import { useOrgScope } from "../../hooks/useOrgScope";
 import { useSchedule } from "../../hooks/useSchedule";
 import { useShiftMove } from "../../hooks/useShiftMove";
 import { useShiftText } from "../../hooks/useShiftText";
+import { useSuggest } from "../../hooks/useSuggest";
 import { addDays, localDay } from "../../lib/format";
 import { toDraft, type ShiftDraft } from "../../lib/schedule/draft";
 import { planRows } from "../../lib/schedule/rows";
@@ -67,6 +69,11 @@ function WeekSchedule() {
     if (newFor) show({});
   };
   const zone = t("schedule.zone", { place: timeZone === ISTANBUL ? t("schedule.istanbul") : (timeZone.split("/").pop() ?? timeZone).replace(/_/g, " "), offset: utcLabel(now, timeZone) });
+  const suggest = useSuggest({
+    weekStart: monday, facilityId: null, unitId: null, isPast: monday < mondayOf(today),
+    planUrl: withQuery(PATHS.schedule, { week: monday === mondayOf(today) ? null : monday, view: view === "carer" ? "carer" : null }),
+    draftUrl: withQuery(PATHS.schedule, { week: monday, view: "draft" }),
+  });
   const rows = data ? planRows(view, data, move.shifts, search, text) : [];
 
   const body = () => {
@@ -92,6 +99,8 @@ function WeekSchedule() {
     return <EmptyState icon={CalendarDays} title={t(view === "patient" ? "schedule.emptyPatients" : "schedule.emptyCarers")} body={t(view === "patient" ? "schedule.emptyPatientsBody" : "schedule.emptyCarersBody")} />;
   };
 
+  if (suggest.draft) return <DraftView {...suggest.draft} />;
+
   return (
     <div className="pc-stack">
       <div className="pc-pagebar">
@@ -105,6 +114,7 @@ function WeekSchedule() {
             <Copy size={16} aria-hidden="true" />
             {t("schedule.copy")}
           </Button>
+          {suggest.button}
           <Button disabled={!data} onClick={() => add({ day: monday > today ? monday : today })}>
             <Plus size={16} aria-hidden="true" />
             {t("schedule.add")}
@@ -122,6 +132,7 @@ function WeekSchedule() {
         {data ? <Legend /> : null}
       </section>
       {open && data ? <ShiftDialog key={open.original?.id ?? "new"} data={data} text={text} today={today} initial={open.draft} original={open.original} onSaved={(day) => { setEditing(null); show({ week: mondayOf(day) }); }} onClose={close} /> : null}
+      {suggest.dialog}
       {record ? <ShiftRecordDialog shift={record} text={text} onClose={() => setRecord(null)} /> : null}
       {isCopying && data ? (
         <CopyWeekDialog

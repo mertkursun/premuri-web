@@ -19,7 +19,7 @@ import { useResidents } from "../../../hooks/facility/queries";
 import { useNow } from "../../../hooks/useNow";
 import { useOrgAction } from "../../../hooks/useOrgAction";
 import { useOrgScope } from "../../../hooks/useOrgScope";
-import { incidentRange, isIncidentRange } from "../../../lib/facility/gaps2";
+import { incidentQueryFrom, isIncidentRange } from "../../../lib/facility/gaps2";
 import { endsStay } from "../../../lib/facility/residents";
 import { localDay } from "../../../lib/format";
 import { canManageStaff } from "../../../lib/staffModel";
@@ -45,7 +45,7 @@ function IncidentsOf({ facility }: { facility: Facility }) {
   const { query: address } = useConsoleLocation();
   const today = localDay(useNow(), timeZone);
   /* `?status=open` is how the alerts page opens the list; `?id=` opens one incident. */
-  const [query, setQuery] = useState<IncidentQuery>(() => ({ ...incidentRange(today), unitId: null, kind: null, status: INCIDENT_STATUSES.find((value) => value === address.get("status")) ?? null }));
+  const [query, setQuery] = useState<IncidentQuery>(() => ({ ...incidentQueryFrom(address, today), status: INCIDENT_STATUSES.find((value) => value === address.get("status")) ?? null }));
   const [isAdding, setIsAdding] = useState(false);
   const [prefill, setPrefill] = useState<IncidentPrefill | null>(null);
   /* What was left undone after an incident was saved (§13.3, §13.4): the incident stays, and this says what to do. */

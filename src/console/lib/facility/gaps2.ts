@@ -35,6 +35,13 @@ export function visitorInput(draft: VisitorDraft): { input: VisitorInput | null;
 export const INCIDENT_DEFAULT_SPAN = 30;
 export const incidentRange = (today: string): { from: string; to: string } => ({ from: addDays(today, -(INCIDENT_DEFAULT_SPAN - 1)), to: today });
 export const isIncidentRange = (from: string, to: string): boolean => from <= to && addDays(from, INCIDENT_LIMITS.rangeDays - 1) >= to;
+/** The list's filters as an address may set them (`from`, `to`, `unit`, `kind`, from the patterns view); anything unreadable is the default. */
+export function incidentQueryFrom(address: Pick<URLSearchParams, "get">, today: string): { from: string; to: string; unitId: string | null; kind: IncidentKind | null } {
+  const from = address.get("from") ?? "";
+  const to = address.get("to") ?? "";
+  const isGiven = /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to) && isIncidentRange(from, to);
+  return { ...(isGiven ? { from, to } : incidentRange(today)), unitId: address.get("unit"), kind: INCIDENT_KINDS.find((value) => value === address.get("kind")) ?? null };
+}
 export interface IncidentDraft { orgPatientId: string; kind: string; severity: string; occurredAt: string; placeCode: string; placeNote: string; description: string; actionTaken: string; notified: readonly string[] }
 export type IncidentField = "orgPatientId" | "kind" | "severity" | "occurredAt" | "placeCode" | "description";
 /** What is missing or out of the server's window (not later than now, not older than seven days). */
