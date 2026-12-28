@@ -15,9 +15,12 @@ import { useAlertActions } from "../../hooks/useAlertActions";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { useStaffNames } from "../../hooks/useStaffNames";
-import { countByStatus, unseenAlerts, visibleAlerts } from "../../lib/alertsModel";
+import { countByStatus, unseenAlerts, alertsIn, visibleAlerts } from "../../lib/alertsModel";
 import { alertNameKey } from "../../lib/overviewModel";
 import { ALERT_KINDS, isFacilityAlertKind, type OrgAlert, type OrgAlertKind, type OrgAlertStatus } from "../../types/org";
+import { AlertFilterBar } from "../../components/briefing/AlertFilterBar";
+import { useAlertFilter } from "../../hooks/useAlertFilter";
+import { AI_NS } from "../../i18n/ns";
 import { goTo, useConsoleLocation } from "../location";
 import { PATHS, withQuery } from "../paths";
 
@@ -25,7 +28,6 @@ const NONE: ReadonlySet<string> = new Set();
 /** The row that opens an alert; null once the alert has moved to another list. */
 const openerOf = (id: string | undefined): HTMLElement | null => (id ? document.querySelector<HTMLElement>(`[data-alert="${CSS.escape(id)}"]`) : null);
 const idsOf = (alerts: readonly OrgAlert[]): ReadonlySet<string> => new Set(alerts.map((alert) => alert.id));
-const select = (id: string | null) => goTo(withQuery(PATHS.alerts, { id }), { replace: true });
 
 /** Which alerts the list already holds. New ones wait behind the banner until "Show" (DESIGN-CONSOLE §13.7). */
 function useKnownAlerts(alerts: readonly OrgAlert[] | undefined) {
@@ -43,6 +45,7 @@ function useKnownAlerts(alerts: readonly OrgAlert[] | undefined) {
 /** `/console/alerts` (E32). */
 export function AlertsPage() {
   const { t } = useTranslation("console");
+  const { t: ai } = useTranslation(AI_NS);
   const { orgId, timeZone, userId, format } = useOrgScope();
   const { query } = useConsoleLocation();
   const live = useLiveAlerts();
@@ -54,43 +57,53 @@ export function AlertsPage() {
   const now = useNow();
   const { known, fresh, unseen, show } = useKnownAlerts(live.alerts);
   const alerts = useMemo(() => [...(live.alerts ?? []).filter((alert) => alert.status !== "resolved"), ...(resolved.data ?? [])], [live.alerts, resolved.data]);
-  const shown = visibleAlerts(alerts, { status, kind }, known);
+  const filter = useAlertFilter(query);
+  const shown = filter ? alertsIn(alerts, filter.ids ?? new Set()) : visibleAlerts(alerts, { status, kind }, known);
+  const select = (id: string | null) => goTo(withQuery(PATHS.alerts, { section: query.get("section"), facility: query.get("facility"), code: query.get("code"), id }), { replace: true });
+  const clearFilter = () => goTo(PATHS.alerts, { replace: true });
   const selected = alerts.find((alert) => alert.id === query.get("id")) ?? null;
-  const source = status === "resolved" ? { data: resolved.data, error: resolved.error, refetch: () => void resolved.refetch() } : { data: live.alerts, error: live.error, refetch: live.refetch };
+  const source = status === "resolved" && !filter ? { data: resolved.data, error: resolved.error, refetch: () => void resolved.refetch() } : { data: live.alerts, error: live.error, refetch: live.refetch };
 
   return (
     <div className="pc-stack">
       <div className="pc-pagebar">
-        <Segment
-          label={t("alerts.segment")}
-          value={status}
-          options={[
-            { value: "open", label: t("alerts.open"), count: live.alerts && countByStatus(live.alerts, "open") },
-            { value: "acknowledged", label: t("alerts.acknowledged"), count: live.alerts && countByStatus(live.alerts, "acknowledged") },
-            { value: "resolved", label: t("alerts.resolved"), count: resolved.data?.length },
-          ]}
-          onChange={setStatus}
-        />
+        {filter ? <AlertFilterBar filter={filter} onClear={clearFilter} /> : (
+          <Segment
+            label={t("alerts.segment")}
+            value={status}
+            options={[
+              { value: "open", label: t("alerts.open"), count: live.alerts && countByStatus(live.alerts, "open") },
+              { value: "acknowledged", label: t("alerts.acknowledged"), count: live.alerts && countByStatus(live.alerts, "acknowledged") },
+              { value: "resolved", label: t("alerts.resolved"), count: resolved.data?.length },
+            ]}
+            onChange={setStatus}
+          />
+        )}
         <NotifyButton />
       </div>
-      <KindFilter value={kind} present={alerts} onChange={setKind} />
+      {filter ? null : <KindFilter value={kind} present={alerts} onChange={setKind} />}
       {live.recovered === null ? null : (
         <Notice tone="success" action={<button type="button" className="pc-link" onClick={live.dismissRecovered}>{t("common.close")}</button>}>
           {t("live.recovered", { count: live.recovered })}
         </Notice>
       )}
       <div className="pc-split" data-open={selected !== null || undefined}>
-        <section className="pc-card pc-panel" aria-label={t(`alerts.${status}`)}>
-          <div role="status">{unseen.length > 0 ? <NewItems count={unseen.length} onShow={() => { setStatus("open"); setKind(null); show(); }} /> : null}</div>
+        <section className="pc-card pc-panel" aria-label={filter ? ai("briefing.filter.title") : t(`alerts.${status}`)}>
+          <div role="status">{unseen.length > 0 ? <NewItems count={unseen.length} onShow={() => { setStatus("open"); setKind(null); show(); if (filter) clearFilter(); }} /> : null}</div>
           {source.data && source.error ? <Notice tone="error" icon="offline">{t("alerts.stale")}</Notice> : null}
-          {!source.data && source.error ? (
+          {filter?.isStale ? <Notice tone="error" icon="offline">{t("alerts.stale")}</Notice> : null}
+          {filter?.hasFailed ? (
+            <Notice tone="error" action={<Button variant="outline" size="sm" onClick={filter.retry}>{t("common.retry")}</Button>}>{ai("briefing.filter.error")}</Notice>
+          ) : !source.data && source.error ? (
             <LoadError error={source.error} onRetry={source.refetch} />
-          ) : !source.data ? (
+          ) : !source.data || (filter && filter.ids === null) ? (
             <LoadingState />
+          ) : shown.length === 0 && filter ? (
+            <EmptyState icon={Siren} tone="success" title={ai("briefing.filter.empty")} />
           ) : shown.length === 0 ? (
             <EmptyState icon={Siren} tone={kind ? "plain" : "success"} title={kind ? t("alerts.noMatch", { kind: t(alertNameKey(kind)) }) : t(`alerts.empty.${status}`)} action={kind ? <Button variant="soft" size="sm" onClick={() => setKind(null)}>{t("overview.clearFilters")}</Button> : undefined} />
           ) : (
-            <AlertFeed key={`${status}-${kind}`} alerts={shown} selectedId={selected?.id ?? null} newIds={fresh} actions={actions} format={format} now={now} nameOf={names.byUser} onSelect={select} />
+            <AlertFeed key={filter ? `${filter.section}-${filter.code}` : `${status}-${kind}`} alerts={shown} selectedId={selected?.id ?? null} newIds={fresh} actions={actions} format={format} now={now} nameOf={names.byUser} onSelect={select} />
           )}
         </section>
         <DetailPanel isOpen={selected !== null} label={t("alerts.detail")} onClose={() => select(null)} returnFocus={() => openerOf(selected?.id)}>

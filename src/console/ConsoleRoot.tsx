@@ -25,6 +25,7 @@ import "./styles/gaps2.css";
 import "./styles/settings.css";
 import "./styles/teams.css";
 import "./styles/load.css";
+import "./styles/consoleAi.css";
 
 registerConsoleNs();
 

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
-import { AiSection, LocationSection, TimeZoneSection } from "../../components/settings/Choices";
+import { AiSection } from "../../components/settings/AiSection";
+import { LocationSection, TimeZoneSection } from "../../components/settings/Choices";
 import { NotifyPrefsSection } from "../../components/notify/NotifyPrefs";
 import { NotifyRulesSection } from "../../components/notify/NotifyRules";
 import { EmergencyLineSection } from "../../components/settings/EmergencyLine";

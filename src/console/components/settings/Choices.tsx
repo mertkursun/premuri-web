@@ -5,10 +5,8 @@ import { utcLabel } from "../../lib/schedule/zoned";
 import { timeZones } from "../../lib/settingsModel";
 import { LOCATION_MODES, type LocationMode } from "../../types/org";
 import { Button } from "../ui/Button";
-import { Dialog } from "../ui/Dialog";
 import { SelectField } from "../ui/SelectField";
 import { OrgErrorNotice } from "../ui/states";
-import { Switch } from "../ui/Switch";
 import type { SectionProps } from "./OrgInfo";
 import { SettingsCard } from "./SettingsCard";
 
@@ -68,41 +66,6 @@ export function LocationSection({ settings, isOwner, onDirty }: SectionProps) {
         {error ? <OrgErrorNotice error={error} /> : null}
         {isOwner ? <div className="pc-actions"><Button type="submit" disabled={!isDirty} isLoading={isPending}>{t("settings.save")}</Button></div> : null}
       </form>
-    </SettingsCard>
-  );
-}
-
-/** Switching on names the sub-processor and asks first; switching off works at once. */
-export function AiSection({ settings, isOwner }: SectionProps) {
-  const { t } = useTranslation("console");
-  const [isAsking, setIsAsking] = useState(false);
-  const { save, isPending, error, reset } = useSaveSettings();
-  const turnOn = async () => {
-    if (await save({ ai_enabled: true })) setIsAsking(false);
-  };
-  return (
-    <SettingsCard id="settings-ai" title={t("settings.ai.title")} lead={t("settings.ai.lead")} fields={["ai_enabled"]}>
-      <Switch
-        label={t("settings.ai.switch")}
-        isOn={settings.isAiEnabled}
-        isDisabled={!isOwner || isPending}
-        onChange={(isOn) => {
-          reset();
-          if (isOn) setIsAsking(true);
-          else void save({ ai_enabled: false });
-        }}
-      />
-      {error && !isAsking ? <OrgErrorNotice error={error} /> : null}
-      {isAsking ? (
-        <Dialog title={t("settings.ai.confirmTitle")} onClose={() => setIsAsking(false)} isLocked={isPending}>
-          <p>{t("settings.ai.confirmBody")}</p>
-          {error ? <OrgErrorNotice error={error} /> : null}
-          <div className="pc-dialog__actions">
-            <Button variant="ghost" disabled={isPending} onClick={() => setIsAsking(false)}>{t("common.cancel")}</Button>
-            <Button isLoading={isPending} onClick={() => void turnOn()}>{t("settings.ai.confirm")}</Button>
-          </div>
-        </Dialog>
-      ) : null}
     </SettingsCard>
   );
 }

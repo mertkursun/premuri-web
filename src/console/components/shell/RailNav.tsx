@@ -15,6 +15,8 @@ import { useAssessmentMenu } from "../../hooks/facility/assessmentQueries";
 import { useIsFacilityRail } from "../../hooks/facility/useOrgMix";
 import { activeRailId, facilityRail, type RailSection } from "./facilityRail";
 import { activeItemId, menuForRole, type MenuSection } from "./menu";
+import { INSPECTION_ITEM, withInspection } from "./inspectionRail";
+import { useHasFeature } from "../../hooks/useConsoleAi";
 
 const SECTIONS: readonly MenuSection[] = ["operations", "management"];
 
@@ -36,10 +38,12 @@ export function RailNav({ role, openAlerts = 0, onClose }: RailNavProps) {
   /* A facility without home-care patients gets its own three groups; everybody else the rail they always had. */
   const isFacilityRail = useIsFacilityRail();
   const hasAssessmentForms = useAssessmentMenu(role);
-  const sections: RailSection[] = isFacilityRail
+  const hasInspection = useHasFeature("inspection");
+  const built: RailSection[] = isFacilityRail
     ? facilityRail(role, hasAssessmentForms ? ["assessmentForms"] : [])
     : SECTIONS.map((id) => ({ id, items: items.filter((item) => item.section === id).map((item) => ({ id: item.id, labelKey: `menu.items.${item.labelKey}`, href: item.href, icon: item.icon })) }));
-  const active = isFacilityRail ? activeRailId(sections, at.path) : activeItemId(items, at.path, at.view);
+  const sections = hasInspection ? withInspection(built) : built;
+  const active = isFacilityRail ? activeRailId(sections, at.path) : activeItemId(hasInspection ? [...items, INSPECTION_ITEM] : items, at.path, at.view);
   const { isCollapsed, toggleCollapsed } = useRailCollapsed();
   // The drawer (< 1024 px) always shows the full menu.
   const isFolded = isCollapsed && !onClose;

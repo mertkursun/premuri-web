@@ -1,5 +1,6 @@
 import { Building2, CircleCheck, Siren } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { BriefingCard } from "../../../components/briefing/BriefingCard";
 import { BoardStats } from "../../../components/facility/BoardStats";
 import { DutyNowList } from "../../../components/facility/DutyNowList";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
@@ -31,7 +32,12 @@ export function BoardPage() {
         ) : null
       }
     >
-      {(facility, facilities) => <Board facility={facility} facilities={facilities} />}
+      {(facility, facilities) => (
+        <>
+          <BriefingCard facilityId={facility.id} />
+          <Board facility={facility} facilities={facilities} />
+        </>
+      )}
     </FacilityFrame>
   );
 }

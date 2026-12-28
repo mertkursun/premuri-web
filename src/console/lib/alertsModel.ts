@@ -25,6 +25,9 @@ export function visibleAlerts(alerts: readonly OrgAlert[], view: FeedView, known
   return view.status === "resolved" ? wanted : wanted.sort(byPriority);
 }
 
+/** A briefing line counts open and acknowledged alerts, and the server names them. */
+export const alertsIn = (alerts: readonly OrgAlert[], ids: ReadonlySet<string>): OrgAlert[] => alerts.filter((alert) => alert.status !== "resolved" && ids.has(alert.id)).sort(byPriority);
+
 export const unseenAlerts = (alerts: readonly OrgAlert[], known: ReadonlySet<string>): OrgAlert[] => alerts.filter((alert) => alert.status === "open" && !known.has(alert.id));
 
 /** Alerts that were not in the previous snapshot. `previous === null` is the first load: nothing counts as new. */

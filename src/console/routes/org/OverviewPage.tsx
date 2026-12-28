@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { BriefingCard } from "../../components/briefing/BriefingCard";
 import { ManageView } from "../../components/overview/ManageView";
 import { ImportEntry } from "../../components/import/ImportEntry";
 import { NewPatientLink } from "../../components/overview/NewPatientLink";
@@ -19,6 +20,7 @@ export function OverviewPage() {
   return (
     <div className="pc-stack">
       <StepWaiting />
+      {view === "operations" ? <BriefingCard /> : null}
       <div className="pc-pagebar">
         <Segment
           label={t("overview.views")}

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import en from "../../i18n/locales/en/console.json";
+import enAi from "../../i18n/locales/en/consoleAi.json";
 import enImport from "../../i18n/locales/en/consoleImport.json";
 import tr from "../../i18n/locales/tr/console.json";
+import trAi from "../../i18n/locales/tr/consoleAi.json";
 import trImport from "../../i18n/locales/tr/consoleImport.json";
 
 type Tree = { [key: string]: string | Tree };
@@ -32,10 +34,15 @@ describe("console i18n", () => {
   });
 
   it("defines every key a component or hook asks for by name", () => {
-    const known = new Set(keys(tr as Tree).map((key) => key.replace(/_(one|other)$/, "")));
+    const known = new Set([...keys(tr as Tree), ...keys(trAi as Tree)].map((key) => key.replace(/_(one|other)$/, "")));
     const asked = Object.values(CODE).flatMap((raw) => [...raw.matchAll(/\bt\("([A-Za-z_][\w.-]*)"/g)].map((match) => match[1] ?? ""));
     expect(asked.length).toBeGreaterThan(200);
     expect([...new Set(asked)].filter((key) => !known.has(key))).toEqual([]);
+  });
+
+  it("defines the AI texts in both languages, without an empty one", () => {
+    expect(keys(enAi as Tree).sort()).toEqual(keys(trAi as Tree).sort());
+    expect(JSON.stringify([trAi, enAi])).not.toContain('""');
   });
 
   it("defines every text of the list import, in both languages and without an empty one", () => {

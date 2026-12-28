@@ -247,7 +247,8 @@
       "patientDetail": "Hasta grubu",
       "import": "Listeden aktar",
       "notFound": "Sayfa bulunamadı",
-      "staffLoad": "Personel yükü"
+      "staffLoad": "Personel yükü",
+      "inspection": "Denetim hazırlığı"
     }
   },
   "notFound": {
@@ -1447,7 +1448,8 @@
       "seen_mark_console": "Sakini panelden görüldü olarak işaretledi",
       "care_plan_write": "Bakım planını değiştirdi",
       "visitor_log": "Ziyaretçi giriş ya da çıkışı kaydetti",
-      "visit_task_write": "Ziyaret görevlerini değiştirdi"
+      "visit_task_write": "Ziyaret görevlerini değiştirdi",
+      "ai_use": "Panelde yapay zekâ kullandı"
     },
     "mobileNote": "Sunucu, bakıcının hastayı ne zaman açtığını kanıtlar. Hangi tür kayda baktığını ise bakıcının uygulaması bildirir; bu bildirim, başka bir kayda bakılmadığını kanıtlamaz.",
     "evidence": { "server": "Sunucu kaydı", "app": "Uygulama bildirdi", "cache": "Çevrimdışı görüntüleme" },

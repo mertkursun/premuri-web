@@ -10,7 +10,9 @@ import { LoadingState } from "../../components/ui/states";
 import { AlertsPage } from "./AlertsPage";
 import { FacilityGate } from "./facility/FacilityGate";
 import { IMPORT_PATH } from "../importPath";
+import { INSPECTION_PATH } from "../inspectionPath";
 import { ImportGate } from "./ImportGate";
+import { InspectionGate } from "./InspectionGate";
 import { HomeGate } from "./HomeGate";
 import { NewPatientPage } from "./NewPatientPage";
 import { NotFoundPage } from "./NotFoundPage";
@@ -75,6 +77,7 @@ function LegacyPageFor({ path }: { path: string }) {
   if (path === PATHS.patientsNew) return <NewPatientPage />;
   if (path === PATHS.staff) return <StaffPage />;
   if (path === IMPORT_PATH) return <ImportGate />;
+  if (path === INSPECTION_PATH) return <InspectionGate />;
   const lazyPage = LAZY_PAGES[path];
   if (lazyPage) return <Suspense fallback={<LoadingState />}>{lazyPage()}</Suspense>;
   const groupId = idUnder(path, PATHS.patients);

@@ -14,6 +14,7 @@ const KINDS: Record<AuditAction, AuditKind> = {
   team_change: "people", staff_bulk_assign: "people", staff_bulk_unassign: "people", on_call_change: "people",
   staff_load_read: "view", contacts_read: "view",
   patient_import: "change", notify_rules_change: "change", emergency_line_change: "change", org_logo_change: "change",
+  ai_use: "change",
   /* Care home (20270201000008). */
   facility_create: "change", unit_change: "change", bed_change: "change", unit_shift_write: "change", resident_admit: "change", resident_move: "change", family_view_change: "change", facility_membership_drift: "change",
   unit_staff_assign: "people", unit_staff_remove: "people", capability_change: "people", duty_start: "people", duty_end: "people", duty_auto_close: "people",

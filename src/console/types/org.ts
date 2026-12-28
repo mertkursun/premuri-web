@@ -305,6 +305,7 @@ export const AUDIT_ACTIONS = [
   /* Gap plan (20270120000001): the CHECK list names them all at once, before the screens that write them. */
   "team_change", "staff_bulk_assign", "staff_bulk_unassign", "patient_import", "staff_load_read",
   "notify_rules_change", "on_call_change", "contacts_read", "emergency_line_change", "org_logo_change",
+  "ai_use",
   ...FACILITY_AUDIT_ACTIONS,
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];

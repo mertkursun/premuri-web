@@ -14,6 +14,7 @@ import { pageFor } from "../components/shell/menu";
 import { Notice } from "../components/ui/Notice";
 import { LoadingState } from "../components/ui/states";
 import { useImportPage } from "../hooks/useImportPage";
+import { useInspectionPage } from "../hooks/useInspectionPage";
 import { useFacilityPage } from "../hooks/facility/useFacilityMode";
 import { FacilityWords } from "../i18n/FacilityWords";
 import { signOut } from "../services/auth";
@@ -42,7 +43,8 @@ function OrgAreaPages() {
   const facilityPage = useFacilityPage(path);
   /* The same for the list import while its switch is off. */
   const importPage = useImportPage(path);
-  const page = facilityPage ?? importPage ?? pageFor(path);
+  const inspectionPage = useInspectionPage(path);
+  const page = facilityPage ?? importPage ?? inspectionPage ?? pageFor(path);
   const title = t(facilityPage ? facilityPage.titleKey : `menu.items.${page.titleKey}`);
 
   const queryClient = useQueryClient();

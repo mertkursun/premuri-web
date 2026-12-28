@@ -247,7 +247,8 @@
       "patientDetail": "Care group",
       "import": "Import from a list",
       "notFound": "Page not found",
-      "staffLoad": "Staff workload"
+      "staffLoad": "Staff workload",
+      "inspection": "Audit readiness"
     }
   },
   "notFound": {
@@ -1447,7 +1448,8 @@
       "seen_mark_console": "Marked a resident as seen from the console",
       "care_plan_write": "Changed a care plan",
       "visitor_log": "Recorded a visitor's entry or exit",
-      "visit_task_write": "Changed the visit tasks"
+      "visit_task_write": "Changed the visit tasks",
+      "ai_use": "Used AI in the console"
     },
     "mobileNote": "The server proves when a caregiver opened a patient. Which kinds of record they looked at is reported by their app; that report does not prove that nothing else was viewed.",
     "evidence": { "server": "Server record", "app": "Reported by the app", "cache": "Viewed offline" },
