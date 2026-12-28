@@ -102,8 +102,8 @@
   },
   "consent": {
     "title": "AI permission for the summary",
-    "sent": "Sent: only the types and counts of waiting items.",
-    "notSent": "Not sent: names, notes, medication details.",
+    "sent": "Sent: for the morning briefing, the types and counts of waiting work; in the assistant, the question you type (recognized names and numbers removed) and, for setup help, guide sections.",
+    "notSent": "Not sent: your organization's records (names, notes, medication details).",
     "recipient": "Recipient: Groq (USA).",
     "account": "The permission belongs to your account and also applies in the mobile app.",
     "privacy": "Privacy notice (opens in a new tab)",
@@ -114,7 +114,7 @@
   "settings": {
     "lead": "AI features in the organization console and in your organization’s groups in the mobile app.",
     "console": "Organization console",
-    "consoleText": "Morning briefing summary. Only item types and counts are sent.",
+    "consoleText": "Morning briefing summary and the assistant. Sent: the types and counts of waiting work, the question you type (recognized names and numbers removed) and, for setup help, guide sections.",
     "mobile": "Mobile app",
     "mobileText": "AI features in your organization’s groups.",
     "allowance": "Monthly allowance",
@@ -221,5 +221,186 @@
     "m10": "Renews on 1 October",
     "m11": "Renews on 1 November",
     "m12": "Renews on 1 December"
+  },
+  "assist": {
+    "title": "Assistant",
+    "close": "Close the assistant",
+    "panes": "Section",
+    "pane": {
+      "ask": "Ask a number",
+      "help": "Setup help"
+    },
+    "loading": "Loading…",
+    "retry": "Try again",
+    "offline": "You're offline. Guide sections you opened stay readable; numbers and answers work once you're back.",
+    "ended": "Numbers can't be asked because your contract isn't active.",
+    "countFailed": "Unable to get the number. Check your connection and try again.",
+    "askFailed": "Unable to understand the question. This attempt didn't count; you can send it again.",
+    "counting": "Counting…",
+    "understanding": "Reading your question…",
+    "period": {
+      "label": "Period",
+      "thisMonth": "This month",
+      "lastMonth": "Last month",
+      "last3": "Last 3 months",
+      "last12": "Last 12 months"
+    },
+    "scope": {
+      "label": "Scope",
+      "all": "Whole organization",
+      "team": "Team · {{name}}",
+      "area": "Area · {{name}}"
+    },
+    "noUnit": {
+      "title": "No unit is assigned to you",
+      "body": "An organization manager can assign one."
+    },
+    "preparedFree": "Prepared questions don't use your allowance.",
+    "preparedStillWork": "Prepared questions keep working.",
+    "quota": "Your organization has used this month's AI allowance ({{used}} / {{limit}}). {{renews}}.",
+    "group": {
+      "home": "Home care",
+      "care_center": "Care center · {{name}}",
+      "rest_home": "Nursing home · {{name}}"
+    },
+    "more": "Show all",
+    "less": "Show fewer",
+    "question": {
+      "visitsMissed": "How many visits were missed?",
+      "visitsDone": "How many visits were completed?",
+      "okMissed": "How many I'm okay check-ins didn't arrive?",
+      "sos": "How many SOS alerts came in?",
+      "consent": "How many consents are waiting?",
+      "patients": "How many active patients are there?",
+      "falls": "How many falls were there?",
+      "incidents": "How many incidents were recorded?",
+      "hospital": "How many residents are in hospital?",
+      "leave": "How many residents are on leave?",
+      "occupancy": "How many beds are occupied?",
+      "staff": "How many active staff are there?"
+    },
+    "askLabel": "Your question",
+    "askExample": "E.g. how many visits were missed last month?",
+    "ask": "Ask",
+    "sent": "The question you type is sent to the AI provider (Groq, USA). Don't type people's names; recognized names and numbers are removed before sending.",
+    "left_one": "{{count}} request left this month.",
+    "left_other": "{{count}} requests left this month.",
+    "answer": "Answer",
+    "today": "Today",
+    "interpreted": "AI interpreted your question",
+    "understood": "Understood as: {{metric}} · {{when}} · {{scope}}",
+    "which": "Which unit?",
+    "unsupported": {
+      "question": "I can't answer that. I only answer questions about counts; choose one of the prepared questions below.",
+      "scope": "I can't give that number for the unit you named. Choose the scope above and use a prepared question."
+    },
+    "metric": {
+      "visits_completed": "Completed visits",
+      "visits_missed": "Missed visits",
+      "alerts_by_kind": "Alerts",
+      "incidents_by_kind": "Incidents",
+      "residents_on_leave": "Residents on leave",
+      "residents_in_hospital": "Residents in hospital",
+      "occupancy": "Occupancy",
+      "consent_pending": "Pending consents",
+      "patients_active": "Active patients",
+      "staff_active": "Active staff"
+    },
+    "kind": {
+      "sos": "SOS",
+      "checkin_missed": "Check-in didn't arrive",
+      "dose_late": "Late dose",
+      "stock_low": "Medication running low",
+      "visit_missed": "Missed visit",
+      "fall": "Fall",
+      "injury": "Injury",
+      "missing": "Missing person",
+      "medication_error": "Medication error",
+      "other": "Other"
+    },
+    "open": {
+      "visits": "Open Visits",
+      "alerts": "Open Alerts",
+      "incidents": "Open Incidents",
+      "residents": "Open Residents",
+      "beds": "Open the bed map",
+      "consent": "Open the consent view",
+      "patients": "Open patient groups",
+      "staff": "Open Staff"
+    },
+    "consent": {
+      "title": "AI permission for the assistant",
+      "ask": {
+        "allow": "Allow and ask"
+      },
+      "help": {
+        "allow": "Allow and answer"
+      }
+    },
+    "help": {
+      "turkish": "The guide is in Turkish.",
+      "search": "Search the guide",
+      "example": "E.g. vardiya, rıza, rapor",
+      "found_one": "{{count}} section found",
+      "found_other": "{{count}} sections found",
+      "none": "No section for “{{query}}”",
+      "clear": "Clear the search",
+      "frequent": "Common topics",
+      "frequent_home": "Common topics · Home care",
+      "frequent_facility": "Common topics · Facility",
+      "back": "Back to results",
+      "answer": "Answer this question",
+      "answering": "Writing the answer…",
+      "answerFailed": "Unable to prepare an answer. This attempt didn't count; try again.",
+      "notFound": "I couldn't find it in the guide. Search with other words or read the sections found.",
+      "sources": "Source sections",
+      "footnote": "Written from guide sections only; it does nothing in the panel. The answer isn't stored.",
+      "failed": "Unable to load the guide."
+    },
+    "sentence": {
+      "visits_completed_one": "{{count}} visit completed.",
+      "visits_completed_other": "{{count}} visits completed.",
+      "visits_missed_one": "{{count}} visit missed.",
+      "visits_missed_other": "{{count}} visits missed.",
+      "alerts_by_kind_one": "{{count}} alert.",
+      "alerts_by_kind_other": "{{count}} alerts.",
+      "alerts_by_kind_checkin_missed_one": "{{count}} missing I'm okay check-in.",
+      "alerts_by_kind_checkin_missed_other": "{{count}} missing I'm okay check-ins.",
+      "alerts_by_kind_sos_one": "{{count}} SOS alert.",
+      "alerts_by_kind_sos_other": "{{count}} SOS alerts.",
+      "incidents_by_kind_one": "{{count}} incident recorded.",
+      "incidents_by_kind_other": "{{count}} incidents recorded.",
+      "incidents_by_kind_fall_one": "{{count}} fall recorded.",
+      "incidents_by_kind_fall_other": "{{count}} falls recorded.",
+      "residents_on_leave_one": "{{count}} resident is on leave.",
+      "residents_on_leave_other": "{{count}} residents are on leave.",
+      "residents_in_hospital_one": "{{count}} resident is in hospital.",
+      "residents_in_hospital_other": "{{count}} residents are in hospital.",
+      "occupancy_one": "{{count}} of {{total}} beds is occupied.",
+      "occupancy_other": "{{count}} of {{total}} beds are occupied.",
+      "consent_pending_one": "{{count}} consent is waiting for an answer.",
+      "consent_pending_other": "{{count}} consents are waiting for an answer.",
+      "patients_active_one": "{{count}} active patient.",
+      "patients_active_other": "{{count}} active patients.",
+      "staff_active_one": "{{count}} active staff member.",
+      "staff_active_other": "{{count}} active staff members."
+    },
+    "zero": {
+      "visits_completed": "No completed visits.",
+      "visits_missed": "No missed visits.",
+      "alerts_by_kind": "No alerts.",
+      "alerts_by_kind_checkin_missed": "No missing check-ins.",
+      "alerts_by_kind_sos": "No SOS alerts.",
+      "incidents_by_kind": "No incidents recorded.",
+      "incidents_by_kind_fall": "No falls recorded.",
+      "residents_on_leave": "No resident is on leave.",
+      "residents_in_hospital": "No resident is in hospital.",
+      "occupancy": "No bed is occupied.",
+      "consent_pending": "No consent is waiting.",
+      "patients_active": "No active patients.",
+      "staff_active": "No active staff."
+    },
+    "currentList": "The page isn't filtered to this number; it shows its own current list.",
+    "facilityFailed": "Unable to read the facility details. Check your connection and try again."
   }
 }

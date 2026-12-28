@@ -102,8 +102,8 @@
   },
   "consent": {
     "title": "Özet için yapay zekâ izni",
-    "sent": "Gönderilen: yalnız bekleyen işlerin türü ve sayısı.",
-    "notSent": "Gönderilmeyen: ad, not, ilaç bilgisi.",
+    "sent": "Gönderilen: sabah brifinginde bekleyen işlerin türü ve sayısı; Yardımcı’da yazdığınız soru (tanınan adlar ve numaralar silinerek) ve kurulum yardımında kılavuz bölümleri.",
+    "notSent": "Gönderilmeyen: kurum kayıtları (adlar, notlar, ilaç bilgisi).",
     "recipient": "Alıcı: Groq (ABD).",
     "account": "İzin hesabınıza bağlıdır ve mobil uygulamada da geçerli olur.",
     "privacy": "Gizlilik bildirimi (yeni sekmede açılır)",
@@ -114,7 +114,7 @@
   "settings": {
     "lead": "Kurum panelinde ve mobil uygulamada kurumunuzun gruplarında yapay zekâ özellikleri.",
     "console": "Kurum paneli",
-    "consoleText": "Sabah brifingi özeti. Yalnız madde türü ve sayı gönderilir.",
+    "consoleText": "Sabah brifingi özeti ve Yardımcı. Gönderilen: bekleyen işlerin türü ve sayısı, yazdığınız soru (tanınan adlar ve numaralar silinerek) ve kurulum yardımında kılavuz bölümleri.",
     "mobile": "Mobil uygulama",
     "mobileText": "Kurumunuzun gruplarında yapay zekâ özellikleri.",
     "allowance": "Aylık hak",
@@ -221,5 +221,186 @@
     "m10": "1 Ekim’de yenilenir",
     "m11": "1 Kasım’da yenilenir",
     "m12": "1 Aralık’ta yenilenir"
+  },
+  "assist": {
+    "title": "Yardımcı",
+    "close": "Yardımcıyı kapat",
+    "panes": "Bölüm",
+    "pane": {
+      "ask": "Sayı sor",
+      "help": "Kurulum yardımı"
+    },
+    "loading": "Yükleniyor…",
+    "retry": "Yeniden dene",
+    "offline": "Bağlantı yok. Açtığınız kılavuz bölümleri okunabilir; sayılar ve yanıtlar bağlantı gelince çalışır.",
+    "ended": "Sözleşmeniz etkin olmadığı için sayılar sorulamıyor.",
+    "countFailed": "Sayı alınamadı. Bağlantınızı denetleyip yeniden deneyin.",
+    "askFailed": "Soru anlaşılamadı. Bu deneme hakkınızdan düşmedi; yeniden gönderebilirsiniz.",
+    "counting": "Sayılıyor…",
+    "understanding": "Soru anlaşılıyor…",
+    "period": {
+      "label": "Dönem",
+      "thisMonth": "Bu ay",
+      "lastMonth": "Geçen ay",
+      "last3": "Son 3 ay",
+      "last12": "Son 12 ay"
+    },
+    "scope": {
+      "label": "Kapsam",
+      "all": "Bütün kurum",
+      "team": "Ekip · {{name}}",
+      "area": "Bölge · {{name}}"
+    },
+    "noUnit": {
+      "title": "Size bağlı birim yok",
+      "body": "Atamayı kurum yöneticisi yapar."
+    },
+    "preparedFree": "Hazır sorular hakkınızdan düşmez.",
+    "preparedStillWork": "Hazır sorular çalışmaya devam eder.",
+    "quota": "Kurumunuzun bu ayki yapay zekâ hakkı bitti ({{used}} / {{limit}}). {{renews}}.",
+    "group": {
+      "home": "Evde bakım",
+      "care_center": "Bakım merkezi · {{name}}",
+      "rest_home": "Huzurevi · {{name}}"
+    },
+    "more": "Tümünü göster",
+    "less": "Daha az göster",
+    "question": {
+      "visitsMissed": "Kaç ziyaret kaçtı?",
+      "visitsDone": "Kaç ziyaret tamamlandı?",
+      "okMissed": "Kaç İyiyim gelmedi?",
+      "sos": "Kaç SOS uyarısı geldi?",
+      "consent": "Kaç rıza yanıt bekliyor?",
+      "patients": "Kaç aktif hasta var?",
+      "falls": "Kaç düşme oldu?",
+      "incidents": "Kaç olay kaydedildi?",
+      "hospital": "Kaç sakin hastanede?",
+      "leave": "Kaç sakin izinde?",
+      "occupancy": "Kaç yatak dolu?",
+      "staff": "Kaç aktif personel var?"
+    },
+    "askLabel": "Sorunuz",
+    "askExample": "Örn. geçen ay kaç ziyaret kaçtı?",
+    "ask": "Sor",
+    "sent": "Yazdığınız soru yapay zekâ sağlayıcısına (Groq, ABD) gönderilir. Kişi adı yazmayın; tanınan adlar ve numaralar gönderilmeden silinir.",
+    "left_one": "Bu ay {{count}} istek kaldı.",
+    "left_other": "Bu ay {{count}} istek kaldı.",
+    "answer": "Cevap",
+    "today": "Bugün",
+    "interpreted": "Soruyu yapay zekâ yorumladı",
+    "understood": "Anlaşılan: {{metric}} · {{when}} · {{scope}}",
+    "which": "Hangi birim?",
+    "unsupported": {
+      "question": "Bunu yanıtlayamıyorum. Yalnız sayı sorularını yanıtlarım; aşağıdaki hazır sorulardan birini seçin.",
+      "scope": "Adı geçen birim için bu sayıyı veremiyorum. Kapsamı yukarıdan seçip hazır bir soru kullanın."
+    },
+    "metric": {
+      "visits_completed": "Tamamlanan ziyaret",
+      "visits_missed": "Kaçan ziyaret",
+      "alerts_by_kind": "Uyarı",
+      "incidents_by_kind": "Olay",
+      "residents_on_leave": "İzindeki sakin",
+      "residents_in_hospital": "Hastanedeki sakin",
+      "occupancy": "Doluluk",
+      "consent_pending": "Bekleyen rıza",
+      "patients_active": "Aktif hasta",
+      "staff_active": "Aktif personel"
+    },
+    "kind": {
+      "sos": "SOS",
+      "checkin_missed": "İyiyim gelmedi",
+      "dose_late": "Doz gecikti",
+      "stock_low": "İlaç stoğu azalıyor",
+      "visit_missed": "Kaçan ziyaret",
+      "fall": "Düşme",
+      "injury": "Yaralanma",
+      "missing": "Kaybolma",
+      "medication_error": "İlaç hatası",
+      "other": "Diğer"
+    },
+    "open": {
+      "visits": "Ziyaretler sayfasında aç",
+      "alerts": "Uyarılar sayfasında aç",
+      "incidents": "Olaylar sayfasında aç",
+      "residents": "Sakinler sayfasında aç",
+      "beds": "Yatak haritasında aç",
+      "consent": "Rıza görünümünde aç",
+      "patients": "Hasta gruplarında aç",
+      "staff": "Personel sayfasında aç"
+    },
+    "consent": {
+      "title": "Yardımcı için yapay zekâ izni",
+      "ask": {
+        "allow": "İzin ver ve sor"
+      },
+      "help": {
+        "allow": "İzin ver ve yanıtla"
+      }
+    },
+    "help": {
+      "turkish": "Kılavuz Türkçedir.",
+      "search": "Kılavuzda ara",
+      "example": "Örn. bakıcı nasıl atanır",
+      "found_one": "{{count}} bölüm bulundu",
+      "found_other": "{{count}} bölüm bulundu",
+      "none": "“{{query}}” için bölüm yok",
+      "clear": "Aramayı temizle",
+      "frequent": "Sık sorulanlar",
+      "frequent_home": "Sık sorulanlar · Evde bakım",
+      "frequent_facility": "Sık sorulanlar · Tesis",
+      "back": "Sonuçlara dön",
+      "answer": "Bu soruyu yanıtla",
+      "answering": "Yanıtlanıyor…",
+      "answerFailed": "Yanıt hazırlanamadı. Bu deneme hakkınızdan düşmedi; yeniden deneyin.",
+      "notFound": "Kılavuzda bulamadım. Başka sözcüklerle arayın ya da bulunan bölümlere bakın.",
+      "sources": "Kaynak bölümler",
+      "footnote": "Yalnız kılavuz bölümlerinden yazıldı; panelde hiçbir işlem yapmaz. Yanıt saklanmaz.",
+      "failed": "Kılavuz yüklenemedi."
+    },
+    "sentence": {
+      "visits_completed_one": "{{count}} ziyaret tamamlandı.",
+      "visits_completed_other": "{{count}} ziyaret tamamlandı.",
+      "visits_missed_one": "{{count}} ziyaret kaçtı.",
+      "visits_missed_other": "{{count}} ziyaret kaçtı.",
+      "alerts_by_kind_one": "{{count}} uyarı geldi.",
+      "alerts_by_kind_other": "{{count}} uyarı geldi.",
+      "alerts_by_kind_checkin_missed_one": "{{count}} İyiyim gelmedi.",
+      "alerts_by_kind_checkin_missed_other": "{{count}} İyiyim gelmedi.",
+      "alerts_by_kind_sos_one": "{{count}} SOS uyarısı geldi.",
+      "alerts_by_kind_sos_other": "{{count}} SOS uyarısı geldi.",
+      "incidents_by_kind_one": "{{count}} olay kaydedildi.",
+      "incidents_by_kind_other": "{{count}} olay kaydedildi.",
+      "incidents_by_kind_fall_one": "{{count}} düşme kaydedildi.",
+      "incidents_by_kind_fall_other": "{{count}} düşme kaydedildi.",
+      "residents_on_leave_one": "{{count}} sakin izinde.",
+      "residents_on_leave_other": "{{count}} sakin izinde.",
+      "residents_in_hospital_one": "{{count}} sakin hastanede.",
+      "residents_in_hospital_other": "{{count}} sakin hastanede.",
+      "occupancy_one": "{{total}} yatağın {{count}} tanesi dolu.",
+      "occupancy_other": "{{total}} yatağın {{count}} tanesi dolu.",
+      "consent_pending_one": "{{count}} rıza yanıt bekliyor.",
+      "consent_pending_other": "{{count}} rıza yanıt bekliyor.",
+      "patients_active_one": "{{count}} aktif hasta var.",
+      "patients_active_other": "{{count}} aktif hasta var.",
+      "staff_active_one": "{{count}} aktif personel var.",
+      "staff_active_other": "{{count}} aktif personel var."
+    },
+    "zero": {
+      "visits_completed": "Tamamlanan ziyaret yok.",
+      "visits_missed": "Kaçan ziyaret yok.",
+      "alerts_by_kind": "Uyarı yok.",
+      "alerts_by_kind_checkin_missed": "Gelmeyen İyiyim yok.",
+      "alerts_by_kind_sos": "SOS uyarısı yok.",
+      "incidents_by_kind": "Olay kaydı yok.",
+      "incidents_by_kind_fall": "Düşme kaydı yok.",
+      "residents_on_leave": "İzinde sakin yok.",
+      "residents_in_hospital": "Hastanede sakin yok.",
+      "occupancy": "Dolu yatak yok.",
+      "consent_pending": "Bekleyen rıza yok.",
+      "patients_active": "Aktif hasta yok.",
+      "staff_active": "Aktif personel yok."
+    },
+    "currentList": "Açılan sayfa bu sayıya göre süzülmez; kendi güncel listesini gösterir.",
+    "facilityFailed": "Tesis bilgisi okunamadı. Bağlantınızı denetleyip yeniden deneyin."
   }
 }

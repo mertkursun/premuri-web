@@ -6,7 +6,8 @@ import { AI_NS } from "../../i18n/ns";
 import { EASE_OUT } from "../../motion";
 import { ConsoleLink } from "../../routes/Redirect";
 
-export interface AiSource { id: string; label: string; href: string }
+/** A record to open (`href`), or something to show in place (`onSelect`). */
+export type AiSource = { id: string; label: string } & ({ href: string; onSelect?: never } | { onSelect: () => void; href?: never });
 
 interface AiDraftProps {
   text: string;
@@ -16,10 +17,11 @@ interface AiDraftProps {
   onClose: () => void;
   /** Later waves put their approval button here. */
   action?: ReactNode;
+  sourcesLabel?: string;
 }
 
 /** A text a model wrote: always labelled, with its time, its sources and what was sent (DESIGN-CONSOLE-AI §2.3). */
-export function AiDraft({ text, time, sources, footnote, onClose, action }: AiDraftProps) {
+export function AiDraft({ text, time, sources, footnote, onClose, action, sourcesLabel }: AiDraftProps) {
   const { t } = useTranslation(AI_NS);
   const isReduced = useReducedMotion() === true;
   return (
@@ -38,9 +40,17 @@ export function AiDraft({ text, time, sources, footnote, onClose, action }: AiDr
       <p className="pc-aidraft__text">{text}</p>
       {sources.length > 0 ? (
         <div className="pc-aidraft__sources">
-          <p className="pc-caption">{t("draft.sources")}</p>
+          <p className="pc-caption">{sourcesLabel ?? t("draft.sources")}</p>
           <ul>
-            {sources.map((source) => <li key={source.id}><ConsoleLink className="pc-aidraft__chip" to={source.href}>{source.label}</ConsoleLink></li>)}
+            {sources.map((source) => (
+              <li key={source.id}>
+                {source.href === undefined ? (
+                  <button type="button" className="pc-aidraft__chip" onClick={source.onSelect}>{source.label}</button>
+                ) : (
+                  <ConsoleLink className="pc-aidraft__chip" to={source.href}>{source.label}</ConsoleLink>
+                )}
+              </li>
+            ))}
           </ul>
         </div>
       ) : null}

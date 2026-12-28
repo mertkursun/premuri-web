@@ -26,6 +26,7 @@ import "./styles/settings.css";
 import "./styles/teams.css";
 import "./styles/load.css";
 import "./styles/consoleAi.css";
+import "./styles/assist.css";
 
 registerConsoleNs();
 

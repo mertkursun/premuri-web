@@ -96,7 +96,7 @@ function parseSummary(data: unknown): BriefingSummary | null {
 }
 
 /** A refused call keeps `{ error: CODE }` in the unread answer. Anything unknown is "could not be prepared". */
-async function refusal(error: unknown): Promise<AiErrorCode> {
+export async function refusal(error: unknown): Promise<AiErrorCode> {
   const context = isRow(error) ? error.context : null;
   if (!(context instanceof Response)) return "CONSOLE_AI_FAILED";
   try {

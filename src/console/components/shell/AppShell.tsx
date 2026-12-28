@@ -12,6 +12,7 @@ import { DRAWER_MENU } from "../../lib/breakpoints";
 import { pageEnter } from "../../motion";
 import { useConsoleLocation } from "../../routes/location";
 import { isConsoleRole } from "../../types/org";
+import { AssistButton } from "../assist/AssistButton";
 import { Drawer } from "../ui/Drawer";
 import { FlashToast } from "../ui/FlashToast";
 import { NotifyCenter } from "../notify/NotifyCenter";
@@ -70,6 +71,7 @@ export function AppShell({ title, onSignOut, children }: AppShellProps) {
             {title}
           </h1>
           <div className="pc-topbar__end">
+            <AssistButton />
             <NotifyCenter />
             <AccountMenu email={email} onSignOut={onSignOut} />
           </div>
