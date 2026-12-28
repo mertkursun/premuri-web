@@ -58,18 +58,18 @@ function Board({ facility, facilities }: { facility: Facility; facilities: reado
   const alerts = total?.openAlerts ?? 0;
   return (
     <div className="pc-board">
-      {total ? <BoardStats total={total} unitCount={units.length} hrefOf={(path) => facilityHref(path, facility, facilities)} /> : null}
-      <div className="pc-stack pc-board__top" data-many={units.length > 2 ? "" : undefined}>
+      <div className="pc-board__summary">
         <section className="pc-card pc-board__total" aria-label={t("facility.board.occupancyTitle")}>
           <h2 className="pc-subtitle">{facility.name}</h2>
           {total ? <OccupancyRing row={total} /> : null}
           <p className="pc-caption pc-num">{t("facility.board.licensed", { count: facility.capacity })}</p>
         </section>
-        <div className="pc-board__units">
-          {units.map((row) => (
-            <UnitCard key={row.unitId} row={row} href={facilityHref(FACILITY_PATHS.beds, facility, facilities, { unit: row.unitId })} />
-          ))}
-        </div>
+        {total ? <BoardStats total={total} unitCount={units.length} hrefOf={(path) => facilityHref(path, facility, facilities)} /> : null}
+      </div>
+      <div className="pc-stack pc-board__units">
+        {units.map((row) => (
+          <UnitCard key={row.unitId} row={row} href={facilityHref(FACILITY_PATHS.beds, facility, facilities, { unit: row.unitId })} />
+        ))}
       </div>
       <div className="pc-stack pc-board__bottom">
         <DutyNowList units={structure.data?.units ?? []} />

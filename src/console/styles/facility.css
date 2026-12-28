@@ -23,26 +23,29 @@
 .pc-plate--none { border-style: dashed; border-color: var(--pc-border); color: var(--pc-muted); font-weight: 500; }
 
 /* Board */
-/* Bento: occupancy (5) beside the unit cards (7); on duty now and alerts side by side below. */
+/* Occupancy and the six figures share the first row, half each and equally tall; units below; on duty now and alerts last. */
 .pc-board { display: grid; gap: var(--pc-gap); min-width: 0; }
-.pc-board__top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+.pc-board__summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pc-gap); align-items: stretch; min-width: 0; }
+.pc-board__summary > :only-child { grid-column: 1 / -1; }
 .pc-board__bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-/* The ring card takes the height of the unit column: title on top, ring in the middle, capacity at the foot. */
+/* Title on top, ring with its three figures beside it in the middle, capacity at the foot. */
 .pc-board__total { display: grid; grid-template-rows: auto 1fr auto; gap: 20px; padding: var(--pc-pad-card); background: linear-gradient(160deg, var(--pc-surface-raised), var(--pc-surface)); }
-.pc-board__total .pc-occring { align-content: center; }
 .pc-board__total > p { margin: 0; }
-/* Two units share the ring's height. Three or more: the ring card lies flat across the top and the units flow below in equal-height columns. */
-.pc-board__units { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: var(--pc-gap); margin: 0; padding: 0; list-style: none; }
-.pc-board__top[data-many] { grid-template-columns: minmax(0, 1fr); }
-.pc-board__top[data-many] .pc-board__units { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.pc-board__top[data-many] .pc-occring { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 32px; }
-.pc-board__top[data-many] .pc-occring__ring { margin-inline: 0; }
-@media (max-width: 640px) { .pc-board__top[data-many] .pc-occring { grid-template-columns: minmax(0, 1fr); } .pc-board__top[data-many] .pc-occring__ring { margin-inline: auto; } }
+.pc-board__total .pc-occring { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
+.pc-board__total .pc-occring__ring { margin-inline: 0; }
+.pc-board__total .pc-occring__facts { grid-template-columns: minmax(0, 1fr); }
+.pc-board__units { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); grid-auto-rows: 1fr; }
+@media (max-width: 1100px) { .pc-board__summary { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .pc-board__total .pc-occring { grid-template-columns: minmax(0, 1fr); }
+  .pc-board__total .pc-occring__ring { margin-inline: auto; }
+  .pc-board__total .pc-occring__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .pc-unitcard { display: flex; flex-direction: column; gap: 12px; padding: var(--pc-pad-card); }
 .pc-unitcard__facts { margin-block-start: auto; }
-/* Summary tiles above the board. */
-.pc-boardstats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--pc-gap); margin: 0; padding: 0; list-style: none; }
-.pc-boardstat { display: grid; align-content: start; gap: 6px; height: 100%; padding: 16px; color: var(--pc-text); text-decoration: none; transition: border-color 160ms var(--pc-ease-out), transform 160ms var(--pc-ease-out); }
+/* Summary tiles beside the ring: three to a row, both rows as tall as half the ring card. */
+.pc-boardstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--pc-gap); margin: 0; padding: 0; list-style: none; }
+.pc-boardstat { display: grid; align-content: center; gap: 6px; height: 100%; padding: 16px; color: var(--pc-text); text-decoration: none; transition: border-color 160ms var(--pc-ease-out), transform 160ms var(--pc-ease-out); }
 .pc-boardstat__label { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 600; color: var(--pc-muted); white-space: nowrap; }
 .pc-boardstat__icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--pc-radius-small); background: var(--pc-primary-soft); color: var(--pc-primary); }
 .pc-boardstat__value { font-family: var(--pc-font-display); font-size: 2rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
@@ -56,7 +59,6 @@
   @keyframes pc-boardstat-in { from { opacity: 0; transform: translateY(8px); } }
 }
 @media (prefers-reduced-motion: reduce) { .pc-boardstat { transition: none; } }
-@media (max-width: 1279px) { .pc-boardstats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pc-boardstats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pc-unitcard .pc-link { font-size: inherit; text-decoration-color: transparent; color: var(--pc-text); }
 @media (hover: hover) { .pc-unitcard .pc-link:hover { text-decoration-color: currentColor; } }
@@ -155,7 +157,7 @@
   .pc-roster__cancel, .pc-roster__add { width: 40px; height: 40px; }
 }
 @media (max-width: 1100px) {
-  .pc-board__top, .pc-board__bottom { grid-template-columns: minmax(0, 1fr); }
+  .pc-board__bottom { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 900px) {
   .pc-rooms { grid-template-columns: minmax(0, 1fr); }

@@ -186,8 +186,8 @@
 .pc-stackbar [data-state="pending"] { background: var(--pc-chart-waiting); }
 /* Pages enter once: the cards of a page come in 100 ms apart (opacity + 12 px); with reduced motion nothing moves. */
 @media (prefers-reduced-motion: no-preference) {
-  .pc-board .pc-stack .pc-card, .pc-roundsum .pc-stat { animation: pc-card-in var(--pc-enter) var(--pc-ease-out) both; }
-  .pc-board__top > :nth-child(2) .pc-card, .pc-roundsum .pc-stat:nth-child(2) { animation-delay: 100ms; }
+  .pc-board__total, .pc-board .pc-stack .pc-card, .pc-roundsum .pc-stat { animation: pc-card-in var(--pc-enter) var(--pc-ease-out) both; }
+  .pc-board__units .pc-card, .pc-roundsum .pc-stat:nth-child(2) { animation-delay: 100ms; }
   .pc-board__bottom .pc-card, .pc-roundsum .pc-stat:nth-child(3) { animation-delay: 200ms; }
   .pc-roundsum .pc-stat:nth-child(4) { animation-delay: 300ms; }
 }
