@@ -3132,7 +3132,7 @@
         "none": "Kapalı",
         "noneHint": "Aile hiçbir sağlık kaydını görmez.",
         "summary": "Özet",
-        "summaryHint": "Aile ilaç, ölçüm, randevu, belge ve görev kayıtlarını görmez. Günlük özet henüz yayında değil; yayına girene kadar aile için Kapalı ile aynıdır.",
+        "summaryHint": "Aile ilaç, ölçüm, randevu, belge ve görev kayıtlarını görmez. Günlük özet açıksa kurumun paylaştığı günün özetini görür.",
         "full": "Tam görünüm",
         "fullHint": "Aile ilaçları ve doz kayıtlarını, ölçümleri, randevuları, belgeleri, bakım notlarını, görevleri, İyiyim kayıtlarını ve acil tıbbi kartı salt okunur görür."
       },
@@ -3204,7 +3204,8 @@
       "WITNESS_INVALID": "Seçilen tanık uygun değil. Görevde olan ve tanıklık yetkinliği bulunan başka birini seçin.",
       "RESIDENT_NOT_FOUND": "Bu sakin bulunamadı ya da artık kapsamınızda değil. Listeyi yenileyip yeniden deneyin.",
       "RESIDENT_STATUS_INVALID": "Sakin bu duruma geçirilemiyor. Durumu başka biri değiştirmiş olabilir; listeyi yenileyip yeniden deneyin.",
-      "INCIDENT_CLOSED": "Bu olay kapatılmış; kapalı olaya ek bilgi yazılamaz."
+      "INCIDENT_CLOSED": "Bu olay kapatılmış; kapalı olaya ek bilgi yazılamaz.",
+      "OUT_OF_STOCK": "Stok kalmadı. Doz kaydedilmedi."
     },
     "validation": {
       "required": "Bu alan gerekli.",
@@ -3615,6 +3616,17 @@
         "whole": "Tüm kurum",
         "edit": "Düzenle",
         "editOf": "{{name}} için kapsamı düzenle"
+      },
+      "panel": {
+        "title": "İstem ve doz yetkisi",
+        "on": "Açık",
+        "off": "Kapalı",
+        "edit": "Yetkiyi değiştir",
+        "lead": "Bu yetkiler panelden ilaç istemi girme ve kontrollü lüzum hâlinde doz kaydetme içindir. Kimsede kendiliğinden istem yetkisi açık gelmez.",
+        "hint": {
+          "can_edit_orders": "Panelden ilaç istemi girer, değiştirir, durdurur; başkasının girdiği istemi doğrular.",
+          "can_administer_meds": "Tanık isteyen lüzum hâlinde dozu panelden kaydedebilir."
+        }
       }
     },
     "roster": {
@@ -4252,6 +4264,39 @@
           "read": "Deviri okudu"
         },
         "notRead": "Okumadı"
+      },
+      "prnDose": {
+        "heading": "Kontrollü lüzum hâlinde doz",
+        "lead": "Verdiğiniz dozu kaydedin. Seçtiğiniz tanık 10 dakika içinde telefonundaki uygulamadan onaylamazsa kayıt iptal edilir.",
+        "columns": {
+          "last": "Son doz",
+          "record": "Kayıt"
+        },
+        "today_one": "Bugün {{count}} doz",
+        "today_other": "Bugün {{count}} doz",
+        "waiting": "Tanık bekliyor: {{name}}",
+        "record": "Doz kaydet",
+        "recordFor": "{{resident}} · {{medication}}: doz kaydet",
+        "title": "{{resident}} · {{medication}}",
+        "reason": "Neden",
+        "chooseReason": "Neden seçin",
+        "witness": "Tanık",
+        "chooseWitness": "Tanık seçin",
+        "noWitness": "Şu anda vardiyada tanıklık edebilecek kimse yok. Tanığın mobil uygulamada vardiyasını açmış olması gerekir.",
+        "note": "Not (isteğe bağlı)",
+        "submit": "Dozu kaydet",
+        "submitOverLimit": "Sınıra rağmen kaydet",
+        "close": "Kapat",
+        "recorded": "Doz kaydedildi. {{name}} 10 dakika içinde telefonundan onaylamalı; onaylamazsa kayıt iptal edilir.",
+        "limit": {
+          "interval": "İki doz arasındaki en az süre dolmadı. Sıradaki doz: {{time}}.",
+          "daily": "Günlük en yüksek doz sayısına ulaşıldı."
+        },
+        "locked": "Bu ilaç son 30 dakika içinde verilmiş: {{time}}, {{name}}.",
+        "selfMode": "Sakin bu ilacı kendisi alıyor; buradan doz kaydedilmez.",
+        "orderInactive": "İstem artık etkin değil.",
+        "noCapability": "Doz kaydetmek için “İlaç uygulayabilir” yetkisi gerekir. Kurum sahibi ya da yönetici, Personel ekranından verir.",
+        "scanRequired": "Bu tesiste dozdan önce bileklik okutma zorunlu. Panelden okutma yapılamadığı için bu doz buradan kaydedilemez."
       }
     },
     "statusChange": {

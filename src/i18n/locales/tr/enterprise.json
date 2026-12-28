@@ -1,33 +1,37 @@
 {
   "meta": {
     "title": "Kurumlar için Premuri: evde bakım firmaları, bakım evleri ve huzurevleri",
-    "description": "Bakım veren kurumlar için web yönetim paneli ve mobil uygulama: hasta grupları, personel, vardiya ve ziyaret, uyarılar, denetim kaydı. Rızaya bağlı erişim; veriler AB'de (İrlanda) saklanır."
+    "description": "Bakım veren kurumlar için web konsolu ve mobil uygulama. Evde bakımda vardiya ve ziyaret; bakım evi ve huzurevinde yatak haritası, ilaç turu, günlük bakım ve devir. Rızaya bağlı erişim; veriler AB'de (İrlanda) saklanır."
   },
   "hero": {
     "eyebrow": "Kurumlar için",
     "title": "Bakım veren kurumlar için Premuri",
-    "lead": "Evde bakım firmaları, bakım evleri ve huzurevleri için: kurum için web yönetim paneli, bakıcılar ve aileler için mobil uygulama.",
+    "lead": "Evde bakım firmaları, bakım evleri ve huzurevleri için: yönetim için web konsolu; bakıcılar, bakım personeli ve aileler için mobil uygulama.",
     "cta": "Bilgi isteyin"
   },
   "demo": {
-    "cta": "Panel demosunu aç",
+    "cta": "Demoyu aç",
+    "ctaHomeCare": "Evde bakım demosunu aç",
     "note": "Örnek verilerle çalışır. Kayıt gerekmez; değişiklikler kaydedilmez."
   },
   "audience": {
     "eyebrow": "Kimler için",
-    "title": "Baktığınız her kişi için bir hasta grubu",
-    "lead": "Kurum, baktığı her kişi için bir hasta grubu açar. Bu grupta kurumun bakıcıları ile hasta ve ailesi bir araya gelir.",
+    "title": "Kurumunuz nasıl çalışıyorsa ona göre",
+    "lead": "Evde bakımda iş hastanın evinde, bakım evinde ve huzurevinde tesisin içinde yürür. Konsolun ekranları da buna göre değişir.",
     "homeCare": {
       "title": "Evde bakım firmaları",
-      "body": "Vardiyayı planlayın; bakıcının ziyarete giriş ve çıkışını, uyarıları ve raporları panelden izleyin."
+      "body": "Vardiyayı planlayın; bakıcının ziyarete giriş ve çıkışını, uyarıları ve raporları panelden izleyin.",
+      "link": "Evde bakım sayfası"
     },
     "careHome": {
       "title": "Bakım evleri",
-      "body": "Kurumda kalan her kişi için ayrı bir hasta grubu açılır. Vardiyalar, ziyaret kayıtları, uyarılar ve raporlar evde bakımdakiyle aynı şekilde çalışır."
+      "body": "Birim, oda ve yatak düzeni; ilaç turu, olay kaydı ve vardiya devri. Bakım personeli mobil uygulamayla çalışır.",
+      "link": "Bakım evi sayfası"
     },
     "nursingHome": {
       "title": "Huzurevleri",
-      "body": "Kurumun adresi birden çok hastada kullanılabilir. Oda, kat ya da bölüm için ayrı bir kayıt tutulmaz; gerekirse adres alanına yazılır."
+      "body": "Günlük bakım kayıtları, ziyaretçi kaydı ve kurumunuzun kendi değerlendirme formları; yatak haritası, ilaç turu ve devirle birlikte.",
+      "link": "Huzurevi sayfası"
     }
   },
   "console": {
@@ -39,32 +43,33 @@
       "staff": { "title": "Personel", "body": "Personeli e-postayla toplu davet edin. İşten ayrılan personelin erişimini tek işlemle kapatın." },
       "bulk": { "title": "Toplu atama", "body": "Bakıcıları birden çok hasta grubuna tek seferde atayın." },
       "teams": { "title": "Ekipler", "body": "Personeli ve hasta gruplarını ekipler altında düzenleyin." },
-      "schedule": { "title": "Vardiya ve ziyaret", "body": "Haftalık vardiya planı. Bakıcı ziyarete mobilde giriş ve çıkış yapar; saat sunucudan alınır." },
+      "schedule": { "title": "Vardiya ve ziyaret", "body": "Evde bakımda haftalık vardiya planı. Bakıcı ziyarete mobilde giriş ve çıkış yapar; saat sunucudan alınır." },
       "alerts": { "title": "Uyarılar", "body": "SOS, yapılmayan İyiyim, geciken doz, azalan stok ve giriş yapılmayan vardiya tek akışta." },
       "audit": { "title": "Denetim kaydı", "body": "Hasta kayıtlarına her erişim ve her yönetim işlemi değiştirilemeyen bir kayda yazılır." },
       "load": { "title": "Personel yükü", "body": "İşin bakıcılar arasında nasıl dağıldığını görün." },
       "rules": { "title": "Bildirim kuralları", "body": "Hangi uyarının kime bildirileceğini kurum belirler." },
       "line": { "title": "Kurum acil hattı", "body": "Kurumun acil hat numarası hasta grubunda görünür." },
-      "reports": { "title": "Raporlar", "body": "Hasta başına aylık durum raporu (PDF) ve ziyaret listesi (CSV)." }
+      "reports": { "title": "Raporlar", "body": "Hasta başına aylık durum raporu (PDF) ve ziyaret listesi (CSV)." },
+      "facility": { "title": "Tesis ekranları", "body": "Bakım evi ve huzurevinde yatak haritası, ilaç çizelgesi, olaylar, devir, günlük bakım ve ziyaretçiler de konsoldadır." }
     }
   },
   "mobile": {
     "eyebrow": "Mobil uygulama",
-    "title": "Bakıcılar ve aileler aynı uygulamada",
+    "title": "Bakım verenler ve aileler aynı uygulamada",
     "carers": {
-      "title": "Bakıcılar",
-      "body": "Doz, görev ve ölçüm kaydı tutar; ziyarete giriş ve çıkış yapar; vardiyalarını görür."
+      "title": "Bakıcılar ve bakım personeli",
+      "body": "Evde bakımda doz, görev ve ölçüm kaydı tutar, ziyarete giriş ve çıkış yapar. Tesiste ilaç turunu, günlük bakımı, olay kaydını ve devri telefonundan yürütür."
     },
     "families": {
-      "title": "Hasta ve aile",
-      "body": "Bakımı uygulamadan izler ve kurumun erişimini yönetir. Hasta kurumdan ayrıldığında bakım kayıtları ailede kalır."
+      "title": "Aileler",
+      "body": "Evde bakımda aile, bakımı uygulamadan izler ve kurumun erişimini yönetir. Bakım evi ve huzurevinde ailenin neyi göreceğini kurumunuz belirler."
     }
   },
   "trust": {
     "eyebrow": "Gizlilik ve güvenlik",
     "title": "Erişim rızayla açılır, her erişim kayda geçer",
-    "consent": { "title": "Rızaya bağlı erişim", "body": "Kurum, bir hastanın bakım bilgilerini yalnızca hastanın ya da yasal temsilcisinin rızası varken görür. Rıza istenen an geri alınabilir." },
-    "scope": { "title": "Panel klinik ayrıntı göstermez", "body": "Ölçümler, bakım notları, randevular ve belgeler panelde görünmez." },
+    "consent": { "title": "Rızaya bağlı erişim", "body": "Kurum, bakım bilgilerini yalnızca hastanın ya da sakinin, veya yasal temsilcisinin rızası varken görür. Rıza istenen an geri alınabilir." },
+    "scope": { "title": "Panelde ne görünür", "body": "Evde bakımda ölçümler, bakım notları, randevular ve belgeler panelde görünmez. Bakım evi ve huzurevinde ilaç çizelgesi, günlük bakım, olaylar ve devir notları panelde görünür." },
     "twoStep": { "title": "İki adımlı doğrulama", "body": "Panelde iki adımlı doğrulama zorunludur." },
     "hosting": { "title": "Veriler AB'de saklanır", "body": "Veriler İrlanda'da saklanır. Bildirim, SMS, arama ve e-posta için ABD'deki hizmet sağlayıcılar kullanılır." },
     "roles": { "title": "KVKK ve GDPR", "body": "Verinin sorumlusu kurumdur; Premuri veriyi kurum adına işler. Kurulumda bir veri işleme sözleşmesi kabul edilir." }

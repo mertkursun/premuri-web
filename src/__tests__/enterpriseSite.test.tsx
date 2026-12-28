@@ -4,11 +4,12 @@ import Footer from "../components/sections/Footer";
 import Nav from "../components/sections/Nav";
 import { ENTERPRISE_PATHS, ROUTES } from "../config/site";
 import i18n from "../i18n";
-import EnterprisePage from "../pages/EnterprisePage";
+import EnterpriseTypePage from "../pages/EnterpriseTypePage";
 import demoLinkSource from "../components/enterprise/DemoLink.tsx?raw";
 import consolePathsSource from "../console/routes/paths.ts?raw";
 import enCommon from "../i18n/locales/en/common.json";
 import enPage from "../i18n/locales/en/enterprise.json";
+import enTypes from "../i18n/locales/en/enterpriseTypes.json";
 import enHome from "../i18n/locales/en/home.json";
 import trCommon from "../i18n/locales/tr/common.json";
 import trPage from "../i18n/locales/tr/enterprise.json";
@@ -49,40 +50,56 @@ describe("the page for organisations in the site", () => {
     expect(screen.getByRole("link", { name: NAMES[lang] }).getAttribute("href")).toBe("/enterprise");
   });
 
-  it("leaves the header to the way out while a story is open", async () => {
+  it("stays in the header beside the way out while a story is open", async () => {
     window.history.replaceState({}, "", "/");
     await i18n.changeLanguage("tr");
     render(<Nav hasStory />);
+    expect(screen.getByRole("link", { name: NAMES.tr }).hasAttribute("aria-current")).toBe(false);
+  });
+
+  it.each(["/enterprise", "/kurumsal", "/kurumsal/huzurevi"])("leads back to individuals on %s, with no way to the map", async (path) => {
+    window.history.replaceState({}, "", path);
+    await i18n.changeLanguage("tr");
+    render(<Nav hasStory={false} />);
+    expect(screen.getByRole("link", { name: trCommon.nav.personal }).getAttribute("href")).toBe("/");
     expect(screen.queryByRole("link", { name: NAMES.tr })).toBeNull();
+    expect(screen.queryByText("Harita")).toBeNull();
+  });
+
+  it("keeps the way to the map on the other pages", async () => {
+    window.history.replaceState({}, "", "/privacy");
+    await i18n.changeLanguage("tr");
+    render(<Nav hasStory={false} />);
+    expect(screen.getByText("Harita")).toBeTruthy();
+    expect(screen.queryByRole("link", { name: trCommon.nav.personal })).toBeNull();
   });
 });
 
 describe("the way into the console demo", () => {
   const COPY = {
-    tr: { cta: "Panel demosunu aç", note: "Örnek verilerle çalışır. Kayıt gerekmez; değişiklikler kaydedilmez.", request: "Bilgi isteyin" },
-    en: { cta: "Open the console demo", note: "Runs on sample data. No sign-up needed; changes are not saved.", request: enPage.hero.cta },
+    tr: { cta: "Demoyu aç", note: "Örnek verilerle çalışır. Kayıt gerekmez; değişiklikler kaydedilmez.", request: "Teklif al" },
+    en: { cta: "Open the demo", note: "Runs on sample data. No sign-up needed; changes are not saved.", request: enTypes.common.request },
   } as const;
 
   it.each(["tr", "en"] as const)("is two plain links to the console's door when the build switches it on, in %s", async (lang) => {
     vi.stubEnv("VITE_ORG_DEMO_ENTRY", "true");
     await i18n.changeLanguage(lang);
-    render(<EnterprisePage />);
+    render(<EnterpriseTypePage type="homeCare" isEntry />);
     const links = screen.getAllByRole("link", { name: COPY[lang].cta });
     expect(links.map((link) => link.getAttribute("href"))).toEqual(["/console/demo", "/console/demo"]);
     expect(links.map((link) => link.getAttribute("target"))).toEqual([null, null]);
-    expect(screen.getByText(COPY[lang].note)).toBeTruthy();
-    /* The request button stays the first action of the hero; the demo sits beside it. */
-    const hero = links[0].parentElement;
-    expect(hero?.firstElementChild?.textContent).toBe(COPY[lang].request);
-    expect(hero?.firstElementChild?.getAttribute("href")).toBe("#lead");
+    expect(screen.getAllByText(COPY[lang].note).length).toBeGreaterThan(0);
+    /* The demo leads the hero; the request sits beside it. */
+    expect(screen.getByRole("link", { name: COPY[lang].request }).getAttribute("href")).toBe("#lead");
   });
 
   it.each([undefined, "", "false", "TRUE", "1", " true"])("is not drawn when the switch is %j", async (value) => {
-    if (value !== undefined) vi.stubEnv("VITE_ORG_DEMO_ENTRY", value);
+    /* Stubbed even when unset: a developer's .env.local may switch the demo on. */
+    vi.stubEnv("VITE_ORG_DEMO_ENTRY", value);
     await i18n.changeLanguage("tr");
-    render(<EnterprisePage />);
+    render(<EnterpriseTypePage type="homeCare" isEntry />);
     expect(screen.queryByRole("link", { name: COPY.tr.cta })).toBeNull();
-    expect(screen.queryByText(COPY.tr.note)).toBeNull();
+    expect(screen.queryAllByText(COPY.tr.note)).toEqual([]);
     expect(screen.getByRole("link", { name: COPY.tr.request }).getAttribute("href")).toBe("#lead");
   });
 

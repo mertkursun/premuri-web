@@ -5,7 +5,7 @@ import { edgeFunctionUrl } from "../../config/publicEnv";
 import { ROUTES } from "../../config/site";
 import {
   EMPTY_LEAD, LEAD_FIELDS, NOTE_MAX, ORG_LEAD_FUNCTION, ORG_TYPES, PATIENT_BANDS, STAFF_BANDS, TRAP_MAX,
-  buildLeadPayload, leadFieldId, submitLead, validateLead, type LeadErrors, type LeadOutcome, type LeadValues,
+  buildLeadPayload, leadFieldId, submitLead, validateLead, type LeadErrors, type LeadOutcome, type LeadValues, type OrgType,
 } from "../../lib/orgLead";
 import { Link } from "../../router/Link";
 import LeadField, { type ControlProps } from "./LeadField";
@@ -17,12 +17,12 @@ const NOTE_COUNT_ID = "lead-note-count";
 
 /**
  * The organisation request form: checks the fields the way the server does, posts them to the `org-lead` Edge Function and
- * says plainly what happened. Without a configured address it shows the contact e-mail instead of a form that cannot send.
+ * says plainly what happened. A page for one kind of organisation passes that kind, chosen beforehand. Without a configured address it shows the contact e-mail instead of a form that cannot send.
  */
-export default function LeadForm() {
+export default function LeadForm({ orgType }: { orgType?: OrgType }) {
   const { t, i18n } = useTranslation("enterprise");
   const url = edgeFunctionUrl(ORG_LEAD_FUNCTION);
-  const [values, setValues] = useState<LeadValues>(EMPTY_LEAD);
+  const [values, setValues] = useState<LeadValues>(() => (orgType ? { ...EMPTY_LEAD, orgType } : EMPTY_LEAD));
   const [errors, setErrors] = useState<LeadErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const form = useRef<HTMLFormElement>(null);

@@ -1,33 +1,37 @@
 {
   "meta": {
     "title": "Premuri for organisations: home-care companies, care homes and nursing homes",
-    "description": "A web console and a mobile app for care organisations: patient groups, staff, shifts and visits, alerts, audit log. Access is based on consent; data is stored in the EU (Ireland)."
+    "description": "A web console and a mobile app for care organisations. Shifts and visits for home care; a bed map, medication rounds, daily care and handover for care homes and nursing homes. Access is based on consent; data is stored in the EU (Ireland)."
   },
   "hero": {
     "eyebrow": "For organisations",
     "title": "Premuri for care organisations",
-    "lead": "For home-care companies, care homes and nursing homes: a web console for the organisation, a mobile app for carers and families.",
+    "lead": "For home-care companies, care homes and nursing homes: a web console for management, a mobile app for carers, care staff and families.",
     "cta": "Get in touch"
   },
   "demo": {
-    "cta": "Open the console demo",
+    "cta": "Open the demo",
+    "ctaHomeCare": "Open the home-care demo",
     "note": "Runs on sample data. No sign-up needed; changes are not saved."
   },
   "audience": {
     "eyebrow": "Who it is for",
-    "title": "One patient group for each person you care for",
-    "lead": "The organisation opens a patient group for each person it cares for. The organisation's carers, the patient and the family meet in that group.",
+    "title": "Set up for the way you work",
+    "lead": "Home care happens in the patient's home; a care home or nursing home works inside its own building. The console's screens change to match.",
     "homeCare": {
       "title": "Home-care companies",
-      "body": "Plan shifts and follow carers' visit check-ins and check-outs, alerts and reports from the console."
+      "body": "Plan shifts and follow carers' visit check-ins and check-outs, alerts and reports from the console.",
+      "link": "Home-care page"
     },
     "careHome": {
       "title": "Care homes",
-      "body": "Each resident gets a separate patient group. Shifts, visit records, alerts and reports work the same way as in home care."
+      "body": "Units, rooms and beds; medication rounds, incident records and shift handover. Care staff work in the mobile app.",
+      "link": "Care-home page"
     },
     "nursingHome": {
       "title": "Nursing homes",
-      "body": "The organisation's address can be used for more than one patient. There is no separate record for room, floor or unit; write it in the address field if you need it."
+      "body": "Daily care records, a visitor log and your own assessment forms, together with the bed map, medication rounds and handover.",
+      "link": "Nursing-home page"
     }
   },
   "console": {
@@ -39,32 +43,33 @@
       "staff": { "title": "Staff", "body": "Invite staff in bulk by e-mail. Close a leaving staff member's access in one step." },
       "bulk": { "title": "Bulk assignment", "body": "Assign carers to several patient groups at once." },
       "teams": { "title": "Teams", "body": "Organise staff and patient groups into teams." },
-      "schedule": { "title": "Shifts and visits", "body": "A weekly shift plan. Carers check in to and out of visits on mobile; the time comes from the server." },
+      "schedule": { "title": "Shifts and visits", "body": "A weekly shift plan for home care. Carers check in to and out of visits on mobile; the time comes from the server." },
       "alerts": { "title": "Alerts", "body": "SOS, a missed I'm Okay check-in, a late dose, low stock and a shift nobody checked in to, in one feed." },
       "audit": { "title": "Audit log", "body": "Every access to patient records and every management action is written to a log that cannot be changed." },
       "load": { "title": "Staff load", "body": "See how the work is spread across carers." },
       "rules": { "title": "Notification rules", "body": "The organisation decides which alert is sent to whom." },
       "line": { "title": "Organisation emergency line", "body": "The organisation's emergency line number is shown in the patient group." },
-      "reports": { "title": "Reports", "body": "A monthly status report for each patient (PDF) and a visit list (CSV)." }
+      "reports": { "title": "Reports", "body": "A monthly status report for each patient (PDF) and a visit list (CSV)." },
+      "facility": { "title": "Facility screens", "body": "For care homes and nursing homes the console also holds the bed map, medication record, incidents, handover, daily care and visitors." }
     }
   },
   "mobile": {
     "eyebrow": "Mobile app",
-    "title": "Carers and families in the same app",
+    "title": "Care staff and families in the same app",
     "carers": {
-      "title": "Carers",
-      "body": "Record doses, tasks and measurements, check in to and out of visits, and see their shifts."
+      "title": "Carers and care staff",
+      "body": "In home care they record doses, tasks and measurements and check in to and out of visits. In a facility they run the medication round, daily care, incident records and handover from their phone."
     },
     "families": {
-      "title": "Patients and families",
-      "body": "Follow the care in the app and manage the organisation's access. When a patient leaves the organisation, the care records stay with the family."
+      "title": "Families",
+      "body": "In home care the family follows the care in the app and manages the organisation's access. In a care home or nursing home, your organisation decides what the family sees."
     }
   },
   "trust": {
     "eyebrow": "Privacy and security",
     "title": "Access opens with consent, and every access is logged",
-    "consent": { "title": "Consent-based access", "body": "The organisation sees a patient's care information only while the patient or their legal representative consents. Consent can be withdrawn at any time." },
-    "scope": { "title": "No clinical detail in the console", "body": "Measurements, care notes, appointments and documents are not shown in the console." },
+    "consent": { "title": "Consent-based access", "body": "The organisation sees care information only while the patient or resident, or their legal representative, consents. Consent can be withdrawn at any time." },
+    "scope": { "title": "What the console shows", "body": "In home care, measurements, care notes, appointments and documents are not shown in the console. In care homes and nursing homes, the medication record, daily care, incidents and handover notes are." },
     "twoStep": { "title": "Two-step verification", "body": "Two-step verification is required in the console." },
     "hosting": { "title": "Data is stored in the EU", "body": "Data is stored in Ireland. Service providers in the United States are used for notifications, SMS, calls and e-mail." },
     "roles": { "title": "KVKK and GDPR", "body": "The organisation is the data controller; Premuri processes the data on its behalf. A data processing agreement is accepted during setup." }

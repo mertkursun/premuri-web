@@ -250,7 +250,7 @@ describe("roster", () => {
     fake.state.tables.org_unit_shifts = [{ id: "sh-1", org_id: "o1", unit_id: "un-1", caregiver_user_id: "u-selin", caregiver_name_snapshot: "Selin Akın", template_id: "tp-1", starts_at: "2026-12-22T05:00:00Z", ends_at: "2026-12-22T13:00:00Z", is_lead: true, status: "scheduled" }];
     fake.state.rpcs.org_unit_week_copy = () => ({ created: 3, skipped: [{ shift_id: "sh-0", reason: "overlap" }] });
     await renderConsole(`${FACILITY_PATHS.roster}?week=2026-12-21`);
-    expect(await screen.findByText(/Gündüz 08:00–16:00/)).toBeTruthy();
+    expect((await screen.findByText("08:00–16:00")).closest(".pc-roster__shift")?.textContent).toBe("Gündüz 08:00–16:00");
     expect(screen.getAllByText("Kimse yok")).toHaveLength(6);
     expect(screen.getAllByText("Yok")).toHaveLength(7);
     click("Önceki haftayı kopyala");

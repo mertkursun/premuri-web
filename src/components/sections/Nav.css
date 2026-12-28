@@ -30,14 +30,22 @@
 .nav__exit { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 6px 12px 6px 14px; border: 0; border-radius: 999px; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.12); transition: background-color 0.15s, opacity 0.15s; }
 .nav__exit[aria-disabled="true"] { opacity: 0.5; cursor: default; }
 @media (hover: hover) { .nav__exit:not([aria-disabled="true"]):hover { background: rgba(255, 255, 255, 0.2); } }
-/* Small phones: the mark alone stands for the logo while the exit is in the bar, so its words never have to shrink or wrap. */
+/* Small phones: the mark alone stands for the logo while the exit or the organisations' icon and the way back share the bar, so its words never have to shrink or wrap. */
 @media (max-width: 480px) {
-  .nav__bar[data-exit="true"] { padding-inline-start: 12px; }
-  .nav__bar[data-exit="true"] .nav__logo .logo > span { display: none; }
+  .nav__bar:is([data-exit="true"], [data-org="true"]) { padding-inline-start: 12px; }
+  .nav__bar:is([data-exit="true"], [data-org="true"]) .nav__logo .logo > span { display: none; }
   .nav__bar[data-exit="true"] .nav__right { gap: 8px; }
 }
 
-/* On the hub: the page for organisations. Small phones reach it from the footer, so the bar never has to wrap. */
-.nav__org { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; text-decoration: none; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; color: #fff; transition: background-color 0.15s; }
+/* The page for organisations: words in the bar, an icon on small phones. Marked while one is on those pages. */
+.nav__org { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; text-decoration: none; white-space: nowrap; font-size: 0.8125rem; font-weight: 600; color: #fff; transition: background-color 0.15s; }
+.nav__org svg { display: none; }
 @media (hover: hover) { .nav__org:hover { background: rgba(255, 255, 255, 0.12); } }
-@media (max-width: 480px) { .nav__org { display: none; } }
+@media (max-width: 480px) {
+  .nav__org { justify-content: center; width: 36px; padding: 0; background: rgba(255, 255, 255, 0.12); }
+  .nav__org::after { content: ""; position: absolute; inset: -4px; }
+  .nav__org svg { display: block; }
+  .nav__org > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* In a story the way out needs the room; the footer still leads here. */
+  .nav__bar[data-exit="true"] .nav__org { display: none; }
+}

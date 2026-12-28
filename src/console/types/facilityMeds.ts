@@ -171,3 +171,28 @@ export interface HandoverNote { id: string; residentName: string | null; categor
 export interface HandoverAuto { kind: HandoverAutoKind; residentName: string | null; medicationName: string | null; doseTime: string | null; dueAt: string | null }
 export interface HandoverSession { userId: string; displayName: string | null; startedAt: string; ackedThrough: string | null }
 export interface Handover { notes: HandoverNote[]; auto: HandoverAuto[]; sessions: HandoverSession[] }
+
+/** The witnessed as-needed dose the console records (`org_facility_controlled_prn`, 20270209000001). */
+export const PRN_REASONS = ["pain", "fever", "nausea", "anxiety", "insomnia", "constipation", "breathing", "other"] as const;
+export type PrnReason = (typeof PRN_REASONS)[number];
+export const PRN_NOTE_MAX = 120;
+export interface ControlledPrnItem extends Place {
+  medicationId: string;
+  residentName: string;
+  name: string;
+  dosage: string | null;
+  indication: string | null;
+  currentQuantity: number | null;
+  minIntervalMin: number | null;
+  maxPerDay: number | null;
+  lastGivenAt: string | null;
+  givenToday: number;
+  pending: { witnessName: string | null; expiresAt: string } | null;
+}
+export interface WitnessOption { userId: string; name: string; unitName: string | null }
+export interface ControlledPrnList { canRecord: boolean; isScanRequired: boolean; items: ControlledPrnItem[]; witnesses: WitnessOption[] }
+export interface PrnDoseInput { medicationId: string; clientId: string; reason: PrnReason; witnessUserId: string; note: string | null; isOverLimit: boolean }
+export type PrnDoseResult =
+  | { status: "given" | "already" | "order_inactive" | "self_mode" }
+  | { status: "limit"; kind: "interval" | "daily"; nextAt: string | null }
+  | { status: "locked"; givenAt: string | null; giverName: string | null };

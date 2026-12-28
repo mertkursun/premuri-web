@@ -39,6 +39,10 @@
   /* A card on the night ground, and the hairline around it. */
   --surface-night: #10152e;
   --line-night: rgba(255, 255, 255, 0.08);
+  /* The same two on the day ground, and the brand accent that reads as text there (--lamp does not). */
+  --surface-day: #ffffff;
+  --line-day: rgba(18, 21, 43, 0.1);
+  --day-accent: color-mix(in oklab, var(--halo-2) 62%, var(--ink));
   /* Scroll reveals (see docs/MOTION.md): one distance, one duration, one stagger for every section. */
   --reveal-distance: 28px;
   --reveal-duration: 0.7s;

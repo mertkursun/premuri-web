@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AREAS, type Area, type AreaId } from "../../config/areas";
 import { useIsDesktop, useMedia } from "../../hooks/useMedia";
+import OrgLine from "../enterprise/OrgLine";
 import HubGate from "../hub/HubGate";
 import HubOnward from "../hub/HubOnward";
 import HubOverlay from "../hub/HubOverlay";
@@ -177,6 +178,7 @@ export default function Hub() {
           })}
         </ul>
         <div className="hub__badge"><StoreBadge tone="dark" /></div>
+        <OrgLine place="hub" />
         {footArea && isLive && !usesGate ? <HubOnward area={footArea} isOn={offer !== null} isReturning={back !== null} onPass={onPass} onOpen={() => start(footArea.id)} /> : null}
       </div>
       <HubGate state={gate.state} beat={gate.beat} label={offerName ? t(back === null && gate.state === "rest" ? "hub.scrollStart" : "hub.scrollOn", { name: offerName }) : null} onGo={goDown} onSkip={goRest} />

@@ -5,13 +5,12 @@
 .ent__h1 { font-size: clamp(2.25rem, 5.4vw, 4rem); margin: 14px 0 20px; max-width: 14em; }
 .ent__herolead { color: var(--on-night-soft); font-size: 1.125rem; max-width: 40em; }
 .ent__cta {
-  display: inline-flex; align-items: center; min-height: 48px; margin-top: 32px; padding: 12px 28px; border-radius: var(--radius-pill);
+  display: inline-flex; align-items: center; min-height: 48px; padding: 12px 28px; border-radius: var(--radius-pill);
   background: #fff; color: var(--ink); font-weight: 600; text-decoration: none; transition: scale 0.15s ease-out;
 }
 .ent__cta:active { scale: 0.96; }
 .ent__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
-.ent__actions .ent__cta { margin-top: 0; }
-/* The demo door: outlined beside the filled request button, so the page keeps one primary action. */
+/* The second action: outlined beside the filled one, so the page keeps one primary action. */
 .ent__demo {
   display: inline-flex; align-items: center; min-height: 48px; padding: 12px 28px; border-radius: var(--radius-pill);
   border: 1px solid var(--on-night-soft); color: var(--on-night); font-weight: 600; text-decoration: none;
@@ -31,6 +30,8 @@
 .ent__card { background: var(--surface-night); border: 1px solid var(--line-night); border-radius: var(--radius-card); padding: 28px 24px; display: grid; gap: 10px; align-content: start; }
 .ent__card svg { color: var(--lamp); }
 .ent__card h3 { font-size: 1.25rem; color: #fff; }
+.ent__card a { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: auto; color: #fff; font-weight: 600; text-underline-offset: 4px; }
+.ent__cards[data-links="true"] .ent__card { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
 .ent__card p { color: var(--on-night-soft); font-size: 0.9688rem; line-height: 1.5; }
 .ent__leadwrap { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; align-items: start; }
 @media (max-width: 1000px) {
@@ -41,4 +42,5 @@
   .ent__hero { padding-block: calc(var(--nav-h) + 48px) 64px; }
   .ent__section { padding-block: 64px; }
   .ent__cards, .ent__cards[data-columns="2"] { grid-template-columns: minmax(0, 1fr); }
+  .ent__actions > * { flex: 1 1 100%; justify-content: center; text-align: center; }
 }

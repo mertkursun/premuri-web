@@ -1,0 +1,266 @@
+[
+  {
+    "file": "console-homecare-shifts.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Evde bakım kurumunun haftalık vardiya planı: hasta satırları, günlere göre bakıcı vardiyaları",
+    "alt_en": "Weekly shift plan of a home care agency: patients in rows, caregiver shifts by day",
+    "note": "Geçen hafta (21–27 Aralık). Takvim kartına kırpıldı; araç çubuğu kadraj dışında."
+  },
+  {
+    "file": "en/console-homecare-shifts.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Evde bakım kurumunun haftalık vardiya planı: hasta satırları, günlere göre bakıcı vardiyaları",
+    "alt_en": "Weekly shift plan of a home care agency: patients in rows, caregiver shifts by day",
+    "note": "Geçen hafta (21–27 Aralık). Takvim kartına kırpıldı; araç çubuğu kadraj dışında. İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-homecare-visits.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Evde bakım ziyaretleri listesi: giriş, çıkış, süre ve mesafe",
+    "alt_en": "Home care visit list with check-in, check-out, length and distance",
+    "note": "Süzgeç: geçen hafta."
+  },
+  {
+    "file": "en/console-homecare-visits.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Evde bakım ziyaretleri listesi: giriş, çıkış, süre ve mesafe",
+    "alt_en": "Home care visit list with check-in, check-out, length and distance",
+    "note": "Süzgeç: geçen hafta. İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-homecare-alerts.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Evde bakım uyarıları: SOS, gelmeyen İyiyim, kaçan ziyaret, geciken doz ve azalan stok",
+    "alt_en": "Home care alerts: SOS, missed check-in, missed visit, late dose and low stock",
+    "note": ""
+  },
+  {
+    "file": "en/console-homecare-alerts.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Evde bakım uyarıları: SOS, gelmeyen İyiyim, kaçan ziyaret, geciken doz ve azalan stok",
+    "alt_en": "Home care alerts: SOS, missed check-in, missed visit, late dose and low stock",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-care-board.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi tesis panosu: doluluk halkası, sakin, personel ve uyarı sayıları, kat kartları",
+    "alt_en": "Care home facility board: occupancy ring, resident, staff and alert figures, floor cards",
+    "note": "Yeni düzen (ebf556d)."
+  },
+  {
+    "file": "en/console-care-board.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi tesis panosu: doluluk halkası, sakin, personel ve uyarı sayıları, kat kartları",
+    "alt_en": "Care home facility board: occupancy ring, resident, staff and alert figures, floor cards",
+    "note": "Yeni düzen (ebf556d). İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-care-beds.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi yatak haritası: katlara ve odalara göre sakinler",
+    "alt_en": "Care home bed map: residents by floor and room",
+    "note": ""
+  },
+  {
+    "file": "en/console-care-beds.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi yatak haritası: katlara ve odalara göre sakinler",
+    "alt_en": "Care home bed map: residents by floor and room",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-care-mar.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi ilaç çizelgesi: tur saatlerine göre verilen ve bekleyen dozlar",
+    "alt_en": "Care home medication chart: given and pending doses by round",
+    "note": ""
+  },
+  {
+    "file": "en/console-care-mar.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi ilaç çizelgesi: tur saatlerine göre verilen ve bekleyen dozlar",
+    "alt_en": "Care home medication chart: given and pending doses by round",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-care-incidents.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi olay kayıtları: tür, önem, durum ve haber verilenler",
+    "alt_en": "Care home incident records: kind, severity, status and who was told",
+    "note": ""
+  },
+  {
+    "file": "en/console-care-incidents.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi olay kayıtları: tür, önem, durum ve haber verilenler",
+    "alt_en": "Care home incident records: kind, severity, status and who was told",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-care-handover.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi devir notları: açık işler, öncelikli notlar ve deviri okuyan personel",
+    "alt_en": "Care home handover notes: open tasks, priority notes and who has read them",
+    "note": ""
+  },
+  {
+    "file": "en/console-care-handover.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Bakım evi devir notları: açık işler, öncelikli notlar ve deviri okuyan personel",
+    "alt_en": "Care home handover notes: open tasks, priority notes and who has read them",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-nursing-beds.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi yatak haritası: bloklara ve odalara göre sakinler, bir boş yatak",
+    "alt_en": "Nursing home bed map: residents by block and room, one free bed",
+    "note": ""
+  },
+  {
+    "file": "en/console-nursing-beds.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi yatak haritası: bloklara ve odalara göre sakinler, bir boş yatak",
+    "alt_en": "Nursing home bed map: residents by block and room, one free bed",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-nursing-daily.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi günlük bakım tablosu: beslenme, hijyen, mobilizasyon ve sıvı takibi",
+    "alt_en": "Nursing home daily care table: nutrition, hygiene, mobilization and fluids",
+    "note": ""
+  },
+  {
+    "file": "en/console-nursing-daily.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi günlük bakım tablosu: beslenme, hijyen, mobilizasyon ve sıvı takibi",
+    "alt_en": "Nursing home daily care table: nutrition, hygiene, mobilization and fluids",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-nursing-assessments.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi değerlendirme formları listesi: sürüm, durum ve soru sayısı",
+    "alt_en": "Nursing home assessment forms with version, status and number of questions",
+    "note": ""
+  },
+  {
+    "file": "en/console-nursing-assessments.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi değerlendirme formları listesi: sürüm, durum ve soru sayısı",
+    "alt_en": "Nursing home assessment forms with version, status and number of questions",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-nursing-visitors.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi ziyaretçi defteri: ziyaretçi, sakin, giriş ve çıkış saatleri",
+    "alt_en": "Nursing home visitor log: visitor, resident, entry and exit times",
+    "note": ""
+  },
+  {
+    "file": "en/console-nursing-visitors.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi ziyaretçi defteri: ziyaretçi, sakin, giriş ve çıkış saatleri",
+    "alt_en": "Nursing home visitor log: visitor, resident, entry and exit times",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "console-nursing-roster.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi haftalık vardiya çizelgesi: beş personel, yedi gün ve personel başına sakin oranı",
+    "alt_en": "Nursing home weekly shift roster: five staff members, seven days and residents per staff member",
+    "note": ""
+  },
+  {
+    "file": "en/console-nursing-roster.webp",
+    "width": 2880,
+    "height": 1800,
+    "alt_tr": "Huzurevi haftalık vardiya çizelgesi: beş personel, yedi gün ve personel başına sakin oranı",
+    "alt_en": "Nursing home weekly shift roster: five staff members, seven days and residents per staff member",
+    "note": "İngilizce arayüz; örnek kayıt içerikleri Türkçe."
+  },
+  {
+    "file": "app-staff-unit.webp",
+    "width": 780,
+    "height": 1696,
+    "alt_tr": "Bakım personelinin birim ekranı: vardiya süresi, ilaç turu, devir teslim ve olay bildirme",
+    "alt_en": "Care staff unit screen: time on shift, medication round, handover and incident reporting",
+    "note": ""
+  },
+  {
+    "file": "app-staff-round.webp",
+    "width": 780,
+    "height": 1696,
+    "alt_tr": "İlaç turu ekranı: dört sakinden ikisi tamam, kalanlar oda ve yatağa göre listeli",
+    "alt_en": "Medication round screen: two of four residents done, listed by room and bed",
+    "note": ""
+  },
+  {
+    "file": "app-staff-handover.webp",
+    "width": 780,
+    "height": 1696,
+    "alt_tr": "Devir teslim ekranı: takip edilecekler ve açık işli sağlık notları",
+    "alt_en": "Handover screen: follow-ups and health notes with open tasks",
+    "note": ""
+  },
+  {
+    "file": "app-staff-incident.webp",
+    "width": 780,
+    "height": 1696,
+    "alt_tr": "Olay bildirme formu: sakin, olay türü, ciddiyet, zaman ve yer seçimi",
+    "alt_en": "Incident report form: resident, kind, severity, time and place",
+    "note": "Kayıt formu; gönderilmedi."
+  },
+  {
+    "file": "app-homecare-visit.webp",
+    "width": 780,
+    "height": 1696,
+    "alt_tr": "Evde bakım ziyareti: ziyaret süresi, görev listesi ve kaydırarak çıkış",
+    "alt_en": "Home care visit: visit timer, task list and slide to check out",
+    "note": ""
+  },
+  {
+    "file": "app-homecare-family.webp",
+    "width": 780,
+    "height": 1696,
+    "alt_tr": "Aile ekranı: evde bakım alan yakınının bugünkü ilaç ve görevleri",
+    "alt_en": "Family screen: today's medication and tasks of a relative receiving home care",
+    "note": ""
+  },
+  {
+    "file": "app-family-home.webp",
+    "width": 780,
+    "height": 1696,
+    "alt_tr": "Aile ekranı: bakım evindeki yakınının verilen dozları ve günün özeti",
+    "alt_en": "Family screen: doses given and the daily summary of a relative in the care home",
+    "note": "Bugünün özeti; halka ve özet aynı kadrajda."
+  }
+]

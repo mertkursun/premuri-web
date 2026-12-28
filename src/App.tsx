@@ -9,6 +9,7 @@ import Nav from "./components/sections/Nav";
 import { useHeldStory } from "./components/stories/storyFlow";
 import { hasWebGL } from "./components/story3d/webgl";
 import type { AreaId } from "./config/areas";
+import { typeOfPath } from "./config/enterprise";
 import { ENTERPRISE_PATHS, RETIRED_PATHS, ROUTES } from "./config/site";
 import { usePointerFx } from "./hooks/usePointerFx";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
@@ -18,7 +19,7 @@ import { usePath, useRedirect, useScrollReset, useStory } from "./router/history
 import { isConsolePath, panelRedirect } from "./console/routes/paths";
 
 const LegalRoute = lazy(() => import("./pages/LegalRoute"));
-const EnterprisePage = lazy(() => import("./pages/EnterprisePage"));
+const EnterpriseTypePage = lazy(() => import("./pages/EnterpriseTypePage"));
 /* The enterprise console (/console/*) is its own chunk: the marketing pages never download it (DESIGN-CONSOLE §0). */
 const ConsoleRoot = lazy(() => import("./console/ConsoleRoot"));
 
@@ -48,6 +49,9 @@ export default function App() {
 function SiteApp({ path }: { path: string }) {
   const { t } = useTranslation();
   const isHome = path === ROUTES.home;
+  /* The general address opens straight on the home-care page; the tabs there lead to the other kinds. */
+  const isOrgEntry = ENTERPRISE_PATHS.includes(path);
+  const orgKind = isOrgEntry ? "homeCare" : typeOfPath(path);
   /* A story is a state of the home page: it has no address of its own. */
   const opened = useStory();
   /* An interior story that is out of its house stays on the page until it has gone back in. */
@@ -78,9 +82,9 @@ function SiteApp({ path }: { path: string }) {
           <Suspense fallback={<div className="legal legal--loading" aria-busy="true" />}>
             <LegalRoute path={path} />
           </Suspense>
-        ) : ENTERPRISE_PATHS.includes(path) ? (
+        ) : orgKind ? (
           <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
-            <EnterprisePage />
+            <EnterpriseTypePage key={orgKind} type={orgKind} isEntry={isOrgEntry} />
           </Suspense>
         ) : RETIRED_PATHS.includes(path) ? null : (
           <NotFoundPage />

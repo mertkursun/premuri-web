@@ -56,8 +56,11 @@ export function RosterGrid({ unitName, days, people, shifts, templates, summary,
                   <div className="pc-roster__stack">
                     {cellShifts(shifts, person.userId, day, timeZone).map((shift) => (
                       <span key={shift.id} className="pc-roster__shift pc-num" data-slot={personSlot(person.userId)}>
-                        {shift.isLead ? <Flag size={12} aria-label={t("facility.roster.lead")} /> : null}
-                        <span>{nameOf(shift) ? `${nameOf(shift)} ` : ""}{format.time(shift.startsAt)}–{format.time(shift.endsAt)}</span>
+                        <span className="pc-roster__what">
+                          {shift.isLead ? <Flag size={12} aria-label={t("facility.roster.lead")} /> : null}
+                          {nameOf(shift) ? <span>{nameOf(shift)} </span> : null}
+                          <span className="pc-roster__time">{format.time(shift.startsAt)}–{format.time(shift.endsAt)}</span>
+                        </span>
                         <button type="button" className="pc-roster__cancel" disabled={isBusy} aria-label={t("facility.roster.cancelOf", { name: person.name, day: format.day(day), time: format.time(shift.startsAt) })} onClick={() => onCancel(shift, person)}>
                           <X size={14} aria-hidden="true" />
                         </button>

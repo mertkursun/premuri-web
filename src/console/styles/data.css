@@ -123,7 +123,7 @@
 .pc-live__dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--pc-border-strong); }
 .pc-live--live .pc-live__dot { background: var(--pc-success); }
 .pc-live--reconnecting .pc-live__dot, .pc-live--lost .pc-live__dot { background: var(--pc-warning); }
-.pc-rail__badge { margin-inline-start: auto; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--pc-rail-accent); color: var(--pc-on-person); font-size: 0.875rem; font-weight: 600; line-height: 1.29; text-align: center; }
+.pc-rail__badge { margin-inline-start: auto; min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--pc-rail-accent); color: var(--pc-rail-on-accent); font-size: 0.875rem; font-weight: 600; line-height: 1.29; text-align: center; }
 
 .pc-toasts { position: fixed; inset-block-end: 24px; inset-inline-end: 24px; z-index: 40; max-width: min(420px, calc(100vw - 48px)); }
 .pc-toast { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: var(--pc-radius-tile); background: var(--pc-badge); color: var(--pc-on-badge); box-shadow: var(--pc-shadow-popover); }

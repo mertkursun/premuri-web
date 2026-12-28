@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { FacilityFrame } from "../../../components/facility/FacilityFrame";
 import { ControlledBook } from "../../../components/facility/meds/ControlledBook";
 import { ControlledTable } from "../../../components/facility/meds/ControlledTable";
+import { ControlledPrnPanel } from "../../../components/facility/meds/ControlledPrnPanel";
 import { MedsNotice, RefreshButton, UnitFilter } from "../../../components/facility/meds/MedsBits";
 import { Notice } from "../../../components/ui/Notice";
 import { EmptyState, LoadError, LoadingState } from "../../../components/ui/states";
@@ -13,7 +14,7 @@ import { mismatchCount } from "../../../lib/facility/mar";
 import type { Facility } from "../../../types/facility";
 import type { ControlledMed } from "../../../types/facilityMeds";
 
-/** `/console/meds/controlled` (CH57): the controlled medications, book against stock, and one medication's register. Read only. */
+/** `/console/meds/controlled` (CH57): the controlled medications, book against stock, one medication's register (read only), and the witnessed as-needed dose. */
 export function ControlledPage() {
   return <FacilityFrame>{(facility) => <Controlled key={facility.id} facility={facility} />}</FacilityFrame>;
 }
@@ -26,6 +27,7 @@ function Controlled({ facility }: { facility: Facility }) {
   const meds = useControlledMeds(orgId, facility.id, unitId);
   return (
     <>
+      <ControlledPrnPanel facilityId={facility.id} unitId={unitId} />
       <section className="pc-card pc-panel" aria-label={t("facility.menu.controlled")}>
         <div className="pc-panel__bar">
           <div className="pc-filters">

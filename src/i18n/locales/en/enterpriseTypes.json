@@ -1,0 +1,218 @@
+{
+  "common": {
+    "types": "Type of organisation",
+    "request": "Request a quote",
+    "mobile": "Mobile",
+    "console": "Console",
+    "optional": "Optional",
+    "phones": "Mobile app screens",
+    "dayEyebrow": "One day",
+    "dayLead": "This flow is an example; your organisation sets its own hours and shifts.",
+    "consoleEyebrow": "Premuri Console",
+    "consoleLead": "For the organisation's owner, managers and coordinators. Runs in a desktop browser.",
+    "familyEyebrow": "The family's side",
+    "dataEyebrow": "Data and privacy",
+    "dataTitle": "Clear about where the data is and who answers for it",
+    "dataMore": "Details: <privacy>Privacy Policy</privacy> and <kvkk>KVKK Notice</kvkk>.",
+    "facts": {
+      "hosting": { "title": "Data is stored in the EU", "body": "Data is stored in Ireland. Service providers in the United States are used for notifications, SMS, calls and e-mail." },
+      "twoStep": { "title": "Two-step sign-in", "body": "Two-step verification is required in the console; no organisation data opens without the second step." },
+      "audit": { "title": "An access log that cannot be changed", "body": "Access to records and management actions are written to an audit log that cannot be changed afterwards." },
+      "contract": { "title": "Contract and responsibility", "body": "{{company}} is the other party to your contract. Your organisation is the data controller; Premuri processes the data on its behalf." }
+    },
+    "setupEyebrow": "Setup",
+    "setupTitle": "Four steps from the first talk to the first shift",
+    "faqEyebrow": "Questions",
+    "faqTitle": "What you may want to know before you decide"
+  },
+  "alt": {
+    "homecareShifts": "The weekly shift plan in Premuri Console",
+    "homecareVisits": "Carers' visit check-ins and check-outs in Premuri Console",
+    "homecareAlerts": "The list of open alerts in Premuri Console",
+    "careBoard": "The facility board in Premuri Console: occupancy and units",
+    "careBeds": "The bed map by unit in Premuri Console",
+    "careMar": "A resident's medication record in Premuri Console",
+    "careIncidents": "The list of incidents in Premuri Console",
+    "careHandover": "Shift handover notes and open tasks in Premuri Console",
+    "nursingDaily": "Residents' daily care records in Premuri Console",
+    "nursingBeds": "A nursing home's bed map in Premuri Console",
+    "nursingAssessments": "The organisation's assessment forms in Premuri Console",
+    "nursingVisitors": "Visitor records in Premuri Console",
+    "nursingRoster": "A unit's weekly roster in Premuri Console",
+    "staffUnit": "The care staff's unit screen in the mobile app",
+    "staffRound": "The medication round in the mobile app",
+    "staffHandover": "Shift handover in the mobile app",
+    "staffIncident": "Recording an incident in the mobile app",
+    "homecareVisit": "The carer's visit screen in the mobile app",
+    "familyHome": "A family member's home screen in the mobile app",
+    "homecareFamily": "The home screen of a home care patient's relative in the mobile app"
+  },
+  "caption": {
+    "staffUnit": "Unit screen",
+    "staffRound": "Medication round",
+    "staffHandover": "Shift handover",
+    "staffIncident": "Incident record",
+    "homecareVisit": "The carer's visit screen",
+    "familyHome": "The family screen in a care home",
+    "homecareFamily": "The family screen in home care"
+  },
+  "homeCare": {
+    "name": "Home care",
+    "meta": {
+      "title": "Premuri for home-care companies: shifts, visits and alerts",
+      "description": "A web console and a mobile app for home-care companies: a weekly shift plan, visit check-in and check-out, late-dose and SOS alerts, a monthly status report."
+    },
+    "hero": {
+      "eyebrow": "For home-care companies",
+      "title": "Your carers are out on visits. Your plan and alerts are on one screen.",
+      "lead": "A web console for management, a mobile app for carers. Plan shifts in the console and follow visits, alerts and reports from the same place."
+    },
+    "dayTitle": "From the shift plan to the end of the visit",
+    "day": {
+      "plan": { "when": "Beforehand", "title": "Shift plan", "body": "The coordinator plans the week. Carers see their own shifts on their phone." },
+      "checkIn": { "when": "At the patient's home", "title": "Check-in", "body": "The carer slides to check in on the mobile app. The console shows that carer as on site." },
+      "care": { "when": "During the visit", "title": "Doses and tasks", "body": "Doses given, tasks completed and measurements are recorded in the patient's group." },
+      "alert": { "when": "If something slips", "title": "Alert", "body": "A late dose, an SOS or a shift nobody checked in to appears in the console's alert feed." },
+      "checkOut": { "when": "On leaving", "title": "Check-out and record", "body": "The carer checks out. The time goes into the visit list and the monthly status report." }
+    },
+    "consoleTitle": "Follow the field from your desk",
+    "shots": {
+      "visits": { "title": "Visits", "body": "Check-in, check-out and length of every visit. A wrong time is corrected with a reason; the old value is kept." },
+      "alerts": { "title": "Alerts", "body": "SOS, a missed I'm Okay check-in, a late dose, low stock and a shift nobody checked in to, in one feed." }
+    },
+    "extras": {
+      "reports": { "title": "Reports", "body": "A monthly status report for each patient (PDF) and a visit list (CSV)." },
+      "bulk": { "title": "Bulk assignment", "body": "Assign carers to several patient groups at once." },
+      "line": { "title": "Organisation emergency line", "body": "Your emergency line number is shown in the patient's group; a tap calls it." }
+    },
+    "familyTitle": "The family follows the care and controls the access",
+    "familyLead": "The patient and family join the group in the mobile app with an invite code from you. There is no extra charge for them.",
+    "family": {
+      "consent": { "title": "Consent stays with the family", "body": "Your organisation sees care information only while there is consent. The patient or their legal representative can withdraw it at any time." },
+      "follow": { "title": "Care they can follow in the app", "body": "Family members see doses, tasks and appointments according to their role in the group." },
+      "records": { "title": "The records stay with the family", "body": "When a patient leaves your organisation, the care records stay with the family." }
+    },
+    "setup": {
+      "contract": { "title": "Talk and contract", "body": "Fill in the form and we will reply by e-mail. After the contract we open your organisation and the first owner account." },
+      "patients": { "title": "Patient groups and consent", "body": "Open a group for each patient, obtain consent and add the family with an invite code." },
+      "staff": { "title": "Carers", "body": "Invite carers in bulk by e-mail and assign them to patient groups." },
+      "shifts": { "title": "First shift", "body": "Build the weekly plan. Carers see their shifts on their phone." }
+    },
+    "faq": {
+      "carers": { "q": "Do carers use the console?", "a": "No. The console is for the owner, managers and coordinators. Carers use the mobile app." },
+      "signup": { "q": "Can we sign up ourselves?", "a": "No. Premuri opens your organisation and the first owner account after the contract." },
+      "offline": { "q": "What if there is no internet at the patient's home?", "a": "Check-in and check-out are kept on the phone and sent once there is a connection. An offline record has no location." },
+      "location": { "q": "Is the carer's location tracked?", "a": "No. If your organisation switches it on, only the distance to the patient's address is recorded in metres at check-in and check-out; coordinates are not stored." },
+      "price": { "q": "How is the price set?", "a": "The organisation service is not sold in the app; it starts with a contract. Fill in the form below for a quote." }
+    },
+    "leadTitle": "Tell us about your company"
+  },
+  "careHome": {
+    "name": "Care home",
+    "meta": {
+      "title": "Premuri for care homes: bed map, medication rounds and shift handover",
+      "description": "A web console and a mobile app for care homes: bed map and occupancy, medication rounds and records, incident records, shift handover and daily care."
+    },
+    "hero": {
+      "eyebrow": "For care homes",
+      "title": "From morning handover to evening handover, your care home's day in one place.",
+      "lead": "A web console for management, a mobile app for care staff. The bed map, medication rounds, incident records and shift handover share one record."
+    },
+    "dayTitle": "A day in a care home, with Premuri",
+    "day": {
+      "morning": { "when": "Morning", "title": "Morning handover", "body": "The night team writes its notes in the handover record. The day team starts by seeing the open tasks." },
+      "round": { "when": "Medication time", "title": "Medication round", "body": "Every dose is recorded as given, not taken or postponed. If you switch it on, care staff scan the resident's wristband with their phone." },
+      "incident": { "when": "During the day", "title": "Incident record", "body": "A fall, an injury or a medication error is recorded with its type, severity and who was told." },
+      "family": { "when": "Afterwards", "title": "Word to the family", "body": "If you switch them on, the family gets a summary of the day and you can choose to report an incident to them. Both are off at first." },
+      "evening": { "when": "Evening", "title": "Evening handover", "body": "The day team writes its notes. The night team takes over the open tasks from there." }
+    },
+    "consoleTitle": "The screens management looks at all day",
+    "shots": {
+      "beds": { "title": "Bed map", "body": "Units, rooms and beds: who stays where, which bed is free." },
+      "mar": { "title": "Medication record", "body": "Dose times for each resident and the state of every dose. A unit's daily record can be printed." },
+      "incidents": { "title": "Incidents", "body": "Type, severity, status and who was told, for every incident in one list." },
+      "handover": { "title": "Handover", "body": "At the change of shift, notes and open tasks pass to the next team in writing." }
+    },
+    "extras": {
+      "daily": { "title": "Daily care", "body": "Nutrition, hygiene, mobility and fluid records beside the resident's care plan." },
+      "visitors": { "title": "Visitors", "body": "Who came to see whom, with the time in and the time out." },
+      "roster": { "title": "Roster", "body": "A weekly roster for each unit. The previous week is copied at once." }
+    },
+    "familyTitle": "You decide how much the family hears",
+    "familyLead": "The family uses the Premuri mobile app. The two notifications below are off at first; they work once you switch them on.",
+    "family": {
+      "summary": { "title": "Family summary notification", "body": "At the hour you choose, the family is told that the day's summary is ready. The notification holds no medication names or notes." },
+      "incident": { "title": "Telling the family about an incident", "body": "The owner or a manager decides each time which incident is reported to the family. No incident is reported on its own." },
+      "visitors": { "title": "Visitor log", "body": "Relatives' visits are recorded on the console's Visitors screen." }
+    },
+    "setup": {
+      "contract": { "title": "Talk and contract", "body": "Fill in the form and we will reply by e-mail. After the contract we open your organisation and the first owner account." },
+      "structure": { "title": "Facility structure", "body": "Set up units, rooms and beds in the console. The bed map and occupancy come from there." },
+      "staff": { "title": "Staff", "body": "Invite care staff by e-mail, assign them to units and build the roster." },
+      "residents": { "title": "Residents", "body": "Admit residents, record their consent, place them in their beds and print their wristbands." }
+    },
+    "faq": {
+      "staff": { "q": "Do care staff use the console?", "a": "No. The console is for the owner, managers and coordinators. Care staff use the mobile app." },
+      "signup": { "q": "Can we sign up ourselves?", "a": "No. Premuri opens your organisation and the first owner account after the contract." },
+      "wristband": { "q": "Does the wristband code hold the resident's details?", "a": "No. The code carries no personal data. The app checks the scanned code against the resident; with another resident's wristband the dose is not recorded." },
+      "family": { "q": "Which notifications go to the family?", "a": "The family summary and the incident notification are off at first. Unless you switch them on, the family does not get them." },
+      "device": { "q": "Do we need special devices?", "a": "The console runs in a desktop browser and the mobile app on care staff's phones. Wristbands are scanned with the phone's camera." },
+      "price": { "q": "How is the price set?", "a": "The organisation service is not sold in the app; it starts with a contract. Fill in the form below for a quote." }
+    },
+    "leadTitle": "Tell us about your care home"
+  },
+  "nursingHome": {
+    "name": "Nursing home",
+    "meta": {
+      "title": "Premuri for nursing homes: daily care, visitors and assessment forms",
+      "description": "A web console and a mobile app for nursing homes: daily care records, a visitor log, your own assessment forms, a bed map, medication rounds and handover."
+    },
+    "hero": {
+      "eyebrow": "For nursing homes",
+      "title": "Your residents' daily care and visitors in the same record.",
+      "lead": "A web console for management, a mobile app for care staff. Daily care, visitors and assessment forms, together with the bed map, medication rounds and handover."
+    },
+    "dayTitle": "A day in a nursing home, with Premuri",
+    "day": {
+      "morning": { "when": "Morning", "title": "Morning handover", "body": "The night team writes its notes in the handover record. The day team starts by seeing the open tasks." },
+      "round": { "when": "Medication time", "title": "Medication round", "body": "Every dose is recorded as given, not taken or postponed. If you switch it on, the resident's wristband is scanned with a phone." },
+      "daily": { "when": "During the day", "title": "Daily care", "body": "Care staff record nutrition, hygiene, mobility and fluids on their phone. The console shows what was done beside the plan." },
+      "visitor": { "when": "Visiting time", "title": "Visitor", "body": "A relative's arrival and departure are recorded. You can see who is inside at that moment." },
+      "evening": { "when": "Evening", "title": "Evening handover", "body": "The day team writes its notes. The night team takes over the open tasks from there." }
+    },
+    "consoleTitle": "The screens that follow your nursing home's day",
+    "shots": {
+      "visitors": { "title": "Visitors", "body": "Who came to see whom, with the time in and the time out." },
+      "assessments": { "title": "Assessment forms", "body": "Your organisation writes forms with its own questions, and the score adds up from them. Switched on in the facility settings." },
+      "roster": { "title": "Roster", "body": "A weekly roster for each unit. The previous week is copied at once." },
+      "beds": { "title": "Bed map", "body": "Units, rooms and beds: who stays where, which bed is free." }
+    },
+    "extras": {
+      "mar": { "title": "Medication record", "body": "Dose times for each resident and the state of every dose. A unit's daily record can be printed." },
+      "handover": { "title": "Handover", "body": "At the change of shift, notes and open tasks pass to the next team in writing." },
+      "incidents": { "title": "Incidents", "body": "A fall, an injury or a missing resident, with its type, severity and who was told." }
+    },
+    "familyTitle": "The family comes to visit; you decide the rest",
+    "familyLead": "The family uses the Premuri mobile app. The two optional notifications are off at first; they work once you switch them on.",
+    "family": {
+      "visitors": { "title": "Visitor log", "body": "Relatives' visits are recorded on the console's Visitors screen." },
+      "summary": { "title": "Family summary notification", "body": "At the hour you choose, the family is told that the day's summary is ready. The notification holds no medication names or notes." },
+      "incident": { "title": "Telling the family about an incident", "body": "The owner or a manager decides each time which incident is reported to the family. No incident is reported on its own." }
+    },
+    "setup": {
+      "contract": { "title": "Talk and contract", "body": "Fill in the form and we will reply by e-mail. After the contract we open your organisation and the first owner account." },
+      "structure": { "title": "Facility structure", "body": "Set up units, rooms and beds in the console. The bed map and occupancy come from there." },
+      "staff": { "title": "Staff", "body": "Invite care staff by e-mail, assign them to units and build the roster." },
+      "residents": { "title": "Residents", "body": "Admit residents, record their consent, place them in their beds and enter their care plans." }
+    },
+    "faq": {
+      "staff": { "q": "Do care staff use the console?", "a": "No. The console is for the owner, managers and coordinators. Care staff use the mobile app." },
+      "signup": { "q": "Can we sign up ourselves?", "a": "No. Premuri opens your organisation and the first owner account after the contract." },
+      "forms": { "q": "Are there ready-made assessment scales?", "a": "No. Your organisation writes the questions. The score and label follow your own form and do not replace a medical assessment." },
+      "family": { "q": "Which notifications go to the family?", "a": "The family summary and the incident notification are off at first. Unless you switch them on, the family does not get them." },
+      "device": { "q": "Do we need special devices?", "a": "The console runs in a desktop browser and the mobile app on care staff's phones." },
+      "price": { "q": "How is the price set?", "a": "The organisation service is not sold in the app; it starts with a contract. Fill in the form below for a quote." }
+    },
+    "leadTitle": "Tell us about your nursing home"
+  }
+}

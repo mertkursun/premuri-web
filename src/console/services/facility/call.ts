@@ -41,6 +41,8 @@ export const FACILITY_ERROR_CODES = [
   "DOSE_VOID_CONTROLLED",
   "RESIDENT_MISMATCH",
   "WITNESS_INVALID",
+  /* The console's as-needed dose (20270209000001); raised by the consumer dose rule too. */
+  "OUT_OF_STOCK",
   /* Resident status (20270201000031). */
   "RESIDENT_NOT_FOUND",
   "RESIDENT_STATUS_INVALID",

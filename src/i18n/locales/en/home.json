@@ -103,6 +103,53 @@
       "body": "The app asks for a health-data consent separate from accepting the Policy and Terms. AI processing is a separate consent; cycle, baby and pregnancy have their own too. You can delete your account from the app."
     }
   },
+  "org": {
+    "line": {
+      "question": "Do you run a care home, a nursing home or a home-care company?",
+      "link": "Premuri for organisations"
+    },
+    "eyebrow": "For organisations",
+    "title": "A web console and a mobile app for your care organisation, in one place.",
+    "more": "See more",
+    "request": "Request a quote",
+    "demo": {
+      "cta": "Open the demo",
+      "ctaHomeCare": "Open the home-care demo",
+      "note": "The demo runs on sample data. No sign-up needed; changes are not saved."
+    },
+    "cards": {
+      "homeCare": {
+        "title": "Home care",
+        "moreFor": ": Premuri for home-care companies",
+        "alt": "The weekly shift plan in Premuri Console",
+        "items": [
+          "A weekly shift plan; copy a whole week at once",
+          "Carers check in to and out of visits in the mobile app",
+          "Late doses, SOS and shifts nobody checked in to, in one alert feed"
+        ]
+      },
+      "careHome": {
+        "title": "Care home",
+        "moreFor": ": Premuri for care homes",
+        "alt": "A care home's facility board in Premuri Console",
+        "items": [
+          "A bed map and occupancy built on units, rooms and beds",
+          "Every dose of the medication round is recorded; wristband scanning if you switch it on",
+          "Shift handover and incident records in the same place"
+        ]
+      },
+      "nursingHome": {
+        "title": "Nursing home",
+        "moreFor": ": Premuri for nursing homes",
+        "alt": "Residents' daily care records in Premuri Console",
+        "items": [
+          "Daily care records for nutrition, hygiene, mobility and fluids",
+          "A visitor log and a staff roster",
+          "Assessment forms and a summary notification to the family (optional; if you switch them on)"
+        ]
+      }
+    }
+  },
   "pricing": {
     "eyebrow": "Plans",
     "title": "Start free, expand as the need grows.",
@@ -140,8 +187,6 @@
         "AI summary for cycle tracking"
       ]
     },
-    "org": "A home-care company, care home or nursing home? The organisation service is not sold in the app; it starts with a contract.",
-    "orgLink": "Premuri for organisations",
     "fine": "Subscriptions renew automatically through your Apple ID and can be cancelled any time in your App Store settings. A free trial may be offered on the Pro monthly plan if you are eligible and Apple allows it. See the Terms of Use for details."
   }
 }

@@ -76,7 +76,8 @@ import { BOOK_PAGE_SIZE } from "../services/facility/controlled";
 import { ORDERS_PAGE_SIZE } from "../services/facility/orders";
 import { ADMIN_MODES, BOOK_KINDS, HANDOVER_AUTO_KINDS, HANDOVER_CATEGORIES, MAR_TOTAL_KEYS, ORDER_FILTERS, ORDER_ROUTES, ORDER_STATUSES, SLOT_STATES } from "../types/facilityMeds";
 
-const FACILITY_FILES = import.meta.glob<string>("../../../../premuri/supabase/migrations/20270201*.sql", { query: "?raw", import: "default", eager: true });
+/* …0209000001: the console's own as-needed dose. */
+const FACILITY_FILES = import.meta.glob<string>(["../../../../premuri/supabase/migrations/20270201*.sql", "../../../../premuri/supabase/migrations/20270209000001_*.sql"], { query: "?raw", import: "default", eager: true });
 const facilitySql = Object.keys(FACILITY_FILES).sort().map((path) => FACILITY_FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
 const SERVICES = import.meta.glob<string>("../services/facility/*.ts", { query: "?raw", import: "default", eager: true });
 const serviceCode = Object.values(SERVICES).join("\n");
@@ -92,7 +93,7 @@ const OLDER_RPCS: readonly string[] = [];
 const FACILITY_NOT_FOR_CONSOLE: readonly string[] = [
   ...Object.values(NOT_FOR_CONSOLE).flat(),
   /* 20270201000018 copies the bodies of the app's own dose functions (give / decline) to add the family gate: mobile only. */
-  "OUT_OF_STOCK", "INVALID_SLOT", "TOO_MANY",
+  "INVALID_SLOT", "TOO_MANY",
   /* 20270201000026 (§8c): staff record a dose only from the round; raised by the app's own dose functions, which the console never calls. */
   "FACILITY_ROUND_ONLY",
 ];
@@ -255,9 +256,8 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
     const gate = body("org_family_closed_groups");
     expect(gate).toMatch(/p_write or coalesce\(r\.family_view, 'summary'\) <> 'full'/);
     /* No daily summary on the server yet: the text of `summary` says so. The day it exists, change the text. */
-    expect(facilitySql).not.toMatch(/family_daily_summary/);
-    expect(tr.facility.family.view.summaryHint).toMatch(/henüz yayında değil/);
-    expect(en.facility.family.view.summaryHint).toMatch(/isn't available yet/);
+    expect(tr.facility.family.view.summaryHint).toMatch(/Günlük özet açıksa/);
+    expect(en.facility.family.view.summaryHint).toMatch(/If the daily summary is on/);
   });
 
   it("opens the missed check-in alert of a resident only with the switch on", () => {
@@ -303,7 +303,7 @@ describe.skipIf(facilitySql === "")("the facility services against the 20270201 
 
   /* ---- Faz B: 20270201000019–…25 (orders, dose records, resident tokens, round, handover, checks, console reads) ---- */
   /* Gaps plan 2B (20270201000043–…47) adds the five switch setters of §13.0. */
-  const FAZ_B_CONSOLE_WRITES = ["facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_resident_token", "facility_set_assessments", "facility_set_care_gap", "facility_set_care_plan_approval", "facility_set_family_summary", "facility_set_incident_family_notify", "facility_set_resident_scan", "facility_set_visitor_desk"];
+  const FAZ_B_CONSOLE_WRITES = ["facility_console_give_prn", "facility_handover_data", "facility_order_save", "facility_order_set_mode", "facility_order_set_status", "facility_order_verify", "facility_resident_token", "facility_set_assessments", "facility_set_care_gap", "facility_set_care_plan_approval", "facility_set_family_summary", "facility_set_incident_family_notify", "facility_set_resident_scan", "facility_set_visitor_desk"];
   const FAZ_B_READS = ["org_facility_controlled_book", "org_facility_controlled_meds", "org_facility_mar", "org_facility_med_orders", "org_facility_round_status", "org_facility_scan_tokens"];
   const lastArray = (name: string, constant: string): string[] => quoted([...body(name).matchAll(new RegExp(`${constant} constant text\\[\\] := array\\[([^\\]]+)\\]`, "g"))].at(-1)?.[1] ?? "");
 

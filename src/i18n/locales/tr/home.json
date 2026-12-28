@@ -103,6 +103,53 @@
       "body": "Uygulama, Politika ve Koşullar onayından ayrı bir sağlık verisi rızası ister. Yapay zekâ ile işleme ayrı bir rızadır; döngü, bebek ve gebelik de kendi rızalarına bağlıdır. Hesabını uygulamadan silebilirsin."
     }
   },
+  "org": {
+    "line": {
+      "question": "Bakım evi, huzurevi ya da evde bakım kurumu musunuz?",
+      "link": "Kurumlar için Premuri"
+    },
+    "eyebrow": "Kurumlar için",
+    "title": "Bakım veren kurumunuz için web konsolu ve mobil uygulama, tek yerde.",
+    "more": "İncele",
+    "request": "Teklif al",
+    "demo": {
+      "cta": "Demoyu aç",
+      "ctaHomeCare": "Evde bakım demosunu aç",
+      "note": "Demo örnek verilerle çalışır. Kayıt gerekmez; değişiklikler kaydedilmez."
+    },
+    "cards": {
+      "homeCare": {
+        "title": "Evde bakım",
+        "moreFor": ": evde bakım firmaları için Premuri",
+        "alt": "Premuri Konsol'da haftalık vardiya planı",
+        "items": [
+          "Haftalık vardiya planı; haftayı tek seferde kopyalama",
+          "Bakıcı ziyarete mobil uygulamadan giriş ve çıkış yapar",
+          "Geciken doz, SOS ve giriş yapılmayan vardiya tek uyarı akışında"
+        ]
+      },
+      "careHome": {
+        "title": "Bakım evi",
+        "moreFor": ": bakım evleri için Premuri",
+        "alt": "Premuri Konsol'da bakım evinin tesis panosu",
+        "items": [
+          "Birim, oda ve yatak düzeniyle yatak haritası ve doluluk",
+          "İlaç turunda her doz kayda geçer; kurumunuz açarsa bileklik okutulur",
+          "Vardiya devri ve olay kaydı aynı yerde"
+        ]
+      },
+      "nursingHome": {
+        "title": "Huzurevi",
+        "moreFor": ": huzurevleri için Premuri",
+        "alt": "Premuri Konsol'da sakinlerin günlük bakım kayıtları",
+        "items": [
+          "Beslenme, hijyen, hareket ve sıvı için günlük bakım kayıtları",
+          "Ziyaretçi kaydı ve vardiya çizelgesi",
+          "Değerlendirme formları ve aileye özet bildirimi (isteğe bağlı; kurumunuz açarsa)"
+        ]
+      }
+    }
+  },
   "pricing": {
     "eyebrow": "Planlar",
     "title": "Önce ücretsiz başla, ihtiyaç büyüdükçe genişlet.",
@@ -140,8 +187,6 @@
         "Döngü için yapay zekâ özeti"
       ]
     },
-    "org": "Evde bakım firması, bakım evi ya da huzurevi misiniz? Kurum hizmeti uygulamadan satılmaz, sözleşmeyle açılır.",
-    "orgLink": "Kurumlar için Premuri",
     "fine": "Abonelikler Apple Kimliğin üzerinden otomatik yenilenir; istediğin an App Store ayarlarından iptal edilir. Pro aylık planda, uygunsa ve Apple izin veriyorsa ücretsiz deneme sunulabilir. Ayrıntılar için Kullanım Koşulları'na bak."
   }
 }

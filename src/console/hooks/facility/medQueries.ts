@@ -2,10 +2,11 @@ import { keepPreviousData, useInfiniteQuery, useQuery, type InfiniteData } from 
 import { orThrow } from "../../services/call";
 import type { OrgError } from "../../services/errors";
 import { fetchControlledBook, fetchControlledMeds } from "../../services/facility/controlled";
+import { fetchControlledPrn } from "../../services/facility/controlledPrn";
 import { fetchHandover, fetchMar, fetchWristbands } from "../../services/facility/medReads";
 import { fetchMedOrders, type OrdersQuery } from "../../services/facility/orders";
 import { fetchRoundStatus } from "../../services/facility/roundStatus";
-import type { ControlledBookPage, ControlledMedList, Handover, Mar, MedOrdersPage, WristbandList } from "../../types/facilityMeds";
+import type { ControlledBookPage, ControlledMedList, ControlledPrnList, Handover, Mar, MedOrdersPage, WristbandList } from "../../types/facilityMeds";
 import type { RoundStatus } from "../../types/facilityRounds";
 import { facilityKeys as keys } from "./keys";
 
@@ -24,6 +25,8 @@ export const useMedOrders = (orgId: string, facilityId: string, query: OrdersQue
   });
 export const useControlledMeds = (orgId: string, facilityId: string, unitId: string | null) =>
   useQuery<ControlledMedList, OrgError>({ queryKey: keys.controlledMeds(orgId, facilityId, unitId), queryFn: () => orThrow(fetchControlledMeds(facilityId, unitId)), ...AUDITED });
+export const useControlledPrn = (orgId: string, facilityId: string, unitId: string | null) =>
+  useQuery<ControlledPrnList, OrgError>({ queryKey: keys.controlledPrn(orgId, facilityId, unitId), queryFn: () => orThrow(fetchControlledPrn(facilityId, unitId)), ...AUDITED });
 /** One medication's book, newest first; the next page is asked with the `nextBeforeId` of the last one. */
 export const useControlledBook = (orgId: string, medicationId: string) =>
   useInfiniteQuery<ControlledBookPage, OrgError, InfiniteData<ControlledBookPage, number | null>, readonly unknown[], number | null>({

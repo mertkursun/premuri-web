@@ -1,0 +1,218 @@
+{
+  "common": {
+    "types": "Kurum türü",
+    "request": "Teklif al",
+    "mobile": "Mobil",
+    "console": "Konsol",
+    "optional": "İsteğe bağlı",
+    "phones": "Mobil uygulama ekranları",
+    "dayEyebrow": "Bir gün",
+    "dayLead": "Bu akış bir örnektir; saatleri ve vardiya düzenini kurumunuz belirler.",
+    "consoleEyebrow": "Premuri Konsol",
+    "consoleLead": "Kurum sahibi, yönetici ve koordinatör için. Masaüstü tarayıcıda çalışır.",
+    "familyEyebrow": "Aile tarafı",
+    "dataEyebrow": "Veri ve KVKK",
+    "dataTitle": "Verinin nerede durduğu ve kimin sorumlu olduğu açık",
+    "dataMore": "Ayrıntılar: <privacy>Gizlilik Politikası</privacy> ve <kvkk>KVKK Aydınlatma Metni</kvkk>.",
+    "facts": {
+      "hosting": { "title": "Veriler AB'de saklanır", "body": "Veriler İrlanda'da saklanır. Bildirim, SMS, arama ve e-posta için ABD'deki hizmet sağlayıcılar kullanılır." },
+      "twoStep": { "title": "İki adımlı giriş", "body": "Konsolda iki adımlı doğrulama zorunludur; ikinci adım olmadan kurum verisi açılmaz." },
+      "audit": { "title": "Değiştirilemeyen erişim kaydı", "body": "Kayıtlara erişimler ve yönetim işlemleri, sonradan değiştirilemeyen bir denetim kaydına yazılır." },
+      "contract": { "title": "Sözleşme ve sorumluluk", "body": "Sözleşmeyi {{company}} ile yaparsınız. Verinin sorumlusu kurumunuzdur; Premuri veriyi kurumunuz adına işler." }
+    },
+    "setupEyebrow": "Kurulum",
+    "setupTitle": "Görüşmeden ilk vardiyaya dört adım",
+    "faqEyebrow": "Sık sorulanlar",
+    "faqTitle": "Karar vermeden önce bilmek isteyebilecekleriniz"
+  },
+  "alt": {
+    "homecareShifts": "Premuri Konsol'da haftalık vardiya planı",
+    "homecareVisits": "Premuri Konsol'da bakıcıların ziyaret giriş ve çıkışları",
+    "homecareAlerts": "Premuri Konsol'da açık uyarıların listesi",
+    "careBoard": "Premuri Konsol'da tesis panosu: doluluk ve birimler",
+    "careBeds": "Premuri Konsol'da birimlere göre yatak haritası",
+    "careMar": "Premuri Konsol'da bir sakinin ilaç çizelgesi",
+    "careIncidents": "Premuri Konsol'da olaylar listesi",
+    "careHandover": "Premuri Konsol'da vardiya devri notları ve açık işler",
+    "nursingDaily": "Premuri Konsol'da sakinlerin günlük bakım kayıtları",
+    "nursingBeds": "Premuri Konsol'da huzurevinin yatak haritası",
+    "nursingAssessments": "Premuri Konsol'da kurumun değerlendirme formları",
+    "nursingVisitors": "Premuri Konsol'da ziyaretçi kayıtları",
+    "nursingRoster": "Premuri Konsol'da birimin haftalık vardiya çizelgesi",
+    "staffUnit": "Mobil uygulamada bakım personelinin birim ekranı",
+    "staffRound": "Mobil uygulamada ilaç turu",
+    "staffHandover": "Mobil uygulamada vardiya devri",
+    "staffIncident": "Mobil uygulamada olay kaydı",
+    "homecareVisit": "Mobil uygulamada bakıcının ziyaret ekranı",
+    "familyHome": "Mobil uygulamada aile üyesinin ana ekranı",
+    "homecareFamily": "Mobil uygulamada evde bakılan hastanın yakınının ana ekranı"
+  },
+  "caption": {
+    "staffUnit": "Birim ekranı",
+    "staffRound": "İlaç turu",
+    "staffHandover": "Vardiya devri",
+    "staffIncident": "Olay kaydı",
+    "homecareVisit": "Bakıcının ziyaret ekranı",
+    "familyHome": "Bakım evinde aile ekranı",
+    "homecareFamily": "Evde bakımda aile ekranı"
+  },
+  "homeCare": {
+    "name": "Evde bakım",
+    "meta": {
+      "title": "Evde bakım firmaları için Premuri: vardiya, ziyaret ve uyarılar",
+      "description": "Evde bakım firmaları için web konsolu ve mobil uygulama: haftalık vardiya planı, ziyarete giriş ve çıkış, geciken doz ve SOS uyarıları, aylık durum raporu."
+    },
+    "hero": {
+      "eyebrow": "Evde bakım firmaları için",
+      "title": "Bakıcılarınız sahada, planınız ve uyarılarınız tek ekranda.",
+      "lead": "Yönetim için web konsolu, bakıcılar için mobil uygulama. Vardiyayı konsolda planlayın; ziyaretleri, uyarıları ve raporları aynı yerden izleyin."
+    },
+    "dayTitle": "Vardiya planından ziyaretin sonuna",
+    "day": {
+      "plan": { "when": "Önceden", "title": "Vardiya planı", "body": "Koordinatör haftayı planlar. Bakıcı kendi vardiyalarını telefonunda görür." },
+      "checkIn": { "when": "Hastanın evinde", "title": "Ziyarete giriş", "body": "Bakıcı mobil uygulamada kaydırarak giriş yapar. Konsol o bakıcıyı içeride gösterir." },
+      "care": { "when": "Ziyaret sırasında", "title": "Doz ve görev kaydı", "body": "Verilen dozlar, tamamlanan görevler ve ölçümler hastanın grubuna kaydedilir." },
+      "alert": { "when": "Bir şey aksarsa", "title": "Uyarı", "body": "Geciken doz, SOS ya da giriş yapılmayan vardiya konsoldaki uyarı akışına düşer." },
+      "checkOut": { "when": "Ayrılırken", "title": "Çıkış ve kayıt", "body": "Bakıcı çıkış yapar. Süre ziyaret listesine, ay sonunda da durum raporuna girer." }
+    },
+    "consoleTitle": "Sahayı masanızdan izleyin",
+    "shots": {
+      "visits": { "title": "Ziyaretler", "body": "Her ziyaretin girişi, çıkışı ve süresi. Yanlış saat gerekçeyle düzeltilir, eski değer silinmez." },
+      "alerts": { "title": "Uyarılar", "body": "SOS, yapılmayan İyiyim, geciken doz, azalan stok ve giriş yapılmayan vardiya tek akışta." }
+    },
+    "extras": {
+      "reports": { "title": "Raporlar", "body": "Hasta başına aylık durum raporu (PDF) ve ziyaret listesi (CSV)." },
+      "bulk": { "title": "Toplu atama", "body": "Bakıcıları birden çok hasta grubuna tek seferde atayın." },
+      "line": { "title": "Kurum acil hattı", "body": "Kurumunuzun acil hat numarası hastanın grubunda görünür; dokununca aranır." }
+    },
+    "familyTitle": "Aile bakımı izler, erişimi kendisi yönetir",
+    "familyLead": "Hasta ve ailesi, verdiğiniz davet koduyla mobil uygulamada gruba katılır. Onlar için ek ücret yoktur.",
+    "family": {
+      "consent": { "title": "Rıza ailenin elinde", "body": "Kurumunuz bakım bilgilerini yalnız rıza varken görür. Hasta ya da yasal temsilcisi rızayı istediği an geri alabilir." },
+      "follow": { "title": "Bakım uygulamadan izlenir", "body": "Aile üyeleri dozları, görevleri ve randevuları gruptaki rollerine göre görür." },
+      "records": { "title": "Kayıtlar ailede kalır", "body": "Hasta kurumunuzdan ayrıldığında bakım kayıtları ailede kalır." }
+    },
+    "setup": {
+      "contract": { "title": "Görüşme ve sözleşme", "body": "Formu doldurun, size e-postayla dönelim. Sözleşmeden sonra kurumunuzu ve ilk kurum sahibi hesabını biz açarız." },
+      "patients": { "title": "Hasta grupları ve rıza", "body": "Her hasta için bir grup açın, rızasını alın ve aileyi davet koduyla ekleyin." },
+      "staff": { "title": "Bakıcılar", "body": "Bakıcıları e-postayla toplu davet edin ve hasta gruplarına atayın." },
+      "shifts": { "title": "İlk vardiya", "body": "Haftalık planı kurun. Bakıcılar vardiyalarını telefonlarında görür." }
+    },
+    "faq": {
+      "carers": { "q": "Bakıcılar konsola girer mi?", "a": "Hayır. Konsol kurum sahibi, yönetici ve koordinatör içindir. Bakıcılar mobil uygulamayı kullanır." },
+      "signup": { "q": "Kendi kendimize kayıt olabilir miyiz?", "a": "Hayır. Kurumunuzu ve ilk kurum sahibi hesabını sözleşmeden sonra Premuri açar." },
+      "offline": { "q": "Hastanın evinde internet yoksa ne olur?", "a": "Ziyarete giriş ve çıkış telefonda saklanır, bağlantı gelince kendiliğinden gönderilir. Çevrimdışı kayıt konumsuz gider." },
+      "location": { "q": "Bakıcının konumu izlenir mi?", "a": "Hayır. Kurumunuz açarsa giriş ve çıkış anında yalnız hastanın adresine uzaklık metre olarak kaydedilir; koordinat saklanmaz." },
+      "price": { "q": "Fiyat nasıl belirlenir?", "a": "Kurum hizmeti uygulama içinden satılmaz; sözleşmeyle açılır. Teklif için aşağıdaki formu doldurun." }
+    },
+    "leadTitle": "Firmanızı anlatın, size dönelim"
+  },
+  "careHome": {
+    "name": "Bakım evi",
+    "meta": {
+      "title": "Bakım evleri için Premuri: yatak haritası, ilaç turu ve vardiya devri",
+      "description": "Bakım evleri için web konsolu ve mobil uygulama: yatak haritası ve doluluk, ilaç turu ve ilaç çizelgesi, olay kaydı, vardiya devri ve günlük bakım."
+    },
+    "hero": {
+      "eyebrow": "Bakım evleri için",
+      "title": "Sabah devrinden akşam devrine, bakım evinizin günü tek yerde.",
+      "lead": "Yönetim için web konsolu, bakım personeli için mobil uygulama. Yatak haritası, ilaç turu, olay kaydı ve vardiya devri aynı kayıtta buluşur."
+    },
+    "dayTitle": "Bir bakım evi günü, Premuri ile",
+    "day": {
+      "morning": { "when": "Sabah", "title": "Sabah devri", "body": "Gece ekibi notlarını devir kaydına yazar. Gelen ekip güne açık işleri görerek başlar." },
+      "round": { "when": "İlaç saati", "title": "İlaç turu", "body": "Her doz verildi, almadı ya da ertelendi olarak kayda geçer. Kurumunuz açarsa bakım personeli sakinin bilekliğini telefonuyla okutur." },
+      "incident": { "when": "Gün içinde", "title": "Olay kaydı", "body": "Düşme, yaralanma ya da ilaç hatası; türü, önemi ve haber verilenlerle birlikte kaydedilir." },
+      "family": { "when": "Ardından", "title": "Aileye haber", "body": "Kurumunuz açarsa aile günün özetinden haberdar olur ve bir olayı aileye bildirmeyi seçebilirsiniz. İkisi de kapalı gelir." },
+      "evening": { "when": "Akşam", "title": "Akşam devri", "body": "Gündüz ekibi notlarını yazar. Gece ekibi açık işleri oradan devralır." }
+    },
+    "consoleTitle": "Yönetimin gün boyu baktığı ekranlar",
+    "shots": {
+      "beds": { "title": "Yatak haritası", "body": "Birim, oda ve yatak düzeni: kim nerede kalıyor, hangi yatak boş." },
+      "mar": { "title": "İlaç çizelgesi", "body": "Sakin başına doz saatleri ve her dozun durumu. Birimin günlük çizelgesi yazdırılabilir." },
+      "incidents": { "title": "Olaylar", "body": "Her olayın türü, önemi, durumu ve kimlere haber verildiği tek listede." },
+      "handover": { "title": "Devir", "body": "Vardiya değişiminde notlar ve açık işler bir sonraki ekibe yazılı geçer." }
+    },
+    "extras": {
+      "daily": { "title": "Günlük bakım", "body": "Beslenme, hijyen, hareket ve sıvı kayıtları sakinin bakım planıyla yan yana." },
+      "visitors": { "title": "Ziyaretçiler", "body": "Kim, kimi ziyarete geldi; giriş ve çıkış saatiyle." },
+      "roster": { "title": "Vardiya çizelgesi", "body": "Her birimin haftalık çizelgesi. Önceki hafta tek seferde kopyalanır." }
+    },
+    "familyTitle": "Aileye ne kadar haber gideceğine siz karar verirsiniz",
+    "familyLead": "Aile, Premuri mobil uygulamasını kullanır. Aşağıdaki iki bildirim kapalı gelir; kurumunuz açarsa çalışır.",
+    "family": {
+      "summary": { "title": "Aile özeti bildirimi", "body": "Seçtiğiniz saatte aileye günün özetinin hazır olduğu bildirilir. Bildirimde ilaç adı ya da not yer almaz." },
+      "incident": { "title": "Olayda aileye bildirim", "body": "Hangi olayın aileye bildirileceğine her seferinde kurum sahibi ya da yönetici karar verir. Hiçbir olay kendiliğinden bildirilmez." },
+      "visitors": { "title": "Ziyaretçi kaydı", "body": "Yakınların ziyaretleri konsolda Ziyaretçiler ekranında kayda geçer." }
+    },
+    "setup": {
+      "contract": { "title": "Görüşme ve sözleşme", "body": "Formu doldurun, size e-postayla dönelim. Sözleşmeden sonra kurumunuzu ve ilk kurum sahibi hesabını biz açarız." },
+      "structure": { "title": "Tesis yapısı", "body": "Birimleri, odaları ve yatakları konsolda tanımlayın. Yatak haritası ve doluluk buradan oluşur." },
+      "staff": { "title": "Personel", "body": "Bakım personelini e-postayla davet edin, birimlere atayın ve vardiya çizelgesini kurun." },
+      "residents": { "title": "Sakinler", "body": "Sakinleri kabul edin, rızalarını kaydedin, yataklarına yerleştirin ve bilekliklerini yazdırın." }
+    },
+    "faq": {
+      "staff": { "q": "Bakım personeli konsola girer mi?", "a": "Hayır. Konsol kurum sahibi, yönetici ve koordinatör içindir. Bakım personeli mobil uygulamayı kullanır." },
+      "signup": { "q": "Kendi kendimize kayıt olabilir miyiz?", "a": "Hayır. Kurumunuzu ve ilk kurum sahibi hesabını sözleşmeden sonra Premuri açar." },
+      "wristband": { "q": "Bileklikteki kodda sakinin bilgileri var mı?", "a": "Hayır. Kod kişisel veri taşımaz. Uygulama okutulan kodu sakinle karşılaştırır; başka bir sakinin bilekliği okutulursa doz kaydedilmez." },
+      "family": { "q": "Aileye hangi bildirimler gider?", "a": "Aile özeti ve olay bildirimi kapalı gelir. Kurumunuz açmazsa aileye bu bildirimler gitmez." },
+      "device": { "q": "Özel bir cihaz gerekir mi?", "a": "Konsol masaüstü tarayıcıda, mobil uygulama bakım personelinin telefonunda çalışır. Bileklik telefonun kamerasıyla okutulur." },
+      "price": { "q": "Fiyat nasıl belirlenir?", "a": "Kurum hizmeti uygulama içinden satılmaz; sözleşmeyle açılır. Teklif için aşağıdaki formu doldurun." }
+    },
+    "leadTitle": "Bakım evinizi anlatın, size dönelim"
+  },
+  "nursingHome": {
+    "name": "Huzurevi",
+    "meta": {
+      "title": "Huzurevleri için Premuri: günlük bakım, ziyaretçiler ve değerlendirme formları",
+      "description": "Huzurevleri için web konsolu ve mobil uygulama: günlük bakım kayıtları, ziyaretçi kaydı, kurumunuzun değerlendirme formları, yatak haritası, ilaç turu ve devir."
+    },
+    "hero": {
+      "eyebrow": "Huzurevleri için",
+      "title": "Sakinlerinizin günlük bakımı ve ziyaretçileri aynı kayıtta.",
+      "lead": "Yönetim için web konsolu, bakım personeli için mobil uygulama. Günlük bakım, ziyaretçiler ve değerlendirme formları; yatak haritası, ilaç turu ve devirle birlikte."
+    },
+    "dayTitle": "Bir huzurevi günü, Premuri ile",
+    "day": {
+      "morning": { "when": "Sabah", "title": "Sabah devri", "body": "Gece ekibi notlarını devir kaydına yazar. Gelen ekip güne açık işleri görerek başlar." },
+      "round": { "when": "İlaç saati", "title": "İlaç turu", "body": "Her doz verildi, almadı ya da ertelendi olarak kayda geçer. Kurumunuz açarsa sakinin bilekliği telefonla okutulur." },
+      "daily": { "when": "Gün içinde", "title": "Günlük bakım", "body": "Bakım personeli beslenme, hijyen, hareket ve sıvı kayıtlarını telefonundan girer. Konsol yapılanı planla yan yana gösterir." },
+      "visitor": { "when": "Ziyaret saatinde", "title": "Ziyaretçi", "body": "Gelen yakının girişi ve çıkışı kaydedilir. O an içeride kimlerin olduğu görünür." },
+      "evening": { "when": "Akşam", "title": "Akşam devri", "body": "Gündüz ekibi notlarını yazar. Gece ekibi açık işleri oradan devralır." }
+    },
+    "consoleTitle": "Huzurevinizin gününü izleyen ekranlar",
+    "shots": {
+      "visitors": { "title": "Ziyaretçiler", "body": "Kim, kimi ziyarete geldi; giriş ve çıkış saatiyle." },
+      "assessments": { "title": "Değerlendirme formları", "body": "Kurumunuz kendi sorularıyla form hazırlar; puan bu forma göre toplanır. Tesis ayarlarından açılır." },
+      "roster": { "title": "Vardiya çizelgesi", "body": "Her birimin haftalık çizelgesi. Önceki hafta tek seferde kopyalanır." },
+      "beds": { "title": "Yatak haritası", "body": "Birim, oda ve yatak düzeni: kim nerede kalıyor, hangi yatak boş." }
+    },
+    "extras": {
+      "mar": { "title": "İlaç çizelgesi", "body": "Sakin başına doz saatleri ve her dozun durumu. Birimin günlük çizelgesi yazdırılabilir." },
+      "handover": { "title": "Devir", "body": "Vardiya değişiminde notlar ve açık işler bir sonraki ekibe yazılı geçer." },
+      "incidents": { "title": "Olaylar", "body": "Düşme, yaralanma ya da kayıp; türü, önemi ve haber verilenlerle birlikte." }
+    },
+    "familyTitle": "Aile ziyarete gelir, gerisine siz karar verirsiniz",
+    "familyLead": "Aile, Premuri mobil uygulamasını kullanır. İsteğe bağlı iki bildirim kapalı gelir; kurumunuz açarsa çalışır.",
+    "family": {
+      "visitors": { "title": "Ziyaretçi kaydı", "body": "Yakınların ziyaretleri konsolda Ziyaretçiler ekranında kayda geçer." },
+      "summary": { "title": "Aile özeti bildirimi", "body": "Seçtiğiniz saatte aileye günün özetinin hazır olduğu bildirilir. Bildirimde ilaç adı ya da not yer almaz." },
+      "incident": { "title": "Olayda aileye bildirim", "body": "Hangi olayın aileye bildirileceğine her seferinde kurum sahibi ya da yönetici karar verir. Hiçbir olay kendiliğinden bildirilmez." }
+    },
+    "setup": {
+      "contract": { "title": "Görüşme ve sözleşme", "body": "Formu doldurun, size e-postayla dönelim. Sözleşmeden sonra kurumunuzu ve ilk kurum sahibi hesabını biz açarız." },
+      "structure": { "title": "Tesis yapısı", "body": "Birimleri, odaları ve yatakları konsolda tanımlayın. Yatak haritası ve doluluk buradan oluşur." },
+      "staff": { "title": "Personel", "body": "Bakım personelini e-postayla davet edin, birimlere atayın ve vardiya çizelgesini kurun." },
+      "residents": { "title": "Sakinler", "body": "Sakinleri kabul edin, rızalarını kaydedin, yataklarına yerleştirin ve bakım planlarını girin." }
+    },
+    "faq": {
+      "staff": { "q": "Bakım personeli konsola girer mi?", "a": "Hayır. Konsol kurum sahibi, yönetici ve koordinatör içindir. Bakım personeli mobil uygulamayı kullanır." },
+      "signup": { "q": "Kendi kendimize kayıt olabilir miyiz?", "a": "Hayır. Kurumunuzu ve ilk kurum sahibi hesabını sözleşmeden sonra Premuri açar." },
+      "forms": { "q": "Hazır değerlendirme ölçekleri var mı?", "a": "Hayır. Soruları kurumunuz yazar. Puan ve etiket sizin formunuza göre hesaplanır; tıbbi değerlendirme yerine geçmez." },
+      "family": { "q": "Aileye hangi bildirimler gider?", "a": "Aile özeti ve olay bildirimi kapalı gelir. Kurumunuz açmazsa aileye bu bildirimler gitmez." },
+      "device": { "q": "Özel bir cihaz gerekir mi?", "a": "Konsol masaüstü tarayıcıda, mobil uygulama bakım personelinin telefonunda çalışır." },
+      "price": { "q": "Fiyat nasıl belirlenir?", "a": "Kurum hizmeti uygulama içinden satılmaz; sözleşmeyle açılır. Teklif için aşağıdaki formu doldurun." }
+    },
+    "leadTitle": "Huzurevinizi anlatın, size dönelim"
+  }
+}

@@ -155,7 +155,7 @@ describe("resident card: care profile, wander risk, family view, check-in alert"
     expect(group.getAllByRole("radio").map((radio) => (radio as HTMLInputElement).value)).toEqual(["none", "summary", "full"]);
     expect((group.getByRole("radio", { name: /^Özet/ }) as HTMLInputElement).checked).toBe(true);
     expect(group.getByText("Aile hiçbir sağlık kaydını görmez.")).toBeTruthy();
-    expect(group.getByText(/Günlük özet henüz yayında değil/)).toBeTruthy();
+    expect(group.getByText(/Günlük özet açıksa/)).toBeTruthy();
     expect(group.getByText(/salt okunur görür/)).toBeTruthy();
     const save = dialog.getByRole("button", { name: "Aile görünümünü kaydet" }) as HTMLButtonElement;
     expect(save.disabled).toBe(true);

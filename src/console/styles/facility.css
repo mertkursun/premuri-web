@@ -124,7 +124,11 @@
 /* One table: the staff rows and the two summary rows share the column tracks, the insets and the middle line. */
 .pc-roster th, .pc-roster td { vertical-align: middle; }
 .pc-roster tbody th, .pc-roster tbody td { padding-block: 8px; }
-.pc-roster__cell { min-width: 128px; }
+/* The whole week fits beside the open menu on a 1440 px screen; narrower windows scroll. */
+.pc-roster { table-layout: fixed; min-width: 992px; }
+.pc-roster thead th:first-child { width: 180px; }
+.pc-roster tbody th { white-space: normal; overflow-wrap: anywhere; }
+.pc-roster.pc-table tbody .pc-roster__cell { padding-inline: 4px; }
 .pc-roster__stack { display: grid; gap: 4px; justify-items: start; }
 .pc-roster__shift { display: flex; align-items: center; gap: 4px; justify-self: stretch; min-height: 32px; padding: 0 2px 0 10px; border-radius: var(--pc-radius-small); background: var(--pc-surface-sunk); box-shadow: inset 3px 0 0 var(--pc-person, var(--pc-primary)); font-size: 0.8125rem; font-weight: 500; }
 .pc-roster__shift[data-slot="0"] { --pc-person: var(--pc-person-0); }
@@ -134,14 +138,16 @@
 .pc-roster [data-today] { background: var(--pc-primary-soft); }
 .pc-roster thead th[data-today] { color: var(--pc-text); }
 .pc-roster td[data-today] .pc-roster__shift { background: var(--pc-surface); }
-.pc-roster__shift > span { flex: 1 1 auto; min-width: 0; }
-.pc-roster__shift > svg { flex: none; }
+.pc-roster__what { display: flex; flex-wrap: wrap; align-items: center; column-gap: 4px; flex: 1 1 auto; min-width: 0; padding-block: 4px; line-height: 1.3; white-space: normal; }
+.pc-roster__what > span { min-width: 0; overflow-wrap: anywhere; }
+.pc-roster__what > .pc-roster__time { flex: none; }
+.pc-roster__what > svg { flex: none; }
 .pc-roster__cancel, .pc-roster__add { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 1px dashed var(--pc-border-strong); border-radius: var(--pc-radius-chip); background: none; color: var(--pc-muted); cursor: pointer; }
 .pc-roster__cancel { width: 24px; height: 24px; border-color: transparent; border-radius: 6px; color: var(--pc-text); }
 .pc-roster__cancel:disabled, .pc-roster__add:disabled { cursor: default; opacity: 0.5; }
 .pc-roster tfoot th, .pc-roster tfoot td { padding: 10px 12px; border-top: 1px solid var(--pc-border); background: var(--pc-surface-sunk); font-size: 0.875rem; font-weight: 400; line-height: 1.43; text-align: start; }
 .pc-roster tfoot tr + tr > * { border-top-color: transparent; padding-block-start: 0; }
-.pc-roster tfoot th { color: var(--pc-muted); white-space: nowrap; }
+.pc-roster tfoot th { color: var(--pc-muted); white-space: normal; overflow-wrap: break-word; }
 .pc-roster__flag { display: flex; align-items: center; gap: 6px; }
 .pc-roster__flag > svg { flex: none; }
 .pc-roster__note { border-top: 1px solid var(--pc-border); max-width: none; }
@@ -154,6 +160,7 @@
   .pc-roster__cancel:hover:not(:disabled), .pc-roster__add:hover:not(:disabled) { background: var(--pc-row-hover); color: var(--pc-text); }
 }
 @media (pointer: coarse) {
+  .pc-roster { min-width: 1112px; }
   .pc-roster__cancel, .pc-roster__add { width: 40px; height: 40px; }
 }
 @media (max-width: 1100px) {

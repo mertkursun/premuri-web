@@ -5,20 +5,24 @@ import { useOrgAction } from "../../hooks/useOrgAction";
 import { useOrgScope } from "../../hooks/useOrgScope";
 import { changedCapabilities, defaultCapabilities, sameCapabilities } from "../../lib/facility/staff";
 import { setStaffCapabilities } from "../../services/facility/staff";
-import { CAPABILITIES, type CapabilitySet, type ClinicalTitle } from "../../types/facility";
+import { CAPABILITIES, type Capability, type CapabilitySet, type ClinicalTitle } from "../../types/facility";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { Notice } from "../ui/Notice";
 import { OrgErrorNotice } from "../ui/states";
 import { Switch } from "../ui/Switch";
 
-interface CapabilityDialogProps { memberId: string; name: string; title: ClinicalTitle | null; current: CapabilitySet; isCustom: boolean; onClose: () => void }
+interface CapabilityDialogProps { memberId: string; name: string; title: ClinicalTitle | null; current: CapabilitySet; isCustom: boolean; onClose: () => void;
+  /** The switches offered (all by default); the others keep the value they have. */
+  keys?: readonly Capability[];
+  /** The text above the switches and under each, when the reader is not unit staff. */
+  lead?: string; hintNs?: string }
 
 /**
  * What a member of the unit staff may do (CH27). Two steps: choose, then confirm what changes; a capability decides
  * who gives medication, so nothing is written from a single click.
  */
-export function CapabilityDialog({ memberId, name, title, current, isCustom, onClose }: CapabilityDialogProps) {
+export function CapabilityDialog({ memberId, name, title, current, isCustom, onClose, keys = CAPABILITIES, lead, hintNs = "facility.capabilityHint" }: CapabilityDialogProps) {
   const { t } = useTranslation("console");
   const { orgId } = useOrgScope();
   const [draft, setDraft] = useState<CapabilitySet>(current);
@@ -31,7 +35,7 @@ export function CapabilityDialog({ memberId, name, title, current, isCustom, onC
   const hasChange = changed.length > 0 || (isDefault && isCustom);
   const save = async () => {
     if (isPending) return;
-    const result = await run(() => setStaffCapabilities(memberId, isDefault ? null : draft), [facilityKeys.capabilities(orgId)]);
+    const result = await run(() => setStaffCapabilities(memberId, isDefault ? null : draft), [facilityKeys.capabilities(orgId), facilityKeys.medOrdersOf(orgId), facilityKeys.controlledPrnOf(orgId)]);
     if (result.ok) onClose();
   };
   return (
@@ -50,12 +54,12 @@ export function CapabilityDialog({ memberId, name, title, current, isCustom, onC
           </>
         ) : (
           <>
-            <p className="pc-caption">{t(title ? "facility.staff.capabilities.lead" : "facility.staff.capabilities.leadNoTitle", { title: title ? t(`facility.title.${title}`) : "" })}</p>
-            {CAPABILITIES.map((key) => (
-              <Switch key={key} label={t(`facility.capability.${key}`)} hint={t(`facility.capabilityHint.${key}`)} isOn={draft[key]} onChange={(isOn) => setDraft({ ...draft, [key]: isOn })} />
+            <p className="pc-caption">{lead ?? t(title ? "facility.staff.capabilities.lead" : "facility.staff.capabilities.leadNoTitle", { title: title ? t(`facility.title.${title}`) : "" })}</p>
+            {keys.map((key) => (
+              <Switch key={key} label={t(`facility.capability.${key}`)} hint={t(`${hintNs}.${key}`)} isOn={draft[key]} onChange={(isOn) => setDraft({ ...draft, [key]: isOn })} />
             ))}
-            {isDefault ? null : (
-              <Button variant="ghost" size="sm" onClick={() => setDraft(defaults)}>{t("facility.staff.capabilities.useDefaults")}</Button>
+            {keys.every((key) => draft[key] === defaults[key]) ? null : (
+              <Button variant="ghost" size="sm" onClick={() => setDraft({ ...draft, ...Object.fromEntries(keys.map((key) => [key, defaults[key]])) })}>{t("facility.staff.capabilities.useDefaults")}</Button>
             )}
           </>
         )}

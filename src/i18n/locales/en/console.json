@@ -3132,7 +3132,7 @@
         "none": "Closed",
         "noneHint": "The family sees no health records.",
         "summary": "Summary",
-        "summaryHint": "The family doesn't see medication, measurement, appointment, document or task records. The daily summary isn't available yet; until it is, this is the same as Closed for the family.",
+        "summaryHint": "The family doesn't see medication, measurement, appointment, document or task records. If the daily summary is on, they see the summary your organisation shares.",
         "full": "Full view",
         "fullHint": "The family sees medications and dose records, measurements, appointments, documents, care notes, tasks, check-ins and the emergency medical card, read only."
       },
@@ -3204,7 +3204,8 @@
       "WITNESS_INVALID": "The chosen witness is not eligible. Choose someone else who is on duty and has the witness capability.",
       "RESIDENT_NOT_FOUND": "This resident was not found or is no longer in your scope. Refresh the list and try again.",
       "RESIDENT_STATUS_INVALID": "The resident cannot be moved to this status. Somebody else may have changed it; refresh the list and try again.",
-      "INCIDENT_CLOSED": "This incident is closed; nothing can be added to a closed incident."
+      "INCIDENT_CLOSED": "This incident is closed; nothing can be added to a closed incident.",
+      "OUT_OF_STOCK": "Out of stock. No dose was recorded."
     },
     "validation": {
       "required": "This field is required.",
@@ -3615,6 +3616,17 @@
         "whole": "Whole organization",
         "edit": "Edit",
         "editOf": "Edit scope of {{name}}"
+      },
+      "panel": {
+        "title": "Order and dose permission",
+        "on": "On",
+        "off": "Off",
+        "edit": "Change permission",
+        "lead": "These are for entering medication orders and recording a controlled as-needed dose from the console. Nobody has the order permission unless it is given.",
+        "hint": {
+          "can_edit_orders": "Enters, changes and stops medication orders from the console; verifies an order someone else entered.",
+          "can_administer_meds": "Can record an as-needed dose that needs a witness from the console."
+        }
       }
     },
     "roster": {
@@ -4252,6 +4264,39 @@
           "read": "Read the handover"
         },
         "notRead": "Not read"
+      },
+      "prnDose": {
+        "heading": "Controlled as-needed dose",
+        "lead": "Record the dose you gave. If the witness you choose does not confirm it in the app within 10 minutes, the record is cancelled.",
+        "columns": {
+          "last": "Last dose",
+          "record": "Record"
+        },
+        "today_one": "{{count}} dose today",
+        "today_other": "{{count}} doses today",
+        "waiting": "Waiting for witness: {{name}}",
+        "record": "Record dose",
+        "recordFor": "{{resident}} · {{medication}}: record dose",
+        "title": "{{resident}} · {{medication}}",
+        "reason": "Reason",
+        "chooseReason": "Choose a reason",
+        "witness": "Witness",
+        "chooseWitness": "Choose a witness",
+        "noWitness": "Nobody on duty can witness right now. The witness must have an open duty session in the mobile app.",
+        "note": "Note (optional)",
+        "submit": "Record the dose",
+        "submitOverLimit": "Record despite the limit",
+        "close": "Close",
+        "recorded": "Dose recorded. {{name}} has 10 minutes to confirm it on their phone; otherwise the record is cancelled.",
+        "limit": {
+          "interval": "The minimum interval between doses has not passed. Next dose: {{time}}.",
+          "daily": "The daily maximum number of doses has been reached."
+        },
+        "locked": "This medication was given within the last 30 minutes: {{time}}, {{name}}.",
+        "selfMode": "The resident takes this medication themselves; no dose is recorded here.",
+        "orderInactive": "The order is no longer active.",
+        "noCapability": "Recording a dose needs the “Can administer medication” permission. An owner or manager grants it on the Staff screen.",
+        "scanRequired": "This facility requires a wristband scan before a dose. The console cannot scan, so this dose cannot be recorded here."
       }
     },
     "statusChange": {

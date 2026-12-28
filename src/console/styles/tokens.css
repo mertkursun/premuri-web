@@ -30,14 +30,15 @@
   --pc-ring: #7A5CF0;
   --pc-ring-track: rgba(86, 91, 120, 0.16);
   --pc-focus: #5A44D4;
-  --pc-rail: #14172B;
-  --pc-rail-text: #EEF0FA;
-  --pc-rail-muted: #A0A7C2;
-  --pc-rail-active: #262650;
-  --pc-rail-accent: #B7A8FF;
-  --pc-rail-raised: #1C2443;
-  --pc-rail-line: #262B48;
-  --pc-rail-focus: #B7A8FF;
+  --pc-rail: #FBFAFF;
+  --pc-rail-text: #14172B;
+  --pc-rail-muted: #565B78;
+  --pc-rail-active: #E6E0FF;
+  --pc-rail-accent: #5A44D4;
+  --pc-rail-on-accent: #FFFFFF;
+  --pc-rail-raised: #F2F0FA;
+  --pc-rail-line: #E3DFF2;
+  --pc-rail-focus: #5A44D4;
   --pc-panel: #14172B;
   --pc-panel-inner: #1C2443;
   --pc-panel-line: #262D4D;
@@ -119,7 +120,14 @@
   --pc-ring-track: rgba(160, 167, 194, 0.18);
   --pc-focus: #B7A8FF;
   --pc-rail: #10162B;
+  --pc-rail-text: #EEF0FA;
+  --pc-rail-muted: #A0A7C2;
+  --pc-rail-active: #262650;
+  --pc-rail-accent: #B7A8FF;
+  --pc-rail-on-accent: #12102A;
+  --pc-rail-raised: #1C2443;
   --pc-rail-line: #1E2642;
+  --pc-rail-focus: #B7A8FF;
   --pc-scrim: rgba(3, 4, 10, 0.7);
   --pc-highlight: rgba(255, 255, 255, 0.06);
   --pc-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.35);
@@ -131,4 +139,16 @@
 }
 
 /* Below the desktop rail the bar is the old height: the page is short there. */
+/* The entry door stays night in both themes: it has its own copy of the night rail. */
+.pc .pc-door {
+  --pc-rail: #14172B;
+  --pc-rail-text: #EEF0FA;
+  --pc-rail-muted: #A0A7C2;
+  --pc-rail-active: #262650;
+  --pc-rail-accent: #B7A8FF;
+  --pc-rail-on-accent: #12102A;
+  --pc-rail-raised: #1C2443;
+  --pc-rail-line: #262B48;
+  --pc-rail-focus: #B7A8FF;
+}
 @media (max-width: 1023px) { .pc { --pc-topbar-h: 72px; } }

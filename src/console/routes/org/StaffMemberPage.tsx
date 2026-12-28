@@ -6,6 +6,7 @@ import { AssignmentList } from "../../components/staff/AssignmentList";
 import { ConsoleStepReset } from "../../components/staff/ConsoleStepReset";
 import { FamilySeats } from "../../components/staff/FamilySeats";
 import { OffboardDialog } from "../../components/staff/OffboardDialog";
+import { PanelPermissionsCard } from "../../components/staff/PanelPermissionsCard";
 import { RoleSelect } from "../../components/staff/RoleSelect";
 import { StepCard } from "../../components/staff/StepCard";
 import { StaffActivity } from "../../components/staff/StaffActivity";
@@ -13,6 +14,7 @@ import { WorkPhoneCard } from "../../components/staff/WorkPhoneCard";
 import { Avatar } from "../../components/ui/Avatar";
 import { Button } from "../../components/ui/Button";
 import { EmptyState, LoadError, LoadingState } from "../../components/ui/states";
+import { useFacilityMode } from "../../hooks/facility/useFacilityMode";
 import { useStaff } from "../../hooks/orgQueries";
 import { useNow } from "../../hooks/useNow";
 import { useOrgScope } from "../../hooks/useOrgScope";
@@ -29,6 +31,7 @@ export function StaffMemberPage({ memberId }: { memberId: string }) {
   const staff = useStaff(orgId);
   const names = useStaffNames();
   const now = useNow();
+  const { isOn: isFacility } = useFacilityMode();
   if (!staff.data) return staff.error ? <LoadError error={staff.error} onRetry={() => void staff.refetch()} /> : <LoadingState />;
   const member = staff.data.find((item) => item.memberId === memberId);
   const back = (
@@ -56,6 +59,7 @@ export function StaffMemberPage({ memberId }: { memberId: string }) {
           <h2 className="pc-subtitle" id="role-title">{t("staffDetail.roleTitle")}</h2>
           <RoleSelect key={member.role} member={member} name={name} />
         </section>
+        {isFacility && member.status === "active" && member.role !== "caregiver" ? <PanelPermissionsCard key={member.memberId} member={member} name={name} /> : null}
         <WorkPhoneCard member={member} name={name} />
         <AssignmentList member={member} name={name} />
         {member.status === "active" ? <StepCard member={member} name={name} /> : null}
