@@ -1,12 +1,13 @@
 import { getSupabase } from "./supabase";
 
-export type AuthError = "rate" | "code" | "network" | "generic";
+export type AuthError = "rate" | "totp" | "credentials" | "network" | "generic";
 export type AuthResult<T> = { ok: true; data: T } | { ok: false; error: AuthError };
 
 const failure = (error: unknown): AuthError => {
   const { status, code } = (error ?? {}) as { status?: number; code?: string };
   if (status === 429) return "rate";
-  if (code === "mfa_verification_failed" || code === "otp_expired") return "code";
+  if (code === "mfa_verification_failed") return "totp";
+  if (code === "invalid_credentials") return "credentials";
   if (status === 0 || error instanceof TypeError) return "network";
   return "generic";
 };
@@ -22,20 +23,13 @@ async function run<T>(call: () => Promise<AuthResult<T>>): Promise<AuthResult<T>
 const done = <T,>(data: T): AuthResult<T> => ({ ok: true, data });
 const failed = <T,>(error: unknown): AuthResult<T> => ({ ok: false, error: failure(error) });
 
-/** Never creates an account, and never says whether the address has one. */
-export const sendEmailCode = (email: string): Promise<AuthResult<true>> =>
+/** Signs in only, never creates an account. The authenticator code is still asked for afterwards. */
+export const signInWithPassword = (email: string, password: string): Promise<AuthResult<true>> =>
   run(async () => {
-    const { error } = await getSupabase().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
-    const kind = error ? failure(error) : null;
-    return kind === "rate" || kind === "network" ? { ok: false, error: kind } : done(true as const);
-  });
-
-export const verifyEmailCode = (email: string, token: string): Promise<AuthResult<true>> =>
-  run(async () => {
-    const { error } = await getSupabase().auth.verifyOtp({ email, token, type: "email" });
+    const { error } = await getSupabase().auth.signInWithPassword({ email, password });
     if (!error) return done(true as const);
     const kind = failure(error);
-    return { ok: false, error: kind === "rate" || kind === "network" ? kind : "code" };
+    return { ok: false, error: kind === "rate" || kind === "network" ? kind : "credentials" };
   });
 
 /** `none`: signed out. `aal1`: the second step is still open. */

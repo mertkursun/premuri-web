@@ -8,8 +8,8 @@ import { adminI18n } from "../i18n";
 const auth = vi.hoisted(() => ({
   getSession: vi.fn(),
   signOut: vi.fn(),
+  signInWithPassword: vi.fn(),
   signInWithOtp: vi.fn(),
-  verifyOtp: vi.fn(),
   mfa: { getAuthenticatorAssuranceLevel: vi.fn(), listFactors: vi.fn(), enroll: vi.fn(), unenroll: vi.fn(), challengeAndVerify: vi.fn() },
 }));
 vi.mock("@supabase/supabase-js", () => ({ createClient: () => ({ auth }) }));
@@ -44,14 +44,34 @@ afterEach(() => {
 });
 
 describe("the gate", () => {
-  it("asks a signed-out visitor for an e-mail and never creates an account", async () => {
-    auth.signInWithOtp.mockResolvedValue({ error: null });
+  const submitPassword = async () => {
     render(<AdminRoot />);
     fireEvent.change(await screen.findByLabelText("E-posta"), { target: { value: " Yonetici@Example.test " } });
-    fireEvent.click(screen.getByRole("button", { name: "Kod gönder" }));
-    await screen.findByLabelText("Kod");
-    expect(auth.signInWithOtp).toHaveBeenCalledWith({ email: "yonetici@example.test", options: { shouldCreateUser: false } });
+    fireEvent.change(screen.getByLabelText("Şifre"), { target: { value: "test-only-value" } });
+    fireEvent.click(screen.getByRole("button", { name: "Giriş yap" }));
+  };
+
+  it("signs in with e-mail and password and never sends an e-mail code", async () => {
+    auth.signInWithPassword.mockResolvedValue({ error: null });
+    await submitPassword();
+    await vi.waitFor(() => expect(auth.signInWithPassword).toHaveBeenCalledWith({ email: "yonetici@example.test", password: "test-only-value" }));
+    expect(auth.signInWithOtp).not.toHaveBeenCalled();
     expect(api).not.toHaveBeenCalled();
+  });
+
+  it("does not say whether the address or the password was wrong", async () => {
+    auth.signInWithPassword.mockResolvedValue({ error: { status: 400, code: "invalid_credentials" } });
+    await submitPassword();
+    await screen.findByText("E-posta ya da şifre yanlış.");
+  });
+
+  it("says that the authenticator code was wrong", async () => {
+    signedIn("aal1");
+    auth.mfa.listFactors.mockResolvedValue({ data: { all: [{ id: "f", factor_type: "totp", status: "verified" }] }, error: null });
+    auth.mfa.challengeAndVerify.mockResolvedValue({ error: { status: 422, code: "mfa_verification_failed" } });
+    render(<AdminRoot />);
+    fireEvent.change(await screen.findByLabelText("Doğrulama kodu"), { target: { value: "123456" } });
+    await screen.findByText("Kod yanlış ya da süresi dolmuş.");
   });
 
   it("opens no screen and calls no server with one step only", async () => {

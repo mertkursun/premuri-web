@@ -4,7 +4,7 @@ import { Button } from "../console/components/ui/Button";
 import { TotpForm } from "./auth/TotpForm";
 import { useGate } from "./auth/useGate";
 import { Loading } from "./components/states";
-import { EmailSteps } from "./routes/login/EmailSteps";
+import { PasswordStep } from "./routes/login/PasswordStep";
 import { LoginLayout } from "./routes/login/LoginLayout";
 import { SignedIn } from "./SignedIn";
 
@@ -41,7 +41,7 @@ export function AdminApp() {
     case "email":
       return (
         <LoginLayout>
-          <EmailSteps notice={gate.notice ? t(`notice.${gate.notice}`) : null} onVerified={refresh} />
+          <PasswordStep notice={gate.notice ? t(`notice.${gate.notice}`) : null} onVerified={refresh} />
         </LoginLayout>
       );
     case "totp":

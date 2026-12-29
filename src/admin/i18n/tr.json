@@ -23,15 +23,12 @@
   },
   "login": {
     "title": "Yönetim paneline giriş",
-    "lead": "Yönetici hesabınızın e-posta adresine tek kullanımlık bir kod göndeririz.",
+    "lead": "E-posta ve şifrenizle girin; ardından doğrulama uygulamasındaki kod istenir.",
     "email": "E-posta",
     "emailInvalid": "Geçerli bir e-posta adresi yazın.",
-    "send": "Kod gönder",
-    "codeTitle": "E-postadaki kod",
-    "codeLead": "{{email}} bir yönetici hesabıysa kod birkaç dakika içinde gelir.",
-    "code": "Kod",
-    "verify": "Doğrula",
-    "otherEmail": "Başka adres kullan"
+    "password": "Şifre",
+    "passwordRequired": "Şifrenizi yazın.",
+    "submit": "Giriş yap"
   },
   "totp": {
     "setupLead": "Doğrulayıcı uygulamanızla karekodu okutun, ardından ürettiği 6 haneli kodu yazın. Bu adım zorunludur.",
@@ -63,6 +60,8 @@
     "body": "Panel için ayrılmış yönetici hesabıyla giriş yapın."
   },
   "error": {
+    "totp": "Kod yanlış ya da süresi dolmuş.",
+    "credentials": "E-posta ya da şifre yanlış.",
     "generic": "İşlem tamamlanamadı. Yeniden deneyin.",
     "network": "Sunucuya ulaşılamadı. Bağlantınızı denetleyin.",
     "config": "Bu derlemede sunucu ayarı yok.",
