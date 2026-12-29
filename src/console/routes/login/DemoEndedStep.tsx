@@ -3,6 +3,7 @@ import { StepHeader } from "../../components/auth/StepHeader";
 import { usePageMeta } from "../../hooks/usePageMeta";
 import { DEMO_ENTRY_PATH, enterpriseHref } from "../paths";
 import { ConsoleLink } from "../Redirect";
+import { siteHref } from "../host";
 
 /**
  * Shown in place of the login form when a demo was open in this tab and its session is gone (DESIGN-DEMO-ENTRY §6): a
@@ -18,7 +19,7 @@ export function DemoEndedStep({ onSignIn }: { onSignIn: () => void }) {
         {t("demoEntry.reopen")}
       </ConsoleLink>
       <div className="pc-step__links">
-        <a className="pc-link" href={enterpriseHref(i18n.language)}>{t("demoEntry.back")}</a>
+        <a className="pc-link" href={siteHref(enterpriseHref(i18n.language))}>{t("demoEntry.back")}</a>
         <button type="button" className="pc-link" onClick={onSignIn}>{t("demoEntry.signIn")}</button>
       </div>
     </div>

@@ -10,6 +10,7 @@ import { installDemoSession, noteDemoOpened, requestDemoTokenPatiently, type Dem
 import { goTo } from "./location";
 import { DEMO_ENTRY_PATH, enterpriseHref, PATHS } from "./paths";
 import { ConsoleLink } from "./Redirect";
+import { siteHref } from "./host";
 
 type Failure = Exclude<DemoEntryFailure, "busy">;
 type Phase = { kind: "loading" } | { kind: "signedIn" } | { kind: "failed"; failure: Failure };
@@ -71,7 +72,7 @@ export function DemoEntryPage() {
   };
 
   const back = (
-    <a className="pc-link" href={enterpriseHref(i18n.language)}>
+    <a className="pc-link" href={siteHref(enterpriseHref(i18n.language))}>
       {t("demoEntry.back")}
     </a>
   );

@@ -16,6 +16,7 @@ import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { usePath, useRedirect, useScrollReset, useStory } from "./router/history";
+import { consoleHostTarget, currentHost, isConsoleHost, withoutConsolePrefix } from "./console/routes/host";
 import { isConsolePath, panelRedirect } from "./console/routes/paths";
 
 const LegalRoute = lazy(() => import("./pages/LegalRoute"));
@@ -29,13 +30,18 @@ const isArea = (value: string | null): value is AreaId => value !== null && (HUB
 /** /panel and /panel/* → /console (same as render.yaml); /console/* → the console; everything else → the site. */
 export default function App() {
   const path = usePath();
-  const panelTarget = panelRedirect(path);
+  /* On the console host an old `/console/…` address loses its prefix; `/panel` goes where it always went. */
+  const panelTarget = (isConsoleHost(currentHost()) ? withoutConsolePrefix(path) : null) ?? panelRedirect(path);
+  const hostTarget = consoleHostTarget(currentHost(), path);
+  useLayoutEffect(() => {
+    if (hostTarget) window.location.replace(`${hostTarget}${window.location.search}${window.location.hash}`);
+  }, [hostTarget]);
   useLayoutEffect(() => {
     if (!panelTarget) return;
     window.history.replaceState({}, "", `${panelTarget}${window.location.search}${window.location.hash}`);
     window.dispatchEvent(new PopStateEvent("popstate"));
   }, [panelTarget]);
-  if (panelTarget) return null;
+  if (panelTarget || hostTarget) return null;
   if (isConsolePath(path)) {
     return (
       <Suspense fallback={<div className="page-loading" aria-busy="true" />}>

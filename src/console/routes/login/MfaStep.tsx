@@ -14,6 +14,7 @@ import { usePageMeta } from "../../hooks/usePageMeta";
 import { fetchFactors, fetchRecoveryRemaining, verifyRecoveryCode, verifyTotp, type FactorSummary } from "../../services/auth";
 import { PATHS } from "../paths";
 import { rememberRecoveryUse } from "./recoveryNotice";
+import { siteHref } from "../host";
 
 const CLOCK_HINT_AFTER = 2;
 
@@ -138,7 +139,7 @@ export function MfaStep() {
         ) : null}
         <details className="pc-details">
           <summary className="pc-link">{t("mfa.cantReach")}</summary>
-          <Notice tone="info" action={<a className="pc-link" href="/support">{t("mfa.support")}</a>}>
+          <Notice tone="info" action={<a className="pc-link" href={siteHref("/support")}>{t("mfa.support")}</a>}>
             {t("mfa.cantReachBody")}
           </Notice>
         </details>

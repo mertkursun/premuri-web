@@ -6,6 +6,7 @@ import { grantAiConsent } from "../../services/consoleAi";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 import { Notice } from "../ui/Notice";
+import { siteHref } from "../../routes/host";
 
 export type HealthPurpose = "handover" | "family" | "translate";
 const isHealth = (purpose: string): purpose is HealthPurpose => purpose === "handover" || purpose === "family" || purpose === "translate";
@@ -34,7 +35,7 @@ export function AiConsentDialog({ onClose, onGranted, purpose = "briefing" }: { 
         ))}
       </ul>
       <p>
-        <a className="pc-link" href={ROUTES.privacy} target="_blank" rel="noopener noreferrer">{t("consent.privacy")}</a>
+        <a className="pc-link" href={siteHref(ROUTES.privacy)} target="_blank" rel="noopener noreferrer">{t("consent.privacy")}</a>
       </p>
       {hasFailed ? <Notice tone="error">{t("consent.failed")}</Notice> : null}
       <div className="pc-dialog__actions">

@@ -1,8 +1,11 @@
-/** Every console address (DESIGN-CONSOLE §0, §8.18). The console lives under /console in the site. */
-export const CONSOLE_BASE = "/console";
+import { consoleBaseFor, currentHost } from "./host";
+
+/** Every console address (DESIGN-CONSOLE §0, §8.18). On its own host the console has no prefix; on the site it lives under /console. */
+export const CONSOLE_BASE: string = consoleBaseFor(currentHost());
+const CONSOLE_HOME = CONSOLE_BASE || "/";
 
 export const PATHS = {
-  home: CONSOLE_BASE,
+  home: CONSOLE_HOME,
   login: `${CONSOLE_BASE}/login`,
   mfa: `${CONSOLE_BASE}/login/mfa`,
   mfaSetup: `${CONSOLE_BASE}/login/mfa-setup`,
@@ -42,7 +45,7 @@ export const isLoginPath = (path: string): boolean => path === PATHS.login || pa
 
 /** `/panel` and `/panel/…` → the same place under /console (null when the path is not a panel address). */
 export function panelRedirect(path: string): string | null {
-  if (path === "/panel" || path === "/panel/") return CONSOLE_BASE;
+  if (path === "/panel" || path === "/panel/") return CONSOLE_HOME;
   if (path.startsWith("/panel/")) return `${CONSOLE_BASE}${path.slice("/panel".length)}`;
   return null;
 }
