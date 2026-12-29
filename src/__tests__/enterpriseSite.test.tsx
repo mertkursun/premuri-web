@@ -107,7 +107,8 @@ describe("the way into the console demo", () => {
     const importsOf = (source: string) => [...source.matchAll(/^import .*$/gm)].map((match) => match[0]);
     expect(importsOf(demoLinkSource).filter((line) => /supabase|services\//i.test(line))).toEqual([]);
     expect(importsOf(demoLinkSource).filter((line) => line.includes("/console/"))).toEqual(['import { DEMO_ENTRY_PATH } from "../../console/routes/paths";']);
-    expect(importsOf(consolePathsSource)).toEqual([]);
+    /* Only the pure host helper: it imports the site's constants and nothing else. */
+    expect(importsOf(consolePathsSource)).toEqual(['import { consoleBaseFor, currentHost } from "./host";']);
   });
 });
 

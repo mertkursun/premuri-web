@@ -5,6 +5,7 @@ import { useDoorMotion } from "../../hooks/useDoorMotion";
 import { SPRING } from "../../motion";
 import { DoorRing } from "./DoorRing";
 import { LogoMark } from "./LogoMark";
+import { siteHref } from "../../routes/host";
 
 /**
  * Gece kapısı (DESIGN-CONSOLE §8.1): dark in every theme. Only two focusable things: back to the site and the motion
@@ -29,7 +30,7 @@ export function NightDoor() {
         <p className="pc-door__sub">{t("door.sub")}</p>
       </div>
       <div className="pc-door__foot">
-        <a className="pc-door__back" href="/">
+        <a className="pc-door__back" href={siteHref("/")}>
           <ArrowLeft size={16} aria-hidden="true" />
           <span>{t("door.backToSite")}</span>
         </a>

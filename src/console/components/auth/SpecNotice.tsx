@@ -4,6 +4,7 @@ import { PATHS } from "../../routes/paths";
 import { ConsoleLink } from "../../routes/Redirect";
 import { Notice } from "../ui/Notice";
 import type { NoticeSpec } from "./notices";
+import { siteHref } from "../../routes/host";
 
 /** Renders a `NoticeSpec` with its optional action link. */
 export function SpecNotice({ spec }: { spec: NoticeSpec }) {
@@ -14,7 +15,7 @@ export function SpecNotice({ spec }: { spec: NoticeSpec }) {
         {t("notice.resetCta")}
       </ConsoleLink>
     ) : spec.action === "getApp" ? (
-      <a className="pc-link" href={APP_STORE_URL || ROUTES.home}>
+      <a className="pc-link" href={APP_STORE_URL || siteHref(ROUTES.home)}>
         {t("notice.getApp")}
       </a>
     ) : undefined;
