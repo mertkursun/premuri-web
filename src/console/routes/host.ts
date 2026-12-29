@@ -5,8 +5,8 @@ import { SITE_URL } from "../../config/site";
  */
 export const CONSOLE_HOST = "console.premuri.app";
 export const SITE_HOSTS: readonly string[] = ["premuri.app", "www.premuri.app"];
-/** Turn on only once the console host is live: the site then sends `/console/*` there. */
-export const IS_CONSOLE_HOST_LIVE = false;
+/** The console host is live: the site sends `/console/*` there. */
+export const IS_CONSOLE_HOST_LIVE = true;
 
 const PREFIX = "/console";
 
