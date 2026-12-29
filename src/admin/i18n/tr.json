@@ -1163,6 +1163,12 @@
     "without": {
       "title": "Teklifi olmayan ürünler",
       "id": "Ürün kimliği"
+    },
+    "purpose": {
+      "welcome": "“Premuri'yi öner” hediyesi: davetle gelen yeni kişiye verilir.",
+      "inviterNew": "“Premuri'yi öner” hediyesi: davet eden ama aktif aboneliği olmayan kişiye verilir, {{order}}. sıradaki teklif. Aynı kişi bir tekliften bir kez yararlanabildiği için birden çok teklif var.",
+      "inviterActive": "“Premuri'yi öner” hediyesi: davet eden ve {{product}} abonesi olan kişiye verilir, {{order}}. sıradaki teklif. Aynı kişi bir tekliften bir kez yararlanabildiği için birden çok teklif var.",
+      "pool": "Kampanya için bundan kod üretmeyin; ayrı bir teklif açın."
     }
   }
 }

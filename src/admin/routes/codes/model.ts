@@ -23,3 +23,13 @@ export function parseCount(value: string): number | null {
   const count = /^\d{1,5}$/.test(value.trim()) ? Number(value) : 0;
   return count >= 1 && count <= MAX_CODES ? count : null;
 }
+
+export type OfferPurpose = { kind: "welcome" | "inviterNew" | "inviterActive"; order: number };
+
+/** Offers of the "recommend Premuri" gift pool, told apart by the name they were given in App Store Connect. */
+export function offerPurpose(name: string): OfferPurpose | null {
+  if (name === "ref_welcome") return { kind: "welcome", order: 1 };
+  const match = /^ref_(new|act_(?:plus|pro)[my])_(\d+)$/.exec(name);
+  if (!match) return null;
+  return { kind: match[1] === "new" ? "inviterNew" : "inviterActive", order: Number(match[2]) };
+}
