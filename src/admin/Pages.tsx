@@ -1,3 +1,4 @@
+import { StoreCodesPage } from "./routes/codes/StoreCodesPage";
 import { CostsPage } from "./routes/costs/CostsPage";
 import { FlagsPage } from "./routes/flags/FlagsPage";
 import { GrowthPage } from "./routes/growth/GrowthPage";
@@ -45,6 +46,7 @@ function pageFor(path: string, query: URLSearchParams, call: AdminCall) {
   }
   if (path === "/kampanyalar") return { title: "campaigns.title", section: "/kampanyalar", view: <CampaignListPage call={call} /> };
   if (path === "/abonelikler") return { title: "subs.title", section: "/abonelikler", view: <SubscriptionsPage call={call} /> };
+  if (path === "/kodlar") return { title: "codes.title", section: "/kodlar", view: <StoreCodesPage call={call} /> };
   if (path === "/bekleyen") return { title: "pending.title", section: "/bekleyen", view: <PendingPage call={call} /> };
   if (path === "/sistem") return { title: "system.title", section: "/sistem", view: <SystemPage call={call} /> };
   if (path === "/maliyet") return { title: "costs.title", section: "/maliyet", view: <CostsPage call={call} /> };

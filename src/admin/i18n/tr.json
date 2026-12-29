@@ -124,7 +124,12 @@
       "TOO_MANY_CODE_ATTEMPTS": "Kod çok kez yanlış girildi; işlem iptal edildi. Yeniden planlayın.",
       "NOT_CONFIRMABLE": "Bu işlem şu an kod beklemiyor.",
       "CONFIRM_NAME_MISMATCH": "Yazdığınız ad kurumunkiyle aynı değil. Sayfayı yenileyip yeniden deneyin.",
-      "ORG_BUSY": "Kurumun kayıtları şu an kullanılıyor. Biraz sonra yeniden deneyin."
+      "ORG_BUSY": "Kurumun kayıtları şu an kullanılıyor. Biraz sonra yeniden deneyin.",
+      "ASC_NOT_CONFIGURED": "App Store Connect anahtarı henüz tanımlı değil.",
+      "ASC_UNAUTHORIZED": "App Store Connect anahtarı kabul edilmedi ya da yetkisi yetmiyor.",
+      "ASC_REFUSED": "Apple isteği kabul etmedi. Kod daha önce kullanılmış, sayı ya da tarih sınır dışında olabilir.",
+      "ASC_UNREACHABLE": "App Store Connect şu an yanıt vermiyor. Biraz sonra yeniden deneyin.",
+      "CODES_ALREADY_DOWNLOADED": "Bu kod dosyası daha önce indirilmiş."
     },
     "rate": "Çok fazla deneme yapıldı. Biraz bekleyin."
   },
@@ -151,7 +156,8 @@
     "versions": "Sürümler",
     "collapse": "Menüyü daralt",
     "expand": "Menüyü genişlet",
-    "close": "Menüyü kapat"
+    "close": "Menüyü kapat",
+    "storeCodes": "Mağaza kodları"
   },
   "confirm": {
     "phrase": "Onaylamak için {{phrase}} yazın",
@@ -1090,5 +1096,61 @@
     "running": "sürüyor",
     "table": "Tablo olarak göster",
     "when": "Dönem"
+  },
+  "codes": {
+    "title": "Mağaza kodları",
+    "lead": "Teklifin kendisi (fiyat ve süre) App Store Connect'te açılır; burada o teklif için kod üretilir. Yeni kodların kullanılabilmesi bir saat kadar sürebilir.",
+    "notConfigured": "App Store Connect anahtarı tanımlanınca teklifler burada görünür.",
+    "empty": "Henüz teklif yok. App Store Connect'te abonelik için bir teklif kodu teklifi açın.",
+    "active": "Açık",
+    "passive": "Kapalı",
+    "create": "Üret",
+    "code": "Kod",
+    "codeHint": "Yalnız harf ve rakam, en az 3 karakter.",
+    "count": "Adet",
+    "countHint": "1 ile 25.000 arasında.",
+    "expiry": "Son kullanım",
+    "expiryOptional": "Son kullanım (isteğe bağlı)",
+    "expiryHint": "Apple en çok altı ay sonrasını kabul eder.",
+    "environment": "Ortam",
+    "env": {
+      "PRODUCTION": "Canlı",
+      "SANDBOX": "Deneme"
+    },
+    "state": "Durum",
+    "created": "Üretildi",
+    "file": "Dosya",
+    "downloaded": "İndirildi",
+    "total": "toplam {{count}} kod",
+    "customList": "Özel kodlar",
+    "batchList": "Tek kullanımlık kod grupları",
+    "custom": {
+      "title": "Özel kod",
+      "text": "“{{offer}}” teklifi için herkesin aynı metni yazdığı bir kod üretilir."
+    },
+    "batch": {
+      "title": "Tek kullanımlık kodlar",
+      "text": "“{{offer}}” teklifi için her biri bir kez kullanılan kodlar üretilir."
+    },
+    "download": {
+      "title": "Kodları indir",
+      "action": "İndir",
+      "text": "{{count}} kod bir dosya olarak inecek. Panel bu dosyayı yalnız bir kez verir. Kodlar para gibidir; güvenli saklayın."
+    },
+    "mode": {
+      "FREE_TRIAL": "Ücretsiz",
+      "PAY_AS_YOU_GO": "Dönemlik indirim",
+      "PAY_UP_FRONT": "Peşin indirim"
+    },
+    "duration": {
+      "THREE_DAYS": "3 gün",
+      "ONE_WEEK": "1 hafta",
+      "TWO_WEEKS": "2 hafta",
+      "ONE_MONTH": "1 ay",
+      "TWO_MONTHS": "2 ay",
+      "THREE_MONTHS": "3 ay",
+      "SIX_MONTHS": "6 ay",
+      "ONE_YEAR": "1 yıl"
+    }
   }
 }

@@ -34,6 +34,7 @@ const SHARED = new Set([
   "console/hooks/useRailTip",
   "console/hooks/useTheme",
   "console/lib/breakpoints",
+  "console/lib/download",
   "console/motion",
   "hooks/useMedia",
 ]);

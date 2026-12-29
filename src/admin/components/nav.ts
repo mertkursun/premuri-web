@@ -1,4 +1,4 @@
-import { Activity, Building2, Clock, Coins, CreditCard, FileCheck, Inbox, LayoutDashboard, Megaphone, ReceiptText, ScrollText, Smartphone, ToggleLeft, TrendingUp, UserSearch, type LucideIcon } from "lucide-react";
+import { Activity, Building2, Clock, Coins, CreditCard, FileCheck, Inbox, LayoutDashboard, Megaphone, ReceiptText, ScrollText, Smartphone, Ticket, ToggleLeft, TrendingUp, UserSearch, type LucideIcon } from "lucide-react";
 
 interface NavItem { href: string; label: string; icon: LucideIcon }
 interface NavGroup { heading: string; items: readonly NavItem[] }
@@ -20,6 +20,7 @@ export const NAV: readonly NavGroup[] = [
     items: [
       { href: "/kullanicilar", label: "nav.users", icon: UserSearch },
       { href: "/abonelikler", label: "nav.subs", icon: CreditCard },
+      { href: "/kodlar", label: "nav.storeCodes", icon: Ticket },
       { href: "/bekleyen", label: "nav.pending", icon: Clock },
       { href: "/kampanyalar", label: "nav.campaigns", icon: Megaphone },
     ],
