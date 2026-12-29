@@ -34,7 +34,7 @@ export function CreateCodeDialog({ call, offer, kind, onClose }: CreateCodeDialo
     save.mutate({ action, input, reason }, { onSuccess: onClose });
   };
   return (
-    <ConfirmDialog title={t(`codes.${kind}.title`)} description={t(`codes.${kind}.text`, { offer: offer.name })} confirmLabel={t("codes.create")}
+    <ConfirmDialog title={t(`codes.${kind}.title`)} description={t(`codes.${kind}.text`, { offer: offer.name })} confirmLabel={t("codes.create")} tone="primary"
       isValid={isValid} isBusy={save.isPending} onConfirm={confirm} onClose={onClose}>
       {isCustom ? (
         <TextField id="code-text" label={t("codes.code")} hint={t("codes.codeHint")} value={code} autoComplete="off" spellCheck={false}

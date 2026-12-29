@@ -1099,9 +1099,9 @@
   },
   "codes": {
     "title": "Mağaza kodları",
-    "lead": "Teklifin kendisi (fiyat ve süre) App Store Connect'te açılır; burada o teklif için kod üretilir. Yeni kodların kullanılabilmesi bir saat kadar sürebilir.",
+    "lead": "Teklifin fiyatı ve süresi App Store Connect'te belirlenir, burada o teklif için kod üretilir. Yeni kodun çalışması bir saati bulabilir.",
     "notConfigured": "App Store Connect anahtarı tanımlanınca teklifler burada görünür.",
-    "empty": "Henüz teklif yok. App Store Connect'te abonelik için bir teklif kodu teklifi açın.",
+    "empty": "Henüz teklif yok",
     "active": "Açık",
     "passive": "Kapalı",
     "create": "Üret",
@@ -1121,16 +1121,17 @@
     "created": "Üretildi",
     "file": "Dosya",
     "downloaded": "İndirildi",
-    "total": "toplam {{count}} kod",
     "customList": "Özel kodlar",
     "batchList": "Tek kullanımlık kod grupları",
     "custom": {
-      "title": "Özel kod",
-      "text": "“{{offer}}” teklifi için herkesin aynı metni yazdığı bir kod üretilir."
+      "title": "Özel kod üret",
+      "text": "“{{offer}}” teklifi için herkesin aynı metni yazdığı bir kod üretilir.",
+      "action": "Özel kod"
     },
     "batch": {
-      "title": "Tek kullanımlık kodlar",
-      "text": "“{{offer}}” teklifi için her biri bir kez kullanılan kodlar üretilir."
+      "title": "Tek kullanımlık kod üret",
+      "text": "“{{offer}}” teklifi için her biri bir kez kullanılan kodlar üretilir.",
+      "action": "Tek kullanımlık kod"
     },
     "download": {
       "title": "Kodları indir",
@@ -1151,6 +1152,17 @@
       "THREE_MONTHS": "3 ay",
       "SIX_MONTHS": "6 ay",
       "ONE_YEAR": "1 yıl"
+    },
+    "emptyBody": "Önce App Store Connect'te bir aboneliğe teklif kodu açın: Abonelikler › ürün › Teklif Kodları. Teklif açılınca burada görünür ve kodlarını buradan üretirsiniz.",
+    "openStore": "App Store Connect'i aç",
+    "product": "Ürün",
+    "benefit": "Müşteri ne alır",
+    "totalLabel": "Üretilen kod",
+    "noExpiry": "Süresiz",
+    "none": "Bu teklif için henüz kod üretilmedi.",
+    "without": {
+      "title": "Teklifi olmayan ürünler",
+      "id": "Ürün kimliği"
     }
   }
 }

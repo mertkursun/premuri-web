@@ -20,7 +20,7 @@ export function DownloadDialog({ call, batch, onClose }: { call: AdminCall; batc
     });
   return (
     <ConfirmDialog title={t("codes.download.title")} description={t("codes.download.text", { count: batch.count })}
-      confirmLabel={t("codes.download.action")} isBusy={save.isPending} onConfirm={confirm} onClose={onClose}>
+      confirmLabel={t("codes.download.action")} tone="primary" isBusy={save.isPending} onConfirm={confirm} onClose={onClose}>
       {save.error ? <Notice tone="error">{t(errorKey(save.error))}</Notice> : null}
     </ConfirmDialog>
   );

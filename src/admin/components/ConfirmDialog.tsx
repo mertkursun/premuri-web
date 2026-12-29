@@ -16,13 +16,15 @@ interface ConfirmDialogProps {
   /** False keeps the action off while those fields are incomplete. */
   isValid?: boolean;
   confirmLabel: string;
+  /** Red is for what takes something away; making something new is not. */
+  tone?: "danger" | "primary";
   isBusy?: boolean;
   onConfirm: (reason: string) => void;
   onClose: () => void;
 }
 
 /** A reason, and a typed confirmation where asked, for actions that change something (PRD §7). */
-export function ConfirmDialog({ title, description, phrase, children, isValid = true, confirmLabel, isBusy = false, onConfirm, onClose }: ConfirmDialogProps) {
+export function ConfirmDialog({ title, description, phrase, children, isValid = true, confirmLabel, tone = "danger", isBusy = false, onConfirm, onClose }: ConfirmDialogProps) {
   const { t } = useTranslation();
   const [typed, setTyped] = useState("");
   const [reason, setReason] = useState("");
@@ -42,7 +44,7 @@ export function ConfirmDialog({ title, description, phrase, children, isValid = 
         )}
         <div className="pc-dialog__actions">
           <Button variant="ghost" onClick={onClose} disabled={isBusy}>{t("common.cancel")}</Button>
-          <Button type="submit" variant="danger" disabled={!isReady} isLoading={isBusy}>{confirmLabel}</Button>
+          <Button type="submit" variant={tone} disabled={!isReady} isLoading={isBusy}>{confirmLabel}</Button>
         </div>
       </form>
     </Dialog>

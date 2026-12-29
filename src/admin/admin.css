@@ -60,3 +60,11 @@ a.pc-kpi .pc-kpi__label { white-space: normal; }
 .pc-trend__tip b { color: var(--pc-text); font-size: 0.9375rem; }
 .pc-trend-table summary { inline-size: fit-content; color: var(--pc-muted); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
 .pc-trend-table[open] summary { margin-bottom: 12px; }
+
+/* Store codes (routes/codes). */
+.pc-storecodes__lead { max-width: 75ch; margin: 0; color: var(--pc-muted); }
+.pc-storecodes__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pc-storecodes__title { margin: 0; font-size: 0.9375rem; line-height: 1.33; }
+.pc-storecodes__title + .pc-table-scroll { margin-top: -4px; }
+.pc-storecodes__empty { max-width: none; }
+.pc-storecode { font-weight: 600; letter-spacing: 0.04em; }

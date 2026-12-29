@@ -15,14 +15,17 @@ export function useAdminAction<T = unknown>(call: AdminCall) {
   });
 }
 
-/** A deletion: the page of what is gone is left first, then every list is read again. */
+/**
+ * A deletion: the page of what is gone is left, and every list is read again when it is next opened. Reading at
+ * once would ask for the deleted record too, since its page is still on screen at that moment.
+ */
 export function useAdminRemoval(call: AdminCall, next: string) {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (request: AdminRequest) => call(request),
     onSuccess: () => {
       navigate(next);
-      return client.invalidateQueries();
+      return client.invalidateQueries({ refetchType: "none" });
     },
   });
 }

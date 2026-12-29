@@ -40,6 +40,20 @@ const REPLIES: Record<string, unknown> = {
     buckets: ["2027-02-01", "2027-02-02", "2027-02-03"],
     series: Object.fromEntries(["users", "orgs", "people", "leads", "trials"].map((kind, i) => [kind, { added: [1, 0, 4 + i], total: [21, 21, 25 + i], previous: 3 }])),
   },
+  "storecodes.list": {
+    isConfigured: true, downloaded: ["b1"],
+    products: [
+      {
+        id: "p1", productId: "premuri_pro_monthly", name: "Pro Aylık",
+        offers: [{
+          id: "o1", name: "Tanıtım", mode: "FREE_TRIAL", duration: "ONE_MONTH", periods: 1, isActive: true, totalCodes: 1500,
+          custom: [{ id: "c1", code: "PREMURI30", count: 1000, expiresOn: null, isActive: true }],
+          batches: ["b1", "b2"].map((id) => ({ id, count: 250, createdAt: "2027-01-02T00:00:00Z", expiresOn: "2027-05-01", environment: "PRODUCTION", isActive: true })),
+        }],
+      },
+      { id: "p2", productId: "premuri_plus_monthly", name: "Plus Aylık", offers: [] },
+    ],
+  },
   "orgs.list": { orgs: [summary, { ...summary, id: "d", name: "Demo Kurum", isDemo: true, orgType: "home_care" }] },
   "orgs.get": detail,
   "orgs.delete_preview": { staff: 1, people: 3, groups: 3, groupsWithFamily: 1, unpaidInvoices: 2 },
@@ -80,6 +94,32 @@ beforeEach(() => {
   };
 });
 afterEach(cleanup);
+
+describe("store codes", () => {
+  it("shows an offer with its codes, and hands a batch out only once", async () => {
+    open("/kodlar");
+    const card = within(await screen.findByRole("region", { name: "Tanıtım" }));
+    expect(card.getByText("1 ay · Ücretsiz")).toBeTruthy();
+    expect(card.getByText("PREMURI30")).toBeTruthy();
+    expect(card.getByText("Süresiz")).toBeTruthy();
+    expect(card.getByText("İndirildi")).toBeTruthy();
+    expect(card.getAllByRole("button", { name: "İndir" })).toHaveLength(1);
+    expect(within(screen.getByRole("region", { name: "Teklifi olmayan ürünler" })).getByText("Plus Aylık")).toBeTruthy();
+  });
+
+  it("makes a custom code for the offer", async () => {
+    open("/kodlar");
+    await screen.findByRole("region", { name: "Tanıtım" });
+    click("Özel kod");
+    type("Kod", "yaz 27");
+    type("Adet", "100");
+    type("Gerekçe", "Kampanya");
+    click("Üret");
+    await waitFor(() => expect(sent("storecodes.create_custom")).toEqual([
+      { action: "storecodes.create_custom", input: { offerId: "o1", code: "YAZ27", count: 100, expiresOn: null }, reason: "Kampanya" },
+    ]));
+  });
+});
 
 describe("overview", () => {
   it("draws the growth of users, then of organisations, and reads another period", async () => {
@@ -171,6 +211,9 @@ describe("organisations", () => {
     expect(sent("orgs.delete")).toEqual([
       { action: "orgs.delete", input: { orgId: ORG, confirmName: "Güneş Bakım" }, reason: "Deneme kurumu" },
     ]);
+    // the page of the deleted organisation must not ask for it again
+    expect(sent("orgs.get")).toHaveLength(1);
+    expect(sent("orgs.delete_preview")).toHaveLength(1);
   });
 
   it("invites the first owner after a confirmation", async () => {
