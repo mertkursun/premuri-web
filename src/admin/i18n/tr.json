@@ -741,7 +741,7 @@
     "send": {
       "title": "Deneme ve onay",
       "test": "Deneme gönder",
-      "testLead": "Deneme, listedeki hesaplara hemen gider ve günlük sınırı kullanmaz. Metni değiştirirseniz yeniden deneme gerekir.",
+      "testLead": "Deneme, listedeki hesaplara hemen gider ve günlük sınırı kullanmaz. Deneme zorunlu değildir; metni telefonda görmek için önerilir.",
       "tested": "Başarılı deneme: {{at}}",
       "notTested": "Bu metinle henüz başarılı deneme yapılmadı.",
       "saveFirst": "Deneme ve onay kayıtlı metin içindir; önce değişiklikleri kaydedin.",

@@ -50,7 +50,7 @@ export function SendSection({ call, campaign, sending, isDirty }: SendSectionPro
   const approve = useAdminAction(call);
   const [isApproving, setApproving] = useState(false);
   const eligible = preview.data?.eligible ?? 0;
-  const canApprove = sending.isEnabled && !isDirty && campaign.testedAt !== null && eligible > 0;
+  const canApprove = sending.isEnabled && !isDirty && eligible > 0;
   const error = test.error ?? approve.error;
 
   return (

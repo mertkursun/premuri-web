@@ -129,11 +129,11 @@ describe("a draft", () => {
     expect(button("Onayla ve gönder").disabled).toBe(true);
   });
 
-  it("cannot be approved without a test", async () => {
+  it("can be approved without a test and still offers one", async () => {
     replies["campaigns.list"] = list({ testedAt: null });
     open(`/kampanyalar/${ID}`);
     await screen.findByText("Hasta rolü");
-    expect(button("Onayla ve gönder").disabled).toBe(true);
+    await waitFor(() => expect(button("Onayla ve gönder").disabled).toBe(false));
     fireEvent.click(button("Deneme gönder"));
     await waitFor(() => expect(sent("campaigns.test")[0]?.input).toEqual({ id: ID }));
   });
