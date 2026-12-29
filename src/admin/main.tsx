@@ -8,6 +8,7 @@ import "../console/styles/auth.css";
 import "../console/styles/shell.css";
 import "../console/styles/data.css";
 import "../console/styles/records.css";
+import "./admin.css";
 import { AdminRoot } from "./AdminRoot";
 
 createRoot(document.getElementById("root")!).render(

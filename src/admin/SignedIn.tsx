@@ -6,8 +6,7 @@ import { Dialog } from "../console/components/ui/Dialog";
 import { TotpForm } from "./auth/TotpForm";
 import type { Admin, LeaveNotice } from "./auth/useGate";
 import { IdleDialog } from "./components/IdleDialog";
-import { Shell } from "./components/Shell";
-import { AuditPage } from "./routes/audit/AuditPage";
+import { Pages } from "./Pages";
 import { createCaller, sendAdmin } from "./services/call";
 
 const IDLE_MS = 15 * 60 * 1000;
@@ -35,8 +34,8 @@ export function SignedIn({ admin, onLeave }: SignedInProps) {
     setAnswer(null);
   };
   return (
-    <Shell title={t("audit.title")} email={admin.email} onSignOut={() => onLeave(null)}>
-      <AuditPage call={call} />
+    <>
+      <Pages call={call} email={admin.email} onSignOut={() => onLeave(null)} />
       {answer ? (
         <Dialog title={t("reauth.title")} onClose={() => close(false)}>
           <p>{t("reauth.lead")}</p>
@@ -44,6 +43,6 @@ export function SignedIn({ admin, onLeave }: SignedInProps) {
         </Dialog>
       ) : null}
       {idle.isWarning ? <IdleDialog secondsLeft={idle.secondsLeft} onKeep={idle.keepAlive} onSignOut={() => onLeave(null)} /> : null}
-    </Shell>
+    </>
   );
 }

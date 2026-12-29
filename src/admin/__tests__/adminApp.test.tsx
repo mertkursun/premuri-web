@@ -75,6 +75,7 @@ describe("the gate", () => {
   });
 
   it("shows the audit log to an admin", async () => {
+    window.history.replaceState(null, "", "/kayit");
     signedIn("aal2");
     const entry = { id: 7, at: "2027-02-14T09:00:00Z", adminEmail: "a@example.test", action: "session.me", phase: "read", targetType: null, targetId: null, reason: null };
     api.mockImplementation((_url: string, init: RequestInit) => {
