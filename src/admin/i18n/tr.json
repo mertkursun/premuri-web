@@ -54,7 +54,7 @@
     "keep": "Oturumu sürdür"
   },
   "notice": {
-    "idle": "15 dakika işlem yapılmadığı için oturum kapatıldı.",
+    "idle": "1 saat işlem yapılmadığı için oturum kapatıldı.",
     "expired": "Oturumun süresi doldu. Yeniden giriş yapın."
   },
   "closed": {

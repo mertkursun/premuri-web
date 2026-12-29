@@ -9,7 +9,7 @@ import { IdleDialog } from "./components/IdleDialog";
 import { Pages } from "./Pages";
 import { createCaller, sendAdmin } from "./services/call";
 
-const IDLE_MS = 15 * 60 * 1000;
+const IDLE_MS = 60 * 60 * 1000;
 
 interface SignedInProps {
   admin: Admin;
