@@ -68,3 +68,6 @@ a.pc-kpi .pc-kpi__label { white-space: normal; }
 .pc-storecodes__title + .pc-table-scroll { margin-top: -4px; }
 .pc-storecodes__empty { max-width: none; }
 .pc-storecode { font-weight: 600; letter-spacing: 0.04em; }
+
+/* The end of the user list; reaching it reads the next page. */
+.pc-userlist__more { position: sticky; left: 0; display: flex; justify-content: center; padding: 12px; }

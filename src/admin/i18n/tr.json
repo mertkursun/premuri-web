@@ -143,7 +143,7 @@
     "leads": "Başvurular",
     "billing": "Tahsilat",
     "individual": "Bireysel kullanıcılar",
-    "users": "Kullanıcı ara",
+    "users": "Kullanıcılar",
     "subs": "Abonelikler",
     "pending": "Bekleyen işlemler",
     "campaigns": "Kampanyalar",
@@ -464,12 +464,29 @@
     }
   },
   "users": {
-    "title": "Kullanıcı ara",
-    "lead": "Yalnız tam e-posta adresi ya da hesap kimliğiyle aranır. Her arama kayda geçer.",
-    "query": "E-posta ya da hesap kimliği",
-    "search": "Ara",
-    "invalid": "Tam bir e-posta adresi ya da hesap kimliği yazın.",
-    "none": "Bu bilgiyle bir hesap bulunamadı."
+    "title": "Kullanıcılar",
+    "query": "Ad ya da e-posta ara",
+    "none": "Bu aramaya uyan hesap yok.",
+    "shown": "{{total}} hesaptan {{shown}} tanesi gösteriliyor",
+    "more": "Daha fazla göster",
+    "col": {
+      "name": "Kullanıcı",
+      "plan": "Plan",
+      "kind": "Hesap türü",
+      "seen": "Son görülme",
+      "created": "Kayıt"
+    },
+    "tier": {
+      "free": "Ücretsiz",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "kind": {
+      "individual": "Bireysel",
+      "isAdmin": "Yönetici",
+      "isStaff": "Kurum personeli",
+      "isDemo": "Demo"
+    }
   },
   "user": {
     "title": "Kullanıcı",

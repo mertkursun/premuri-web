@@ -1,3 +1,19 @@
+export interface UserRow {
+  userId: string;
+  fullName: string | null;
+  email: string | null;
+  createdAt: string;
+  lastSeenAt: string | null;
+  tier: string;
+  isAdmin: boolean;
+  isDemo: boolean;
+  isStaff: boolean;
+}
+
+export interface UserCursor { at: string; id: string }
+/** `total` comes with the first page only. */
+export interface UserPage { rows: UserRow[]; next: UserCursor | null; total: number | null }
+
 export interface UserCard {
   userId: string;
   fullName: string | null;

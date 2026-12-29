@@ -12,10 +12,12 @@ interface TableProps<T> {
   columns: readonly Column<T>[];
   rows: readonly T[];
   rowKey: (row: T) => string;
+  /** Shown after the last row, inside the part that scrolls. */
+  end?: ReactNode;
 }
 
 /** The console's table; the first column names the row. */
-export function Table<T>({ caption, columns, rows, rowKey }: TableProps<T>) {
+export function Table<T>({ caption, columns, rows, rowKey, end }: TableProps<T>) {
   return (
     <div className="pc-table-scroll">
       <table className="pc-table">
@@ -36,6 +38,7 @@ export function Table<T>({ caption, columns, rows, rowKey }: TableProps<T>) {
           ))}
         </tbody>
       </table>
+      {end}
     </div>
   );
 }

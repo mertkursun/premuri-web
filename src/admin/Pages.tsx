@@ -20,7 +20,7 @@ import { OverviewPage } from "./routes/overview/OverviewPage";
 import { PendingPage } from "./routes/pending/PendingPage";
 import { SubscriptionsPage } from "./routes/subscriptions/SubscriptionsPage";
 import { UserDetail } from "./routes/users/UserDetail";
-import { UserSearch } from "./routes/users/UserSearch";
+import { UserList } from "./routes/users/UserList";
 import type { AdminCall } from "./services/call";
 
 interface PagesProps {
@@ -38,7 +38,7 @@ function pageFor(path: string, query: URLSearchParams, call: AdminCall) {
   if (path === "/tahsilat") return { title: "billing.title", section: "/tahsilat", view: <BillingPage call={call} query={query} /> };
   const userId = /^\/kullanicilar\/([0-9a-f-]{36})$/i.exec(path)?.[1];
   if (userId) return { title: "user.title", section: "/kullanicilar", view: <UserDetail key={userId} call={call} userId={userId} /> };
-  if (path === "/kullanicilar") return { title: "users.title", section: "/kullanicilar", view: <UserSearch call={call} /> };
+  if (path === "/kullanicilar") return { title: "users.title", section: "/kullanicilar", view: <UserList call={call} /> };
   const campaignId = /^\/kampanyalar\/([0-9a-f-]{36}|yeni)$/i.exec(path)?.[1];
   if (campaignId) {
     const id = campaignId === "yeni" ? null : campaignId;

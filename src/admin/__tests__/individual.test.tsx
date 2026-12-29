@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { adminI18n } from "../i18n";
@@ -66,27 +66,67 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-describe("finding a user", () => {
-  it("searches by exact e-mail and opens the card", async () => {
+const row = (n: number) => ({
+  userId: USER.replace(/.{2}$/, String(n).padStart(2, "0")), fullName: n === 2 ? null : `Kişi ${n}`, email: `kisi${n}@example.test`,
+  createdAt: "2027-01-01T00:00:00Z", lastSeenAt: null, tier: n === 1 ? "pro" : "free", isAdmin: false, isDemo: false, isStaff: n === 3,
+});
+const cursor = { at: "2027-01-01T00:00:00.123456+00:00", id: USER };
+
+describe("the list of users", () => {
+  it("reads 20 more from where the last page ended, also when the end comes near", async () => {
+    let reach: () => void = () => undefined;
+    const roots: unknown[] = [];
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(notify: (entries: { isIntersecting: boolean }[]) => void, options: { root: unknown }) { roots.push(options.root); reach = () => notify([{ isIntersecting: true }]); }
+      observe() {}
+      disconnect() {}
+    });
+    replies["users.list"] = { rows: [row(1), row(2), row(3)], next: cursor, total: 5 };
     open("/kullanicilar");
-    type("E-posta ya da hesap kimliği", "ayşe");
-    click("Ara");
-    expect(screen.getByText("Tam bir e-posta adresi ya da hesap kimliği yazın.")).toBeTruthy();
-    expect(sent("users.find")).toHaveLength(0);
-    type("E-posta ya da hesap kimliği", " ayse@example.test ");
-    click("Ara");
-    await screen.findByRole("heading", { name: "Ayşe Yılmaz" });
-    expect(sent("users.find")[0].input).toEqual({ email: "ayse@example.test" });
+    await screen.findByText("Kişi 1");
+    expect(screen.getByText("Adsız hesap")).toBeTruthy();
+    expect(screen.getByText("Kurum personeli")).toBeTruthy();
+    expect(screen.getByRole("status").textContent).toBe("5 hesaptan 3 tanesi gösteriliyor");
+    const box = document.querySelector(".pc-table-scroll");
+    expect(box?.contains(screen.getByRole("button", { name: "Daha fazla göster" }))).toBe(true);
+    expect(roots.at(-1)).toBe(box);
+    replies["users.list"] = { rows: [row(4), row(5)], next: null, total: null };
+    act(() => reach());
+    await screen.findByText("Kişi 5");
+    expect(screen.getByRole("status").textContent).toBe("5 hesaptan 5 tanesi gösteriliyor");
+    expect(screen.queryByRole("button", { name: "Daha fazla göster" })).toBeNull();
+    expect(sent("users.list").map(({ input }) => input)).toEqual([
+      { search: null, afterAt: null, afterId: null },
+      { search: null, afterAt: cursor.at, afterId: cursor.id },
+    ]);
+    vi.unstubAllGlobals();
   });
 
-  it("says when nobody matches", async () => {
-    replies["users.find"] = { userId: null };
+  it("searches once the typing stops, and says when nobody matches", async () => {
+    replies["users.list"] = { rows: [row(1)], next: null, total: 1 };
     open("/kullanicilar");
-    type("E-posta ya da hesap kimliği", "yok@example.test");
-    click("Ara");
-    await screen.findByText("Bu bilgiyle bir hesap bulunamadı.");
+    await screen.findByText("Kişi 1");
+    replies["users.list"] = { rows: [], next: null, total: 0 };
+    for (const value of ["y", "yo", "yok "]) type("Ad ya da e-posta ara", value);
+    await screen.findByText("Bu aramaya uyan hesap yok.");
+    expect(sent("users.list").map(({ input }) => (input as { search: string | null }).search)).toEqual([null, "yok"]);
   });
 
+  it("keeps the rows when a further page fails, and asks again on demand", async () => {
+    replies["users.list"] = { rows: [row(1)], next: cursor, total: 2 };
+    open("/kullanicilar");
+    await screen.findByText("Kişi 1");
+    replies["users.list"] = new AdminApiError("INTERNAL");
+    click("Daha fazla göster");
+    const retry = await screen.findByRole("button", { name: "Yeniden dene" });
+    expect(screen.getByText("Kişi 1")).toBeTruthy();
+    replies["users.list"] = { rows: [row(3)], next: null, total: null };
+    fireEvent.click(retry);
+    await screen.findByText("Kişi 3");
+  });
+});
+
+describe("a user's card", () => {
   it("shows the server's refusal with a retry", async () => {
     replies["users.card"] = new AdminApiError("NOT_FOUND");
     open(`/kullanicilar/${USER}`);
