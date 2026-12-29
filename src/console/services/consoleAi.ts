@@ -10,6 +10,7 @@ export const AI_CONSENT_VERSION = "1";
 export const AI_ERROR_CODES = [
   "CONSOLE_AI_OFF", "CONSOLE_AI_FEATURE_OFF", "CONSOLE_AI_HEALTH_OFF", "ORG_DEMO_READ_ONLY", "ORG_CONTRACT_INACTIVE",
   "CONSOLE_AI_QUOTA", "CONSOLE_AI_RATE", "CONSOLE_AI_FAILED", "CONSOLE_AI_MISMATCH", "CONSOLE_AI_EMPTY", "AI_CONSENT_REQUIRED", "NOT_ALLOWED",
+  "CONSOLE_AI_TOO_LONG", "FAMILY_NOT_ALLOWED", "ORG_CONSENT_REQUIRED", "HEALTH_TEXT_CONSENT_REQUIRED", "NOT_FOUND",
 ] as const;
 export type AiErrorCode = (typeof AI_ERROR_CODES)[number];
 const SUMMARY_TIMEOUT_MS = 30_000;
@@ -20,6 +21,8 @@ export interface AiState {
   ai: "ok" | AiErrorCode;
   isAiEnabled: boolean;
   isDemo: boolean;
+  /** Wave 4: features that send health text are released for this organisation. */
+  isHealthOn: boolean;
   used: number;
   limit: number;
   dailyLimit: number;
@@ -34,6 +37,7 @@ function parseState(data: unknown): AiState | null {
     ai,
     isAiEnabled: data.ai_enabled === true,
     isDemo: data.demo === true,
+    isHealthOn: data.health === true,
     used: num(data.used) ?? 0,
     limit: num(data.limit) ?? 0,
     dailyLimit: num(data.daily_limit) ?? 0,

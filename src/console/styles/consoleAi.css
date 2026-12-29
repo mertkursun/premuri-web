@@ -113,3 +113,39 @@
 /* Alerts page narrowed by a briefing line. */
 .pc-alertfilter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .pc-alertfilter > div { min-width: 0; }
+
+/* Wave 4: handover summary, family message, translated notes. */
+.pc-ai-entry__reason { flex-basis: 100%; }
+.pc-handsum { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; padding: 16px; overflow-wrap: anywhere; }
+.pc-handsum__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pc-handsum__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pc-handsum__line { display: grid; justify-items: start; gap: 4px; }
+.pc-handsum__who { font-weight: 600; }
+.pc-handsum__sources { display: grid; gap: 8px; justify-self: stretch; }
+.pc-handsum__source { display: grid; justify-items: start; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--pc-surface-raised); }
+.pc-handsum__text, .pc-translate__box p:last-child { white-space: pre-line; }
+.pc-translate { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 4px; }
+.pc-translate__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0; border: 0; background: none; font: inherit; font-size: 0.875rem; cursor: pointer; }
+.pc-translate__btn[aria-disabled="true"] { cursor: default; color: var(--pc-muted); }
+.pc-translate__status { display: grid; gap: 4px; justify-self: stretch; }
+.pc-translate__box { display: grid; gap: 4px; padding: 10px 12px; border-radius: 10px; background: var(--pc-primary-soft); }
+.pc-translate__box .pc-caption { color: var(--pc-text); }
+.pc-dialog:has(.pc-family) { width: min(920px, calc(100vw - 24px)); max-width: none; }
+.pc-family { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.pc-family__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 20px; align-items: start; }
+.pc-family__side, .pc-family__main, .pc-family__send { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.pc-family__facts { display: grid; gap: 6px; margin: 6px 0 0; padding-inline-start: 18px; font-size: 0.875rem; }
+.pc-family__text { width: 100%; resize: vertical; }
+.pc-family__meta { display: flex; justify-content: space-between; gap: 12px; }
+.pc-family__meta [data-over] { font-weight: 700; }
+.pc-family__discard { display: grid; gap: 8px; }
+@media (max-width: 720px) {
+  .pc-family__cols { grid-template-columns: minmax(0, 1fr); }
+  /* One flow, so the actions stay in reach while the facts and the text scroll. 24px is the dialog's padding. */
+  .pc-family__main, .pc-family__send { display: contents; }
+  .pc-family__send .pc-actions { position: sticky; bottom: -24px; padding-block: 8px; background: var(--pc-surface); }
+}
+@media (pointer: coarse), (max-width: 720px) {
+  .pc-translate__btn, .pc-handsum__line .pc-aidraft__chip, .pc-handsum__source :is(.pc-link), .pc-family__meta .pc-link, .pc-ai-entry { min-height: 44px; }
+}
+@media print { .pc-translate { display: none !important; } }

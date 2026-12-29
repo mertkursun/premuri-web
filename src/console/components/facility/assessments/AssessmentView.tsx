@@ -12,6 +12,7 @@ import { Notice } from "../../ui/Notice";
 import { LoadError, LoadingState, OrgErrorNotice } from "../../ui/states";
 import { Tag } from "../../ui/Tag";
 import { ScoreDisclaimer } from "./RightsNotice";
+import { TranslateNote } from "../../ai/TranslateNote";
 
 /** The server's total and label, as two short lines. */
 export function ScoreLines({ total, max, band }: { total: number; max: number; band: string | null }) {
@@ -83,6 +84,7 @@ function Body({ item }: { item: AssessmentDetail }) {
       </ul>
       <ScoreLines total={item.totalScore} max={item.form.maxScore} band={item.bandLabel} />
       {item.note ? <p className="pc-g2-card__body">{t("facility.g2bAssess.view.note", { note: item.note })}</p> : null}
+      {item.isVoided ? null : <TranslateNote source="assessment" id={item.id} text={item.note} />}
       <ScoreDisclaimer />
     </>
   );

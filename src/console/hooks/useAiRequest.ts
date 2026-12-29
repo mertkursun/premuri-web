@@ -6,7 +6,7 @@ import { aiStateKey } from "./useConsoleAi";
 import { useOrgScope } from "./useOrgScope";
 
 /** Opens the permission dialog; `then` runs once the person has allowed. */
-export type AskConsent = (then: () => void) => void;
+export type AskConsent = (then: () => void, code?: AiErrorCode) => void;
 
 /**
  * One free question: the person's permission first, then one request at a time. The answer lives only in the panel's
@@ -43,7 +43,7 @@ export function useAiRequest<T>(askConsent: AskConsent) {
     setIsWorking(false);
     if (mine !== generation.current) return;
     if (result.ok) setData(result.data);
-    else if (result.code === "AI_CONSENT_REQUIRED") askConsent(() => void run(call, true));
+    else if (result.code === "AI_CONSENT_REQUIRED" || result.code === "HEALTH_TEXT_CONSENT_REQUIRED") askConsent(() => void run(call, true), result.code);
     else setError(result.code);
   };
   const reset = useCallback(() => {

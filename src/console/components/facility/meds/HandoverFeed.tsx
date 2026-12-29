@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useOrgScope } from "../../../hooks/useOrgScope";
 import { isOpen, sortNotes } from "../../../lib/facility/mar";
 import type { Handover, HandoverAuto } from "../../../types/facilityMeds";
+import { TranslateNote } from "../../ai/TranslateNote";
 import { Tag } from "../../ui/Tag";
 
 /** The notes of a unit's handover as cards, open tasks first. Read only. */
@@ -25,6 +26,8 @@ export function HandoverFeed({ handover }: { handover: Handover }) {
           </div>
           {note.residentName ? <p className="pc-handover__who">{note.residentName}</p> : null}
           <p className="pc-handover__body">{note.body}</p>
+          {/* A note about no one person is never read by the model (CONSOLE-AI-CONTRACT §18). */}
+          {note.residentName ? <TranslateNote source="handover" id={note.id} text={note.body} /> : null}
           <p className="pc-caption">{note.authorName ?? t("facility.meds.unknownPerson")}</p>
         </li>
       ))}

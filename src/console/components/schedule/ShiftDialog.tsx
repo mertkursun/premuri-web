@@ -18,6 +18,7 @@ import { Dialog } from "../ui/Dialog";
 import { Notice } from "../ui/Notice";
 import { SelectField } from "../ui/SelectField";
 import { TextField } from "../ui/TextField";
+import { TranslateNote } from "../ai/TranslateNote";
 
 interface ShiftDialogProps {
   data: ScheduleData;
@@ -129,6 +130,7 @@ export function ShiftDialog({ data, text, today, initial, original, onSaved, onC
           </p>
         ) : null}
         <TextField id="shift-note" label={t("schedule.note")} value={draft.note} maxLength={NOTE_MAX} autoComplete="off" hint={t("schedule.noteHint")} error={errorOf("note")} onChange={(event) => change({ note: event.target.value })} />
+        {original ? <TranslateNote source="shift" id={original.id} text={original.note} /> : null}
         {failure}
         <div className="pc-dialog__actions">
           {original ? <Button className="pc-push" variant="danger-outline" disabled={action.isPending} onClick={() => setIsCancelling(true)}>{t("schedule.cancelShift")}</Button> : null}

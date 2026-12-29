@@ -9,6 +9,7 @@ import { ContactsCard } from "../../components/patient/ContactsCard";
 import { DosePanel } from "../../components/patient/DosePanel";
 import { EditPatientDialog } from "../../components/patient/EditPatientDialog";
 import { FamilyInvitePanel } from "../../components/patient/FamilyInvitePanel";
+import { PatientAiActions } from "../../components/patient/PatientAiActions";
 import { TeamCard } from "../../components/patient/TeamCard";
 import { AssignmentHistory } from "../../components/staff/AssignmentHistory";
 import { Button } from "../../components/ui/Button";
@@ -71,6 +72,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
             ) : null}
             {hasAccess ? (
               <>
+                <PatientAiActions orgPatientId={record.id} name={record.displayName} canAddContact={hasOrgContacts && canEdit} />
                 <ConsoleLink className="pc-btn pc-btn--outline pc-btn--md" to={withQuery(PATHS.reports, { patient: groupId })}>
                   <FileText size={16} aria-hidden="true" />
                   {t("detail.report")}
@@ -86,7 +88,7 @@ export function PatientPage({ groupId }: { groupId: string }) {
       </header>
       {isEditing ? <EditPatientDialog patient={record} groupId={groupId} areas={areas.data} onClose={() => setIsEditing(false)} /> : null}
       {hasAccess ? <WithConsent patient={record} groupId={groupId} consent={consent} /> : <WithoutConsent patient={record} groupId={groupId} consent={consent} />}
-      {hasOrgContacts ? <Suspense fallback={null}><OrgContactsCard orgPatientId={record.id} canEdit={canEdit} /></Suspense> : null}
+      {hasOrgContacts ? <div id="org-contacts"><Suspense fallback={null}><OrgContactsCard orgPatientId={record.id} canEdit={canEdit} /></Suspense></div> : null}
       {record.status === "active" ? <VisitTaskEditor orgPatientId={record.id} /> : null}
       <AssignmentHistory scope={{ orgPatientId: record.id }} />
     </div>

@@ -10,6 +10,10 @@ import { ALERT_KINDS, AUDIT_ACTIONS, FACILITY_ALERT_KINDS, FACILITY_AUDIT_ACTION
 const FILES = import.meta.glob<string>(["../../../../premuri/supabase/migrations/2027011*.sql", "../../../../premuri/supabase/migrations/20270120000001_*.sql", "!../../../../premuri/supabase/migrations/2027011[567]*.sql"], { query: "?raw", import: "default", eager: true });
 const sql = Object.keys(FILES).sort().map((path) => FILES[path]?.replace(/--.*$/gm, "") ?? "").join("\n");
 
+/** The console AI core replaces the access log list once more ('ai_use'), after the care home files. */
+const AI_FILES = import.meta.glob<string>("../../../../premuri/supabase/migrations/20270211000001_*.sql", { query: "?raw", import: "default", eager: true });
+const aiSql = Object.values(AI_FILES).join("\n").replace(/--.*$/gm, "");
+
 /** Raised only where the console never goes; a code that is neither here nor in ORG_ERROR_CODES fails the test. */
 const NOT_FOR_CONSOLE: Record<string, readonly string[]> = {
   "respond_org_consent (mobile)": ["ORG_CONSENT_NOT_PENDING", "ORG_CONSENT_VERSION_MISMATCH"],
@@ -47,7 +51,7 @@ describe.skipIf(sql === "")("the lists against the migrations", () => {
 
   it("knows exactly the audit actions of the latest CHECK list", () => {
     /* The care home files (20270201*) replace the list once more; a checkout without them has the list before that. */
-    const list = [...`${sql}\n${facilitySql}`.matchAll(/check \(action in \(([^)]+)\)/g)].at(-1)?.[1] ?? "";
+    const list = [...`${sql}\n${facilitySql}\n${aiSql}`.matchAll(/check \(action in \(([^)]+)\)/g)].at(-1)?.[1] ?? "";
     const expected = facilitySql === "" ? AUDIT_ACTIONS.filter((action) => !(FACILITY_AUDIT_ACTIONS as readonly string[]).includes(action)) : [...AUDIT_ACTIONS];
     expect([...list.matchAll(/'(\w+)'/g)].map((match) => match[1]).sort()).toEqual(expected.sort());
   });

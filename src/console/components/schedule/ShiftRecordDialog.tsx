@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import type { ShiftText } from "../../hooks/useShiftText";
 import type { OrgShift } from "../../types/org";
+import { TranslateNote } from "../ai/TranslateNote";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
 
@@ -24,6 +25,7 @@ export function ShiftRecordDialog({ shift, text, onClose }: { shift: OrgShift; t
           </div>
         ))}
       </dl>
+      <TranslateNote source="shift" id={shift.id} text={shift.note} />
       <div className="pc-dialog__actions">
         <Button variant="outline" onClick={onClose}>{t("common.close")}</Button>
       </div>

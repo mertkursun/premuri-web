@@ -55,6 +55,8 @@ function Sheet({ side, label, onClose, returnFocus, children }: Omit<DrawerProps
       animate="shown"
       exit="gone"
       onCancel={(event) => {
+        /* A dialog opened from inside the sheet cancels itself only. */
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         close();
       }}

@@ -1,5 +1,6 @@
 import { addDays, localDay } from "../format";
 import { localTime, zonedInstant } from "../schedule/zoned";
+import { coverOnce, distinctTemplates, rangeKey } from "./templates";
 import type { RosterInputs, Shift, Slot, Template } from "./types";
 
 export type Sample = "lastWeek" | "pattern";
@@ -99,25 +100,43 @@ export function homeDemand(inputs: RosterInputs, sample: Sample, scope: Scope, n
   return subtract(inputs, slots, shiftsOfTargets(inputs, ids), now);
 }
 
-const startsAsTemplate = (inputs: RosterInputs, shift: Shift, template: Template): boolean => localTime(new Date(shift.start), inputs.timeZone) === template.startTime;
-
 export const ratioNeed = (inputs: RosterInputs, unitId: string): number => {
   const unit = inputs.units.find((item) => item.id === unitId);
   return unit?.ratioLimit && unit.residents > 0 ? Math.ceil(unit.residents / unit.ratioLimit) : 0;
 };
 
-/** People per shift to start from: last week's fullest day, never below the unit's own ratio. */
-export function defaultCounts(inputs: RosterInputs, unitId: string): Record<string, number> {
+/** The unit's shifts of the week before, as the time range each was worked. */
+function workedLastWeek(inputs: RosterInputs, unitId: string) {
   const monday = addDays(inputs.weekStart, -7);
+  return inputs.shifts.flatMap((shift) => {
+    const offset = offsetIn(inputs, shift.start, monday);
+    if (shift.unitId !== unitId || offset < 0 || offset > 6) return [];
+    const startTime = localTime(new Date(shift.start), inputs.timeZone);
+    return [{ offset, startTime, key: rangeKey({ id: "", name: "", startTime, durationMin: Math.round((shift.end - shift.start) / MINUTE) }) }];
+  });
+}
+
+/**
+ * People per shift to start from: last week's fullest day, never below the unit's own ratio. Hours are staffed once:
+ * a time range is counted on one template only, and templates overlapping a counted one start at 0.
+ */
+export function defaultCounts(inputs: RosterInputs, unitId: string): Record<string, number> {
   const need = ratioNeed(inputs, unitId);
-  return Object.fromEntries(inputs.templates.map((template) => {
+  const templates = distinctTemplates(inputs.templates);
+  const worked = workedLastWeek(inputs, unitId);
+  const ranges = new Set(templates.map(rangeKey));
+  // A shift belongs to the template of exactly its hours; one that matches none counts by its start time.
+  const peak = (template: Template): number => {
     const perDay = Array<number>(7).fill(0);
-    inputs.shifts.forEach((shift) => {
-      const offset = offsetIn(inputs, shift.start, monday);
-      if (shift.unitId === unitId && offset >= 0 && offset <= 6 && startsAsTemplate(inputs, shift, template)) perDay[offset] = (perDay[offset] ?? 0) + 1;
+    worked.forEach((shift) => {
+      const isThis = ranges.has(shift.key) ? shift.key === rangeKey(template) : shift.startTime === template.startTime;
+      if (isThis) perDay[shift.offset] = (perDay[shift.offset] ?? 0) + 1;
     });
-    return [template.id, Math.max(need, ...perDay)];
-  }));
+    return Math.max(need, ...perDay);
+  };
+  const used = (template: Template): number => worked.filter((shift) => shift.key === rangeKey(template)).length;
+  const counted = new Set(coverOnce(templates.filter((template) => peak(template) > 0), used).map((template) => template.id));
+  return Object.fromEntries(inputs.templates.map((template) => [template.id, counted.has(template.id) ? peak(template) : 0]));
 }
 
 export function facilityDemand(inputs: RosterInputs, unitId: string, counts: Readonly<Record<string, number>>, now: number): Demand {

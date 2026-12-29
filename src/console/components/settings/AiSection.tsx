@@ -11,6 +11,7 @@ import { OrgErrorNotice } from "../ui/states";
 import { Switch } from "../ui/Switch";
 import { AiAllowance, AiPlaces } from "./AiAllowance";
 import { AiConsentCard } from "./AiConsentCard";
+import { HealthConsentCard } from "./HealthConsentCard";
 import type { SectionProps } from "./OrgInfo";
 import { SettingsCard } from "./SettingsCard";
 
@@ -76,6 +77,8 @@ export function AiSection({ settings, isOwner }: SectionProps) {
         ) : null}
       </SettingsCard>
       {hasConsole && settings.isAiEnabled && !isDemo ? <AiConsentCard /> : null}
+      {/* Taking a permission back never depends on the switch being on. */}
+      {hasConsole ? <HealthConsentCard /> : null}
     </>
   );
 }

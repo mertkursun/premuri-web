@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FamilyDraftButton } from "../ai/family/FamilyDraftButton";
+import { FamilyDraftDialog } from "../ai/family/FamilyDraftDialog";
 import { facilityKeys } from "../../hooks/facility/keys";
 import { useNow } from "../../hooks/useNow";
 import { useOrgAction } from "../../hooks/useOrgAction";
@@ -52,6 +54,7 @@ export function ResidentDialog({ facilityId, resident, expectedReturnAt = null, 
   const [yearError, setYearError] = useState<string | null>(null);
   const { run, isPending, error, reset } = useOrgAction();
   const hasConsent = resident.consent === "granted";
+  const [family, setFamily] = useState<"closed" | "open" | "returned">("closed");
   const save = async () => {
     if (isPending) return;
     const invalid = birthYearError(birthYear, thisYear);
@@ -66,6 +69,9 @@ export function ResidentDialog({ facilityId, resident, expectedReturnAt = null, 
     const result = await run(() => updateResident(resident.orgPatientId, patch), [facilityKeys.residents(orgId, facilityId)]);
     if (result.ok) onClose();
   };
+  if (family === "open") {
+    return <FamilyDraftDialog patientId={resident.orgPatientId} kind="day" isResident isNested onClose={() => setFamily("returned")} onAddContact={() => setFamily("returned")} />;
+  }
   return (
     <Dialog title={resident.displayName} onClose={onClose} isLocked={isPending} isWide>
       <div className="pc-stack">
@@ -120,6 +126,7 @@ export function ResidentDialog({ facilityId, resident, expectedReturnAt = null, 
         <IncidentFamilySwitch orgPatientId={resident.orgPatientId} />
         <ResidentAssessmentList orgPatientId={resident.orgPatientId} residentName={resident.displayName} />
         <ResidentContacts resident={resident} />
+        {hasConsent ? <FamilyDraftButton autoFocus={family === "returned"} onPress={() => setFamily("open")} /> : null}
         <div className="pc-dialog__actions">
           <Button variant="ghost" disabled={isPending} onClick={onClose}>{t("common.close")}</Button>
         </div>

@@ -66,6 +66,11 @@ describe("console i18n", () => {
     expect([...new Set(families)].filter((family) => !known.some((key) => key.startsWith(family)))).toEqual([]);
   });
 
+  /* The number is of roster places left unfilled, not of hours. */
+  it("counts the places left empty after publishing, not hours", () => {
+    expect(trSuggest.publish.done).toContain("Boş kalan yer: {{empty}}");
+  });
+
   it("keeps user-facing text out of the components", () => {
     expect(Object.keys(SOURCES).length).toBeGreaterThan(20);
     const offenders = Object.entries(SOURCES).flatMap(([file, raw]) => {

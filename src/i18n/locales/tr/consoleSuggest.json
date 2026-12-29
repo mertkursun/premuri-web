@@ -122,7 +122,7 @@
     "title_other": "{{count}} vardiya yayınlansın mı?",
     "body": "{{range}} haftasına eklenir. Boş kalan: {{empty}}. Eklenen vardiyalar tek tek iptal edilebilir.",
     "running": "Yayınlanıyor… {{done}} / {{total}}",
-    "done": "Eklenen vardiya: {{added}}. Boş kalan saat: {{empty}}.",
+    "done": "Eklenen vardiya: {{added}}. Boş kalan yer: {{empty}}.",
     "partial": "Eklenen: {{added}}. Eklenemeyen: {{failed}}. Eklenemeyenler taslakta duruyor.",
     "retry": "Kalanları yeniden dene",
     "failedBadge": "Eklenemedi",

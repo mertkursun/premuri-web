@@ -1,5 +1,8 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { FamilyDraftButton } from "../../ai/family/FamilyDraftButton";
+import { FamilyDraftDialog } from "../../ai/family/FamilyDraftDialog";
+import { TranslateNote } from "../../ai/TranslateNote";
 import { useIncident } from "../../../hooks/facility/gaps2Queries";
 import { useOrgScope } from "../../../hooks/useOrgScope";
 import type { IncidentDetail, IncidentUpdate } from "../../../types/facilityGaps2";
@@ -27,13 +30,17 @@ export function IncidentDetailDialog({ incidentId, hasMissingFailure = false, on
   const { orgId } = useOrgScope();
   const incident = useIncident(orgId, incidentId);
   const [isClosing, setIsClosing] = useState(false);
+  const [family, setFamily] = useState<"closed" | "open" | "returned">("closed");
   if (isClosing) return <IncidentCloseDialog incidentId={incidentId} onClose={() => setIsClosing(false)} />;
+  if (family === "open" && incident.data) {
+    return <FamilyDraftDialog patientId={incident.data.orgPatientId} kind="incident" sourceId={incidentId} isResident isNested onClose={() => setFamily("returned")} />;
+  }
   return (
     <Dialog title={incident.data ? t("facility.incidents.detail.title", { name: incident.data.residentName }) : t("facility.incidents.detail.loading")} onClose={onClose} isWide>
       {!incident.data ? (
         incident.error ? <LoadError error={incident.error} onRetry={() => void incident.refetch()} /> : <LoadingState />
       ) : (
-        <IncidentBody incident={incident.data} hasMissingFailure={hasMissingFailure} onCloseIncident={() => setIsClosing(true)} />
+        <IncidentBody incident={incident.data} hasMissingFailure={hasMissingFailure} onCloseIncident={() => setIsClosing(true)} familyEntry={<FamilyDraftButton autoFocus={family === "returned"} onPress={() => setFamily("open")} />} />
       )}
       <div className="pc-dialog__actions">
         <Button variant="ghost" onClick={onClose}>{t("common.close")}</Button>
@@ -42,7 +49,7 @@ export function IncidentDetailDialog({ incidentId, hasMissingFailure = false, on
   );
 }
 
-function IncidentBody({ incident, hasMissingFailure, onCloseIncident }: { incident: IncidentDetail; hasMissingFailure: boolean; onCloseIncident: () => void }) {
+function IncidentBody({ incident, hasMissingFailure, onCloseIncident, familyEntry }: { incident: IncidentDetail; hasMissingFailure: boolean; onCloseIncident: () => void; familyEntry: ReactNode }) {
   const { t } = useTranslation("console");
   const { format } = useOrgScope();
   const isOpen = incident.status === "open";
@@ -62,11 +69,13 @@ function IncidentBody({ incident, hasMissingFailure, onCloseIncident }: { incide
         <li className="pc-g2-card">
           <p className="pc-caption">{t("facility.incidents.fields.description")}</p>
           <p className="pc-g2-card__body">{incident.description}</p>
+          <TranslateNote source="incident" id={incident.id} text={incident.description} />
         </li>
         {incident.actionTaken ? (
           <li className="pc-g2-card">
             <p className="pc-caption">{t("facility.incidents.fields.actionTaken")}</p>
             <p className="pc-g2-card__body">{incident.actionTaken}</p>
+            <TranslateNote source="incident_action" id={incident.id} text={incident.actionTaken} />
           </li>
         ) : null}
         {incident.updates.map((update) => <UpdateCard key={update.id} update={update} />)}
@@ -76,6 +85,7 @@ function IncidentBody({ incident, hasMissingFailure, onCloseIncident }: { incide
         isMarkedMissing ? <Notice tone="info">{t("facility.g2bIncidents.missing.marked")}</Notice> : <MissingStatusAction incidentId={incident.id} hasFailed={hasMissingFailure} />
       ) : null}
       <IncidentFamilySection incident={incident} />
+      {familyEntry}
       {isOpen ? (
         <section className="pc-g2-section" aria-labelledby="incident-update-title">
           <h3 id="incident-update-title">{t("facility.incidents.update.title")}</h3>
@@ -98,6 +108,7 @@ function UpdateCard({ update }: { update: IncidentUpdate }) {
         <Tag tone={update.kind === "closed" ? "success" : "neutral"}>{t(`facility.incidents.updateKind.${update.kind}`)}</Tag>
       </div>
       {update.body ? <p className="pc-g2-card__body">{update.body}</p> : null}
+      <TranslateNote source="incident_update" id={update.id} text={update.body} />
       {update.notified.length > 0 ? <p className="pc-caption">{t("facility.incidents.detail.told", { who: update.notified.map((code) => t(`facility.incidents.notified.${code}`)).join(", ") })}</p> : null}
       <p className="pc-caption pc-num">{format.dateTime(update.createdAt)}</p>
     </li>
