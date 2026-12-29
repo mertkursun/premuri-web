@@ -18,11 +18,12 @@ interface Kpi {
   note: string;
 }
 
-function KpiRow({ title, items }: { title: string; items: readonly Kpi[] }) {
+/** `isBeside`: next to the chart, two in a row, as tall as the chart; its name is only read out. */
+function KpiRow({ title, items, isBeside = false }: { title: string; items: readonly Kpi[]; isBeside?: boolean }) {
   const { t } = useTranslation();
   return (
-    <section className="pc-overview-kpis" aria-label={title}>
-      <h2 className="pc-subtitle">{title}</h2>
+    <section className={isBeside ? "pc-overview-kpis pc-overview-kpis--beside" : "pc-overview-kpis"} aria-label={title}>
+      {isBeside ? null : <h2 className="pc-subtitle">{title}</h2>}
       <div className="pc-kpis">
         {items.map((item) => (
           <Link key={item.id} className="pc-card pc-kpi" href={item.href}>
@@ -75,8 +76,10 @@ function OverviewView({ call, data }: { call: AdminCall; data: Overview }) {
   return (
     <div className="pc-stack">
       <KpiRow title={t("overview.state")} items={state} />
-      <GrowthChart call={call} />
-      <KpiRow title={t("overview.waiting")} items={waiting} />
+      <div className="pc-overview-pair pc-overview-pair--even">
+        <GrowthChart call={call} />
+        <KpiRow title={t("overview.waiting")} items={waiting} isBeside />
+      </div>
       <MonthPayments billing={billing} />
       <div className="pc-overview-pair">
         <RecentLeads leads={data.leads} />

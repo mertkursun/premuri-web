@@ -41,13 +41,15 @@ export function GrowthChart({ call }: { call: AdminCall }) {
   const [kind, setKind] = useState<Kind>("users");
   const [range, setRange] = useState<Range>("days");
   const query = useAdminQuery<GrowthSeries>(call, "growth.series", { range });
-  const more = <Link className="pc-btn pc-btn--ghost pc-btn--sm" href="/buyume">{t("overview.all")}</Link>;
+  const actions = (
+    <div className="pc-trend-actions">
+      <Choice label={t("growth.range")} values={RANGES} value={range} name={(item) => t(`chart.range.${item}`)} onChange={setRange} />
+      <Link className="pc-btn pc-btn--ghost pc-btn--sm" href="/buyume">{t("overview.all")}</Link>
+    </div>
+  );
   return (
-    <Section title={t("overview.growth")} action={more}>
-      <div className="pc-trend-filters">
-        <Choice label={t("chart.what")} values={KINDS} value={kind} name={(item) => t(`chart.kind.${item}`)} onChange={setKind} />
-        <Choice label={t("growth.range")} values={RANGES} value={range} name={(item) => t(`chart.range.${item}`)} onChange={setRange} />
-      </div>
+    <Section title={t("overview.growth")} action={actions}>
+      <Choice label={t("chart.what")} values={KINDS} value={kind} name={(item) => t(`chart.kind.${item}`)} onChange={setKind} />
       <QueryBody query={query}>{(data) => (data.series ? <Trend data={data} kind={kind} range={range} /> : null)}</QueryBody>
     </Section>
   );

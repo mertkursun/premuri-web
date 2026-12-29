@@ -19,9 +19,9 @@ interface TrendChartProps {
 
 const LEFT = 44;
 const RIGHT = 16;
-const TOTAL = { top: 28, height: 168 };
-const ADDED = { top: 244, height: 64 };
-const HEIGHT = 336;
+const TOTAL = { top: 28, height: 112 };
+const ADDED = { top: 188, height: 48 };
+const HEIGHT = 264;
 const MAX_BAR = 24;
 const FIRST_WIDTH = 720;
 
