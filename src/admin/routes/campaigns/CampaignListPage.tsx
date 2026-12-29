@@ -26,8 +26,9 @@ export function CampaignListPage({ call }: { call: AdminCall }) {
     { id: "created", label: t("campaigns.col.created"), isNumber: true, cell: (row) => dateTime(row.createdAt) },
   ];
   return (
-    <>
-      <Section title={t("campaigns.title")}>
+    <div className="pc-stack">
+      <Section title={t("campaigns.title")}
+        action={<Link className="pc-btn pc-btn--primary pc-btn--md" href="/kampanyalar/yeni">{t("campaigns.new")}</Link>}>
         <p>{t("campaigns.lead")}</p>
         <QueryBody query={query}>
           {({ rows, sending }) => (
@@ -39,11 +40,8 @@ export function CampaignListPage({ call }: { call: AdminCall }) {
             </>
           )}
         </QueryBody>
-        <div className="pc-dialog__actions">
-          <Link className="pc-btn pc-btn--primary" href="/kampanyalar/yeni">{t("campaigns.new")}</Link>
-        </div>
       </Section>
       <Recipients call={call} />
-    </>
+    </div>
   );
 }

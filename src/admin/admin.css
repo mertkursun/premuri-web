@@ -1,5 +1,16 @@
 /* The few places where the panel uses a console piece on a link instead of a button. */
-.pc-segment { align-self: start; }
+.pc-segment { align-self: start; justify-self: start; }
+
+/* The body of a card with mixed content. A table runs edge to edge, as in the console's panels. */
+.pc-section__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 20px; }
+.pc-section__body > p { margin: 0; }
+.pc-section__body > .pc-btn { justify-self: start; }
+.pc-section__body > :is(.pc-form, .pc-stack) { max-width: 480px; }
+.pc-section__body > .pc-form .pc-dialog__actions { justify-content: flex-start; margin: 0; }
+.pc-section__body > .pc-table-scroll { margin-inline: -20px; border-top: 1px solid var(--pc-border); }
+.pc-section__body > .pc-table-scroll:first-child { margin-top: -16px; border-top: 0; }
+.pc-section__body > .pc-table-scroll:last-child { margin-bottom: -16px; }
+.pc-section__body > .pc-report__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); column-gap: 40px; clip-path: inset(1px 0 0); margin-block: -8px 0 !important; }
 a.pc-segment__item { text-decoration: none; }
 .pc-segment__item[aria-current="page"] { background: var(--pc-surface-raised); color: var(--pc-text); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18); }
 a.pc-kpi, a.pc-btn, a.pc-rail__item { text-decoration: none; }

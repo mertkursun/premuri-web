@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../console/components/ui/Button";
+import { FilterSelect } from "../../../console/components/ui/FilterSelect";
 import { Section } from "../../components/Facts";
 import { Link } from "../../components/Link";
 import { QueryBody } from "../../components/QueryBody";
-import { SelectField } from "../../components/SelectField";
 import { Empty } from "../../components/states";
 import { Table, type Column } from "../../components/Table";
 import { day, shortId } from "../../format";
@@ -35,7 +35,6 @@ export function SubscriptionList({ call }: { call: AdminCall }) {
     trial: filters.trial === "" ? null : filters.trial === "yes",
     offset: filters.offset,
   });
-  const all = { value: "", label: t("common.all") };
 
   const columns: Column<SubscriptionRow>[] = [
     {
@@ -58,13 +57,13 @@ export function SubscriptionList({ call }: { call: AdminCall }) {
 
   return (
     <Section title={t("subs.title")}>
-      <div className="pc-fields-row" role="group" aria-label={t("common.filters")}>
-        <SelectField id="subs-tier" label={t("subs.tier")} value={filters.tier} onChange={(tier) => change({ tier })}
-          options={[all, ...["pro", "plus", "free"].map((value) => ({ value, label: value }))]} />
-        <SelectField id="subs-store" label={t("subs.store")} value={filters.store} onChange={(store) => change({ store })}
-          options={[all, ...STORES.map((value) => ({ value, label: t(`subs.stores.${value}`) }))]} />
-        <SelectField id="subs-trial" label={t("subs.trial")} value={filters.trial} onChange={(trial) => change({ trial })}
-          options={[all, { value: "yes", label: t("subs.trialOnly") }, { value: "no", label: t("subs.noTrial") }]} />
+      <div className="pc-actions" role="group" aria-label={t("common.filters")}>
+        <FilterSelect id="subs-tier" label={t("subs.tier")} value={filters.tier} allLabel={t("common.all")} onChange={(tier) => change({ tier: tier ?? "" })}
+          options={["pro", "plus", "free"].map((value) => ({ value, label: value }))} />
+        <FilterSelect id="subs-store" label={t("subs.store")} value={filters.store} allLabel={t("common.all")} onChange={(store) => change({ store: store ?? "" })}
+          options={STORES.map((value) => ({ value, label: t(`subs.stores.${value}`) }))} />
+        <FilterSelect id="subs-trial" label={t("subs.trial")} value={filters.trial} allLabel={t("common.all")} onChange={(trial) => change({ trial: trial ?? "" })}
+          options={[{ value: "yes", label: t("subs.trialOnly") }, { value: "no", label: t("subs.noTrial") }]} />
       </div>
       <QueryBody query={query}>
         {({ rows, total }) =>

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { TextField } from "../../../console/components/ui/TextField";
-import { SelectField } from "../../components/SelectField";
+import { SelectField } from "../../../console/components/ui/SelectField";
 import { BODY_MAX, type Draft, type Language, LANGUAGES, PLANS, PLATFORMS, REQUIRED_LANGUAGES, TITLE_MAX } from "./model";
 
 interface CampaignFormProps {

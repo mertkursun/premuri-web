@@ -13,11 +13,12 @@ export function Facts({ items }: { items: readonly (readonly [string, ReactNode]
   );
 }
 
-export function Section({ title, children }: { title: string; children: ReactNode }) {
+/** A console card: title bar (with the card's main action at its end) and a body; a table in it runs edge to edge. */
+export function Section({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
   return (
     <section className="pc-card pc-panel" aria-label={title}>
-      <div className="pc-panel__bar"><h2 className="pc-subtitle">{title}</h2></div>
-      <div className="pc-panel__bar pc-stack">{children}</div>
+      <div className="pc-panel__bar"><h2 className="pc-subtitle">{title}</h2>{action ? <div className="pc-push-end">{action}</div> : null}</div>
+      <div className="pc-section__body">{children}</div>
     </section>
   );
 }

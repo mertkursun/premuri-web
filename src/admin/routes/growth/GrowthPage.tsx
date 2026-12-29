@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Section } from "../../components/Facts";
 import { QueryBody } from "../../components/QueryBody";
 import { Table, type Column } from "../../components/Table";
 import { dash, day, monthName } from "../../format";
@@ -48,12 +49,12 @@ export function GrowthPage({ call }: { call: AdminCall }) {
       </div>
       <QueryBody query={query}>
         {(data) => (
-          <>
+          <Section title={t("growth.title")}>
             <Table caption={t("growth.title")} columns={columns} rows={data.months} rowKey={(row) => row.month} />
             <p className="pc-caption">{data.metricsSince ? t("growth.metricsSince", { date: day(data.metricsSince) }) : t("growth.noMetrics")}</p>
             <p className="pc-caption">{data.ledgerSince ? t("growth.ledgerSince", { date: day(data.ledgerSince) }) : t("growth.noLedger")}</p>
             <p className="pc-caption">{t("growth.note")}</p>
-          </>
+          </Section>
         )}
       </QueryBody>
     </div>

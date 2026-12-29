@@ -6,7 +6,7 @@ import { Notice } from "../../../console/components/ui/Notice";
 import { TextField } from "../../../console/components/ui/TextField";
 import { Facts } from "../../components/Facts";
 import { Link } from "../../components/Link";
-import { SelectField } from "../../components/SelectField";
+import { SelectField } from "../../../console/components/ui/SelectField";
 import { errorKey } from "../../errors";
 import { dash } from "../../format";
 import type { AdminCall } from "../../services/call";

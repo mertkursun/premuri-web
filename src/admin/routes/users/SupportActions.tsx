@@ -5,7 +5,7 @@ import { Notice } from "../../../console/components/ui/Notice";
 import { TextField } from "../../../console/components/ui/TextField";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { Section } from "../../components/Facts";
-import { SelectField } from "../../components/SelectField";
+import { SelectField } from "../../../console/components/ui/SelectField";
 import { errorKey } from "../../errors";
 import type { AdminCall } from "../../services/call";
 import { useAdminAction } from "../../services/useAdmin";

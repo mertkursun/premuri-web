@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { TextField } from "../../../console/components/ui/TextField";
-import { SelectField } from "../../components/SelectField";
+import { SelectField } from "../../../console/components/ui/SelectField";
 import type { AdminCall } from "../../services/call";
 import { useAdminQuery } from "../../services/useAdmin";
 import type { CreateForm } from "./createModel";

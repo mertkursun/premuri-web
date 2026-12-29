@@ -71,7 +71,9 @@ export function CostsPage({ call }: { call: AdminCall }) {
   return (
     <div className="pc-stack">
       <Notice tone="info">{t("costs.disclaimer")}</Notice>
-      <TextField id="cost-month" type="month" label={t("costs.month")} value={month} max={current} onChange={(event) => setMonth(event.target.value || current)} />
+      <div className="pc-fields-row pc-pagebar">
+        <TextField id="cost-month" type="month" label={t("costs.month")} value={month} max={current} onChange={(event) => setMonth(event.target.value || current)} />
+      </div>
       <QueryBody query={query}>
         {(report) => (
           <>

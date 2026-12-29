@@ -22,9 +22,20 @@ const SHARED = new Set([
   "console/components/auth/OtpInput",
   "console/components/ui/Button",
   "console/components/ui/Dialog",
+  "console/components/ui/Drawer",
+  "console/components/ui/FilterSelect",
   "console/components/ui/Notice",
+  "console/components/ui/SearchField",
+  "console/components/ui/SelectField",
   "console/components/ui/TextField",
+  "console/hooks/themeContext",
+  "console/hooks/useDoorMotion",
+  "console/hooks/useRailCollapsed",
+  "console/hooks/useRailTip",
+  "console/hooks/useTheme",
+  "console/lib/breakpoints",
   "console/motion",
+  "hooks/useMedia",
 ]);
 const isStyle = (path: string) => /^(console\/)?styles\/[\w-]+\.css$/.test(path);
 

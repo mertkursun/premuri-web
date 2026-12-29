@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../console/components/ui/Button";
+import { Section } from "../../components/Facts";
 import { Link } from "../../components/Link";
 import { QueryBody } from "../../components/QueryBody";
 import { Empty } from "../../components/states";
@@ -84,9 +85,8 @@ export function PrivacyPage({ call }: { call: AdminCall }) {
   ];
 
   return (
-    <div className="pc-stack">
+    <Section title={t("privacy.title")} action={<Button onClick={() => setIsAdding(true)}>{t("privacy.add")}</Button>}>
       <p>{t("privacy.lead")}</p>
-      <Button onClick={() => setIsAdding(true)}>{t("privacy.add")}</Button>
       <QueryBody query={query}>
         {(data) =>
           data.requests.length === 0 ? (
@@ -98,6 +98,6 @@ export function PrivacyPage({ call }: { call: AdminCall }) {
       </QueryBody>
       {isAdding ? <CreateDialog call={call} onClose={() => setIsAdding(false)} /> : null}
       {editing ? <UpdateDialog call={call} request={editing} onClose={() => setEditing(null)} /> : null}
-    </div>
+    </Section>
   );
 }

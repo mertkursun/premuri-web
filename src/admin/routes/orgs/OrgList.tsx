@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FilterSelect } from "../../../console/components/ui/FilterSelect";
 import { Notice } from "../../../console/components/ui/Notice";
-import { TextField } from "../../../console/components/ui/TextField";
+import { SearchField } from "../../../console/components/ui/SearchField";
 import { Link } from "../../components/Link";
 import { QueryBody } from "../../components/QueryBody";
-import { SelectField } from "../../components/SelectField";
 import { Empty } from "../../components/states";
 import { Table, type Column } from "../../components/Table";
 import { dash, day, money } from "../../format";
@@ -26,8 +26,7 @@ export function OrgList({ call }: { call: AdminCall }) {
   const query = useAdminQuery<{ orgs: OrgSummary[] }>(call, "orgs.list");
   const [filters, setFilters] = useState(NO_FILTERS);
   const change = (patch: Partial<Filters>) => setFilters((current) => ({ ...current, ...patch }));
-  const options = (all: string, values: readonly string[], label: (value: string) => string) =>
-    [{ value: "", label: t(all) }, ...values.map((value) => ({ value, label: label(value) }))];
+  const options = (values: readonly string[], label: (value: string) => string) => values.map((value) => ({ value, label: label(value) }));
 
   const columns: Column<OrgSummary>[] = [
     {
@@ -61,16 +60,16 @@ export function OrgList({ call }: { call: AdminCall }) {
 
   return (
     <div className="pc-stack">
-      <div className="pc-actions"><Link className="pc-btn pc-btn--primary" href="/kurumlar/yeni">{t("orgs.new")}</Link></div>
+      <div className="pc-pagebar"><span /><Link className="pc-btn pc-btn--primary pc-btn--md" href="/kurumlar/yeni">{t("orgs.new")}</Link></div>
       <section className="pc-card pc-panel" aria-label={t("orgs.title")}>
-        <div className="pc-panel__bar pc-fields-row" role="group" aria-label={t("common.filters")}>
-          <TextField id="org-search" label={t("orgs.search")} value={filters.search} onChange={(event) => change({ search: event.target.value })} />
-          <SelectField id="org-type" label={t("orgs.col.type")} value={filters.type} onChange={(type) => change({ type })}
-            options={options("common.all", [...ORG_TYPES, "none"], (v) => t(`orgs.type.${v}`))} />
-          <SelectField id="org-state" label={t("orgs.col.state")} value={filters.state} onChange={(state) => change({ state })}
-            options={options("common.all", ["active", "grace", "ended"], (v) => t(`orgs.state.${v}`))} />
-          <SelectField id="org-demo" label={t("orgs.demo")} value={filters.demo} onChange={(demo) => change({ demo })}
-            options={options("common.all", ["hide", "only"], (v) => t(`orgs.demoFilter.${v}`))} />
+        <div className="pc-panel__bar" role="group" aria-label={t("common.filters")}>
+          <SearchField id="org-search" label={t("orgs.search")} value={filters.search} onChange={(search) => change({ search })} />
+          <FilterSelect id="org-type" label={t("orgs.col.type")} value={filters.type} allLabel={t("common.all")} onChange={(type) => change({ type: type ?? "" })}
+            options={options([...ORG_TYPES, "none"], (v) => t(`orgs.type.${v}`))} />
+          <FilterSelect id="org-state" label={t("orgs.col.state")} value={filters.state} allLabel={t("common.all")} onChange={(state) => change({ state: state ?? "" })}
+            options={options(["active", "grace", "ended"], (v) => t(`orgs.state.${v}`))} />
+          <FilterSelect id="org-demo" label={t("orgs.demo")} value={filters.demo} allLabel={t("common.all")} onChange={(demo) => change({ demo: demo ?? "" })}
+            options={options(["hide", "only"], (v) => t(`orgs.demoFilter.${v}`))} />
         </div>
         <QueryBody query={query}>
           {({ orgs }) => {

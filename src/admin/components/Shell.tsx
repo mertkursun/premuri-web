@@ -1,41 +1,15 @@
-import { Building2, Activity, Clock, Coins, CreditCard, FileCheck, Smartphone, ToggleLeft, TrendingUp, Inbox, LayoutDashboard, LogOut, Megaphone, ReceiptText, ScrollText, UserSearch } from "lucide-react";
-import { useEffect, type ReactNode } from "react";
+import { Menu } from "lucide-react";
+import { motion } from "motion/react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { LogoMark } from "../../console/components/auth/LogoMark";
-import { Link } from "./Link";
-
-const NAV = [
-  {
-    heading: "nav.work",
-    items: [
-      { href: "/", label: "nav.overview", icon: LayoutDashboard },
-      { href: "/kurumlar", label: "nav.orgs", icon: Building2 },
-      { href: "/basvurular", label: "nav.leads", icon: Inbox },
-      { href: "/tahsilat", label: "nav.billing", icon: ReceiptText },
-      { href: "/basvurular-kvkk", label: "nav.privacy", icon: FileCheck },
-      { href: "/buyume", label: "nav.growth", icon: TrendingUp },
-    ],
-  },
-  {
-    heading: "nav.individual",
-    items: [
-      { href: "/kullanicilar", label: "nav.users", icon: UserSearch },
-      { href: "/abonelikler", label: "nav.subs", icon: CreditCard },
-      { href: "/bekleyen", label: "nav.pending", icon: Clock },
-      { href: "/kampanyalar", label: "nav.campaigns", icon: Megaphone },
-    ],
-  },
-  {
-    heading: "nav.system",
-    items: [
-      { href: "/sistem", label: "nav.health", icon: Activity },
-      { href: "/maliyet", label: "nav.costs", icon: Coins },
-      { href: "/anahtarlar", label: "nav.flags", icon: ToggleLeft },
-      { href: "/surumler", label: "nav.versions", icon: Smartphone },
-    ],
-  },
-  { heading: "nav.security", items: [{ href: "/kayit", label: "nav.audit", icon: ScrollText }] },
-];
+import { Drawer } from "../../console/components/ui/Drawer";
+import { DRAWER_MENU } from "../../console/lib/breakpoints";
+import { pageEnter } from "../../console/motion";
+import { useMedia } from "../../hooks/useMedia";
+import { useLocationParts } from "../router";
+import { AccountMenu } from "./AccountMenu";
+import { Rail } from "./Rail";
+import { ThemeButton } from "./ThemeButton";
 
 interface ShellProps {
   title: string;
@@ -46,53 +20,48 @@ interface ShellProps {
   children: ReactNode;
 }
 
-/** The console's rail and top bar. */
+/** The console's shell (AppShell): rail, top bar and content; in a narrow window the rail is a drawer. */
 export function Shell({ title, section, email, onSignOut, children }: ShellProps) {
   const { t } = useTranslation();
+  const { path } = useLocationParts();
+  const isNarrow = useMedia(DRAWER_MENU);
+  /* The address the menu was opened on: a change of it closes the menu. */
+  const [menuAt, setMenuAt] = useState<string | null>(null);
+  const isMenuOpen = isNarrow && menuAt === path;
+  const closeMenu = () => setMenuAt(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     document.title = `${title} · ${t("brand.name")} ${t("brand.product")}`;
   }, [title, t]);
+  useEffect(() => {
+    headingRef.current?.focus({ preventScroll: true });
+  }, [path]);
   return (
     <div className="pc-shell">
       <a className="pc-skip" href="#pc-main">{t("common.skip")}</a>
-      <aside className="pc-rail">
-        <div className="pc-rail__brand">
-          <LogoMark size={28} />
-          <span className="pc-wordmark">
-            {t("brand.name")} <span className="pc-wordmark__product">{t("brand.product")}</span>
-          </span>
-        </div>
-        <nav className="pc-rail__nav" aria-label={t("nav.menu")}>
-          {NAV.map((group) => (
-            <div className="pc-rail__section" key={group.heading}>
-              <p className="pc-rail__heading">{t(group.heading)}</p>
-              <ul>
-                {group.items.map(({ href, label, icon: Icon }) => (
-                  <li key={href}>
-                    <Link className="pc-rail__item" href={href} aria-current={href === section ? "page" : undefined}>
-                      <span className="pc-rail__indicator" aria-hidden="true" />
-                      <Icon size={18} aria-hidden="true" />
-                      <span>{t(label)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
-      </aside>
+      {isNarrow ? (
+        <Drawer side="top" isOpen={isMenuOpen} label={t("nav.menu")} onClose={closeMenu}>
+          <Rail section={section} onClose={closeMenu} />
+        </Drawer>
+      ) : (
+        <Rail section={section} />
+      )}
       <div className="pc-shell__body">
         <header className="pc-topbar">
-          <h1 className="pc-topbar__title">{title}</h1>
-          <div className="pc-topbar__end">
-            <span className="pc-caption">{email}</span>
-            <button type="button" className="pc-btn pc-btn--ghost pc-btn--sm" onClick={onSignOut}>
-              <LogOut size={16} aria-hidden="true" />
-              <span>{t("common.signOut")}</span>
+          {isNarrow ? (
+            <button type="button" className="pc-icon-btn" aria-label={t("nav.menu")} aria-haspopup="dialog" aria-expanded={isMenuOpen} onClick={() => setMenuAt(path)}>
+              <Menu size={20} aria-hidden="true" />
             </button>
+          ) : null}
+          <h1 id="pc-title" className="pc-topbar__title" ref={headingRef} tabIndex={-1}>{title}</h1>
+          <div className="pc-topbar__end">
+            <ThemeButton />
+            <AccountMenu email={email} onSignOut={onSignOut} />
           </div>
         </header>
-        <main className="pc-shell__main" id="pc-main">{children}</main>
+        <main className="pc-shell__main" id="pc-main">
+          <motion.div key={path} variants={pageEnter} initial="hidden" animate="shown">{children}</motion.div>
+        </main>
       </div>
     </div>
   );

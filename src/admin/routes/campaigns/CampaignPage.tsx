@@ -105,8 +105,8 @@ export function CampaignPage({ call, id }: { call: AdminCall; id: string | null 
   const { t } = useTranslation();
   const query = useAdminQuery<CampaignList>(call, "campaigns.list");
   return (
-    <>
-      <p><Link className="pc-row-link" href="/kampanyalar">{t("campaigns.back")}</Link></p>
+    <div className="pc-stack">
+      <div className="pc-pagebar"><Link className="pc-btn pc-btn--ghost pc-btn--md" href="/kampanyalar">{t("campaigns.back")}</Link></div>
       <QueryBody query={query}>
         {({ rows, sending }) => {
           const campaign = id ? rows.find((row) => row.id === id) : null;
@@ -121,6 +121,6 @@ export function CampaignPage({ call, id }: { call: AdminCall; id: string | null 
           );
         }}
       </QueryBody>
-    </>
+    </div>
   );
 }

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../../../console/components/ui/Button";
 import { Notice } from "../../../console/components/ui/Notice";
+import { SelectField } from "../../../console/components/ui/SelectField";
 import { TextField } from "../../../console/components/ui/TextField";
 import { Empty, Loading } from "../../components/states";
 import { errorKey } from "../../errors";
@@ -47,15 +48,8 @@ export function AuditPage({ call }: { call: AdminCall }) {
       {chain.error ? <Notice tone="error">{t(errorKey(chain.error))}</Notice> : null}
       <section className="pc-card pc-panel" aria-label={t("audit.title")}>
         <div className="pc-panel__bar pc-fields-row" role="group" aria-label={t("audit.filters")}>
-          <div className="pc-field">
-            <label className="pc-field__label" htmlFor="audit-action">{t("audit.action")}</label>
-            <div className="pc-field__frame">
-              <select id="audit-action" className="pc-field__input" value={filters.action} onChange={(event) => change({ action: event.target.value })}>
-                <option value="">{t("audit.allActions")}</option>
-                {AUDIT_ACTIONS.map((action) => <option key={action} value={action}>{t(auditNameKey(action))}</option>)}
-              </select>
-            </div>
-          </div>
+          <SelectField id="audit-action" label={t("audit.action")} value={filters.action} onChange={(action) => change({ action })}
+            options={[{ value: "", label: t("audit.allActions") }, ...AUDIT_ACTIONS.map((action) => ({ value: action, label: t(auditNameKey(action)) }))]} />
           <TextField id="audit-from" type="date" label={t("audit.from")} value={filters.from} onChange={(event) => change({ from: event.target.value })} />
           <TextField id="audit-to" type="date" label={t("audit.to")} value={filters.to} onChange={(event) => change({ to: event.target.value })} />
           {isFiltered ? <Button variant="ghost" onClick={() => setFilters(NO_FILTERS)}>{t("audit.clear")}</Button> : null}

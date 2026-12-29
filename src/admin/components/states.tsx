@@ -1,4 +1,4 @@
-import { Loader } from "lucide-react";
+import { Inbox, Loader } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export function Loading() {
@@ -14,6 +14,7 @@ export function Loading() {
 export function Empty({ title }: { title: string }) {
   return (
     <div className="pc-empty pc-empty--plain">
+      <span className="pc-empty__icon" aria-hidden="true"><Inbox size={24} /></span>
       <h3 className="pc-empty__title">{title}</h3>
     </div>
   );

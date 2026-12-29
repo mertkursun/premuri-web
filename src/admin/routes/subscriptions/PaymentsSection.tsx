@@ -58,7 +58,7 @@ export function PaymentsSection({ call }: { call: AdminCall }) {
 
   return (
     <Section title={t("subs.payments.title")}>
-      <div className="pc-fields-row">{date("from")}{date("to")}</div>
+      <div className="pc-actions pc-fields-row">{date("from")}{date("to")}</div>
       <p className="pc-caption">{t("subs.payments.note")}</p>
       <QueryBody query={query}>
         {(data) => (

@@ -1,7 +1,9 @@
 {
   "brand": {
     "name": "Premuri",
-    "product": "Yönetim"
+    "product": "Yönetim",
+    "wordmark": "premuri",
+    "wordmarkProduct": "yönetim"
   },
   "common": {
     "loading": "Yükleniyor",
@@ -15,11 +17,14 @@
     "choose": "Seçin",
     "all": "Tümü",
     "filters": "Süzgeçler",
-    "noMatch": "Bu süzgeçlere uyan kayıt yok."
+    "noMatch": "Bu süzgeçlere uyan kayıt yok.",
+    "theme": "Temayı değiştir"
   },
   "door": {
     "slogan": "Yalnız yetkili personel içindir.",
-    "sub": "Bu panel hiçbir sağlık verisi göstermez; her işlem kayda geçer."
+    "sub": "Bu panel hiçbir sağlık verisi göstermez; her işlem kayda geçer.",
+    "pause": "Hareketi durdur",
+    "play": "Hareketi başlat"
   },
   "login": {
     "title": "Yönetim paneline giriş",
@@ -141,7 +146,10 @@
     "privacy": "KVKK başvuruları",
     "growth": "Büyüme",
     "flags": "Anahtarlar",
-    "versions": "Sürümler"
+    "versions": "Sürümler",
+    "collapse": "Menüyü daralt",
+    "expand": "Menüyü genişlet",
+    "close": "Menüyü kapat"
   },
   "confirm": {
     "phrase": "Onaylamak için {{phrase}} yazın",
@@ -998,5 +1006,9 @@
     "accounts": "Hesap",
     "lastSeen": "Son görülme",
     "empty": "Henüz sürüm bildirilmedi."
+  },
+  "account": {
+    "menu": "Hesap",
+    "role": "Yönetici"
   }
 }

@@ -5,7 +5,7 @@ import { TextField } from "../../../console/components/ui/TextField";
 import { ConfirmDialog } from "../../components/ConfirmDialog";
 import { Facts } from "../../components/Facts";
 import { QueryBody } from "../../components/QueryBody";
-import { SelectField } from "../../components/SelectField";
+import { SelectField } from "../../../console/components/ui/SelectField";
 import { today } from "../../format";
 import type { AdminCall } from "../../services/call";
 import { useAdminQuery } from "../../services/useAdmin";

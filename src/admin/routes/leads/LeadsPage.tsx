@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FilterSelect } from "../../../console/components/ui/FilterSelect";
 import { Notice } from "../../../console/components/ui/Notice";
 import { QueryBody } from "../../components/QueryBody";
-import { SelectField } from "../../components/SelectField";
 import { Empty } from "../../components/states";
 import { Table } from "../../components/Table";
 import { day } from "../../format";
@@ -19,9 +19,9 @@ export function LeadsPage({ call, initialStatus }: { call: AdminCall; initialSta
   const open = query.data?.leads.find((lead) => lead.id === openId);
   return (
     <section className="pc-card pc-panel" aria-label={t("leads.title")}>
-      <div className="pc-panel__bar pc-fields-row" role="group" aria-label={t("common.filters")}>
-        <SelectField id="leads-status" label={t("leads.status")} value={status} onChange={(value) => setStatus(value as typeof status)}
-          options={[{ value: "", label: t("common.all") }, ...LEAD_STATUSES.map((value) => ({ value, label: t(`leads.state.${value}`) }))]} />
+      <div className="pc-panel__bar" role="group" aria-label={t("common.filters")}>
+        <FilterSelect id="leads-status" label={t("leads.status")} value={status} allLabel={t("common.all")} onChange={(value) => setStatus((value ?? "") as typeof status)}
+          options={LEAD_STATUSES.map((value) => ({ value, label: t(`leads.state.${value}`) }))} />
       </div>
       <QueryBody query={query}>
         {({ leads }) => {

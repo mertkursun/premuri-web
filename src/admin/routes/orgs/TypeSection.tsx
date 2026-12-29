@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "../../../console/components/ui/Button";
 import { TextField } from "../../../console/components/ui/TextField";
 import { Section } from "../../components/Facts";
-import { SelectField } from "../../components/SelectField";
+import { SelectField } from "../../../console/components/ui/SelectField";
 import { ORG_TYPES, type OrgDetail } from "./model";
 
 interface TypeSectionProps {
