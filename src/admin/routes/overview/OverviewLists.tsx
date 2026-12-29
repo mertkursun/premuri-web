@@ -5,7 +5,6 @@ import { Empty } from "../../components/states";
 import { Table } from "../../components/Table";
 import { dash, day, money, monthName } from "../../format";
 import type { BillingMonth, EndingContract } from "../billing/model";
-import type { Growth } from "../growth/model";
 import type { Overview } from "./model";
 
 /** Longer lists stay on their own page; the card links there. */
@@ -61,21 +60,6 @@ export function EndingContracts({ rows }: { rows: EndingContract[] }) {
           { id: "end", label: t("create.field.endsOn"), cell: (row) => day(row.endsOn) },
         ]} />
       )}
-    </Section>
-  );
-}
-
-export function RecentGrowth({ growth }: { growth: Growth }) {
-  const { t } = useTranslation();
-  return (
-    <Section title={t("overview.growth")} action={<AllLink href="/buyume" />}>
-      <Table caption={t("overview.growth")} rows={growth.months} rowKey={(row) => row.month} columns={[
-        { id: "month", label: t("growth.month"), cell: (row) => monthName(row.month) },
-        { id: "signups", label: t("growth.signups"), isNumber: true, cell: (row) => row.signups ?? dash },
-        { id: "trials", label: t("growth.trialsStarted"), isNumber: true, cell: (row) => row.trialsStarted ?? dash },
-        { id: "converted", label: t("growth.trialsConverted"), isNumber: true, cell: (row) => row.trialsConverted ?? dash },
-        { id: "cancelled", label: t("growth.cancellations"), isNumber: true, cell: (row) => row.cancellations ?? dash },
-      ]} />
     </Section>
   );
 }

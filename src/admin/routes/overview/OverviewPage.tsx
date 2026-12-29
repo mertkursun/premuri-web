@@ -5,13 +5,11 @@ import { dash, money } from "../../format";
 import type { AdminCall } from "../../services/call";
 import { useAdminQuery } from "../../services/useAdmin";
 import { totalsByCurrency } from "../billing/model";
-import type { Growth } from "../growth/model";
 import type { PrivacySummary } from "../privacy/model";
 import { problemCount, type SystemHealth } from "../system/model";
 import type { Overview } from "./model";
-import { EndingContracts, MonthPayments, RecentGrowth, RecentLeads } from "./OverviewLists";
-
-const GROWTH_MONTHS = 6;
+import { GrowthChart } from "./GrowthChart";
+import { EndingContracts, MonthPayments, RecentLeads } from "./OverviewLists";
 
 interface Kpi {
   id: string;
@@ -53,7 +51,6 @@ function OverviewView({ call, data }: { call: AdminCall; data: Overview }) {
   const system = useAdminQuery<SystemHealth>(call, "system.get");
   // AP37: a KVKK request within a week of its date, or past it
   const privacy = useAdminQuery<PrivacySummary>(call, "privacy.summary");
-  const growth = useAdminQuery<Growth>(call, "growth.get", { months: GROWTH_MONTHS });
   const due = privacy.data?.open === undefined ? null : privacy.data.dueSoon + privacy.data.overdue;
   const problems = system.data?.jobs !== undefined ? problemCount(system.data) : null;
 
@@ -78,13 +75,13 @@ function OverviewView({ call, data }: { call: AdminCall; data: Overview }) {
   return (
     <div className="pc-stack">
       <KpiRow title={t("overview.state")} items={state} />
+      <GrowthChart call={call} />
       <KpiRow title={t("overview.waiting")} items={waiting} />
       <MonthPayments billing={billing} />
       <div className="pc-overview-pair">
         <RecentLeads leads={data.leads} />
         <EndingContracts rows={data.ending} />
       </div>
-      {growth.data?.months ? <RecentGrowth growth={growth.data} /> : null}
     </div>
   );
 }

@@ -33,3 +33,27 @@ a.pc-kpi .pc-kpi__label { white-space: normal; }
 .pc-phones { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .pc-phone { display: flex; flex-direction: column; gap: 4px; inline-size: min(100%, 320px); padding: 12px 16px; border-radius: 20px; background: var(--pc-surface-raised); color: var(--pc-text); overflow-wrap: anywhere; }
 .pc-phone__app { font-size: 12px; opacity: 0.7; }
+
+/* Overview chart (components/chart/TrendChart.tsx). One series at a time, so one hue; dark has its own step. */
+.pc { --pc-trend: #5A44D4; }
+.pc[data-theme="dark"] { --pc-trend: #8A72F0; }
+.pc-trend-filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.pc-section__body > .pc-trend-lead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--pc-muted); }
+.pc-trend-lead__value { color: var(--pc-text); font-family: var(--pc-font-display); font-size: 2.25rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+.pc-trend { position: relative; min-width: 0; border-radius: var(--pc-radius-small); }
+.pc-trend:focus-visible { outline: 2px solid var(--pc-focus); outline-offset: 4px; }
+.pc-trend svg { display: block; max-width: 100%; overflow: visible; touch-action: pan-y; }
+.pc-trend__name { fill: var(--pc-muted); font: 600 0.8125rem/1 var(--pc-font); }
+.pc-trend__tick { fill: var(--pc-muted); font: 500 0.75rem/1 var(--pc-font); font-variant-numeric: tabular-nums; }
+.pc-trend__end { fill: var(--pc-text); font: 700 0.875rem/1 var(--pc-font); }
+.pc-trend__grid { stroke: var(--pc-border); shape-rendering: crispEdges; }
+.pc-trend__cross { stroke: var(--pc-border-strong); }
+.pc-trend__line { fill: none; stroke: var(--pc-trend); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pc-trend__dot { fill: var(--pc-trend); stroke: var(--pc-surface); stroke-width: 2; }
+.pc-trend__bar { fill: var(--pc-trend); transition: opacity var(--pc-quick) var(--pc-ease-out); }
+.pc-trend__bar[data-dim] { opacity: 0.4; }
+.pc-trend__tip { position: absolute; top: 28px; display: grid; gap: 4px; padding: 10px 14px; border: 1px solid var(--pc-border); border-radius: var(--pc-radius-control); background: var(--pc-surface-raised); color: var(--pc-muted); font-size: 0.8125rem; white-space: nowrap; box-shadow: var(--pc-shadow-popover); pointer-events: none; }
+.pc-trend__tip[hidden] { display: none; }
+.pc-trend__tip b { color: var(--pc-text); font-size: 0.9375rem; }
+.pc-trend-table summary { inline-size: fit-content; color: var(--pc-muted); font-size: 0.875rem; font-weight: 600; cursor: pointer; }
+.pc-trend-table[open] summary { margin-bottom: 12px; }

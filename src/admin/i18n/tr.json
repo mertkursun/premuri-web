@@ -1,9 +1,9 @@
 {
   "brand": {
     "name": "Premuri",
-    "product": "Yönetim",
+    "product": "Admin",
     "wordmark": "premuri",
-    "wordmarkProduct": "yönetim"
+    "wordmarkProduct": "admin"
   },
   "common": {
     "loading": "Yükleniyor",
@@ -238,7 +238,7 @@
     "leads": "Son başvurular",
     "noLeads": "Henüz başvuru yok.",
     "ending": "Yaklaşan sözleşme bitişleri",
-    "growth": "Son 6 ay",
+    "growth": "Büyüme",
     "all": "Tümünü aç",
     "unpaidNote": "{{amount}} bekliyor"
   },
@@ -1067,5 +1067,28 @@
   "account": {
     "menu": "Hesap",
     "role": "Yönetici"
+  },
+  "chart": {
+    "what": "Gösterilen",
+    "kind": {
+      "users": "Kullanıcı",
+      "orgs": "Kurum",
+      "people": "Bakılan kişi",
+      "leads": "Başvuru",
+      "trials": "Deneme"
+    },
+    "range": {
+      "days": "30 gün",
+      "weeks": "12 hafta",
+      "months": "12 ay"
+    },
+    "lead": "son {{period}} · önceki {{period}}: {{previous}}",
+    "label": "{{name}}, son {{period}}",
+    "total": "Toplam",
+    "added": "Yeni",
+    "weekOf": "{{date}} haftası",
+    "running": "sürüyor",
+    "table": "Tablo olarak göster",
+    "when": "Dönem"
   }
 }

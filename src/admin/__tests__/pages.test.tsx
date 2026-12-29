@@ -36,6 +36,10 @@ const REPLIES: Record<string, unknown> = {
     ending: [{ orgId: ORG, orgName: "Güneş Bakım", endsOn: "2027-03-01" }],
     leads: [{ id: LEAD, orgName: "Yeni Huzurevi", contactName: "Ayşe", createdAt: "2027-02-01T00:00:00Z", status: "new" }],
   },
+  "growth.series": {
+    buckets: ["2027-02-01", "2027-02-02", "2027-02-03"],
+    series: Object.fromEntries(["users", "orgs", "people", "leads", "trials"].map((kind, i) => [kind, { added: [1, 0, 4 + i], total: [21, 21, 25 + i], previous: 3 }])),
+  },
   "orgs.list": { orgs: [summary, { ...summary, id: "d", name: "Demo Kurum", isDemo: true, orgType: "home_care" }] },
   "orgs.get": detail,
   "orgs.delete_preview": { staff: 1, people: 3, groups: 3, groupsWithFamily: 1, unpaidInvoices: 2 },
@@ -78,6 +82,22 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("overview", () => {
+  it("draws the growth of users, then of organisations, and reads another period", async () => {
+    open("/");
+    const chart = await screen.findByRole("group", { name: "Kullanıcı, son 30 gün" });
+    expect(screen.getByText("+5")).toBeTruthy();
+    fireEvent.keyDown(chart, { key: "End" });
+    expect(screen.getByRole("status").textContent).toContain("3 Şubat 2027 · sürüyor25 Toplam+4 Yeni");
+    fireEvent.keyDown(chart, { key: "ArrowLeft" });
+    expect(screen.getByRole("status").textContent).toContain("2 Şubat 2027");
+    click("Kurum");
+    expect(screen.getByRole("group", { name: "Kurum, son 30 gün" })).toBeTruthy();
+    expect(screen.getByText("+6")).toBeTruthy();
+    click("12 hafta");
+    await screen.findByRole("group", { name: "Kurum, son 12 hafta" });
+    expect(sent("growth.series").map(({ input }) => input)).toEqual([{ range: "days" }, { range: "weeks" }]);
+  });
+
   it("links each waiting count to its list", async () => {
     open("/");
     await screen.findByText("Yeni başvuru");
