@@ -19,7 +19,7 @@ const pendingRow = {
   id: "p1", kind: "account_delete", userId: USER, fullName: "Ayşe Yılmaz", newEmail: null, reason: "kendi istedi",
   status: "scheduled", errorCode: null, executeAfter: "2027-02-04T10:00:00Z", notifiedAt: null,
 };
-const preview = { groupsDeleted: 1, groupsTransferred: 0, groupsLeft: 2, blockers: [] as string[], hasApple: false };
+const preview = { groupsDeleted: 1, groupsTransferred: 0, groupsLeft: 2, blockers: [] as string[], warnings: [] as string[], hasApple: false };
 
 let replies: Record<string, unknown> = {};
 const call = vi.fn(async (request: AdminRequest) => {
@@ -128,12 +128,28 @@ describe("support actions", () => {
     expect(sent("pending.schedule_delete")[0].input).toMatchObject({ userId: USER, confirmEmail: "ayse@example.test", channel: "email" });
   });
 
-  it("keeps deletion off while something blocks it", async () => {
-    replies["pending.delete_preview"] = { ...preview, blockers: ["ORG_SOLE_OWNER"] };
+  it("deletes the only owner of an organisation at once, after a warning", async () => {
+    replies["pending.delete_preview"] = { ...preview, warnings: ["ORG_SOLE_OWNER"] };
     open(`/kullanicilar/${USER}`);
     await screen.findByRole("heading", { name: "Ayşe Yılmaz" });
     click("Hesabı sil");
     await screen.findByText(/Bir kurumun tek sahibi/);
+    type("Ne zaman silinsin?", "now");
+    expect(screen.getByText(/Hesap hemen silinir/)).toBeTruthy();
+    type("Gerekçe", "deneme hesabı");
+    type(/ayse@example\.test/, "ayse@example.test");
+    fireEvent.click(confirmButton("Hesabı sil"));
+    await screen.findByText("Hesap silindi.");
+    expect(sent("pending.schedule_delete")).toHaveLength(0);
+    expect(sent("pending.delete_now")[0].input).toMatchObject({ userId: USER, confirmEmail: "ayse@example.test", channel: "email" });
+  });
+
+  it("keeps deletion off while something blocks it", async () => {
+    replies["pending.delete_preview"] = { ...preview, blockers: ["USER_IS_ADMIN"] };
+    open(`/kullanicilar/${USER}`);
+    await screen.findByRole("heading", { name: "Ayşe Yılmaz" });
+    click("Hesabı sil");
+    await screen.findByText(/Bu hesap şu nedenle silinemez/);
     type("Gerekçe", "x");
     type(/ayse@example\.test/, "ayse@example.test");
     expect(confirmButton("Hesabı sil").disabled).toBe(true);

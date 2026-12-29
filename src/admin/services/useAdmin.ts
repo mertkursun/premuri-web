@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { navigate } from "../router";
 import type { AdminCall, AdminRequest } from "./call";
 
 export function useAdminQuery<T>(call: AdminCall, action: string, input?: Record<string, unknown>) {
@@ -11,5 +12,17 @@ export function useAdminAction<T = unknown>(call: AdminCall) {
   return useMutation({
     mutationFn: (request: AdminRequest) => call<T>(request),
     onSettled: () => client.invalidateQueries(),
+  });
+}
+
+/** A deletion: the page of what is gone is left first, then every list is read again. */
+export function useAdminRemoval(call: AdminCall, next: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (request: AdminRequest) => call(request),
+    onSuccess: () => {
+      navigate(next);
+      return client.invalidateQueries();
+    },
   });
 }

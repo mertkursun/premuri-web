@@ -38,6 +38,7 @@ const REPLIES: Record<string, unknown> = {
   },
   "orgs.list": { orgs: [summary, { ...summary, id: "d", name: "Demo Kurum", isDemo: true, orgType: "home_care" }] },
   "orgs.get": detail,
+  "orgs.delete_preview": { staff: 1, people: 3, groups: 3, groupsWithFamily: 1, unpaidInvoices: 2 },
   "orgs.create": { orgId: ORG, created: true, duplicate: null, owner: "invited" },
   "leads.list": { leads: [lead] },
   "billing.month": { month: "2027-01-01", estimated: false, rows: [invoiceRow] },
@@ -130,6 +131,25 @@ describe("organisations", () => {
     await screen.findByText("Kaydedildi.");
     expect(sent("orgs.set_facility_mode")).toEqual([
       { action: "orgs.set_facility_mode", input: { orgId: ORG, enabled: true }, reason: "Kurum istedi" },
+    ]);
+  });
+
+  it("deletes an organisation after its numbers, its name and a reason, and leaves the page", async () => {
+    open(`/kurumlar/${ORG}`);
+    await screen.findByRole("heading", { name: "Güneş Bakım" });
+    click("Kurumu sil");
+    await screen.findByText("Yakını olan grup");
+    expect(screen.getByText("Ödenmemiş 2 fatura kaydı var.")).toBeTruthy();
+    type("Gerekçe", "Deneme kurumu");
+    type("Onaylamak için Güneş Bakım yazın", "Güneş");
+    const confirm = () => screen.getAllByRole("button", { name: "Kurumu sil", hidden: true }).at(-1) as HTMLButtonElement;
+    expect(confirm().disabled).toBe(true);
+    type("Onaylamak için Güneş Bakım yazın", "Güneş Bakım");
+    fireEvent.click(confirm());
+    await screen.findByText("Kurum silindi.");
+    expect(window.location.pathname).toBe("/kurumlar");
+    expect(sent("orgs.delete")).toEqual([
+      { action: "orgs.delete", input: { orgId: ORG, confirmName: "Güneş Bakım" }, reason: "Deneme kurumu" },
     ]);
   });
 

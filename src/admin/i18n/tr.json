@@ -122,7 +122,9 @@
       "NOT_TEAM_ACCOUNT": "Deneme alıcısı yalnız ekip hesabı olabilir. Hesabı önce Supabase’de işaretleyin.",
       "WRONG_CODE": "Kod yanlış.",
       "TOO_MANY_CODE_ATTEMPTS": "Kod çok kez yanlış girildi; işlem iptal edildi. Yeniden planlayın.",
-      "NOT_CONFIRMABLE": "Bu işlem şu an kod beklemiyor."
+      "NOT_CONFIRMABLE": "Bu işlem şu an kod beklemiyor.",
+      "CONFIRM_NAME_MISMATCH": "Yazdığınız ad kurumunkiyle aynı değil. Sayfayı yenileyip yeniden deneyin.",
+      "ORG_BUSY": "Kurumun kayıtları şu an kullanılıyor. Biraz sonra yeniden deneyin."
     },
     "rate": "Çok fazla deneme yapıldı. Biraz bekleyin."
   },
@@ -205,7 +207,9 @@
       "billing_month": "Aylık tahsilat",
       "billing_unpaid": "Ödenmemiş faturalar",
       "billing_contracts": "Biten sözleşmeler",
-      "billing_save_invoice": "Fatura bilgisi kaydetme"
+      "billing_save_invoice": "Fatura bilgisi kaydetme",
+      "orgs_delete_preview": "Kurum silme önizlemesi",
+      "orgs_delete": "Kurum silme"
     }
   },
   "overview": {
@@ -304,7 +308,11 @@
       "cancel": "Daveti iptal et",
       "emailError": "Geçerli bir e-posta yazın.",
       "sent": "{{email}} · gönderildi: {{sent}} · son gün: {{expires}}",
-      "state": { "pending": "Davet bekliyor", "accepted": "Kabul edildi", "expired": "Süresi doldu" }
+      "state": {
+        "pending": "Davet bekliyor",
+        "accepted": "Kabul edildi",
+        "expired": "Süresi doldu"
+      }
     },
     "contracts": "Sözleşme ve fiyat",
     "noContract": "Sözleşme yok.",
@@ -327,6 +335,18 @@
         "body": "Bu adrese 7 gün geçerli bir bağlantı gider. Kabul eden kişi kurumun tüm yönetim yetkisini alır; önceki bağlantı çalışmaz olur.",
         "action": "Davet gönder"
       }
+    },
+    "delete": {
+      "lead": "Kurum, tüm kayıtlarıyla birlikte hemen silinir.",
+      "button": "Kurumu sil",
+      "title": "Kurumu sil",
+      "body": "Kurumun ziyaret, vardiya, bakım, personel ve erişim kayıtları hemen silinir; geri alınamaz. Personelin Premuri hesapları kalır. Yakını olan bakım grupları yakınlarda kalır; içinde kimse kalmayan gruplar 90 gün sonra silinir. Fatura kayıtları saklanır.",
+      "staff": "Etkin personel",
+      "people": "Kayıtlı kişi",
+      "groups": "Bakım grubu",
+      "groupsWithFamily": "Yakını olan grup",
+      "unpaid": "Ödenmemiş {{count}} fatura kaydı var.",
+      "done": "Kurum silindi."
     }
   },
   "contract": {
@@ -557,8 +577,11 @@
     },
     "delete": {
       "button": "Hesabı sil",
-      "title": "Hesabı silmeyi planla",
-      "body": "Silme 72 saat bekler. Hesap sahibine haber verilir; bu sürede iptal edebilirsiniz. Silindikten sonra geri alınamaz.",
+      "title": "Hesabı sil",
+      "body": {
+        "wait": "Silme 72 saat bekler. Hesap sahibine haber verilir; bu sürede iptal edebilirsiniz. Silindikten sonra geri alınamaz.",
+        "now": "Hesap hemen silinir ve geri alınamaz. Hesap sahibine haber gitmez."
+      },
       "channel": "Başvuru kanalı",
       "date": "Başvuru tarihi",
       "deleted": "Silinecek grup",
@@ -571,7 +594,17 @@
         "email": "E-posta",
         "in_app_support": "Uygulama içi destek",
         "other": "Diğer"
-      }
+      },
+      "when": "Ne zaman silinsin?",
+      "timing": {
+        "wait": "72 saat sonra (iptal edilebilir)",
+        "now": "Hemen (geri alınamaz)"
+      },
+      "warning": {
+        "ORG_SOLE_OWNER": "Bir kurumun tek sahibi. Silinirse kurum sahipsiz kalır; kurum sayfasından yeni sahip davet edebilirsiniz.",
+        "ORG_ACTIVE_STAFF": "Etkin kurum personeli. Silinirse kurumdaki görevi ve atamaları da biter."
+      },
+      "done": "Hesap silindi."
     }
   },
   "pending": {

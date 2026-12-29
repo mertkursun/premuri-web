@@ -8,6 +8,7 @@ import { QueryBody } from "../../components/QueryBody";
 import { Empty } from "../../components/states";
 import { Table, type Column } from "../../components/Table";
 import { dash, day, money } from "../../format";
+import { useLocationParts } from "../../router";
 import type { AdminCall } from "../../services/call";
 import { useAdminQuery } from "../../services/useAdmin";
 import { isModeMismatch, ORG_TYPES, STATE_TONE, type OrgSummary } from "./model";
@@ -24,6 +25,7 @@ const matches = (org: OrgSummary, { search, type, state, demo }: Filters) =>
 export function OrgList({ call }: { call: AdminCall }) {
   const { t } = useTranslation();
   const query = useAdminQuery<{ orgs: OrgSummary[] }>(call, "orgs.list");
+  const isDeleted = useLocationParts().query.has("silindi");
   const [filters, setFilters] = useState(NO_FILTERS);
   const change = (patch: Partial<Filters>) => setFilters((current) => ({ ...current, ...patch }));
   const options = (values: readonly string[], label: (value: string) => string) => values.map((value) => ({ value, label: label(value) }));
@@ -61,6 +63,7 @@ export function OrgList({ call }: { call: AdminCall }) {
   return (
     <div className="pc-stack">
       <div className="pc-pagebar"><span /><Link className="pc-btn pc-btn--primary pc-btn--md" href="/kurumlar/yeni">{t("orgs.new")}</Link></div>
+      {isDeleted ? <Notice tone="success">{t("org.delete.done")}</Notice> : null}
       <section className="pc-card pc-panel" aria-label={t("orgs.title")}>
         <div className="pc-panel__bar" role="group" aria-label={t("common.filters")}>
           <SearchField id="org-search" label={t("orgs.search")} value={filters.search} onChange={(search) => change({ search })} />

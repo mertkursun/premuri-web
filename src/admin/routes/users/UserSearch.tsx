@@ -6,7 +6,7 @@ import { Notice } from "../../../console/components/ui/Notice";
 import { TextField } from "../../../console/components/ui/TextField";
 import { Section } from "../../components/Facts";
 import { errorKey } from "../../errors";
-import { navigate } from "../../router";
+import { navigate, useLocationParts } from "../../router";
 import type { AdminCall } from "../../services/call";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -15,6 +15,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 /** Exact e-mail or id only: there is no list of users to browse. */
 export function UserSearch({ call }: { call: AdminCall }) {
   const { t } = useTranslation();
+  const isDeleted = useLocationParts().query.has("silindi");
   const [query, setQuery] = useState("");
   const [isInvalid, setIsInvalid] = useState(false);
   const find = useMutation({
@@ -35,6 +36,7 @@ export function UserSearch({ call }: { call: AdminCall }) {
 
   return (
     <Section title={t("users.title")}>
+      {isDeleted ? <Notice tone="success">{t("danger.delete.done")}</Notice> : null}
       <p>{t("users.lead")}</p>
       <form className="pc-form" onSubmit={submit} noValidate>
         <TextField id="user-query" label={t("users.query")} value={query} autoComplete="off" spellCheck={false}

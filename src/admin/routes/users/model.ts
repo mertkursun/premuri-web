@@ -24,6 +24,8 @@ export interface DeletePreview {
   groupsTransferred: number;
   groupsLeft: number;
   blockers: string[];
+  /** Said before the deletion, but it may go on. */
+  warnings: string[];
   hasApple: boolean;
 }
 

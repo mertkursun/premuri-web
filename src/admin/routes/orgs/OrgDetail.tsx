@@ -9,6 +9,7 @@ import { useAdminAction, useAdminQuery } from "../../services/useAdmin";
 import { ContractDialog, type ContractInput } from "./ContractDialog";
 import type { OrgDetail as Org } from "./model";
 import { ContractsSection, InvoicesSection, ModeSection, SummarySection } from "./OrgSections";
+import { OrgDanger } from "./OrgDanger";
 import { OwnerSection } from "./OwnerSection";
 import { TypeSection } from "./TypeSection";
 
@@ -53,6 +54,7 @@ function OrgView({ call, org }: { call: AdminCall; org: Org }) {
         onCancel={() => action.mutate({ action: "orgs.cancel_owner_invite", input: { orgId: org.id } })} />
       <ContractsSection org={org} onAdd={() => setIsAdding(true)} />
       <InvoicesSection org={org} />
+      {org.isDemo ? null : <OrgDanger call={call} org={org} />}
       {isAdding ? (
         <ContractDialog latest={org.contracts[0]} onClose={() => setIsAdding(false)}
           onSubmit={(input) => {
