@@ -106,6 +106,13 @@ export interface FamilyAsk { patientId: string; kind: FamilyKind; sourceId: stri
 export interface FamilyFact extends Readonly<Record<string, unknown>> { id: string; code: string }
 export interface FamilyFacts { patientName: string; facts: FamilyFact[] }
 
+/** A count with nothing done yet ("8 planned, 0 done") would only worry a relative in the middle of the day. */
+const isWorthTelling = (fact: FamilyFact): boolean => {
+  if (fact.code === "care") return Number(fact.done) > 0;
+  if (fact.code === "doses") return Number(fact.given) > 0 || Number(fact.not_given) > 0;
+  return true;
+};
+
 export const fetchFamilyFacts = ({ patientId, kind, sourceId, includeDescription }: FamilyAsk) =>
   read<FamilyFacts>("console_family_facts", { p_org_patient_id: patientId, p_kind: kind, p_source_id: sourceId, p_include_description: includeDescription }, (data) => {
     if (!isRow(data) || !Array.isArray(data.facts)) return null;
@@ -114,7 +121,7 @@ export const fetchFamilyFacts = ({ patientId, kind, sourceId, includeDescription
       const [id, code] = [str(row.id), str(row.code)];
       return id && code ? { ...row, id, code } : null;
     });
-    return patientName ? { patientName, facts } : null;
+    return patientName ? { patientName, facts: facts.filter(isWorthTelling) } : null;
   });
 
 export interface FamilyDraftAnswer { draft: string; factIds: string[]; generatedAt: string }
