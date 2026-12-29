@@ -77,7 +77,8 @@
       "CONTRACT_OVERLAP": "Bu tarihte ya da sonrasında başlayan bir sözleşme zaten var. Daha ileri bir başlangıç tarihi seçin.",
       "LEAD_NOT_FOUND": "Başvuru bulunamadı. Saklama süresi dolmuş olabilir.",
       "ORG_HAS_OWNER": "Kurumun zaten bir sahibi var.",
-      "ORG_OWNER_ACCOUNT_NOT_FOUND": "Bu e-postayla doğrulanmış bir Premuri hesabı yok. Kişi önce üye olmalı.",
+      "EMAIL_SEND_FAILED": "Davet e-postası gönderilemedi. Adresi kontrol edip yeniden gönderin.",
+      "ORG_INVITE_NOT_PENDING": "Bekleyen bir davet yok: kabul edilmiş ya da iptal edilmiş.",
       "BILLING_MONTH_OPEN": "Ay kapanmadan fatura bilgisi girilemez.",
       "BILLING_MONTH_FUTURE": "Gelecek bir ay seçilemez.",
       "BILLING_NO_USAGE": "Bu ay için hesaplanmış tutar yok.",
@@ -197,6 +198,8 @@
       "orgs_set_type": "Kurum türü değiştirme",
       "orgs_set_facility_mode": "Tesis kipi değiştirme",
       "orgs_appoint_owner": "Kurum sahibi atama",
+      "orgs_invite_owner": "Kurum sahibi daveti",
+      "orgs_cancel_owner_invite": "Sahip davetini iptal",
       "leads_list": "Başvuru listesi",
       "leads_save": "Başvuru güncelleme",
       "billing_month": "Aylık tahsilat",
@@ -294,8 +297,15 @@
     "turnOn": "Tesis kipini aç",
     "turnOff": "Tesis kipini kapat",
     "owner": "Kurum sahibi",
-    "noOwner": "Bu kurumun henüz sahibi yok. Doğrulanmış e-postalı bir Premuri hesabı atayın.",
-    "appoint": "Sahip ata",
+    "noOwner": "Bu kurumun henüz sahibi yok. E-postasını yazın; davetle hesabını kendisi açar, mobil uygulama gerekmez.",
+    "invite": {
+      "send": "Davet gönder",
+      "resend": "Yeniden gönder",
+      "cancel": "Daveti iptal et",
+      "emailError": "Geçerli bir e-posta yazın.",
+      "sent": "{{email}} · gönderildi: {{sent}} · son gün: {{expires}}",
+      "state": { "pending": "Davet bekliyor", "accepted": "Kabul edildi", "expired": "Süresi doldu" }
+    },
     "contracts": "Sözleşme ve fiyat",
     "noContract": "Sözleşme yok.",
     "invoices": "Faturalar",
@@ -313,9 +323,9 @@
         "action": "Değiştir"
       },
       "owner": {
-        "title": "Kurum sahibi ata",
-        "body": "Bu hesap kurumun tüm yönetim yetkisini alır.",
-        "action": "Sahibi ata"
+        "title": "Kurum sahibini davet et",
+        "body": "Bu adrese 7 gün geçerli bir bağlantı gider. Kabul eden kişi kurumun tüm yönetim yetkisini alır; önceki bağlantı çalışmaz olur.",
+        "action": "Davet gönder"
       }
     }
   },
@@ -333,7 +343,8 @@
     "submitTrial": "Deneme kurumu aç",
     "fix": "İşaretli alanları düzeltin.",
     "done": "Kurum açıldı.",
-    "ownerless": "Sahip e-postasıyla doğrulanmış bir hesap yok; kurum sahipsiz açıldı. Kişi üye olunca kurum sayfasından atayın.",
+    "invited": "{{email}} adresine davet gönderildi. Kişi bağlantıdan hesabını açınca kurumun sahibi olur.",
+    "inviteFailed": "Kurum açıldı ama davet e-postası gönderilemedi. Kurum sayfasından yeniden gönderin.",
     "open": "Kuruma git",
     "duplicate": {
       "lead": "Bu başvurudan daha önce kurum açılmış; yenisi açılmadı.",

@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback } from "react";
 import { fetchFactors, signOut } from "../services/auth";
 import type { AuthFailure } from "../services/authErrors";
+import { pendingJoin } from "../services/joinInvite";
 import { fetchMyMemberships } from "../services/orgSession";
 import { goTo, useConsoleLocation } from "../routes/location";
 import { PATHS, safeNext, withQuery } from "../routes/paths";
@@ -32,11 +33,11 @@ export function useLoginSteps() {
     goTo(withQuery(PATHS.login, { reason }), { replace: true });
   }, []);
 
-  /** After a correct password (aal1). */
+  /** After a correct password (aal1). Somebody who follows an invite link may still belong to no organization. */
   const afterPassword = useCallback(
     async (userId: string): Promise<StepStop | null> => {
-      const rows = await fetchMyMemberships(userId);
-      const verdict = rows.ok ? classifyBeforeMfa(rows.data) : "continue";
+      const rows = pendingJoin() ? null : await fetchMyMemberships(userId);
+      const verdict = rows?.ok ? classifyBeforeMfa(rows.data) : "continue";
       if (verdict !== "continue") {
         await signOut();
         return verdict === "access_revoked" ? "revoked" : "no_console_role";
@@ -62,6 +63,10 @@ export function useLoginSteps() {
   /** After the session reached aal2 (code step, backup codes step). */
   const enterOrg = useCallback(async (): Promise<StepStop | null> => {
     if (!auth.userId) return "unknown";
+    if (pendingJoin()) {
+      goTo(PATHS.join);
+      return null;
+    }
     const rows = await fetchMyMemberships(auth.userId);
     if (!rows.ok) return "membershipsFailed";
     queryClient.setQueryData(membershipsKey(auth.userId, "aal2"), rows.data);
@@ -88,10 +93,10 @@ export function useLoginSteps() {
   );
 
   /** "Farklı hesapla giriş": ends the half-done session and goes back to the first step. */
-  const switchAccount = useCallback(async () => {
+  const switchAccount = useCallback(async (to: string = PATHS.login) => {
     org.clearOrg();
     await signOut();
-    goTo(PATHS.login, { replace: true });
+    goTo(to, { replace: true });
   }, [org]);
 
   return { next, afterPassword, afterAal2, enterOrg, openOrg, switchAccount, leave };

@@ -11,6 +11,7 @@ export const PATHS = {
   reset: `${CONSOLE_BASE}/login/reset`,
   org: `${CONSOLE_BASE}/login/org`,
   invite: `${CONSOLE_BASE}/login/invite`,
+  join: `${CONSOLE_BASE}/login/join`,
   confidentiality: `${CONSOLE_BASE}/login/confidentiality`,
   alerts: `${CONSOLE_BASE}/alerts`,
   patients: `${CONSOLE_BASE}/patients`,

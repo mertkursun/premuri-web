@@ -16,7 +16,7 @@ const summary = {
 };
 const detail = {
   ...summary, taxId: null, contactEmail: "kvkk@example.test", currency: "TRY", createdAt: "2027-01-01T00:00:00Z",
-  dpaAcceptedAt: null, carerStepFrom: null, facilityEnabled: true, salesNote: null, owners: [], invoices: [],
+  dpaAcceptedAt: null, carerStepFrom: null, facilityEnabled: true, salesNote: null, owners: [], ownerInvite: null, invoices: [],
   contracts: [{ id: "c1", isTrial: false, currency: "TRY", patientPrice: 100, seatLimit: 10, startsOn: "2027-01-01", endsOn: null, graceDays: 14 }],
 };
 const lead = {
@@ -38,7 +38,7 @@ const REPLIES: Record<string, unknown> = {
   },
   "orgs.list": { orgs: [summary, { ...summary, id: "d", name: "Demo Kurum", isDemo: true, orgType: "home_care" }] },
   "orgs.get": detail,
-  "orgs.create": { orgId: ORG, created: true, duplicate: null, owner: "no_account" },
+  "orgs.create": { orgId: ORG, created: true, duplicate: null, owner: "invited" },
   "leads.list": { leads: [lead] },
   "billing.month": { month: "2027-01-01", estimated: false, rows: [invoiceRow] },
 };
@@ -133,6 +133,22 @@ describe("organisations", () => {
     ]);
   });
 
+  it("invites the first owner after a confirmation", async () => {
+    open(`/kurumlar/${ORG}`);
+    await screen.findByRole("heading", { name: "Güneş Bakım" });
+    type("Sahip e-postası", "yanlis");
+    click("Davet gönder");
+    expect(screen.getByText("Geçerli bir e-posta yazın.")).toBeTruthy();
+    type("Sahip e-postası", " sahip@example.test ");
+    click("Davet gönder");
+    type("Gerekçe", "İlk sahip");
+    type("Onaylamak için Güneş Bakım yazın", "Güneş Bakım");
+    fireEvent.click(screen.getAllByRole("button", { name: "Davet gönder", hidden: true }).at(-1) as HTMLElement);
+    await waitFor(() => expect(sent("orgs.invite_owner")).toEqual([
+      { action: "orgs.invite_owner", input: { orgId: ORG, email: "sahip@example.test" }, reason: "İlk sahip" },
+    ]));
+  });
+
   it("confirms a new price before sending it", async () => {
     open(`/kurumlar/${ORG}`);
     await screen.findByRole("heading", { name: "Güneş Bakım" });
@@ -146,12 +162,12 @@ describe("organisations", () => {
     expect(sent("orgs.add_contract")[0]?.input).toMatchObject({ orgId: ORG, currency: "TRY", patientPrice: 120.5, seatLimit: 10 });
   });
 
-  it("opens a trial from a lead with the form filled, and says when it has no owner", async () => {
+  it("opens a trial from a lead with the form filled, and says that the owner was invited", async () => {
     open(`/kurumlar/yeni?lead=${LEAD}`);
     await waitFor(() => expect((screen.getByLabelText("Kurum adı") as HTMLInputElement).value).toBe("Yeni Huzurevi"));
     click("Deneme kurumu aç");
     await screen.findByText("Kurum açıldı.");
-    expect(screen.getByText(/kurum sahipsiz açıldı/)).toBeTruthy();
+    expect(screen.getByText(/ayse@example.test adresine davet gönderildi/)).toBeTruthy();
     expect(sent("orgs.create")[0]?.input).toMatchObject({ kind: "trial", leadId: LEAD, ownerEmail: "ayse@example.test", orgType: "nursing_home" });
     expect(sent("orgs.create")).toHaveLength(1);
   });

@@ -29,7 +29,8 @@ export interface AuditFilters {
 /** The server's actions; each has a Turkish name under `audit.name`. */
 export const AUDIT_ACTIONS = [
   "session.me", "audit.list", "audit.verify", "overview.get", "orgs.list", "orgs.get", "orgs.plans", "orgs.create",
-  "orgs.add_contract", "orgs.set_type", "orgs.set_facility_mode", "orgs.appoint_owner", "leads.list", "leads.save",
+  "orgs.add_contract", "orgs.set_type", "orgs.set_facility_mode", "orgs.appoint_owner",
+  "orgs.invite_owner", "orgs.cancel_owner_invite", "leads.list", "leads.save",
   "billing.month", "billing.unpaid", "billing.contracts", "billing.save_invoice",
 ] as const;
 

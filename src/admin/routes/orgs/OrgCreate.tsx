@@ -17,7 +17,7 @@ interface Created {
   orgId: string;
   created: boolean;
   duplicate: "lead" | "name" | null;
-  owner: "added" | "no_account" | "none";
+  owner: "invited" | "invite_failed" | "none";
 }
 
 export function OrgCreate({ call, leadId }: { call: AdminCall; leadId: string | null }) {
@@ -65,7 +65,8 @@ function CreateFormView({ call, initial, leadId }: { call: AdminCall; initial: C
     return (
       <div className="pc-stack">
         <Notice tone={created ? "success" : "info"}>{t(created ? "create.done" : `create.duplicate.${duplicate}`)}</Notice>
-        {owner === "no_account" ? <Notice tone="info">{t("create.ownerless")}</Notice> : null}
+        {created && owner === "invited" ? <Notice tone="info">{t("create.invited", { email: form.ownerEmail.trim() })}</Notice> : null}
+        {created && owner === "invite_failed" ? <Notice tone="error">{t("create.inviteFailed")}</Notice> : null}
         <div className="pc-actions"><Link className="pc-btn pc-btn--primary" href={`/kurumlar/${orgId}`}>{t("create.open")}</Link></div>
       </div>
     );

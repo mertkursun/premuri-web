@@ -51,8 +51,17 @@ export interface OrgDetail extends OrgSummary {
   facilityEnabled: boolean;
   salesNote: string | null;
   owners: { name: string | null; email: string }[];
+  /** The newest owner invitation that was not withdrawn. */
+  ownerInvite: OwnerInvite | null;
   contracts: Contract[];
   invoices: Invoice[];
+}
+
+export interface OwnerInvite {
+  email: string;
+  sentAt: string;
+  expiresAt: string;
+  state: "pending" | "accepted" | "expired";
 }
 
 export const STATE_TONE: Record<ContractState, string> = {

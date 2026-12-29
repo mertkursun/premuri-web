@@ -8,6 +8,7 @@ import { ConfidentialityStep } from "./login/ConfidentialityStep";
 import { DemoEndedStep } from "./login/DemoEndedStep";
 import { ForgotStep } from "./login/ForgotStep";
 import { InviteStep } from "./login/InviteStep";
+import { JoinStep } from "./login/JoinStep";
 import { LoginStep } from "./login/LoginStep";
 import { MfaSetupStep } from "./login/MfaSetupStep";
 import { MfaStep } from "./login/MfaStep";
@@ -48,6 +49,7 @@ function AccountStep({ children }: { children: ReactNode }) {
 /** Steps in flow order; the index decides the slide direction. */
 const STEPS: readonly { path: string; render: () => ReactNode; gate: "public" | "session" | "aal2" }[] = [
   { path: PATHS.login, render: () => <LoginEntry />, gate: "public" },
+  { path: PATHS.join, render: () => <JoinStep />, gate: "public" },
   { path: PATHS.forgot, render: () => <ForgotStep />, gate: "public" },
   { path: PATHS.reset, render: () => <AccountStep><ResetStep /></AccountStep>, gate: "public" },
   { path: PATHS.mfa, render: () => <MfaStep />, gate: "session" },

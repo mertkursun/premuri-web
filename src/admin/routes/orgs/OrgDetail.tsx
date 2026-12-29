@@ -18,7 +18,7 @@ type Pending =
   | { kind: "mode"; enabled: boolean }
   | { kind: "owner"; email: string };
 
-const ACTIONS = { contract: "orgs.add_contract", mode: "orgs.set_facility_mode", owner: "orgs.appoint_owner" } as const;
+const ACTIONS = { contract: "orgs.add_contract", mode: "orgs.set_facility_mode", owner: "orgs.invite_owner" } as const;
 
 export function OrgDetail({ call, orgId }: { call: AdminCall; orgId: string }) {
   const query = useAdminQuery<Org>(call, "orgs.get", { orgId });
@@ -49,7 +49,8 @@ function OrgView({ call, org }: { call: AdminCall; org: Org }) {
       <TypeSection org={org} isBusy={action.isPending}
         onSave={(orgType, salesNote) => action.mutate({ action: "orgs.set_type", input: { orgId: org.id, orgType, salesNote } })} />
       <ModeSection org={org} onToggle={() => setPending({ kind: "mode", enabled: !org.facilityMode })} />
-      <OwnerSection org={org} onAppoint={(email) => setPending({ kind: "owner", email })} />
+      <OwnerSection org={org} isBusy={action.isPending} onInvite={(email) => setPending({ kind: "owner", email })}
+        onCancel={() => action.mutate({ action: "orgs.cancel_owner_invite", input: { orgId: org.id } })} />
       <ContractsSection org={org} onAdd={() => setIsAdding(true)} />
       <InvoicesSection org={org} />
       {isAdding ? (
