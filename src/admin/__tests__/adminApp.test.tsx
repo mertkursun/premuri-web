@@ -70,7 +70,10 @@ describe("the gate", () => {
     auth.mfa.listFactors.mockResolvedValue({ data: { all: [{ id: "f", factor_type: "totp", status: "verified" }] }, error: null });
     auth.mfa.challengeAndVerify.mockResolvedValue({ error: { status: 422, code: "mfa_verification_failed" } });
     render(<AdminRoot />);
-    fireEvent.change(await screen.findByLabelText("Doğrulama kodu"), { target: { value: "123456" } });
+    const field = await screen.findByLabelText("Doğrulama kodu");
+    await waitFor(() => expect(document.activeElement).toBe(field));
+    expect(screen.getByRole("button", { name: "Doğrula" })).toBeTruthy();
+    fireEvent.change(field, { target: { value: "123456" } });
     await screen.findByText("Kod yanlış ya da süresi dolmuş.");
   });
 

@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { OtpInput } from "../../console/components/auth/OtpInput";
 import { Button } from "../../console/components/ui/Button";
@@ -20,6 +20,13 @@ export function TotpForm({ onVerified, secondary }: TotpFormProps) {
   const [code, setCode] = useState("");
   const [isBusy, setIsBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  // The code field is the only thing to do here: ready to type when it appears and after a wrong code.
+  useEffect(() => {
+    if (start) inputRef.current?.focus();
+  }, [start, error]);
 
   useEffect(() => {
     let isCurrent = true;
@@ -82,8 +89,8 @@ export function TotpForm({ onVerified, secondary }: TotpFormProps) {
       ) : (
         <p className="pc-step__lead">{t("totp.lead")}</p>
       )}
-      <OtpInput id="totp-code" label={t("totp.code")} value={code} onChange={setCode} onComplete={(digits) => void verify(digits)} error={error} isBusy={isBusy} />
-      <Button type="submit" size="lg" isBlock isLoading={isBusy}>{t("login.verify")}</Button>
+      <OtpInput ref={inputRef} id="totp-code" label={t("totp.code")} value={code} onChange={setCode} onComplete={(digits) => void verify(digits)} error={error} isBusy={isBusy} />
+      <Button type="submit" size="lg" isBlock isLoading={isBusy}>{t("totp.verify")}</Button>
       {secondary}
     </form>
   );

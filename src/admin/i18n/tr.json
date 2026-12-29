@@ -40,6 +40,7 @@
     "title": "İki adımlı doğrulama",
     "lead": "Doğrulayıcı uygulamanızdaki 6 haneli kodu yazın.",
     "code": "Doğrulama kodu",
+    "verify": "Doğrula",
     "qrAlt": "Doğrulayıcı uygulama için karekod",
     "key": "Karekodu okutamıyorsanız bu anahtarı yazın:"
   },
