@@ -1,0 +1,187 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { I18nextProvider } from "react-i18next";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { adminI18n } from "../i18n";
+import { Pages } from "../Pages";
+import { navigate } from "../router";
+import { AdminApiError, type AdminCall, type AdminRequest } from "../services/call";
+
+const ORG = "11111111-1111-4111-8111-111111111111";
+const LEAD = "22222222-2222-4222-8222-222222222222";
+const summary = {
+  id: ORG, name: "Güneş Bakım", legalName: "Güneş Bakım AŞ", orgType: "care_home", facilityMode: false,
+  contractState: "active", endsOn: null, seatLimit: 10, activeStaff: 4, consentedCount: 7, lastMonth: null,
+  hasOwner: false, isDemo: false,
+};
+const detail = {
+  ...summary, taxId: null, contactEmail: "kvkk@example.test", currency: "TRY", createdAt: "2027-01-01T00:00:00Z",
+  dpaAcceptedAt: null, carerStepFrom: null, facilityEnabled: true, salesNote: null, owners: [], invoices: [],
+  contracts: [{ id: "c1", planCode: "std", currency: "TRY", patientPrice: null, seatPrice: null, seatLimit: 10, startsOn: "2027-01-01", endsOn: null, graceDays: 14 }],
+};
+const lead = {
+  id: LEAD, orgName: "Yeni Huzurevi", contactName: "Ayşe", email: "ayse@example.test", phone: null, orgType: "nursing_home",
+  patientBand: null, staffBand: null, formNote: null, createdAt: "2027-02-01T00:00:00Z", status: "new", note: null, orgId: null,
+};
+const invoiceRow = {
+  orgId: ORG, orgName: "Güneş Bakım", orgExists: true, patientMonths: 2, seatMonths: 3, total: 350, currency: "TRY",
+  invoiceNo: null, invoicedAt: null, paidAt: null, note: null,
+};
+
+const REPLIES: Record<string, unknown> = {
+  "overview.get": { newLeads: 2, endingContracts: 1, unpaidInvoices: 0 },
+  "orgs.list": { orgs: [summary, { ...summary, id: "d", name: "Demo Kurum", isDemo: true, orgType: "home_care" }] },
+  "orgs.get": detail,
+  "orgs.plans": { plans: [] },
+  "orgs.create": { orgId: ORG, created: true, duplicate: null, owner: "no_account" },
+  "leads.list": { leads: [lead] },
+  "billing.month": { month: "2027-01-01", estimated: false, rows: [invoiceRow] },
+};
+
+const call = vi.fn(async (request: AdminRequest) => {
+  const reply = REPLIES[request.action] ?? {};
+  if (reply instanceof Error) throw reply;
+  return reply;
+});
+const sent = (action: string) => call.mock.calls.map(([request]) => request).filter((request) => request.action === action);
+
+function open(path: string) {
+  window.history.replaceState(null, "", path);
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <I18nextProvider i18n={adminI18n}>
+      <QueryClientProvider client={client}>
+        <Pages call={call as unknown as AdminCall} email="a@example.test" onSignOut={vi.fn()} />
+      </QueryClientProvider>
+    </I18nextProvider>,
+  );
+}
+
+const type = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } });
+const click = (name: string) => fireEvent.click(screen.getByRole("button", { name, hidden: true }));
+
+beforeEach(() => {
+  call.mockClear();
+  HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+    this.open = false;
+  };
+});
+afterEach(cleanup);
+
+describe("overview", () => {
+  it("links each waiting count to its list", async () => {
+    open("/");
+    await screen.findByText("Yeni başvuru");
+    const href = (name: RegExp) => screen.getByRole("link", { name }).getAttribute("href");
+    expect(href(/Yeni başvuru/)).toBe("/basvurular?status=new");
+    expect(href(/60 günde biten sözleşme/)).toBe("/tahsilat?view=contracts");
+    expect(href(/Ödenmemiş fatura/)).toBe("/tahsilat?view=unpaid");
+  });
+
+  it("offers a retry when the server does not answer", async () => {
+    call.mockRejectedValueOnce(new AdminApiError("NETWORK"));
+    open("/");
+    await screen.findByText("Sunucuya ulaşılamadı. Bağlantınızı denetleyin.");
+    click("Yeniden dene");
+    await screen.findByText("Yeni başvuru");
+  });
+});
+
+describe("organisations", () => {
+  it("filters by demo mark and warns when type and facility mode disagree", async () => {
+    open("/kurumlar");
+    await screen.findByRole("link", { name: "Güneş Bakım" });
+    expect(screen.getByText("Tesis kipiyle uyuşmuyor")).toBeTruthy();
+    type("Demo", "only");
+    expect(screen.queryByRole("link", { name: "Güneş Bakım" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Demo Kurum" })).toBeTruthy();
+    type("Tür", "care_home");
+    expect(screen.getByText("Bu süzgeçlere uyan kayıt yok.")).toBeTruthy();
+  });
+
+  it("changes the facility mode only after the organisation name and a reason", async () => {
+    open(`/kurumlar/${ORG}`);
+    await screen.findByRole("heading", { name: "Güneş Bakım" });
+    click("Tesis kipini aç");
+    expect(sent("orgs.set_facility_mode")).toHaveLength(0);
+    type("Gerekçe", "Kurum istedi");
+    type("Onaylamak için Güneş Bakım yazın", "Güneş Bakım");
+    click("Değiştir");
+    await screen.findByText("Kaydedildi.");
+    expect(sent("orgs.set_facility_mode")).toEqual([
+      { action: "orgs.set_facility_mode", input: { orgId: ORG, enabled: true }, reason: "Kurum istedi" },
+    ]);
+  });
+
+  it("confirms a new price before sending it", async () => {
+    REPLIES["orgs.plans"] = { plans: [{ code: "std", currency: "TRY", validFrom: "2027-01-01", patientPrice: 100, seatPrice: 50, monthlyMinimum: 0 }] };
+    open(`/kurumlar/${ORG}`);
+    await screen.findByRole("heading", { name: "Güneş Bakım" });
+    click("Yeni sözleşme satırı");
+    await screen.findByRole("option", { name: "std · TRY", hidden: true });
+    type("Kişi başı aylık fiyat", "120,50");
+    click("Devam");
+    type("Gerekçe", "Yeni fiyat");
+    type("Onaylamak için Güneş Bakım yazın", "Güneş Bakım");
+    click("Sözleşmeyi ekle");
+    await waitFor(() => expect(sent("orgs.add_contract")).toHaveLength(1));
+    expect(sent("orgs.add_contract")[0]?.input).toMatchObject({ orgId: ORG, planCode: "std", currency: "TRY", patientPrice: 120.5, seatPrice: null, seatLimit: 10 });
+    REPLIES["orgs.plans"] = { plans: [] };
+  });
+
+  it("opens a trial from a lead with the form filled, and says when it has no owner", async () => {
+    open(`/kurumlar/yeni?lead=${LEAD}`);
+    await waitFor(() => expect((screen.getByLabelText("Kurum adı") as HTMLInputElement).value).toBe("Yeni Huzurevi"));
+    click("Deneme kurumu aç");
+    await screen.findByText("Kurum açıldı.");
+    expect(screen.getByText(/kurum sahipsiz açıldı/)).toBeTruthy();
+    expect(sent("orgs.create")[0]?.input).toMatchObject({ kind: "trial", leadId: LEAD, ownerEmail: "ayse@example.test", orgType: "nursing_home" });
+    expect(sent("orgs.create")).toHaveLength(1);
+  });
+
+  it("sends nothing while a paid form is incomplete", async () => {
+    open("/kurumlar/yeni");
+    type("Açılış şekli", "paid");
+    click("Kurumu aç");
+    expect(screen.getByText("İşaretli alanları düzeltin.")).toBeTruthy();
+    expect(sent("orgs.create")).toHaveLength(0);
+  });
+});
+
+describe("leads", () => {
+  it("saves status and note", async () => {
+    open("/basvurular?status=new");
+    fireEvent.click(await screen.findByRole("button", { name: "Yeni Huzurevi" }));
+    const dialog = within(screen.getByRole("dialog", { hidden: true }));
+    fireEvent.change(dialog.getByLabelText("Durum"), { target: { value: "called" } });
+    fireEvent.change(dialog.getByLabelText("Not"), { target: { value: " Arandı " } });
+    click("Kaydet");
+    await waitFor(() => expect(sent("leads.save")[0]?.input).toEqual({ leadId: LEAD, status: "called", note: "Arandı" }));
+  });
+});
+
+describe("billing", () => {
+  it("keeps the payment date shut until there is an invoice date, and sends no amount", async () => {
+    open("/tahsilat?month=2027-01");
+    fireEvent.click(await screen.findByRole("button", { name: "Güneş Bakım fatura bilgisi", hidden: true }));
+    expect((screen.getByLabelText("Ödeme tarihi") as HTMLInputElement).disabled).toBe(true);
+    type("Fatura tarihi", "2027-02-01");
+    type("Ödeme tarihi", "2027-02-10");
+    click("Kaydet");
+    await waitFor(() => expect(sent("billing.save_invoice")).toHaveLength(1));
+    expect(sent("billing.save_invoice")[0]?.input).toEqual({ orgId: ORG, month: "2027-01-01", invoiceNo: null, invoicedAt: "2027-02-01", paidAt: "2027-02-10", note: null });
+  });
+
+  it("marks the running month as an estimate without invoice buttons", async () => {
+    REPLIES["billing.month"] = { month: "2027-02-01", estimated: true, rows: [invoiceRow] };
+    open("/tahsilat");
+    await screen.findByText(/tutarlar tahminidir/);
+    expect(screen.queryByRole("button", { name: "Güneş Bakım fatura bilgisi" })).toBeNull();
+    REPLIES["billing.unpaid"] = { rows: [] };
+    act(() => navigate("/tahsilat?view=unpaid"));
+    await screen.findByText("Ödenmemiş fatura yok.");
+  });
+});

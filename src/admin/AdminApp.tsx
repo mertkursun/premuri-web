@@ -28,7 +28,7 @@ export function AdminApp() {
 
   useEffect(() => {
     if (gate.step === "email") window.history.replaceState(null, "", "/giris");
-    if (gate.step === "ready") window.history.replaceState(null, "", "/kayit");
+    if (gate.step === "ready" && window.location.pathname === "/giris") window.history.replaceState(null, "", "/");
   }, [gate.step]);
 
   const signOutLink = <button type="button" className="pc-link pc-link--muted" onClick={() => leave(null)}>{t("common.signOut")}</button>;

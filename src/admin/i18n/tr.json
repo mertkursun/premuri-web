@@ -1,13 +1,26 @@
 {
-  "brand": { "name": "Premuri", "product": "Yönetim" },
+  "brand": {
+    "name": "Premuri",
+    "product": "Yönetim"
+  },
   "common": {
     "loading": "Yükleniyor",
     "retry": "Yeniden dene",
     "cancel": "Vazgeç",
     "signOut": "Çıkış yap",
-    "skip": "İçeriğe geç"
+    "skip": "İçeriğe geç",
+    "save": "Kaydet",
+    "saved": "Kaydedildi.",
+    "continue": "Devam",
+    "choose": "Seçin",
+    "all": "Tümü",
+    "filters": "Süzgeçler",
+    "noMatch": "Bu süzgeçlere uyan kayıt yok."
   },
-  "door": { "slogan": "Yalnız yetkili personel içindir.", "sub": "Bu panel hiçbir sağlık verisi göstermez; her işlem kayda geçer." },
+  "door": {
+    "slogan": "Yalnız yetkili personel içindir.",
+    "sub": "Bu panel hiçbir sağlık verisi göstermez; her işlem kayda geçer."
+  },
   "login": {
     "title": "Yönetim paneline giriş",
     "lead": "Yönetici hesabınızın e-posta adresine tek kullanımlık bir kod göndeririz.",
@@ -28,7 +41,10 @@
     "qrAlt": "Doğrulayıcı uygulama için karekod",
     "key": "Karekodu okutamıyorsanız bu anahtarı yazın:"
   },
-  "reauth": { "title": "Yeniden doğrulayın", "lead": "Bu işlem son 5 dakika içinde girilmiş bir doğrulama kodu ister." },
+  "reauth": {
+    "title": "Yeniden doğrulayın",
+    "lead": "Bu işlem son 5 dakika içinde girilmiş bir doğrulama kodu ister."
+  },
   "idle": {
     "title": "Oturum kapanacak",
     "body": "İşlem yapılmadığı için {{count}} saniye içinde çıkış yapılacak.",
@@ -38,16 +54,96 @@
     "idle": "15 dakika işlem yapılmadığı için oturum kapatıldı.",
     "expired": "Oturumun süresi doldu. Yeniden giriş yapın."
   },
-  "closed": { "title": "Panel kapalı", "body": "Sunucuda yönetim paneli açılmamış. Hiçbir veri okunmadı." },
-  "denied": { "title": "Bu hesap yönetici değil", "body": "Panel için ayrılmış yönetici hesabıyla giriş yapın." },
+  "closed": {
+    "title": "Panel kapalı",
+    "body": "Sunucuda yönetim paneli açılmamış. Hiçbir veri okunmadı."
+  },
+  "denied": {
+    "title": "Bu hesap yönetici değil",
+    "body": "Panel için ayrılmış yönetici hesabıyla giriş yapın."
+  },
   "error": {
     "generic": "İşlem tamamlanamadı. Yeniden deneyin.",
     "network": "Sunucuya ulaşılamadı. Bağlantınızı denetleyin.",
     "config": "Bu derlemede sunucu ayarı yok.",
-    "code": "Kod doğrulanamadı. Yeni bir kod deneyin.",
+    "code": {
+      "NOT_FOUND": "Kayıt bulunamadı. Listeyi yenileyin.",
+      "DEMO_READ_ONLY": "Demo kurum salt okunurdur; değiştirilemez.",
+      "PLAN_PRICE_CONFLICT": "Bu plan kodu, para birimi ve geçerlilik tarihiyle farklı fiyatlı bir plan var. Kodu ya da tarihi değiştirin.",
+      "PLAN_NOT_FOUND": "Bu tarihte geçerli bir fiyat planı yok.",
+      "CONTRACT_OVERLAP": "Bu tarihte ya da sonrasında başlayan bir sözleşme zaten var. Daha ileri bir başlangıç tarihi seçin.",
+      "LEAD_NOT_FOUND": "Başvuru bulunamadı. Saklama süresi dolmuş olabilir.",
+      "ORG_HAS_OWNER": "Kurumun zaten bir sahibi var.",
+      "ORG_OWNER_ACCOUNT_NOT_FOUND": "Bu e-postayla doğrulanmış bir Premuri hesabı yok. Kişi önce üye olmalı.",
+      "BILLING_MONTH_OPEN": "Ay kapanmadan fatura bilgisi girilemez.",
+      "BILLING_MONTH_FUTURE": "Gelecek bir ay seçilemez.",
+      "BILLING_NO_USAGE": "Bu ay için hesaplanmış tutar yok.",
+      "PAID_WITHOUT_INVOICE": "Fatura tarihi olmadan ödeme tarihi girilemez.",
+      "FORBIDDEN_ROLE": "Bu işlem için yetkiniz yok.",
+      "REAUTH_REQUIRED": "İşlem için yeni bir doğrulama kodu gerekiyor.",
+      "INVALID_INPUT": "Girilen bilgilerden biri geçersiz.",
+      "AUDIT_UNAVAILABLE": "Denetim kaydı yazılamadığı için işlem yapılmadı. Yeniden deneyin.",
+      "USER_IS_ADMIN": "Yönetici hesabında bu işlem yapılamaz.",
+      "NOT_ORG_OWNER": "İkinci adım yalnız kurum sahibi hesaplarında sıfırlanır.",
+      "CONFIRM_MISMATCH": "Yazdığınız e-posta hesabınkiyle aynı değil.",
+      "TIMEZONE_UNKNOWN": "Saat dilimi tanınmadı. Örnek: Europe/Istanbul.",
+      "SOCIAL_ONLY": "Bu hesap yalnız Apple ya da Google ile giriyor; e-postası değiştirilemez.",
+      "EMAIL_TAKEN": "Bu e-posta başka bir hesapta kullanılıyor.",
+      "ALREADY_PENDING": "Bu hesap için aynı işlem zaten bekliyor.",
+      "NOT_CANCELLABLE": "İşlem çalışmaya başladığı ya da bittiği için iptal edilemez.",
+      "DEMO_ACCOUNT": "Demo hesabı silinemez.",
+      "ORG_SOLE_OWNER": "Bir kurumun tek sahibi. Önce yeni bir sahip atayın.",
+      "ORG_ACTIVE_STAFF": "Etkin kurum personeli. Önce kurumdan çıkarılmalı.",
+      "REVENUECAT_NOT_CONFIGURED": "Sunucuda RevenueCat anahtarı tanımlı değil.",
+      "REVENUECAT_REJECTED": "RevenueCat isteği kabul etmedi. Anahtarın yetkisini denetleyin.",
+      "REVENUECAT_UNAVAILABLE": "RevenueCat yanıt vermedi. Sonucu panelinden denetleyip yeniden deneyin.",
+      "CAMPAIGNS_DISABLED": "Gönderim sunucuda kapalı.",
+      "TEXT_REQUIRED": "Türkçe ve İngilizce için başlık ve metin gerekli; yazılan her dil eksiksiz olmalı.",
+      "TEXT_INVALID": "Metinde süslü parantez ya da bilinmeyen bir alan var.",
+      "TEXT_LENGTH": "Başlık en çok 50, metin en çok 160 karakter olabilir.",
+      "TEXT_HAS_NUMBER": "Metinde rakam kullanılamaz.",
+      "TEXT_HAS_PRICE": "Metinde para birimi ya da yüzde işareti kullanılamaz.",
+      "TEXT_HAS_LINK": "Metinde bağlantı kullanılamaz.",
+      "TEXT_BANNED_WORD": "Metinde fiyat, indirim ya da sağlık durumu bildiren bir sözcük var.",
+      "NOT_DRAFT": "Bu kampanya artık taslak değil; değiştirilemez.",
+      "CAMPAIGN_CHANGED": "Kampanya siz bakarken değişti. Sayfayı yenileyip yeniden deneyin.",
+      "TEST_REQUIRED": "Onaydan önce başarılı bir deneme gönderimi gerekli.",
+      "TEST_TOO_SOON": "Deneme gönderimi dakikada bir yapılabilir.",
+      "NO_TEST_RECIPIENTS": "Önce deneme alıcısı ekleyin.",
+      "RECIPIENT_LIMIT": "En çok beş deneme alıcısı eklenebilir.",
+      "AUDIENCE_CHANGED": "Kitle sayısı değişti. Güncel sayıyı kontrol edip yeniden onaylayın.",
+      "EMPTY_AUDIENCE": "Bu kampanyayı alacak kimse yok.",
+      "ANOTHER_ACTIVE": "Onaylanmış ya da gönderilmekte olan başka bir kampanya var.",
+      "DATE_IN_FUTURE": "Geliş tarihi ileri bir gün olamaz.",
+      "NOT_TEAM_ACCOUNT": "Deneme alıcısı yalnız ekip hesabı olabilir. Hesabı önce Supabase’de işaretleyin.",
+      "WRONG_CODE": "Kod yanlış.",
+      "TOO_MANY_CODE_ATTEMPTS": "Kod çok kez yanlış girildi; işlem iptal edildi. Yeniden planlayın.",
+      "NOT_CONFIRMABLE": "Bu işlem şu an kod beklemiyor."
+    },
     "rate": "Çok fazla deneme yapıldı. Biraz bekleyin."
   },
-  "nav": { "security": "Güvenlik", "audit": "Denetim kaydı", "menu": "Gezinme" },
+  "nav": {
+    "security": "Güvenlik",
+    "audit": "Denetim kaydı",
+    "menu": "Gezinme",
+    "work": "İşler",
+    "overview": "Özet",
+    "orgs": "Kurumlar",
+    "leads": "Başvurular",
+    "billing": "Tahsilat",
+    "individual": "Bireysel kullanıcılar",
+    "users": "Kullanıcı ara",
+    "subs": "Abonelikler",
+    "pending": "Bekleyen işlemler",
+    "campaigns": "Kampanyalar",
+    "system": "Sistem",
+    "health": "Sistem sağlığı",
+    "costs": "Maliyet",
+    "privacy": "KVKK başvuruları",
+    "growth": "Büyüme",
+    "flags": "Anahtarlar",
+    "versions": "Sürümler"
+  },
   "confirm": {
     "phrase": "Onaylamak için {{phrase}} yazın",
     "reason": "Gerekçe",
@@ -68,8 +164,840 @@
     "verify": "Zinciri doğrula",
     "chainOk": "Zincir sağlam: {{count}} kayıt denetlendi.",
     "chainBroken": "Zincir bozuk: {{id}} numaralı kayıt uyuşmuyor.",
-    "col": { "time": "Zaman", "admin": "Yönetici", "action": "İşlem", "phase": "Durum", "target": "Hedef", "reason": "Gerekçe" },
-    "phase": { "intent": "Başlatıldı", "ok": "Tamamlandı", "failed": "Başarısız", "read": "Görüntülendi" },
-    "name": { "session_me": "Panele giriş", "audit_list": "Kayıt listeleme", "audit_verify": "Zincir doğrulama" }
+    "col": {
+      "time": "Zaman",
+      "admin": "Yönetici",
+      "action": "İşlem",
+      "phase": "Durum",
+      "target": "Hedef",
+      "reason": "Gerekçe"
+    },
+    "phase": {
+      "intent": "Başlatıldı",
+      "ok": "Tamamlandı",
+      "failed": "Başarısız",
+      "read": "Görüntülendi"
+    },
+    "name": {
+      "session_me": "Panele giriş",
+      "audit_list": "Kayıt listeleme",
+      "audit_verify": "Zincir doğrulama",
+      "overview_get": "Özet görüntüleme",
+      "orgs_list": "Kurum listesi",
+      "orgs_get": "Kurum görüntüleme",
+      "orgs_plans": "Fiyat planları",
+      "orgs_create": "Kurum açma",
+      "orgs_add_contract": "Sözleşme / fiyat ekleme",
+      "orgs_set_type": "Kurum türü değiştirme",
+      "orgs_set_facility_mode": "Tesis kipi değiştirme",
+      "orgs_appoint_owner": "Kurum sahibi atama",
+      "leads_list": "Başvuru listesi",
+      "leads_save": "Başvuru güncelleme",
+      "billing_month": "Aylık tahsilat",
+      "billing_unpaid": "Ödenmemiş faturalar",
+      "billing_contracts": "Biten sözleşmeler",
+      "billing_save_invoice": "Fatura bilgisi kaydetme"
+    }
+  },
+  "overview": {
+    "title": "Özet",
+    "newLeads": "Yeni başvuru",
+    "endingContracts": "60 günde biten sözleşme",
+    "unpaidInvoices": "Ödenmemiş fatura",
+    "nothing": "Bekleyen yok",
+    "look": "Listeyi aç",
+    "system": "Sistem uyarısı",
+    "privacy": "Süresi dolan KVKK başvurusu"
+  },
+  "orgs": {
+    "title": "Kurumlar",
+    "new": "Yeni kurum",
+    "search": "Kurum adı",
+    "demo": "Demo",
+    "empty": "Henüz kurum yok.",
+    "openEnded": "Açık uçlu",
+    "on": "Açık",
+    "off": "Kapalı",
+    "mismatchShort": "Tesis kipiyle uyuşmuyor",
+    "col": {
+      "name": "Kurum",
+      "type": "Tür",
+      "mode": "Tesis kipi",
+      "state": "Sözleşme",
+      "ends": "Bitiş",
+      "staff": "Personel / koltuk",
+      "consented": "Rızalı kişi",
+      "lastMonth": "Son ay tutarı"
+    },
+    "type": {
+      "home_care": "Evde bakım",
+      "care_home": "Bakım evi",
+      "nursing_home": "Huzurevi",
+      "mixed": "Karma",
+      "other": "Diğer",
+      "none": "Belirtilmemiş"
+    },
+    "state": {
+      "active": "Geçerli",
+      "grace": "Ek sürede",
+      "ended": "Bitmiş"
+    },
+    "demoFilter": {
+      "hide": "Demo olmayanlar",
+      "only": "Yalnız demo"
+    }
+  },
+  "org": {
+    "title": "Kurum",
+    "summary": "Genel",
+    "created": "Açılış",
+    "dpa": "Veri işleme sözleşmesi",
+    "notAccepted": "Onaylanmadı",
+    "carerStep": "Bakıcı ikinci adımı",
+    "notRequired": "Zorunlu değil",
+    "since": "{{date}} tarihinden beri",
+    "typeTitle": "Kurum türü",
+    "salesNote": "Satış notu",
+    "noteHint": "Sağlık bilgisi ve kişi adı yazmayın.",
+    "mode": "Tesis kipi",
+    "modeOn": "Tesis kipi açık.",
+    "modeOff": "Tesis kipi kapalı.",
+    "modeGlobalOff": "Genel tesis anahtarı kapalı; kurumda açılsa da ekranlar görünmez.",
+    "mismatch": "Kurum türü ile tesis kipi uyuşmuyor.",
+    "turnOn": "Tesis kipini aç",
+    "turnOff": "Tesis kipini kapat",
+    "owner": "Kurum sahibi",
+    "noOwner": "Bu kurumun henüz sahibi yok. Doğrulanmış e-postalı bir Premuri hesabı atayın.",
+    "appoint": "Sahip ata",
+    "contracts": "Sözleşme ve fiyat",
+    "noContract": "Sözleşme yok.",
+    "invoices": "Faturalar",
+    "noInvoice": "Fatura kaydı yok.",
+    "demoReadOnly": "Bu bir demo kurumdur; salt okunur.",
+    "confirm": {
+      "contract": {
+        "title": "Yeni sözleşme satırı",
+        "body": "Yeni satır eklenir; önceki sözleşme bir gün önce sona erer. Aylık tutarlar buna göre hesaplanır.",
+        "action": "Sözleşmeyi ekle"
+      },
+      "mode": {
+        "title": "Tesis kipini değiştir",
+        "body": "Kurum personelinin gördüğü ekranlar değişir.",
+        "action": "Değiştir"
+      },
+      "owner": {
+        "title": "Kurum sahibi ata",
+        "body": "Bu hesap kurumun tüm yönetim yetkisini alır.",
+        "action": "Sahibi ata"
+      }
+    }
+  },
+  "contract": {
+    "new": "Yeni sözleşme satırı",
+    "plan": "Fiyat planı",
+    "lead": "Boş bırakılan fiyat, planın fiyatıdır.",
+    "planPrice": "Plan fiyatı"
+  },
+  "create": {
+    "title": "Yeni kurum",
+    "identity": "Kurum bilgileri",
+    "terms": "Fiyat ve sözleşme",
+    "trialTerms": "Deneme: 30 gün, 5 koltuk, ücretsiz, 14 gün ek süre.",
+    "existingPlan": "Var olan fiyat planı",
+    "newPlan": "Yeni plan",
+    "submit": "Kurumu aç",
+    "submitTrial": "Deneme kurumu aç",
+    "fix": "İşaretli alanları düzeltin.",
+    "done": "Kurum açıldı.",
+    "ownerless": "Sahip e-postasıyla doğrulanmış bir hesap yok; kurum sahipsiz açıldı. Kişi üye olunca kurum sayfasından atayın.",
+    "open": "Kuruma git",
+    "duplicate": {
+      "lead": "Bu başvurudan daha önce kurum açılmış; yenisi açılmadı.",
+      "name": "Bu adla bir kurum zaten var; yeni kurum açılmadı."
+    },
+    "kind": {
+      "trial": "Deneme",
+      "paid": "Ücretli"
+    },
+    "field": {
+      "kind": "Açılış şekli",
+      "name": "Kurum adı",
+      "legalName": "Ticari unvan",
+      "taxId": "Vergi numarası",
+      "orgType": "Tür",
+      "contactEmail": "KVKK iletişim e-postası",
+      "ownerEmail": "Sahip e-postası",
+      "planCode": "Plan kodu",
+      "currency": "Para birimi",
+      "validFrom": "Plan geçerlilik tarihi",
+      "patientPrice": "Kişi başı aylık fiyat",
+      "seatPrice": "Koltuk aylık fiyatı",
+      "monthlyMinimum": "Aylık en az tutar",
+      "seatLimit": "Koltuk sınırı",
+      "startsOn": "Başlangıç",
+      "endsOn": "Bitiş",
+      "graceDays": "Ek süre (gün)"
+    },
+    "invalid": {
+      "name": "En az 2 karakter yazın.",
+      "legalName": "En az 2 karakter yazın.",
+      "contactEmail": "Geçerli bir e-posta yazın.",
+      "ownerEmail": "Geçerli bir e-posta yazın ya da boş bırakın.",
+      "planCode": "Küçük harf, rakam ve alt çizgi (en az 2 karakter).",
+      "currency": "Üç büyük harf, örneğin TRY.",
+      "validFrom": "Tarih seçin.",
+      "patientPrice": "Tutar yazın, örneğin 250 ya da 250,50.",
+      "seatPrice": "Tutar yazın, örneğin 250 ya da 250,50.",
+      "monthlyMinimum": "Tutar yazın; yoksa 0.",
+      "seatLimit": "Tam sayı yazın.",
+      "startsOn": "Tarih seçin.",
+      "endsOn": "Başlangıçtan önce olamaz.",
+      "graceDays": "0 ile 60 arasında bir sayı yazın."
+    }
+  },
+  "leads": {
+    "title": "Başvurular",
+    "empty": "Henüz başvuru yok.",
+    "contact": "Yetkili",
+    "phone": "Telefon",
+    "patientBand": "Kişi sayısı",
+    "staffBand": "Personel sayısı",
+    "formNote": "Formdaki not",
+    "status": "Durum",
+    "note": "Not",
+    "date": "Tarih",
+    "openTrial": "Deneme kurumu aç",
+    "state": {
+      "new": "Yeni",
+      "called": "Arandı",
+      "quoted": "Teklif verildi",
+      "trial_opened": "Deneme açıldı",
+      "won": "Kazanıldı",
+      "lost": "Kaybedildi"
+    }
+  },
+  "billing": {
+    "title": "Tahsilat",
+    "views": "Tahsilat görünümleri",
+    "month": "Ay",
+    "empty": "Bu ay için tutar yok.",
+    "noUnpaid": "Ödenmemiş fatura yok.",
+    "estimate": "İçinde bulunulan ay: tutarlar tahminidir; ay kapanınca kesinleşir ve fatura bilgisi girilebilir.",
+    "sum": "Toplam",
+    "sumEstimate": "Tahmini toplam",
+    "paidHint": "Önce fatura tarihini girin.",
+    "edit": "Fatura bilgisi",
+    "editFor": "{{name}} fatura bilgisi",
+    "ending": "60 gün içinde bitecek",
+    "ended": "Bitmiş",
+    "noEnding": "60 gün içinde biten sözleşme yok.",
+    "noEnded": "Bitmiş sözleşme yok.",
+    "tab": {
+      "month": "Aylık",
+      "unpaid": "Ödenmemiş",
+      "contracts": "Sözleşmeler"
+    },
+    "col": {
+      "units": "Kişi / koltuk",
+      "total": "Tutar",
+      "invoiceNo": "Fatura no",
+      "invoicedAt": "Fatura tarihi",
+      "paidAt": "Ödeme tarihi",
+      "edit": "İşlem"
+    }
+  },
+  "users": {
+    "title": "Kullanıcı ara",
+    "lead": "Yalnız tam e-posta adresi ya da hesap kimliğiyle aranır. Her arama kayda geçer.",
+    "query": "E-posta ya da hesap kimliği",
+    "search": "Ara",
+    "invalid": "Tam bir e-posta adresi ya da hesap kimliği yazın.",
+    "none": "Bu bilgiyle bir hesap bulunamadı."
+  },
+  "user": {
+    "title": "Kullanıcı",
+    "noName": "Adsız hesap",
+    "isDemo": "Demo hesabı salt okunurdur.",
+    "isAdmin": "Yönetici hesabında destek işlemi yapılamaz.",
+    "account": "Hesap",
+    "plan": "Plan",
+    "groups": "Bakım grupları",
+    "noGroups": "Hiçbir gruba üye değil.",
+    "groupNo": "Grup",
+    "role": "Rol",
+    "groupPlan": "Grubun planı",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "language": "Dil",
+    "timezone": "Saat dilimi",
+    "createdAt": "Kayıt tarihi",
+    "lastSignIn": "Son giriş",
+    "providers": "Giriş yöntemi",
+    "device": "Cihaz",
+    "lastSeen": "Cihazın son görülmesi",
+    "push": "Bildirim açık",
+    "marketing": "Pazarlama rızası",
+    "org": "Kurum hesabı",
+    "yes": "Evet",
+    "no": "Hayır",
+    "tier": "Plan",
+    "store": "Mağaza",
+    "product": "Ürün",
+    "expires": "Bitiş",
+    "willRenew": "Yenilenecek",
+    "trial": "Deneme bitişi",
+    "addons": "Eklentiler",
+    "aiCredits": "Ek yapay zekâ hakkı",
+    "active": "etkin",
+    "inactive": "etkin değil",
+    "provider": {
+      "email": "E-posta",
+      "apple": "Apple",
+      "google": "Google"
+    },
+    "roles": {
+      "admin": "Yönetici",
+      "caregiver": "Bakıcı",
+      "viewer": "İzleyici",
+      "patient": "Hasta",
+      "personal": "Kişisel alan",
+      "owner": "Sahip",
+      "manager": "Müdür",
+      "coordinator": "Koordinatör"
+    }
+  },
+  "support": {
+    "title": "Destek işlemleri",
+    "done": "İşlem yapıldı.",
+    "syncLate": "RevenueCat’e işlendi; plan bilgisi henüz eşitlenmedi.",
+    "profile": {
+      "button": "Bilgileri düzelt",
+      "title": "Ad, dil ve saat dilimi",
+      "body": "Yalnız değiştireceğiniz alanları doldurun. Kayda alan adı yazılır, değerler yazılmaz.",
+      "fullName": "Ad soyad",
+      "language": "Dil",
+      "timezone": "Saat dilimi",
+      "keep": "Değiştirme"
+    },
+    "phone": {
+      "button": "Telefonu düzelt",
+      "title": "Telefonu düzelt",
+      "body": "Telefon SOS zincirinde kullanılır. Yanlış numara acil bildirimin başkasına gitmesine yol açar.",
+      "field": "Yeni telefon (+90…)"
+    },
+    "device": {
+      "button": "Cihaz kilidini aç",
+      "title": "Cihaz kilidini aç",
+      "body": "Kayıtlı cihaz silinir ve hesabın tüm oturumları kapatılır."
+    },
+    "invites": {
+      "button": "Davet denemesini sıfırla",
+      "title": "Davet kodu deneme sayacı",
+      "body": "Bugünkü hatalı davet kodu denemeleri silinir."
+    },
+    "mfa": {
+      "button": "Konsol ikinci adımını sıfırla",
+      "title": "Konsol ikinci adımını sıfırla",
+      "body": "Önce kişinin kimliğini telefonla doğrulayın. Kurulu doğrulayıcı silinir; kişi yeniden kurar."
+    },
+    "grant": {
+      "button": "Ücretsiz Pro / Plus tanımla",
+      "title": "Ücretsiz erişim tanımla",
+      "body": "Erişim RevenueCat üzerinden promosyon olarak verilir.",
+      "entitlement": "Plan",
+      "days": "Süre (gün, en çok 366)"
+    },
+    "revoke": {
+      "button": "Ücretsiz erişimi geri al",
+      "title": "Ücretsiz erişimi geri al",
+      "body": "Seçilen planın promosyon erişimleri kaldırılır. Mağaza aboneliğine dokunulmaz."
+    },
+    "notNotified": "Bilgilendirme e-postası gönderilemedi. Hesap sahibine ve kuruma siz haber verin."
+  },
+  "danger": {
+    "title": "Geri alınamaz işlemler",
+    "waiting": "Bu hesabın bekleyen işlemleri",
+    "email": {
+      "button": "E-postayı değiştir",
+      "title": "E-posta adresini değiştir",
+      "body": "Yeni adrese bir kod gider; kişi kodu size iletmeden değişiklik yapılmaz. Eski adrese yeni adresin kısaltılmış hâliyle haber verilir ve 24 saat beklenir. Uygulanınca tüm oturumlar kapatılır.",
+      "newEmail": "Yeni e-posta",
+      "socialOnly": "Yalnız sosyal girişli hesapta e-posta değiştirilemez."
+    },
+    "delete": {
+      "button": "Hesabı sil",
+      "title": "Hesabı silmeyi planla",
+      "body": "Silme 72 saat bekler. Hesap sahibine haber verilir; bu sürede iptal edebilirsiniz. Silindikten sonra geri alınamaz.",
+      "channel": "Başvuru kanalı",
+      "date": "Başvuru tarihi",
+      "deleted": "Silinecek grup",
+      "transferred": "Devredilecek grup",
+      "left": "Ayrılınacak grup",
+      "storeWarning": "Mağaza aboneliği hesap silinince iptal OLMAZ. Kişi Apple ya da Google’dan iptal etmelidir.",
+      "appleWarning": "Apple ile giriş belirteci panelden iptal edilemez. Mümkünse kişiden uygulama içinden silmesini isteyin.",
+      "blocked": "Bu hesap şu nedenle silinemez:",
+      "channels": {
+        "email": "E-posta",
+        "in_app_support": "Uygulama içi destek",
+        "other": "Diğer"
+      }
+    }
+  },
+  "pending": {
+    "title": "Bekleyen işlemler",
+    "lead": "Silme 72, e-posta değişikliği 24 saat bekler; süre haber gerçekten gönderildiğinde başlar. E-posta değişikliği ayrıca yeni adrese giden kodun onaylanmasını ister.",
+    "empty": "Bekleyen ya da geçmiş işlem yok.",
+    "col": {
+      "kind": "İşlem",
+      "account": "Hesap",
+      "status": "Durum",
+      "after": "En erken",
+      "notified": "Haber",
+      "reason": "Gerekçe",
+      "cancel": "İptal"
+    },
+    "kind": {
+      "account_delete": "Hesap silme",
+      "email_change": "E-posta değişikliği"
+    },
+    "status": {
+      "scheduled": "Bekliyor",
+      "running": "Çalışıyor",
+      "done": "Tamamlandı",
+      "cancelled": "İptal edildi",
+      "failed": "Başarısız"
+    },
+    "notSent": "Henüz gönderilmedi",
+    "cancel": "İptal et",
+    "cancelled": "İşlem iptal edildi.",
+    "note": {
+      "APPLE_TOKEN_NOT_REVOKED": "Apple belirteci iptal edilmedi",
+      "FILES_PENDING": "Dosyalar günlük temizlikte silinecek",
+      "ALREADY_GONE": "Hesap zaten silinmişti",
+      "SESSIONS_NOT_REVOKED": "Adres değişti, oturumlar kapatılamadı: cihaz kilidini açarak kapatın",
+      "PROFILE_NOT_UPDATED": "Giriş adresi değişti, profildeki kopya güncellenemedi",
+      "NOT_CONFIRMED": "Yeni adres 7 günde doğrulanmadı",
+      "TOO_MANY_CODE_ATTEMPTS": "Kod 5 kez yanlış girildi"
+    },
+    "code": {
+      "label": "Yeni adresten gelen kod",
+      "confirm": "Kodu doğrula",
+      "done": "Yeni adres doğrulandı.",
+      "confirmed": "Yeni adres doğrulandı",
+      "notSent": "Kod henüz gönderilmedi"
+    }
+  },
+  "subs": {
+    "title": "Abonelikler",
+    "tier": "Plan",
+    "store": "Mağaza",
+    "trial": "Deneme",
+    "trialOnly": "Yalnız deneme",
+    "noTrial": "Deneme olmayan",
+    "empty": "Ücretli ya da süresi dolmuş hesap yok.",
+    "col": {
+      "account": "Hesap",
+      "tier": "Plan",
+      "store": "Mağaza",
+      "product": "Ürün",
+      "expires": "Bitiş",
+      "renew": "Yenilenecek"
+    },
+    "stores": {
+      "app_store": "App Store",
+      "play_store": "Google Play",
+      "promotional": "Promosyon",
+      "unknown": "Bilinmiyor"
+    },
+    "open": "Kartı aç",
+    "total": "Toplam {{count}} hesap",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "payments": {
+      "title": "Ödemeler",
+      "from": "Başlangıç",
+      "to": "Bitiş",
+      "gross": "Tahmini brüt (USD)",
+      "net": "Tahmini net (USD)",
+      "local": "Tahmini brüt ({{currency}})",
+      "note": "Yalnız PRODUCTION olayları toplanır. Bunlar tahmindir, muhasebe kaydı değildir.",
+      "unknownNet": "{{count}} ödemede mağaza payı bilinmiyor; net toplamda yok.",
+      "since": "Ödeme defteri {{date}} tarihinde başlıyor; öncesi için RevenueCat paneline bakın.",
+      "emptyLedger": "Ödeme defteri henüz boş.",
+      "empty": "Bu aralıkta olay yok.",
+      "col": {
+        "at": "Tarih",
+        "type": "Olay",
+        "product": "Ürün",
+        "amount": "Tutar (USD)",
+        "local": "Yerel tutar",
+        "env": "Ortam"
+      }
+    }
+  },
+  "campaigns": {
+    "title": "Kampanyalar",
+    "lead": "Yalnız pazarlama bildirimine izin vermiş kullanıcılara, kendi saatlerinde gider. Kişi başına günde en çok bir bildirim ve haftada en çok bir kampanya.",
+    "empty": "Henüz kampanya yok",
+    "new": "Yeni kampanya",
+    "newTitle": "Yeni kampanya",
+    "draftTitle": "Taslak",
+    "back": "Tüm kampanyalar",
+    "notFound": "Kampanya bulunamadı",
+    "save": "Taslağı kaydet",
+    "saved": "Taslak kaydedildi.",
+    "approvedAt": "Onay",
+    "expiresAt": "Gönderim bitişi",
+    "finishedAt": "Kapanış",
+    "col": {
+      "name": "Kampanya",
+      "status": "Durum",
+      "created": "Oluşturma"
+    },
+    "status": {
+      "draft": "Taslak",
+      "approved": "Onaylandı",
+      "sending": "Gönderiliyor",
+      "done": "Tamamlandı",
+      "cancelled": "Durduruldu",
+      "expired": "Süresi doldu"
+    },
+    "counts": {
+      "sent": "Gönderildi",
+      "failed": "Başarısız",
+      "noToken": "Cihaz kaydı yok",
+      "unknown": "Sonucu bilinmiyor"
+    },
+    "languages": {
+      "tr": "Türkçe",
+      "en": "İngilizce",
+      "de": "Almanca",
+      "fr": "Fransızca",
+      "es": "İspanyolca",
+      "it": "İtalyanca"
+    },
+    "slot": {
+      "morning": "Sabah (10.00-12.00)",
+      "evening": "Akşam (18.00-21.00)"
+    },
+    "target": {
+      "none": "Uygulama açılır",
+      "invite": "Davet ekranı (yalnız grup yöneticileri)"
+    },
+    "plan": {
+      "free": "Ücretsiz",
+      "plus": "Plus",
+      "pro": "Pro"
+    },
+    "platform": {
+      "ios": "iOS",
+      "android": "Android"
+    },
+    "form": {
+      "name": "İç ad",
+      "nameHint": "Yalnız panelde görünür.",
+      "textRules": "Metinde rakam, fiyat, indirim, bağlantı ve sağlık bilgisi kullanılamaz. İlaç adı yazmayın. Metni olmayan dildeki kullanıcıya gönderilmez.",
+      "optional": "{{language}} (isteğe bağlı)",
+      "title": "Başlık ({{language}})",
+      "body": "Metin ({{language}})",
+      "slot": "Gönderim saati (kullanıcının yerel saati)",
+      "target": "Bildirime dokununca",
+      "plans": "Plan (seçim yoksa hepsi)",
+      "platforms": "Platform (seçim yoksa hepsi)",
+      "minDays": "Hesap yaşı en az (gün)",
+      "maxDays": "Hesap yaşı en çok (gün)",
+      "maxDaysHint": "Boş bırakılırsa sınır yok.",
+      "window": "Gönderim penceresi (saat)"
+    },
+    "preview": {
+      "phone": "Telefon önizlemesi"
+    },
+    "audience": {
+      "title": "Kitle",
+      "atApproval": "Onay anındaki kitle",
+      "eligible": "Alacak kişi",
+      "byLanguage": "Dile göre",
+      "accounts": "Toplam hesap",
+      "noConsent": "İzni olmayan",
+      "excluded": "Elenme nedenleri"
+    },
+    "reason": {
+      "staff": "Kurum ya da yönetici hesabı",
+      "patient": "Hasta rolü",
+      "language": "Dilinde metin yok",
+      "plan": "Plan dışında",
+      "platform": "Platform dışında",
+      "account_age": "Hesap yaşı dışında",
+      "not_group_admin": "Grup yöneticisi değil",
+      "no_timezone": "Saat dilimi yok",
+      "no_token": "Cihaz kaydı yok",
+      "emergency": "Son 24 saatte acil durum",
+      "recent_campaign": "Son 7 günde kampanya aldı",
+      "no_consent": "İzin yok",
+      "protected": "Kurallar gereği kampanya alamaz",
+      "sleep_hours": "Uyku saatinde",
+      "failed": "Gönderilemedi",
+      "not_team": "Ekip hesabı olarak işaretli değil"
+    },
+    "send": {
+      "title": "Deneme ve onay",
+      "test": "Deneme gönder",
+      "testLead": "Deneme, listedeki hesaplara hemen gider ve günlük sınırı kullanmaz. Metni değiştirirseniz yeniden deneme gerekir.",
+      "tested": "Başarılı deneme: {{at}}",
+      "notTested": "Bu metinle henüz başarılı deneme yapılmadı.",
+      "saveFirst": "Deneme ve onay kayıtlı metin içindir; önce değişiklikleri kaydedin.",
+      "testResult": "Deneme gönderimi: {{count}} hesaba gitti.",
+      "approve": "Onayla ve gönder"
+    },
+    "approve": {
+      "title": "Kampanyayı onayla",
+      "body": "{{count}} kişiye, {{hours}} saat içinde yerel saatlerine göre gönderilecek. Onaydan sonra metin ve hedef değiştirilemez. Onaylamak için kişi sayısını yazın."
+    },
+    "stop": {
+      "button": "Gönderimi durdur",
+      "title": "Kampanyayı durdur",
+      "body": "Henüz gönderilmemiş olanlar gönderilmez. Gönderilmiş bildirimler geri alınamaz. Durdurulan kampanya yeniden başlatılamaz."
+    },
+    "server": {
+      "disabled": "Gönderim sunucuda kapalı (CAMPAIGNS_ENABLED). Taslak hazırlayabilirsiniz; deneme ve onay açılınca yapılır.",
+      "mode": "Yaşam döngüsü bildirimleri \"all\" kipinde değil; onaylanan kampanya gönderilmez."
+    },
+    "recipients": {
+      "title": "Deneme alıcıları",
+      "lead": "En çok beş ekip hesabı (Supabase’de işaretlenmiş). Hesabın pazarlama bildirimine izin vermiş olması gerekir.",
+      "email": "Hesabın e-posta adresi",
+      "add": "Alıcı ekle",
+      "account": "Hesap",
+      "remove": "Çıkar",
+      "removeColumn": "İşlem",
+      "empty": "Deneme alıcısı yok"
+    }
+  },
+  "system": {
+    "title": "Sistem sağlığı",
+    "jobs": "Zamanlanmış işler",
+    "job": "İş",
+    "schedule": "Zamanlama",
+    "status": "Durum",
+    "lastRun": "Son çalışma",
+    "lastSuccess": "Son başarılı çalışma",
+    "failures": "Hata (24 saat)",
+    "state": {
+      "ok": "Zamanında",
+      "late": "Gecikmiş",
+      "failed": "Başarısız",
+      "disabled": "Kapalı",
+      "unknown": "Kayıt yok"
+    },
+    "sqlNote": "“Başarılı” yalnız SQL komutunun çalıştığını gösterir; çağrılan fonksiyonun işini başardığını göstermez. Fonksiyon hataları için aşağıdaki çağrı sayısına ve loglara bakın.",
+    "takenAt": "Anlık görüntü: {{at}}",
+    "stale": "Anlık görüntü eski ({{at}}). Durumlar güncel olmayabilir.",
+    "noSnapshot": "Henüz anlık görüntü yok. platform-health zamanlanmış işinin kurulu olduğunu kontrol edin.",
+    "noJobs": "Zamanlanmış iş bilgisi yok.",
+    "errors": "Hatalar",
+    "http": "Başarısız HTTP çağrısı: {{failed}} / {{total}}",
+    "httpUnknown": "HTTP çağrı bilgisi yok.",
+    "httpScope": "Yalnız veritabanından yapılan çağrılar, son birkaç saat.",
+    "link": {
+      "supabase": "Supabase logları",
+      "sentry": "Sentry"
+    },
+    "push": "Push teslimi (son 7 gün)",
+    "sosRate": "SOS teslim oranı",
+    "sos": "SOS push",
+    "nudges": "Hatırlatma ve pazarlama push",
+    "nothingSent": "Gönderim yok",
+    "pushScope": "Teslim kapsamı yalnız SOS ve pazarlama bildirimleridir; diğer bildirimlerin teslimi ölçülmüyor.",
+    "delivery": {
+      "accepted": "Kabul edildi",
+      "delivered": "Teslim edildi",
+      "undelivered": "Teslim edilemedi",
+      "failed": "Başarısız",
+      "skipped": "Atlandı",
+      "claimed": "Sırada",
+      "sent": "Gönderildi",
+      "no_token": "Cihaz kaydı yok"
+    },
+    "flags": "Sunucu ayarları",
+    "notSet": "Tanımlı değil",
+    "flagsNote": "Salt okunur. Bu ayarlar panelden değiştirilemez."
+  },
+  "costs": {
+    "title": "Maliyet",
+    "disclaimer": "Buradaki tutarlar tahmindir: sayılan adet × sizin girdiğiniz birim fiyat. Fatura değildir; gerçek tutar için sağlayıcıların (Twilio, Vonage, Groq, e-posta) panellerine bakın.",
+    "month": "Ay",
+    "totals": "Ayın toplamı",
+    "itemLabel": "Kalem",
+    "count": "Adet",
+    "unitPrice": "Birim fiyat",
+    "estimate": "Tahmini tutar",
+    "actions": "İşlem",
+    "edit": "Düzenle",
+    "editTitle": "{{item}} fiyatını düzenle",
+    "item": {
+      "sms": "SMS",
+      "call": "Arama",
+      "ai_request": "Yapay zekâ isteği",
+      "email": "E-posta"
+    },
+    "noPrice": "Fiyat yok",
+    "noCount": "Sayım yok",
+    "over": "Eşik aşıldı",
+    "partial": "{{amount}} (fiyatı olmayan kalemler hariç)",
+    "total": "Tahmini toplam: {{amount}}",
+    "notCounted": "Sayılmayanlar: giriş doğrulama SMS’leri, e-postalar, ek krediyle yapılan yapay zekâ istekleri ve yapay zekâ token miktarı.",
+    "covered": "SMS ve arama toplamı, gece toplaması yapılan {{count}} güne aittir.",
+    "noRollup": "Bu ay için gece toplaması yok; SMS ve arama toplamı bilinmiyor.",
+    "incomplete": "SMS ve arama ayrıntıları 90 gün saklanır; bu ayın kurum ve hesap kırılımı eksik olabilir.",
+    "byOrg": "Kurumlara göre",
+    "org": "Kurum",
+    "byAccount": "En yüksek 20 bireysel kullanım",
+    "account": "Hesap",
+    "byAccountNote": "Grubu kuran hesaba göre. Yapay zekâ isteği tüm özelliklerin tek toplamıdır.",
+    "byDay": "Günlere göre",
+    "day": "Gün",
+    "byDayNote": "Gün sınırı UTC; bugün henüz toplanmadı. Yapay zekâ istekleri yalnız aylık sayılır.",
+    "noUsage": "Bu ay kullanım yok.",
+    "priceHint": "Boş bırakırsanız kalem “Fiyat yok” görünür.",
+    "priceInvalid": "En fazla 6 ondalıklı bir tutar yazın.",
+    "currency": "Para birimi",
+    "threshold": "Aylık uyarı eşiği (adet)",
+    "thresholdHint": "Aşılırsa ekranda işaretlenir; hiçbir şey engellenmez.",
+    "thresholdInvalid": "Tam sayı yazın."
+  },
+  "flags": {
+    "title": "Anahtarlar",
+    "switches": "Sunucu işlevleri",
+    "lead": "Panel yalnız kapatabilir. Bir işlevin çalışması için sunucu ayarının da açık olması gerekir; panelden açılamaz. Panel anahtarı okunamazsa gönderim yapılmaz.",
+    "name": "İşlev",
+    "secret": "Sunucu ayarı",
+    "unset": "Tanımsız",
+    "panel": "Panel",
+    "blocked": "Kapatıldı",
+    "notBlocked": "Engel yok",
+    "state": "Durum",
+    "on": "Açık",
+    "off": "Kapalı",
+    "change": "Değiştir",
+    "block": "Panelden kapat",
+    "unblock": "Engeli kaldır",
+    "blockText": "İşlev bir sonraki çalışmasında duracak. Sunucu ayarı değişmez.",
+    "unblockText": "Panel engeli kalkacak; işlev yine sunucu ayarına göre davranacak.",
+    "switch": {
+      "nudges": {
+        "name": "Yaşam döngüsü bildirimleri",
+        "effect": "Kapatınca kampanyalar, üye katıldı ve deneme bitiyor bildirimleri de durur."
+      },
+      "contact_match": {
+        "name": "Acil kişi eşleşme isteği",
+        "effect": "Kapalıyken yeni istek üretilmez; bekleyenler sırada kalır."
+      },
+      "org_demo_entry": {
+        "name": "Sitedeki panel demosu",
+        "effect": "Kapalıyken demo düğmesi açılmaz."
+      }
+    },
+    "facility": "Tesis modülü",
+    "facilityLead": "Bakım evi ve huzurevi özelliklerinin genel anahtarıdır. Değiştirmek için taze doğrulama kodu istenir.",
+    "facilityState": "Tesis modülü",
+    "facilityOrgs": "Tesis kipindeki kurum",
+    "carerStep": "Bakıcı ikinci adımı",
+    "carerPermit": "Bakıcı okuma izni",
+    "carerOrgs": "İkinci adım tarihi gelmiş kurum",
+    "carerNote": "Bakıcı anahtarları panelden değiştirilmez; ön koşulları org-carer-step betiğindedir.",
+    "facilityOpen": "Tesis modülünü aç",
+    "facilityClose": "Tesis modülünü kapat",
+    "facilityOpenText": "Tesis kipindeki bütün kurumlar için tesis özellikleri açılır.",
+    "facilityCloseText": "Bütün kurumlarda tesis özellikleri kapanır.",
+    "wordOn": "AÇ",
+    "wordOff": "KAPAT",
+    "confirmOn": "Aç",
+    "confirmOff": "Kapat"
+  },
+  "privacy": {
+    "title": "KVKK başvuruları",
+    "lead": "Başvurular 30 gün içinde yanıtlanır. Silme işlemi kullanıcı kartından planlanır. Panel veri paketi üretmez.",
+    "add": "Yeni başvuru",
+    "empty": "Kayıtlı başvuru yok.",
+    "requester": "Başvuran",
+    "email": "Başvuranın e-postası",
+    "account": "Hesabı aç",
+    "noAccount": "Bu e-postayla hesap yok",
+    "kindLabel": "Tür",
+    "kind": {
+      "access": "Bilgi talebi",
+      "correction": "Düzeltme",
+      "deletion": "Silme",
+      "objection": "İtiraz",
+      "other": "Diğer"
+    },
+    "channelLabel": "Kanal",
+    "channel": {
+      "email": "E-posta",
+      "in_app_support": "Uygulama içi destek",
+      "post": "Posta",
+      "other": "Diğer"
+    },
+    "received": "Geliş tarihi",
+    "due": "Son tarih",
+    "left_one": "{{count}} gün kaldı",
+    "left_other": "{{count}} gün kaldı",
+    "overdue_one": "{{count}} gün geçti",
+    "overdue_other": "{{count}} gün geçti",
+    "statusLabel": "Durum",
+    "status": {
+      "open": "Açık",
+      "in_progress": "İnceleniyor",
+      "answered": "Yanıtlandı",
+      "refused": "Reddedildi"
+    },
+    "note": "Not",
+    "noteHint": "Sağlık bilgisi ve hasta adı yazmayın.",
+    "edit": "Güncelle",
+    "editOf": "Güncelle: {{who}}",
+    "deletion": "Silme: {{status}}"
+  },
+  "growth": {
+    "title": "Büyüme",
+    "range": "Dönem",
+    "months_one": "{{count}} ay",
+    "months_other": "{{count}} ay",
+    "month": "Ay",
+    "signups": "Kayıt",
+    "trialsStarted": "Başlayan deneme",
+    "trialsConverted": "Ücretliye geçen",
+    "rate": "Dönüşüm",
+    "cancellations": "İptal olayı",
+    "referrals": "Referansla katılan",
+    "metricsSince": "Sayımlar {{date}} gününden beri tutuluyor.",
+    "noMetrics": "Günlük sayım henüz yok. platform-rollup zamanlanmış işini kontrol edin.",
+    "ledgerSince": "İptaller ödeme defterinden gelir; defter {{date}} gününde başladı.",
+    "noLedger": "Ödeme defteri henüz boş; iptal sayısı gösterilemiyor.",
+    "note": "Dönüşüm, aynı ayda ücretliye geçenlerin aynı ayda başlayan denemelere oranıdır. İçinde bulunulan ay tamamlanmamıştır."
+  },
+  "versions": {
+    "title": "Sürümler",
+    "settings": "Ayarlar",
+    "lead": "En düşük sürümden eski uygulamalar güncelleme ekranı gösterir. Kullanıcı ekranı kapatabilir; SOS, ilaçlar ve acil kart her zaman açıktır. Bu kodu içermeyen eski sürümler etkilenmez.",
+    "platform": "Platform",
+    "os": {
+      "ios": "iOS",
+      "android": "Android"
+    },
+    "min": "En düşük sürüm",
+    "noMin": "Yok",
+    "reporting": "Sürüm bildirimi",
+    "reportingLabel": "Uygulama kullandığı sürümü bildirsin",
+    "edit": "Ayarla",
+    "editOf": "{{os}} ayarını değiştir",
+    "editText": "Yazdığınız sürümün mağazada yayında olduğundan emin olun. Boş bırakırsanız güncelleme ekranı kapanır.",
+    "minHint": "Örnek: 1.2.0",
+    "invalid": "Sürüm 1.2 ya da 1.2.0 biçiminde olmalı.",
+    "apply": "Uygula",
+    "reported": "Kullanılan sürümler (son 90 gün)",
+    "version": "Sürüm",
+    "accounts": "Hesap",
+    "lastSeen": "Son görülme",
+    "empty": "Henüz sürüm bildirilmedi."
   }
 }

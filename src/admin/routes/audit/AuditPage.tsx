@@ -5,12 +5,12 @@ import { Button } from "../../../console/components/ui/Button";
 import { Notice } from "../../../console/components/ui/Notice";
 import { TextField } from "../../../console/components/ui/TextField";
 import { Empty, Loading } from "../../components/states";
-import { AdminApiError, type AdminCall } from "../../services/call";
+import { errorKey } from "../../errors";
+import type { AdminCall } from "../../services/call";
 import { AuditTable } from "./AuditTable";
 import { AUDIT_ACTIONS, auditNameKey, type AuditChain, type AuditFilters, type AuditPageData } from "./model";
 
 const NO_FILTERS: AuditFilters = { action: "", from: "", to: "" };
-const errorKey = (error: unknown) => (error instanceof AdminApiError && error.code === "NETWORK" ? "error.network" : "error.generic");
 
 const toInput = (filters: AuditFilters, beforeId: number | null) =>
   Object.fromEntries(Object.entries({ ...filters, beforeId }).filter(([, value]) => value !== "" && value !== null));

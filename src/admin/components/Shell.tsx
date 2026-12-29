@@ -1,18 +1,57 @@
-import { LogOut, ScrollText } from "lucide-react";
-import type { ReactNode } from "react";
+import { Building2, Activity, Clock, Coins, CreditCard, FileCheck, Smartphone, ToggleLeft, TrendingUp, Inbox, LayoutDashboard, LogOut, Megaphone, ReceiptText, ScrollText, UserSearch } from "lucide-react";
+import { useEffect, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { LogoMark } from "../../console/components/auth/LogoMark";
+import { Link } from "./Link";
+
+const NAV = [
+  {
+    heading: "nav.work",
+    items: [
+      { href: "/", label: "nav.overview", icon: LayoutDashboard },
+      { href: "/kurumlar", label: "nav.orgs", icon: Building2 },
+      { href: "/basvurular", label: "nav.leads", icon: Inbox },
+      { href: "/tahsilat", label: "nav.billing", icon: ReceiptText },
+      { href: "/basvurular-kvkk", label: "nav.privacy", icon: FileCheck },
+      { href: "/buyume", label: "nav.growth", icon: TrendingUp },
+    ],
+  },
+  {
+    heading: "nav.individual",
+    items: [
+      { href: "/kullanicilar", label: "nav.users", icon: UserSearch },
+      { href: "/abonelikler", label: "nav.subs", icon: CreditCard },
+      { href: "/bekleyen", label: "nav.pending", icon: Clock },
+      { href: "/kampanyalar", label: "nav.campaigns", icon: Megaphone },
+    ],
+  },
+  {
+    heading: "nav.system",
+    items: [
+      { href: "/sistem", label: "nav.health", icon: Activity },
+      { href: "/maliyet", label: "nav.costs", icon: Coins },
+      { href: "/anahtarlar", label: "nav.flags", icon: ToggleLeft },
+      { href: "/surumler", label: "nav.versions", icon: Smartphone },
+    ],
+  },
+  { heading: "nav.security", items: [{ href: "/kayit", label: "nav.audit", icon: ScrollText }] },
+];
 
 interface ShellProps {
   title: string;
+  /** The rail entry that is current. */
+  section: string;
   email: string;
   onSignOut: () => void;
   children: ReactNode;
 }
 
-/** The console's rail and top bar. Later slices add their pages to the rail. */
-export function Shell({ title, email, onSignOut, children }: ShellProps) {
+/** The console's rail and top bar. */
+export function Shell({ title, section, email, onSignOut, children }: ShellProps) {
   const { t } = useTranslation();
+  useEffect(() => {
+    document.title = `${title} · ${t("brand.name")} ${t("brand.product")}`;
+  }, [title, t]);
   return (
     <div className="pc-shell">
       <a className="pc-skip" href="#pc-main">{t("common.skip")}</a>
@@ -24,18 +63,22 @@ export function Shell({ title, email, onSignOut, children }: ShellProps) {
           </span>
         </div>
         <nav className="pc-rail__nav" aria-label={t("nav.menu")}>
-          <div className="pc-rail__section">
-            <p className="pc-rail__heading">{t("nav.security")}</p>
-            <ul>
-              <li>
-                <a className="pc-rail__item" href="/kayit" aria-current="page">
-                  <span className="pc-rail__indicator" aria-hidden="true" />
-                  <ScrollText size={18} aria-hidden="true" />
-                  <span>{t("nav.audit")}</span>
-                </a>
-              </li>
-            </ul>
-          </div>
+          {NAV.map((group) => (
+            <div className="pc-rail__section" key={group.heading}>
+              <p className="pc-rail__heading">{t(group.heading)}</p>
+              <ul>
+                {group.items.map(({ href, label, icon: Icon }) => (
+                  <li key={href}>
+                    <Link className="pc-rail__item" href={href} aria-current={href === section ? "page" : undefined}>
+                      <span className="pc-rail__indicator" aria-hidden="true" />
+                      <Icon size={18} aria-hidden="true" />
+                      <span>{t(label)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </nav>
       </aside>
       <div className="pc-shell__body">

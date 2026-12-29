@@ -27,7 +27,11 @@ export interface AuditFilters {
 }
 
 /** The server's actions; each has a Turkish name under `audit.name`. */
-export const AUDIT_ACTIONS = ["session.me", "audit.list", "audit.verify"] as const;
+export const AUDIT_ACTIONS = [
+  "session.me", "audit.list", "audit.verify", "overview.get", "orgs.list", "orgs.get", "orgs.plans", "orgs.create",
+  "orgs.add_contract", "orgs.set_type", "orgs.set_facility_mode", "orgs.appoint_owner", "leads.list", "leads.save",
+  "billing.month", "billing.unpaid", "billing.contracts", "billing.save_invoice",
+] as const;
 
 export const auditNameKey = (action: string): string => `audit.name.${action.replace(/\./g, "_")}`;
 
