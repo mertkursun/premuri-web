@@ -4,7 +4,7 @@ import { Button } from "../../../console/components/ui/Button";
 import { Facts, Section } from "../../components/Facts";
 import { Table, type Column } from "../../components/Table";
 import { day } from "../../format";
-import type { CodeBatch, CustomCode, Offer, OfferProduct } from "./model";
+import { offerPurpose, type CodeBatch, type CustomCode, type Offer, type OfferProduct } from "./model";
 
 interface OfferCardProps {
   product: OfferProduct;
@@ -24,6 +24,7 @@ function State({ isActive }: { isActive: boolean }) {
 /** One App Store offer: what the customer gets, then the codes already made for it. */
 export function OfferCard({ product, offer, downloaded, onCreate, onDownload }: OfferCardProps) {
   const { t } = useTranslation();
+  const purpose = offerPurpose(offer.name);
   const duration = t(`codes.duration.${offer.duration}`);
   const custom: Column<CustomCode>[] = [
     { id: "code", label: t("codes.code"), cell: (row) => <span className="pc-storecode">{row.code}</span> },
@@ -53,6 +54,7 @@ export function OfferCard({ product, offer, downloaded, onCreate, onDownload }: 
   ) : undefined;
   return (
     <Section title={offer.name} action={actions}>
+      {purpose ? <p className="pc-caption">{t(`codes.purpose.${purpose.kind}`, { order: purpose.order, product: product.name })} {t("codes.purpose.pool")}</p> : null}
       <Facts items={[
         [t("codes.product"), product.name],
         [t("codes.state"), <State key="state" isActive={offer.isActive} />],
