@@ -31,8 +31,9 @@ export function BillingPage() {
   const columns: Column<UsageMonth>[] = [
     { id: "month", header: t("billing.month"), isRowHeader: true, render: (row) => <span className="pc-num">{monthLabel(row.month)}</span> },
     { id: "patients", header: t("billing.patientMonths"), render: (row) => <span className="pc-num">{format.number(row.patientMonths)}</span> },
-    { id: "seats", header: t("billing.seatMonths"), render: (row) => <span className="pc-num">{format.number(row.seatMonths)}</span> },
-    { id: "unit", header: t("billing.units"), render: (row) => <span className="pc-num">{t("billing.unitPair", { patient: money(row.patientUnit, row), seat: money(row.seatUnit, row) })}</span> },
+    { id: "unit", header: t("billing.unit"), render: (row) => <span className="pc-num">{money(row.patientUnit, row)}</span> },
+    { id: "net", header: t("billing.net"), render: (row) => <span className="pc-num">{money(row.net, row)}</span> },
+    { id: "vat", header: t("billing.vatColumn"), render: (row) => <span className="pc-num">{money(row.vat, row)}</span> },
     { id: "total", header: t("billing.total"), render: (row) => <strong className="pc-num">{money(row.total, row)}</strong> },
   ];
   const past = usage.data?.filter((row) => row.month.slice(0, 10) !== current);

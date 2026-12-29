@@ -1,59 +1,90 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "../../components/Link";
 import { QueryBody } from "../../components/QueryBody";
+import { dash, money } from "../../format";
 import type { AdminCall } from "../../services/call";
 import { useAdminQuery } from "../../services/useAdmin";
+import { totalsByCurrency } from "../billing/model";
+import type { Growth } from "../growth/model";
 import type { PrivacySummary } from "../privacy/model";
 import { problemCount, type SystemHealth } from "../system/model";
+import type { Overview } from "./model";
+import { EndingContracts, MonthPayments, RecentGrowth, RecentLeads } from "./OverviewLists";
 
-interface Overview {
-  newLeads: number;
-  endingContracts: number;
-  unpaidInvoices: number;
+const GROWTH_MONTHS = 6;
+
+interface Kpi {
+  id: string;
+  href: string;
+  value: number | string;
+  note: string;
 }
 
-const CARDS = [
-  { id: "newLeads", href: "/basvurular?status=new" },
-  { id: "endingContracts", href: "/tahsilat?view=contracts" },
-  { id: "unpaidInvoices", href: "/tahsilat?view=unpaid" },
-] as const;
+function KpiRow({ title, items }: { title: string; items: readonly Kpi[] }) {
+  const { t } = useTranslation();
+  return (
+    <section className="pc-overview-kpis" aria-label={title}>
+      <h2 className="pc-subtitle">{title}</h2>
+      <div className="pc-kpis">
+        {items.map((item) => (
+          <Link key={item.id} className="pc-card pc-kpi" href={item.href}>
+            <span className="pc-kpi__label">{t(`overview.${item.id}`)}</span>
+            <span className={typeof item.value === "string" ? "pc-kpi__value pc-kpi__value--money pc-num" : "pc-kpi__value pc-num"}>{item.value}</span>
+            <span className="pc-kpi__note">{item.note}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** Amounts in different currencies stand side by side; they are never added together. */
+const amounts = (totals: readonly (readonly [string, number])[]) =>
+  totals.length === 0 ? dash : totals.map(([currency, sum]) => money(sum, currency)).join(" + ");
 
 export function OverviewPage({ call }: { call: AdminCall }) {
-  const { t } = useTranslation();
   const query = useAdminQuery<Overview>(call, "overview.get");
+  return <QueryBody query={query}>{(data) => <OverviewView call={call} data={data} />}</QueryBody>;
+}
+
+function OverviewView({ call, data }: { call: AdminCall; data: Overview }) {
+  const { t } = useTranslation();
   // PRD: the overview also warns about the system; if that read fails, the screen itself says so
   const system = useAdminQuery<SystemHealth>(call, "system.get");
   // AP37: a KVKK request within a week of its date, or past it
   const privacy = useAdminQuery<PrivacySummary>(call, "privacy.summary");
+  const growth = useAdminQuery<Growth>(call, "growth.get", { months: GROWTH_MONTHS });
   const due = privacy.data?.open === undefined ? null : privacy.data.dueSoon + privacy.data.overdue;
   const problems = system.data?.jobs !== undefined ? problemCount(system.data) : null;
+
+  const { orgs, users, members, billing } = data;
+  const net = amounts(totalsByCurrency(billing.rows.map((row) => ({ ...row, total: row.net ?? 0 }))));
+  const state: Kpi[] = [
+    { id: "orgs", href: "/kurumlar", value: orgs.open, note: t("overview.orgsNote", { count: orgs.trial }) },
+    { id: "people", href: "/kurumlar", value: orgs.people, note: t("overview.peopleNote") },
+    { id: "expected", href: `/tahsilat?month=${billing.month.slice(0, 7)}`, value: amounts(totalsByCurrency(billing.rows)), note: t("overview.expectedNote", { net }) },
+    { id: "users", href: "/kullanicilar", value: users.total, note: t("overview.usersNote", { count: users.recent }) },
+    { id: "members", href: "/abonelikler", value: members.plus + members.pro, note: t("overview.membersNote", members) },
+  ];
+  const look = (count: number) => t(count === 0 ? "overview.nothing" : "overview.look");
+  const unpaid = amounts(data.unpaidTotals.map((row) => [row.currency, row.total] as const));
+  const waiting: Kpi[] = [
+    { id: "newLeads", href: "/basvurular?status=new", value: data.newLeads, note: look(data.newLeads) },
+    { id: "unpaidInvoices", href: "/tahsilat?view=unpaid", value: data.unpaidInvoices, note: data.unpaidInvoices === 0 ? look(0) : t("overview.unpaidNote", { amount: unpaid }) },
+    { id: "endingContracts", href: "/tahsilat?view=contracts", value: data.endingContracts, note: look(data.endingContracts) },
+    ...(due === null ? [] : [{ id: "privacy", href: "/basvurular-kvkk", value: due, note: look(due) }]),
+    ...(problems === null ? [] : [{ id: "system", href: "/sistem", value: problems, note: look(problems) }]),
+  ];
   return (
-    <QueryBody query={query}>
-      {(data) => (
-        <div className="pc-kpis">
-          {CARDS.map((card) => (
-            <Link key={card.id} className="pc-card pc-kpi" href={card.href}>
-              <span className="pc-kpi__label">{t(`overview.${card.id}`)}</span>
-              <span className="pc-kpi__value pc-num">{data[card.id]}</span>
-              <span className="pc-kpi__note">{t(data[card.id] === 0 ? "overview.nothing" : "overview.look")}</span>
-            </Link>
-          ))}
-          {due === null ? null : (
-            <Link className="pc-card pc-kpi" href="/basvurular-kvkk">
-              <span className="pc-kpi__label">{t("overview.privacy")}</span>
-              <span className="pc-kpi__value pc-num">{due}</span>
-              <span className="pc-kpi__note">{t(due === 0 ? "overview.nothing" : "overview.look")}</span>
-            </Link>
-          )}
-          {problems === null ? null : (
-            <Link className="pc-card pc-kpi" href="/sistem">
-              <span className="pc-kpi__label">{t("overview.system")}</span>
-              <span className="pc-kpi__value pc-num">{problems}</span>
-              <span className="pc-kpi__note">{t(problems === 0 ? "overview.nothing" : "overview.look")}</span>
-            </Link>
-          )}
-        </div>
-      )}
-    </QueryBody>
+    <div className="pc-stack">
+      <KpiRow title={t("overview.state")} items={state} />
+      <KpiRow title={t("overview.waiting")} items={waiting} />
+      <MonthPayments billing={billing} />
+      <div className="pc-overview-pair">
+        <RecentLeads leads={data.leads} />
+        <EndingContracts rows={data.ending} />
+      </div>
+      {growth.data?.months ? <RecentGrowth growth={growth.data} /> : null}
+    </div>
   );
 }

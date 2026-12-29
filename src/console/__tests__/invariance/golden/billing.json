@@ -7,7 +7,7 @@
       ],
       [
         "select",
-        "month, patient_months, seat_months, currency, patient_unit, seat_unit, total"
+        "month, patient_months, currency, patient_unit, total, vat_rate, vat_amount, gross_total"
       ],
       [
         "eq",

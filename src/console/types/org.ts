@@ -278,7 +278,8 @@ export interface MonthReport {
   shiftsWithVisit: number;
 }
 
-export interface UsageMonth { month: string; patientMonths: number; seatMonths: number; currency: string; patientUnit: number; seatUnit: number; total: number }
+/** `net` = registered people × `patientUnit`; `total` = net + VAT. */
+export interface UsageMonth { month: string; patientMonths: number; currency: string; patientUnit: number; net: number; vatRate: number; vat: number; total: number }
 export interface OrgContract { planCode: string; startsOn: string; endsOn: string | null }
 
 /**

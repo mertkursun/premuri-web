@@ -65,7 +65,6 @@ export function ContractsView({ call }: { call: AdminCall }) {
         <Table caption={title} rows={rows} rowKey={(row) => row.orgId} columns={[
           { id: "org", label: t("orgs.col.name"), cell: (row) => <Link className="pc-row-link" href={`/kurumlar/${row.orgId}`}>{row.orgName}</Link> },
           { id: "end", label: t("create.field.endsOn"), cell: (row) => day(row.endsOn) },
-          { id: "plan", label: t("contract.plan"), cell: (row) => row.planCode },
         ]} />
       )}
     </Section>

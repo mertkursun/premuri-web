@@ -7,17 +7,18 @@ export function parseUsage(r: Row): UsageMonth | null {
   const month = str(r.month);
   const currency = str(r.currency);
   const patientMonths = numeric(r.patient_months);
-  const seatMonths = numeric(r.seat_months);
   const patientUnit = numeric(r.patient_unit);
-  const seatUnit = numeric(r.seat_unit);
-  const total = numeric(r.total);
-  if (!month || !currency || patientMonths === null || seatMonths === null || patientUnit === null || seatUnit === null || total === null) return null;
-  return { month, currency, patientMonths, seatMonths, patientUnit, seatUnit, total };
+  const net = numeric(r.total);
+  const vatRate = numeric(r.vat_rate);
+  const vat = numeric(r.vat_amount);
+  const total = numeric(r.gross_total);
+  if (!month || !currency || patientMonths === null || patientUnit === null || net === null || vatRate === null || vat === null || total === null) return null;
+  return { month, currency, patientMonths, patientUnit, net, vatRate, vat, total };
 }
 
 /** Closed months, newest first (owner only by row security). */
 export const fetchUsage = (orgId: string): Promise<OrgResult<UsageMonth[]>> =>
-  runPaged((from, to) => getSupabase().from("org_usage_monthly").select("month, patient_months, seat_months, currency, patient_unit, seat_unit, total").eq("org_id", orgId).order("month", { ascending: false }).range(from, to), parseUsage);
+  runPaged((from, to) => getSupabase().from("org_usage_monthly").select("month, patient_months, currency, patient_unit, total, vat_rate, vat_amount, gross_total").eq("org_id", orgId).order("month", { ascending: false }).range(from, to), parseUsage);
 
 /** The running month as SQL counts it so far (owner); the console never multiplies prices itself. No row = no contract this month. */
 export const fetchUsageEstimate = (orgId: string): Promise<OrgResult<{ usage: UsageMonth | null }>> =>

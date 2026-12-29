@@ -12,6 +12,8 @@ export interface OrgSummary {
   endsOn: string | null;
   seatLimit: number | null;
   activeStaff: number;
+  /** People registered in the console now, consent or not: the number the price is multiplied by. */
+  personCount: number;
   consentedCount: number;
   lastMonth: { month: string; total: number; currency: string } | null;
   hasOwner: boolean;
@@ -20,10 +22,10 @@ export interface OrgSummary {
 
 export interface Contract {
   id: string;
-  planCode: string;
+  isTrial: boolean;
   currency: string;
-  patientPrice: number | null;
-  seatPrice: number | null;
+  /** One registered person per month, without VAT. */
+  patientPrice: number;
   seatLimit: number;
   startsOn: string;
   endsOn: string | null;
@@ -51,15 +53,6 @@ export interface OrgDetail extends OrgSummary {
   owners: { name: string | null; email: string }[];
   contracts: Contract[];
   invoices: Invoice[];
-}
-
-export interface PricePlan {
-  code: string;
-  currency: string;
-  validFrom: string;
-  patientPrice: number;
-  seatPrice: number;
-  monthlyMinimum: number;
 }
 
 export const STATE_TONE: Record<ContractState, string> = {

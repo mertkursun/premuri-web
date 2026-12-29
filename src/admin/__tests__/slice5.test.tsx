@@ -45,7 +45,11 @@ const replies: Record<string, unknown> = {
   "privacy.summary": { open: 3, dueSoon: 1, overdue: 1 },
   "growth.get": growth,
   "versions.get": versions,
-  "overview.get": { newLeads: 0, endingContracts: 0, unpaidInvoices: 0 },
+  "overview.get": {
+    newLeads: 0, endingContracts: 0, unpaidInvoices: 0, unpaidTotals: [], orgs: { open: 0, trial: 0, people: 0 },
+    users: { total: 0, recent: 0 }, members: { plus: 0, pro: 0, trial: 0 },
+    billing: { month: "2027-02-01", estimated: true, rows: [] }, ending: [], leads: [],
+  },
 };
 const call = vi.fn(async (request: AdminRequest) => replies[request.action] ?? {});
 

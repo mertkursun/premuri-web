@@ -3,8 +3,12 @@ export interface BillingRow {
   orgName: string;
   orgExists: boolean;
   patientMonths?: number | null;
-  seatMonths?: number | null;
+  unitPrice?: number | null;
+  net?: number | null;
+  vat?: number | null;
+  /** With VAT. */
   total?: number;
+  /** The invoiced amount, with VAT. */
   amount?: number;
   currency: string;
   month?: string;
@@ -24,7 +28,6 @@ export interface EndingContract {
   orgId: string;
   orgName: string;
   endsOn: string;
-  planCode: string;
 }
 
 /** Sums per currency; amounts in different currencies are never added together. */

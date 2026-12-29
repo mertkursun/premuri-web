@@ -127,9 +127,9 @@
     }
   },
   "billing": {
-    "patients": "Aktif sakin",
-    "patientMonths": "Faturalanan sakin-ayı",
-    "units": "Birim (sakin / koltuk)"
+    "patients": "Kayıtlı sakin",
+    "patientMonths": "Kayıtlı sakin",
+    "closing": "Bu ay kaydı olan her sakin sayılır. Tutar ayın sonunda kesinleşir."
   },
   "audit": {
     "col": {

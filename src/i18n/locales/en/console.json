@@ -1298,25 +1298,28 @@
     }
   },
   "billing": {
-    "plan": { "trial": "Trial" },
+    "plan": {
+      "trial": "Trial",
+      "per_person": "Monthly, per person"
+    },
     "contract": "Contract: {{plan}} · {{from}} – {{to}}",
     "contractOpen": "Contract: {{plan}} · since {{from}}",
     "current": "{{month}} · estimate (so far)",
-    "patients": "Active patients",
-    "seats": "Seats",
+    "patients": "Registered patients",
     "times": "{{count}} × {{unit}}",
-    "total": "Amount",
-    "closing": "Final at the end of the month.",
+    "total": "Monthly payment (VAT included)",
+    "closing": "Every patient registered during this month is counted. Final at the end of the month.",
     "noEstimate": "The estimate for this month cannot be read right now. Closed months are below; this month joins the list when it ends.",
     "noContract": "No contract covers this month.",
     "past": "Closed months",
     "month": "Month",
-    "patientMonths": "Billed patient months",
-    "seatMonths": "Seat months",
-    "units": "Unit (patient / seat)",
-    "unitPair": "{{patient}} / {{seat}}",
+    "patientMonths": "Registered patients",
     "empty": "The first usage summary is made on the 1st of the month.",
-    "invoice": "Invoices come by email from our accounting team."
+    "invoice": "Invoices come by email from our accounting team.",
+    "net": "Subtotal",
+    "vat": "VAT ({{rate}}%)",
+    "vatColumn": "VAT",
+    "unit": "Price per person"
   },
   "audit": {
     "verifying": "Verifying the chain…",

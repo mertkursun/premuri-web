@@ -25,7 +25,11 @@ const report = {
   accounts: [{ userId: USER, sms: 1, call: 1, ai_request: 7 }],
 };
 
-const replies: Record<string, unknown> = { "system.get": health, "costs.get": report, "overview.get": { newLeads: 0, endingContracts: 0, unpaidInvoices: 0 } };
+const replies: Record<string, unknown> = { "system.get": health, "costs.get": report, "overview.get": {
+    newLeads: 0, endingContracts: 0, unpaidInvoices: 0, unpaidTotals: [], orgs: { open: 0, trial: 0, people: 0 },
+    users: { total: 0, recent: 0 }, members: { plus: 0, pro: 0, trial: 0 },
+    billing: { month: "2027-02-01", estimated: true, rows: [] }, ending: [], leads: [],
+  } };
 const call = vi.fn(async (request: AdminRequest) => replies[request.action] ?? {});
 
 function open(path: string) {

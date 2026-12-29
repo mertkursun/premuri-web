@@ -54,7 +54,7 @@ export function OrgList({ call }: { call: AdminCall }) {
     { id: "state", label: t("orgs.col.state"), cell: (org) => <span className={STATE_TONE[org.contractState]}>{t(`orgs.state.${org.contractState}`)}</span> },
     { id: "ends", label: t("orgs.col.ends"), isNumber: true, cell: (org) => (org.endsOn ? day(org.endsOn) : t("orgs.openEnded")) },
     { id: "staff", label: t("orgs.col.staff"), isNumber: true, cell: (org) => `${org.activeStaff} / ${org.seatLimit ?? dash}` },
-    { id: "consented", label: t("orgs.col.consented"), isNumber: true, cell: (org) => org.consentedCount },
+    { id: "people", label: t("orgs.col.people"), isNumber: true, cell: (org) => org.personCount },
     { id: "last", label: t("orgs.col.lastMonth"), isNumber: true, cell: (org) => money(org.lastMonth?.total, org.lastMonth?.currency) },
   ];
 

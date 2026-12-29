@@ -73,8 +73,6 @@
     "code": {
       "NOT_FOUND": "Kayıt bulunamadı. Listeyi yenileyin.",
       "DEMO_READ_ONLY": "Demo kurum salt okunurdur; değiştirilemez.",
-      "PLAN_PRICE_CONFLICT": "Bu plan kodu, para birimi ve geçerlilik tarihiyle farklı fiyatlı bir plan var. Kodu ya da tarihi değiştirin.",
-      "PLAN_NOT_FOUND": "Bu tarihte geçerli bir fiyat planı yok.",
       "CONTRACT_OVERLAP": "Bu tarihte ya da sonrasında başlayan bir sözleşme zaten var. Daha ileri bir başlangıç tarihi seçin.",
       "LEAD_NOT_FOUND": "Başvuru bulunamadı. Saklama süresi dolmuş olabilir.",
       "ORG_HAS_OWNER": "Kurumun zaten bir sahibi var.",
@@ -214,7 +212,27 @@
     "nothing": "Bekleyen yok",
     "look": "Listeyi aç",
     "system": "Sistem uyarısı",
-    "privacy": "Süresi dolan KVKK başvurusu"
+    "privacy": "Süresi dolan KVKK başvurusu",
+    "orgs": "Açık kurum",
+    "orgsNote": "{{count}} tanesi deneme",
+    "people": "Bakılan kişi",
+    "peopleNote": "Kurumlarda kayıtlı",
+    "expected": "Bu ay beklenen (KDV dahil)",
+    "expectedNote": "KDV hariç {{net}}",
+    "users": "Uygulama kullanıcısı",
+    "usersNote": "Son 30 günde {{count}} yeni",
+    "members": "Ücretli üye",
+    "membersNote": "Plus {{plus}} · Pro {{pro}} · deneme {{trial}}",
+    "waiting": "Bekleyen işler",
+    "state": "Genel durum",
+    "billing": "Bu ayın kurum ödemeleri",
+    "noBilling": "Bu ay geçerli sözleşmesi olan kurum yok.",
+    "leads": "Son başvurular",
+    "noLeads": "Henüz başvuru yok.",
+    "ending": "Yaklaşan sözleşme bitişleri",
+    "growth": "Son 6 ay",
+    "all": "Tümünü aç",
+    "unpaidNote": "{{amount}} bekliyor"
   },
   "orgs": {
     "title": "Kurumlar",
@@ -232,9 +250,10 @@
       "mode": "Tesis kipi",
       "state": "Sözleşme",
       "ends": "Bitiş",
-      "staff": "Personel / koltuk",
+      "staff": "Personel / sınır",
       "consented": "Rızalı kişi",
-      "lastMonth": "Son ay tutarı"
+      "lastMonth": "Son ay (KDV dahil)",
+      "people": "Bakılan kişi"
     },
     "type": {
       "home_care": "Evde bakım",
@@ -300,18 +319,15 @@
     }
   },
   "contract": {
-    "new": "Yeni sözleşme satırı",
-    "plan": "Fiyat planı",
-    "lead": "Boş bırakılan fiyat, planın fiyatıdır.",
-    "planPrice": "Plan fiyatı"
+    "new": "Yeni fiyat ya da süre",
+    "trial": "Ücretsiz deneme",
+    "fix": "Fiyatı, tarihleri ve sayıları denetleyin."
   },
   "create": {
     "title": "Yeni kurum",
     "identity": "Kurum bilgileri",
     "terms": "Fiyat ve sözleşme",
-    "trialTerms": "Deneme: 30 gün, 5 koltuk, ücretsiz, 14 gün ek süre.",
-    "existingPlan": "Var olan fiyat planı",
-    "newPlan": "Yeni plan",
+    "trialTerms": "Deneme: 30 gün, 5 personel, ücretsiz, 14 gün ek süre.",
     "submit": "Kurumu aç",
     "submitTrial": "Deneme kurumu aç",
     "fix": "İşaretli alanları düzeltin.",
@@ -334,13 +350,9 @@
       "orgType": "Tür",
       "contactEmail": "KVKK iletişim e-postası",
       "ownerEmail": "Sahip e-postası",
-      "planCode": "Plan kodu",
       "currency": "Para birimi",
-      "validFrom": "Plan geçerlilik tarihi",
-      "patientPrice": "Kişi başı aylık fiyat",
-      "seatPrice": "Koltuk aylık fiyatı",
-      "monthlyMinimum": "Aylık en az tutar",
-      "seatLimit": "Koltuk sınırı",
+      "patientPrice": "Bakılan kişi başı aylık fiyat",
+      "seatLimit": "Personel sınırı",
       "startsOn": "Başlangıç",
       "endsOn": "Bitiş",
       "graceDays": "Ek süre (gün)"
@@ -350,17 +362,14 @@
       "legalName": "En az 2 karakter yazın.",
       "contactEmail": "Geçerli bir e-posta yazın.",
       "ownerEmail": "Geçerli bir e-posta yazın ya da boş bırakın.",
-      "planCode": "Küçük harf, rakam ve alt çizgi (en az 2 karakter).",
-      "currency": "Üç büyük harf, örneğin TRY.",
-      "validFrom": "Tarih seçin.",
-      "patientPrice": "Tutar yazın, örneğin 250 ya da 250,50.",
-      "seatPrice": "Tutar yazın, örneğin 250 ya da 250,50.",
-      "monthlyMinimum": "Tutar yazın; yoksa 0.",
+      "patientPrice": "Tutar yazın, örneğin 500 ya da 500,50.",
       "seatLimit": "Tam sayı yazın.",
       "startsOn": "Tarih seçin.",
       "endsOn": "Başlangıçtan önce olamaz.",
       "graceDays": "0 ile 60 arasında bir sayı yazın."
-    }
+    },
+    "priceHint": "KDV hariç. Aylık ödeme = konsolda kayıtlı kişi sayısı × bu fiyat + %20 KDV.",
+    "endsHint": "Boş bırakılırsa sözleşme açık uçludur."
   },
   "leads": {
     "title": "Başvurular",
@@ -390,8 +399,8 @@
     "empty": "Bu ay için tutar yok.",
     "noUnpaid": "Ödenmemiş fatura yok.",
     "estimate": "İçinde bulunulan ay: tutarlar tahminidir; ay kapanınca kesinleşir ve fatura bilgisi girilebilir.",
-    "sum": "Toplam",
-    "sumEstimate": "Tahmini toplam",
+    "sum": "Toplam (KDV dahil)",
+    "sumEstimate": "Tahmini toplam (KDV dahil)",
     "paidHint": "Önce fatura tarihini girin.",
     "edit": "Fatura bilgisi",
     "editFor": "{{name}} fatura bilgisi",
@@ -405,12 +414,15 @@
       "contracts": "Sözleşmeler"
     },
     "col": {
-      "units": "Kişi / koltuk",
-      "total": "Tutar",
+      "total": "Toplam (KDV dahil)",
       "invoiceNo": "Fatura no",
       "invoicedAt": "Fatura tarihi",
       "paidAt": "Ödeme tarihi",
-      "edit": "İşlem"
+      "edit": "İşlem",
+      "people": "Kişi",
+      "unit": "Kişi başı fiyat",
+      "net": "Ara toplam",
+      "vat": "KDV (%20)"
     }
   },
   "users": {

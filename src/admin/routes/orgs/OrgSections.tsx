@@ -18,6 +18,7 @@ export function SummarySection({ org }: { org: OrgDetail }) {
         [t("create.field.contactEmail"), org.contactEmail],
         [t("orgs.col.state"), <span key="state" className={STATE_TONE[org.contractState]}>{t(`orgs.state.${org.contractState}`)}</span>],
         [t("orgs.col.staff"), `${org.activeStaff} / ${org.seatLimit ?? dash}`],
+        [t("orgs.col.people"), org.personCount],
         [t("orgs.col.consented"), org.consentedCount],
         [t("org.created"), day(org.createdAt)],
         [t("org.dpa"), org.dpaAcceptedAt ? day(org.dpaAcceptedAt) : t("org.notAccepted")],
@@ -43,16 +44,13 @@ export function ModeSection({ org, onToggle }: { org: OrgDetail; onToggle: () =>
 
 export function ContractsSection({ org, onAdd }: { org: OrgDetail; onAdd: () => void }) {
   const { t } = useTranslation();
-  const price = (value: number | null, currency: string) => (value === null ? t("contract.planPrice") : money(value, currency));
   return (
     <Section title={t("org.contracts")}>
       {org.contracts.length === 0 ? <Empty title={t("org.noContract")} /> : (
         <Table caption={t("org.contracts")} rows={org.contracts} rowKey={(row) => row.id} columns={[
           { id: "start", label: t("create.field.startsOn"), cell: (c) => day(c.startsOn) },
           { id: "end", label: t("create.field.endsOn"), cell: (c) => (c.endsOn ? day(c.endsOn) : t("orgs.openEnded")) },
-          { id: "plan", label: t("contract.plan"), cell: (c) => `${c.planCode} · ${c.currency}` },
-          { id: "patient", label: t("create.field.patientPrice"), isNumber: true, cell: (c) => price(c.patientPrice, c.currency) },
-          { id: "seat", label: t("create.field.seatPrice"), isNumber: true, cell: (c) => price(c.seatPrice, c.currency) },
+          { id: "patient", label: t("create.field.patientPrice"), isNumber: true, cell: (c) => (c.isTrial ? t("contract.trial") : money(c.patientPrice, c.currency)) },
           { id: "limit", label: t("create.field.seatLimit"), isNumber: true, cell: (c) => c.seatLimit },
           { id: "grace", label: t("create.field.graceDays"), isNumber: true, cell: (c) => c.graceDays },
         ]} />

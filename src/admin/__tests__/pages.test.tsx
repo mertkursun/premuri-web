@@ -11,28 +11,33 @@ const ORG = "11111111-1111-4111-8111-111111111111";
 const LEAD = "22222222-2222-4222-8222-222222222222";
 const summary = {
   id: ORG, name: "Güneş Bakım", legalName: "Güneş Bakım AŞ", orgType: "care_home", facilityMode: false,
-  contractState: "active", endsOn: null, seatLimit: 10, activeStaff: 4, consentedCount: 7, lastMonth: null,
+  contractState: "active", endsOn: null, seatLimit: 10, activeStaff: 4, personCount: 9, consentedCount: 7, lastMonth: null,
   hasOwner: false, isDemo: false,
 };
 const detail = {
   ...summary, taxId: null, contactEmail: "kvkk@example.test", currency: "TRY", createdAt: "2027-01-01T00:00:00Z",
   dpaAcceptedAt: null, carerStepFrom: null, facilityEnabled: true, salesNote: null, owners: [], invoices: [],
-  contracts: [{ id: "c1", planCode: "std", currency: "TRY", patientPrice: null, seatPrice: null, seatLimit: 10, startsOn: "2027-01-01", endsOn: null, graceDays: 14 }],
+  contracts: [{ id: "c1", isTrial: false, currency: "TRY", patientPrice: 100, seatLimit: 10, startsOn: "2027-01-01", endsOn: null, graceDays: 14 }],
 };
 const lead = {
   id: LEAD, orgName: "Yeni Huzurevi", contactName: "Ayşe", email: "ayse@example.test", phone: null, orgType: "nursing_home",
   patientBand: null, staffBand: null, formNote: null, createdAt: "2027-02-01T00:00:00Z", status: "new", note: null, orgId: null,
 };
 const invoiceRow = {
-  orgId: ORG, orgName: "Güneş Bakım", orgExists: true, patientMonths: 2, seatMonths: 3, total: 350, currency: "TRY",
+  orgId: ORG, orgName: "Güneş Bakım", orgExists: true, patientMonths: 10, unitPrice: 500, net: 5000, vat: 1000, total: 6000, currency: "TRY",
   invoiceNo: null, invoicedAt: null, paidAt: null, note: null,
 };
 
 const REPLIES: Record<string, unknown> = {
-  "overview.get": { newLeads: 2, endingContracts: 1, unpaidInvoices: 0 },
+  "overview.get": {
+    newLeads: 2, endingContracts: 1, unpaidInvoices: 1, unpaidTotals: [{ currency: "TRY", total: 1200 }],
+    orgs: { open: 3, trial: 2, people: 21 }, users: { total: 140, recent: 12 }, members: { plus: 4, pro: 6, trial: 1 },
+    billing: { month: "2027-02-01", estimated: true, rows: [invoiceRow] },
+    ending: [{ orgId: ORG, orgName: "Güneş Bakım", endsOn: "2027-03-01" }],
+    leads: [{ id: LEAD, orgName: "Yeni Huzurevi", contactName: "Ayşe", createdAt: "2027-02-01T00:00:00Z", status: "new" }],
+  },
   "orgs.list": { orgs: [summary, { ...summary, id: "d", name: "Demo Kurum", isDemo: true, orgType: "home_care" }] },
   "orgs.get": detail,
-  "orgs.plans": { plans: [] },
   "orgs.create": { orgId: ORG, created: true, duplicate: null, owner: "no_account" },
   "leads.list": { leads: [lead] },
   "billing.month": { month: "2027-01-01", estimated: false, rows: [invoiceRow] },
@@ -81,6 +86,18 @@ describe("overview", () => {
     expect(href(/Ödenmemiş fatura/)).toBe("/tahsilat?view=unpaid");
   });
 
+  it("shows the running month with VAT, the open organisations and the latest leads", async () => {
+    open("/");
+    const link = await screen.findByRole("link", { name: /Bu ay beklenen/ });
+    expect(link.textContent?.replace(/\s/g, " ")).toContain("₺6.000,00KDV hariç ₺5.000,00");
+    expect(screen.getByRole("link", { name: /Açık kurum/ }).textContent).toContain("2 tanesi deneme");
+    expect(screen.getByRole("link", { name: /Ücretli üye/ }).textContent).toContain("10");
+    const row = within(screen.getByRole("table", { name: /Bu ayın kurum ödemeleri/ })).getByRole("row", { name: /Güneş Bakım/ });
+    expect(within(row).getAllByRole("cell").map((cell) => cell.textContent)).toEqual(["10", "₺500,00", "₺5.000,00", "₺1.000,00", "₺6.000,00"]);
+    expect(within(screen.getByRole("table", { name: "Son başvurular" })).getByText(/Yeni Huzurevi/)).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Tarih" })).toBeTruthy();
+  });
+
   it("offers a retry when the server does not answer", async () => {
     call.mockRejectedValueOnce(new AdminApiError("NETWORK"));
     open("/");
@@ -117,19 +134,16 @@ describe("organisations", () => {
   });
 
   it("confirms a new price before sending it", async () => {
-    REPLIES["orgs.plans"] = { plans: [{ code: "std", currency: "TRY", validFrom: "2027-01-01", patientPrice: 100, seatPrice: 50, monthlyMinimum: 0 }] };
     open(`/kurumlar/${ORG}`);
     await screen.findByRole("heading", { name: "Güneş Bakım" });
-    click("Yeni sözleşme satırı");
-    await screen.findByRole("option", { name: "std · TRY", hidden: true });
-    type("Kişi başı aylık fiyat", "120,50");
+    click("Yeni fiyat ya da süre");
+    type("Bakılan kişi başı aylık fiyat", "120,50");
     click("Devam");
     type("Gerekçe", "Yeni fiyat");
     type("Onaylamak için Güneş Bakım yazın", "Güneş Bakım");
     click("Sözleşmeyi ekle");
     await waitFor(() => expect(sent("orgs.add_contract")).toHaveLength(1));
-    expect(sent("orgs.add_contract")[0]?.input).toMatchObject({ orgId: ORG, planCode: "std", currency: "TRY", patientPrice: 120.5, seatPrice: null, seatLimit: 10 });
-    REPLIES["orgs.plans"] = { plans: [] };
+    expect(sent("orgs.add_contract")[0]?.input).toMatchObject({ orgId: ORG, currency: "TRY", patientPrice: 120.5, seatLimit: 10 });
   });
 
   it("opens a trial from a lead with the form filled, and says when it has no owner", async () => {
@@ -142,9 +156,24 @@ describe("organisations", () => {
     expect(sent("orgs.create")).toHaveLength(1);
   });
 
+  it("opens a paid organisation with the typed price per person and no plan to choose", async () => {
+    open("/kurumlar/yeni");
+    expect(screen.queryByLabelText(/plan/i)).toBeNull();
+    type("Kurum adı", "Yeni Kurum");
+    type("Ticari unvan", "Yeni Kurum AŞ");
+    type("KVKK iletişim e-postası", "kvkk@example.test");
+    type("Bakılan kişi başı aylık fiyat", "500");
+    type("Başlangıç", "2027-03-01");
+    click("Kurumu aç");
+    await waitFor(() => expect(sent("orgs.create")).toHaveLength(1));
+    expect(sent("orgs.create")[0]?.input).toMatchObject({
+      kind: "paid", contract: { currency: "TRY", patientPrice: 500, seatLimit: 100, startsOn: "2027-03-01", endsOn: null, graceDays: 14 },
+    });
+    expect(sent("orgs.create")[0]?.input).not.toHaveProperty("plan");
+  });
+
   it("sends nothing while a paid form is incomplete", async () => {
     open("/kurumlar/yeni");
-    type("Açılış şekli", "paid");
     click("Kurumu aç");
     expect(screen.getByText("İşaretli alanları düzeltin.")).toBeTruthy();
     expect(sent("orgs.create")).toHaveLength(0);

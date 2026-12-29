@@ -7,14 +7,14 @@ let fake = createFake();
 vi.mock("../services/supabase", () => ({ getSupabase: () => fake.client }));
 const { renderConsole } = await import("./renderConsole");
 
-const month = (name: string, over: Record<string, unknown> = {}) => ({ org_id: "o1", month: name, patient_months: 49, seat_months: 17, currency: "TRY", patient_unit: "12.50", seat_unit: "3.00", total: "663.50", ...over });
+const month = (name: string, over: Record<string, unknown> = {}) => ({ org_id: "o1", month: name, patient_months: 49, currency: "TRY", patient_unit: "12.50", total: "612.50", vat_rate: "20.00", vat_amount: "122.50", gross_total: "735.00", ...over });
 const plain = (text: string | null) => (text ?? "").replace(/\s/g, " ");
 
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-23T08:00:00Z") });
   fake = createFake();
   fake.state.rpcs.console_group_overview_page = () => [];
-  fake.state.tables.org_usage_monthly = [month("2026-11-01"), month("2026-10-01", { currency: "EUR", total: 700 })];
+  fake.state.tables.org_usage_monthly = [month("2026-11-01"), month("2026-10-01", { currency: "EUR", gross_total: 700 })];
   fake.state.tables.org_contracts = [{ org_id: "o1", plan_code: "kurumsal", starts_on: "2026-01-01", ends_on: "2026-12-31" }];
 });
 afterEach(() => {
@@ -37,10 +37,12 @@ describe("usage summary", () => {
 
   it("shows the server's estimate for this month and the closed months with their own currency", async () => {
     /* A total that is not count × unit proves that the page shows the server's number. */
-    fake.state.rpcs.org_usage_estimate = () => [month("2026-12-01", { patient_months: 51, total: "9999.00" })];
+    fake.state.rpcs.org_usage_estimate = () => [month("2026-12-01", { patient_months: 10, patient_unit: "500.00", total: "5000.00", vat_amount: "1000.00", gross_total: "9999.00" })];
     await renderConsole("/console/billing");
     expect(await screen.findByText("Aralık 2026 · tahmini (şu ana kadar)")).toBeTruthy();
     expect(await screen.findByText(/₺9\.999,00/)).toBeTruthy();
+    expect(screen.getByText("10 × ₺500,00")).toBeTruthy();
+    expect(screen.getByText("KDV (%20)").parentElement?.textContent).toContain("₺1.000,00");
     expect(fake.callsOf("org_usage_estimate")).toEqual([{ p_org_id: "o1" }]);
     expect(await screen.findByRole("rowheader", { name: "Kasım 2026" })).toBeTruthy();
     expect(screen.getByText(/€700,00/)).toBeTruthy();

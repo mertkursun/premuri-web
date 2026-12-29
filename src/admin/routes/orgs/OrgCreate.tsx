@@ -6,6 +6,7 @@ import { Section } from "../../components/Facts";
 import { Link } from "../../components/Link";
 import { QueryBody } from "../../components/QueryBody";
 import { errorKey } from "../../errors";
+import { today } from "../../format";
 import type { AdminCall } from "../../services/call";
 import { useAdminAction, useAdminQuery } from "../../services/useAdmin";
 import type { Lead } from "../leads/model";
@@ -37,7 +38,7 @@ function FromLead({ call, leadId }: { call: AdminCall; leadId: string }) {
         const lead = leads.find((l) => l.id === leadId);
         if (!lead) return <Notice tone="error">{t("error.code.LEAD_NOT_FOUND")}</Notice>;
         setInitial({
-          ...EMPTY_FORM, name: lead.orgName, legalName: lead.orgName, contactEmail: lead.email,
+          ...EMPTY_FORM, kind: "trial", name: lead.orgName, legalName: lead.orgName, contactEmail: lead.email,
           ownerEmail: lead.email, orgType: lead.orgType,
         });
         return null;
@@ -48,7 +49,7 @@ function FromLead({ call, leadId }: { call: AdminCall; leadId: string }) {
 
 function CreateFormView({ call, initial, leadId }: { call: AdminCall; initial: CreateForm; leadId: string | null }) {
   const { t } = useTranslation();
-  const [form, setForm] = useState(initial);
+  const [form, setForm] = useState<CreateForm>({ ...initial, startsOn: today() });
   const [errors, setErrors] = useState<(keyof CreateForm)[]>([]);
   const create = useAdminAction<Created>(call);
   const change = (patch: Partial<CreateForm>) => setForm((current) => ({ ...current, ...patch }));
@@ -76,7 +77,7 @@ function CreateFormView({ call, initial, leadId }: { call: AdminCall; initial: C
       </Section>
       <Section title={t("create.terms")}>
         {form.kind === "trial" ? <p>{t("create.trialTerms")}</p> : (
-          <div className="pc-form"><TermsFields call={call} form={form} errors={errors} onChange={change} /></div>
+          <div className="pc-form"><TermsFields form={form} errors={errors} onChange={change} /></div>
         )}
       </Section>
       {errors.length > 0 ? <Notice tone="error">{t("create.fix")}</Notice> : null}

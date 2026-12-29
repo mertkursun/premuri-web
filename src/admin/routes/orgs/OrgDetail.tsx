@@ -53,7 +53,7 @@ function OrgView({ call, org }: { call: AdminCall; org: Org }) {
       <ContractsSection org={org} onAdd={() => setIsAdding(true)} />
       <InvoicesSection org={org} />
       {isAdding ? (
-        <ContractDialog call={call} latest={org.contracts[0]} onClose={() => setIsAdding(false)}
+        <ContractDialog latest={org.contracts[0]} onClose={() => setIsAdding(false)}
           onSubmit={(input) => {
             setIsAdding(false);
             setPending({ kind: "contract", input });

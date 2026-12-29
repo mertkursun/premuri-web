@@ -127,9 +127,9 @@
     }
   },
   "billing": {
-    "patients": "Active residents",
-    "patientMonths": "Billed resident months",
-    "units": "Unit (resident / seat)"
+    "patients": "Registered residents",
+    "patientMonths": "Registered residents",
+    "closing": "Every resident registered during this month is counted. Final at the end of the month."
   },
   "audit": {
     "col": {

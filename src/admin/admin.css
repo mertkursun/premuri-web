@@ -16,6 +16,13 @@ a.pc-segment__item { text-decoration: none; }
 a.pc-kpi, a.pc-btn, a.pc-rail__item { text-decoration: none; }
 a.pc-kpi { color: var(--pc-text); }
 a.pc-kpi .pc-kpi__label { white-space: normal; }
+
+/* Overview: five figures in a row, then lists. */
+.pc-overview-kpis { display: grid; gap: 12px; }
+.pc-overview-kpis > .pc-subtitle { margin: 0; }
+.pc-overview-kpis > .pc-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.pc-kpi__value--money { font-size: 1.625rem; line-height: 1.5; overflow-wrap: anywhere; }
+.pc-overview-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--pc-gap); align-items: start; }
 .pc .pc-report__facts { margin: 0; }
 .pc .pc-report__facts dd { margin: 0; text-align: end; overflow-wrap: anywhere; }
 

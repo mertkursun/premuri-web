@@ -1,16 +1,16 @@
 import { useTranslation } from "react-i18next";
 import { TextField } from "../../../console/components/ui/TextField";
 import { SelectField } from "../../../console/components/ui/SelectField";
-import type { AdminCall } from "../../services/call";
-import { useAdminQuery } from "../../services/useAdmin";
-import type { CreateForm } from "./createModel";
-import { ORG_TYPES, type PricePlan } from "./model";
+import { CURRENCIES, type CreateForm } from "./createModel";
+import { ORG_TYPES } from "./model";
 
 export interface FieldsProps {
   form: CreateForm;
   errors: readonly (keyof CreateForm)[];
   onChange: (patch: Partial<CreateForm>) => void;
 }
+
+const HINTS: Partial<Record<keyof CreateForm, string>> = { patientPrice: "create.priceHint", endsOn: "create.endsHint" };
 
 function useField({ form, errors, onChange }: FieldsProps) {
   const { t } = useTranslation();
@@ -20,6 +20,7 @@ function useField({ form, errors, onChange }: FieldsProps) {
       type={type}
       label={t(`create.field.${name}`)}
       value={form[name]}
+      hint={name in HINTS ? t(HINTS[name] ?? "") : undefined}
       error={errors.includes(name) ? t(`create.invalid.${name}`) : undefined}
       onChange={(event) => onChange({ [name]: event.target.value })}
     />
@@ -44,36 +45,18 @@ export function IdentityFields(props: FieldsProps) {
   );
 }
 
-/** Price and terms of a paid organisation; an existing price plan can fill the price fields. */
-export function TermsFields(props: FieldsProps & { call: AdminCall }) {
+/** The price of one registered person, typed here, and the terms of a paid organisation. */
+export function TermsFields(props: FieldsProps) {
   const { t } = useTranslation();
   const field = useField(props);
-  const plans = useAdminQuery<{ plans: PricePlan[] }>(props.call, "orgs.plans").data?.plans ?? [];
-  const keyOf = (plan: PricePlan) => `${plan.code}|${plan.currency}|${plan.validFrom}`;
-  const current = plans.find((p) => keyOf(p) === `${props.form.planCode}|${props.form.currency}|${props.form.validFrom}`);
-  const pick = (key: string) => {
-    const plan = plans.find((p) => keyOf(p) === key);
-    if (!plan) return;
-    props.onChange({
-      planCode: plan.code, currency: plan.currency, validFrom: plan.validFrom, patientPrice: String(plan.patientPrice),
-      seatPrice: String(plan.seatPrice), monthlyMinimum: String(plan.monthlyMinimum),
-    });
-  };
   return (
     <>
-      {plans.length > 0 ? (
-        <SelectField id="create-existing" label={t("create.existingPlan")} value={current ? keyOf(current) : ""} onChange={pick}
-          options={[{ value: "", label: t("create.newPlan") }, ...plans.map((p) => ({ value: keyOf(p), label: `${p.code} · ${p.currency} · ${p.validFrom}` }))]} />
-      ) : null}
-      {field("planCode")}
-      {field("currency")}
-      {field("validFrom", "date")}
       {field("patientPrice")}
-      {field("seatPrice")}
-      {field("monthlyMinimum")}
-      {field("seatLimit")}
+      <SelectField id="create-currency" label={t("create.field.currency")} value={props.form.currency} onChange={(currency) => props.onChange({ currency })}
+        options={CURRENCIES.map((value) => ({ value, label: value }))} />
       {field("startsOn", "date")}
       {field("endsOn", "date")}
+      {field("seatLimit")}
       {field("graceDays")}
     </>
   );

@@ -1298,25 +1298,28 @@
     }
   },
   "billing": {
-    "plan": { "trial": "Deneme" },
+    "plan": {
+      "trial": "Deneme",
+      "per_person": "Kişi başı aylık"
+    },
     "contract": "Sözleşme: {{plan}} · {{from}} – {{to}}",
     "contractOpen": "Sözleşme: {{plan}} · {{from}} tarihinden beri",
     "current": "{{month}} · tahmini (şu ana kadar)",
-    "patients": "Aktif hasta",
-    "seats": "Koltuk",
+    "patients": "Kayıtlı hasta",
     "times": "{{count}} × {{unit}}",
-    "total": "Tutar",
-    "closing": "Ayın sonunda kesinleşir.",
+    "total": "Aylık ödeme (KDV dahil)",
+    "closing": "Bu ay kaydı olan her hasta sayılır. Tutar ayın sonunda kesinleşir.",
     "noEstimate": "Bu ayın tahmini şu an okunamıyor. Kapanmış aylar aşağıda; bu ay, ay sonunda listeye eklenir.",
     "noContract": "Bu ay için geçerli bir sözleşme yok.",
     "past": "Kapanan aylar",
     "month": "Ay",
-    "patientMonths": "Faturalanan hasta-ayı",
-    "seatMonths": "Koltuk-ayı",
-    "units": "Birim (hasta / koltuk)",
-    "unitPair": "{{patient}} / {{seat}}",
+    "patientMonths": "Kayıtlı hasta",
     "empty": "İlk kullanım özeti ayın 1'inde oluşur.",
-    "invoice": "Faturalar muhasebe ekibimizden e-posta ile gelir."
+    "invoice": "Faturalar muhasebe ekibimizden e-posta ile gelir.",
+    "net": "Ara toplam",
+    "vat": "KDV (%{{rate}})",
+    "vatColumn": "KDV",
+    "unit": "Kişi başı fiyat"
   },
   "audit": {
     "verifying": "Zincir doğrulanıyor…",

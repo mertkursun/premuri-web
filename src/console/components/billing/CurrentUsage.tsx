@@ -29,7 +29,8 @@ export function CurrentUsage({ title, usage, error, isLoading, onRetry, money, n
         <>
           <dl className="pc-usage">
             <div><dt>{t("billing.patients")}</dt><dd className="pc-num">{t("billing.times", { count: number(usage.patientMonths), unit: money(usage.patientUnit, usage) })}</dd></div>
-            <div><dt>{t("billing.seats")}</dt><dd className="pc-num">{t("billing.times", { count: number(usage.seatMonths), unit: money(usage.seatUnit, usage) })}</dd></div>
+            <div><dt>{t("billing.net")}</dt><dd className="pc-num">{money(usage.net, usage)}</dd></div>
+            <div><dt>{t("billing.vat", { rate: number(usage.vatRate) })}</dt><dd className="pc-num">{money(usage.vat, usage)}</dd></div>
             <div><dt>{t("billing.total")}</dt><dd className="pc-usage__total pc-num">{money(usage.total, usage)}</dd></div>
           </dl>
           <p className="pc-caption">{t("billing.closing")}</p>
