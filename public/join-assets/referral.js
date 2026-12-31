@@ -17,7 +17,7 @@
 })(typeof window !== "undefined" ? window : this, function () {
   "use strict";
 
-  const APP_STORE_URL = "https://apps.apple.com/app/id6836292198";
+  const APP_STORE_URL = "https://apps.apple.com/app/id6854141102";
   const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.premuri.app";
   const APP_LINK = "premuri://i/";
   const PATH_SEGMENT = "i";
