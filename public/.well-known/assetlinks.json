@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.premuri.app",
+      "sha256_cert_fingerprints": [
+        "CB:2D:59:2B:FC:D7:A1:9D:0A:52:5D:C9:DE:07:68:FA:B1:7F:90:14:99:8E:3C:2A:98:9C:A5:4C:FC:A0:13:86",
+        "56:FB:0D:91:11:D2:5B:9B:FB:41:C1:1D:54:B9:12:D0:A0:C9:51:1E:D3:81:BA:6E:82:8D:8B:AE:89:55:54:F6",
+        "70:FC:FF:49:0A:4C:6D:EE:14:22:E8:28:EC:8C:7F:13:CD:34:43:CB:C0:DF:6C:EC:90:96:E5:8D:C1:23:58:BF"
+      ]
+    }
+  }
+]
