@@ -25,7 +25,15 @@
     "kvkk": "KVKK Notice (Türkiye)",
     "support": "Support and contact",
     "deleteAccount": "Delete account",
+    "cookies": "Cookie preferences",
     "disclaimer": "Premuri is not a medical device and does not replace diagnosis, treatment or emergency medical help. In an emergency, call your local emergency number (112 in Türkiye and the EU, 911 in the US)."
+  },
+  "consent": {
+    "label": "Cookie choice",
+    "text": "We use Google Analytics cookies to count visits, only if you allow it.",
+    "more": "Privacy Policy",
+    "accept": "Accept",
+    "reject": "Reject"
   },
   "notFound": {
     "title": "This page isn't on the ring",

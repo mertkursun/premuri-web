@@ -49,7 +49,7 @@ export default function StopPanel({ stop, isOn, isLive = isOn, ns = "story3d", t
         {link ? <Link to={link} className="s3d__link">{t(`${base}.link`)}<ArrowRight size={16} aria-hidden="true" /></Link> : null}
         {isClosing || isEnding ? (
           <div className="s3d__cta">
-            <StoreBadge tone="light" />
+            <StoreBadge tone="light" place="story_stop" />
             <p className="s3d__note">{t("note")}</p>
             {isClosing ? <p className="s3d__note">{t("sample")}</p> : null}
           </div>

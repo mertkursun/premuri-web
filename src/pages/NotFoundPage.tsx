@@ -7,7 +7,8 @@ import "./NotFoundPage.css";
 
 export default function NotFoundPage() {
   const { t } = useTranslation();
-  usePageMeta(t("notFound.title"), t("notFound.body"));
+  /* Render answers 200 for an unknown address, so the page itself says that it is not one to index. */
+  usePageMeta(t("notFound.title"), t("notFound.body"), true);
   return (
     <section className="nf">
       <BrandRing className="nf__ring" />

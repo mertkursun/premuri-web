@@ -1,3 +1,4 @@
+import { trackEvent } from "../../analytics/gtag";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { LEGAL } from "../../config/legal";
@@ -55,7 +56,10 @@ export default function LeadForm({ orgType }: { orgType?: OrgType }) {
       return;
     }
     setStatus("sending");
-    setStatus(await submitLead(url, buildLeadPayload(values, i18n.language === "en" ? "en" : "tr")));
+    const result = await submitLead(url, buildLeadPayload(values, i18n.language === "en" ? "en" : "tr"));
+    /* Only that a request was sent: nothing of what was typed. */
+    if (result === "ok") trackEvent("generate_lead");
+    setStatus(result);
   };
 
   if (!url) {

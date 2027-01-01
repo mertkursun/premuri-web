@@ -44,10 +44,53 @@ services:
       - type: redirect
         source: /panel/*
         destination: /console/*
-      # SPA fallback: every path that is not a file serves index.html.
+      # Public pages: each has its own static HTML (scripts/prerender.mjs writes dist/<path>/index.html with that page's title,
+      # canonical address, hreflang and text). Render serves a folder's index.html only with a trailing slash, so every page
+      # needs a rule; the build fails when one is missing. Must stay above the fallback.
+      - type: rewrite
+        source: /enterprise
+        destination: /enterprise/index.html
+      - type: rewrite
+        source: /kurumsal
+        destination: /kurumsal/index.html
+      - type: rewrite
+        source: /kurumsal/evde-bakim
+        destination: /kurumsal/evde-bakim/index.html
+      - type: rewrite
+        source: /enterprise/home-care
+        destination: /enterprise/home-care/index.html
+      - type: rewrite
+        source: /kurumsal/bakim-evi
+        destination: /kurumsal/bakim-evi/index.html
+      - type: rewrite
+        source: /enterprise/care-home
+        destination: /enterprise/care-home/index.html
+      - type: rewrite
+        source: /kurumsal/huzurevi
+        destination: /kurumsal/huzurevi/index.html
+      - type: rewrite
+        source: /enterprise/nursing-home
+        destination: /enterprise/nursing-home/index.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy/index.html
+      - type: rewrite
+        source: /terms
+        destination: /terms/index.html
+      - type: rewrite
+        source: /kvkk
+        destination: /kvkk/index.html
+      - type: rewrite
+        source: /support
+        destination: /support/index.html
+      - type: rewrite
+        source: /delete-account
+        destination: /delete-account/index.html
+      # Fallback: every other path that is not a file (the console, unknown addresses) serves the empty app shell, which
+      # carries no page text and no canonical address. Render answers 200 there, so the app marks such pages noindex.
       - type: rewrite
         source: /*
-        destination: /index.html
+        destination: /shell.html
     headers:
       - path: /*
         name: X-Content-Type-Options
@@ -131,6 +174,19 @@ services:
       - path: /console/*
         name: Cache-Control
         value: no-store
+      - path: /panel
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /panel/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      # The app shell under its own name, and the agreement PDFs under /dpa: not pages for a search result.
+      - path: /shell.html
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /dpa/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
       # Invite page assets (styles, scripts, fonts): no code inside, normal caching.
       - path: /join-assets/*
         name: Cache-Control

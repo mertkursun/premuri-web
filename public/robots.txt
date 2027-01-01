@@ -2,5 +2,11 @@ User-agent: *
 Allow: /
 Disallow: /card/
 Disallow: /ack/
+Disallow: /join/
+Disallow: /c/
+Disallow: /i/
+Disallow: /dpa/
+Disallow: /console/
+Disallow: /panel/
 
 Sitemap: https://premuri.app/sitemap.xml

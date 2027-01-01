@@ -8,12 +8,24 @@ export const GOOGLE_PLAY_URL = "";
 
 export const SITE_URL = "https://premuri.app";
 
+/**
+ * Google Analytics 4 measurement ID of premuri.app ("G-XXXXXXXXXX"). Empty: nothing is loaded and no consent bar is shown.
+ * Analytics runs only on the marketing host and only after the visitor accepts (see src/analytics).
+ */
+export const GA_MEASUREMENT_ID = "";
+
+/**
+ * Google Search Console verification token: only the `content` value of the "HTML tag" method. Empty: no tag is written.
+ * The build writes it into the head of every public page (scripts/prerender.mjs).
+ */
+export const GOOGLE_SITE_VERIFICATION = "";
+
 export const APPLE_EULA_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
 export const APPLE_SUBSCRIPTIONS_URL = "https://apps.apple.com/account/subscriptions";
 
 /** Date shown on every legal page. */
-export const LEGAL_UPDATED = "2026-12-29";
+export const LEGAL_UPDATED = "2027-01-01";
 
 export const ROUTES = {
   home: "/",

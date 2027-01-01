@@ -17,7 +17,7 @@ export default function VaccinesScreen() {
     <AppShell space="care">
       <div className="a-head a-head--stack">
         <RoundButton icon={ChevronLeft} />
-        <h1 className="a-head__title">{t("vaccines.title")}</h1>
+        <p className="a-head__title">{t("vaccines.title")}</p>
         <RoundButton icon={Plus} />
       </div>
       <div className="a-card t-line">

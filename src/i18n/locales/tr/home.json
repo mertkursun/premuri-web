@@ -96,7 +96,7 @@
     },
     "track": {
       "title": "İzleme yok",
-      "body": "Uygulamalar arası izleme yapılmaz; üçüncü taraf analitik SDK'sı yoktur. Kullanım ölçümü yalnız iznin varsa ve sağlık verisi olmadan yapılır; çökme raporları kimliğinle eşleştirilmez."
+      "body": "Premuri uygulamasında uygulamalar arası izleme yapılmaz; üçüncü taraf analitik SDK'sı yoktur. Kullanım ölçümü yalnız iznin varsa ve sağlık verisi olmadan yapılır; çökme raporları kimliğinle eşleştirilmez."
     },
     "consent": {
       "title": "Sağlık verisi açık rızayla",

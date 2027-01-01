@@ -25,7 +25,15 @@
     "kvkk": "KVKK Aydınlatma Metni",
     "support": "Destek ve İletişim",
     "deleteAccount": "Hesap Silme",
+    "cookies": "Çerez tercihleri",
     "disclaimer": "Premuri bir tıbbi cihaz değildir ve tanı, tedavi ya da acil tıbbi yardımın yerini tutmaz. Acil durumda yerel acil servis aranmalıdır (Türkiye ve AB'de 112, ABD'de 911)."
+  },
+  "consent": {
+    "label": "Çerez tercihi",
+    "text": "Ziyaretleri saymak için Google Analytics çerezlerini yalnızca izin verirsen kullanırız.",
+    "more": "Gizlilik Politikası",
+    "accept": "Kabul et",
+    "reject": "Reddet"
   },
   "notFound": {
     "title": "Bu sayfa halkada yok",

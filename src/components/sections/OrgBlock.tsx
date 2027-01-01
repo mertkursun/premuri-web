@@ -47,8 +47,8 @@ export default function OrgBlock() {
           })}
         </ul>
         <Reveal className="org__actions">
-          {label ? <a className="org__btn" href={DEMO_ENTRY_PATH}>{t(`org.demo.${label}`)}</a> : null}
-          <Link className={label ? "org__btn org__btn--line" : "org__btn"} to={LEAD_HREF}>{t("org.request")}</Link>
+          {label ? <a className="org__btn" href={DEMO_ENTRY_PATH} data-track="enterprise_cta" data-track-cta="demo" data-track-place="home">{t(`org.demo.${label}`)}</a> : null}
+          <Link className={label ? "org__btn org__btn--line" : "org__btn"} to={LEAD_HREF} data-track="enterprise_cta" data-track-cta="contact" data-track-place="home">{t("org.request")}</Link>
         </Reveal>
         {label ? <Reveal as="p" index={1} className="org__note">{t("org.demo.note")}</Reveal> : null}
       </div>

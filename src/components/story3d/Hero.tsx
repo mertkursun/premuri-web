@@ -35,7 +35,7 @@ export default function Hero({ isOn, isPinned, ns = "story3d" }: HeroProps) {
             {Array.isArray(roles) && roles.length > 0 ? <FeaturePills features={roles} label={t("intro.rolesLabel")} /> : null}
           </div>
         ) : null}
-        <StoreBadge tone="dark" />
+        <StoreBadge tone="dark" place="story_intro" />
       </div>
       <div className="s3d__herofoot">
         <Legend ns={ns} />

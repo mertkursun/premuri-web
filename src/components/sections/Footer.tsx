@@ -1,4 +1,6 @@
 import { useTranslation } from "react-i18next";
+import { reopenConsent } from "../../analytics/consent";
+import { isAnalyticsAvailable } from "../../analytics/gtag";
 import { ROUTES } from "../../config/site";
 import { Link } from "../../router/Link";
 import Logo from "../ui/Logo";
@@ -29,6 +31,8 @@ export default function Footer() {
             {LINKS.map(([key, to]) => (
               <li key={key}><Link to={to}>{t(`footer.${key}`)}</Link></li>
             ))}
+            {/* The way back to the analytics question; absent where analytics is not configured. */}
+            {isAnalyticsAvailable() ? <li><button type="button" className="foot__cookies" onClick={reopenConsent}>{t("footer.cookies")}</button></li> : null}
           </ul>
         </nav>
       </div>

@@ -76,7 +76,7 @@ export function RoundButton({ icon: Icon, primary = false }: { icon: LucideIcon;
 export function TabHeader({ title, action = "add" }: { title: string; action?: "add" | "switch" }) {
   return (
     <div className="a-head">
-      <h1 className="a-head__title">{title}</h1>
+      <p className="a-head__title">{title}</p>
       <HelpButton />
       <RoundButton icon={action === "add" ? Plus : ArrowLeftRight} primary={action === "add"} />
     </div>
@@ -89,7 +89,7 @@ export function StackHeader({ title, trailing }: { title?: string; trailing?: Lu
   return (
     <div className="a-head a-head--stack">
       <RoundButton icon={ChevronLeft} />
-      <h1 className="a-head__title">{title}</h1>
+      <p className="a-head__title">{title}</p>
       {buttons.length > 0 ? buttons.map((icon, i) => <RoundButton key={i} icon={icon} />) : <span style={{ width: "calc(var(--u) * 46)" }} />}
     </div>
   );

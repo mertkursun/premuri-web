@@ -87,3 +87,18 @@ section[tabindex="-1"]:focus-visible { outline: none; }
 
 /* The home sections under the hub while a story is open: kept alive but neither rendered nor given any height, so showing them again costs no layout. */
 .homerest[data-off="true"] { content-visibility: hidden; contain-intrinsic-size: 0 0; height: 0; overflow: clip; }
+
+/*
+ * The text of a page as plain HTML, written into #root at build time (scripts/prerender.mjs) for crawlers and for browsers
+ * without JavaScript. The app replaces it when it starts; it is held back for a moment so that it never flashes before that.
+ */
+.prerender { max-width: 44rem; margin-inline: auto; padding: calc(var(--nav-h) + 32px) var(--gutter) 64px; overflow-wrap: break-word; animation: prerender-in 0.2s 3s both; }
+@keyframes prerender-in { from { opacity: 0; } }
+.prerender h1 { font-size: clamp(2rem, 5vw, 3rem); margin-block: 8px 16px; }
+.prerender h2 { font-size: 1.5rem; margin-block: 40px 12px; }
+.prerender p, .prerender ul, .prerender table { margin-block-start: 12px; }
+.prerender section ul { list-style: disc; padding-inline-start: 1.25em; }
+.prerender table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.875rem; }
+.prerender th, .prerender td { padding: 8px 12px 8px 0; text-align: start; vertical-align: top; border-block-end: 1px solid var(--line-day); }
+.prerender nav { margin-block-start: 48px; }
+.prerender nav a { display: inline-block; padding-block: 8px; }

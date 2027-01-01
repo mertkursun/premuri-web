@@ -44,7 +44,7 @@ export default function EnterpriseTypePage({ type, isEntry = false }: { type: En
             <Reveal as="p" index={3} className="ent__herolead">{t(`${type}.hero.lead`)}</Reveal>
             <Reveal index={4} className="ent__actions">
               <DemoLink variant="primary" type={type} />
-              <a className={demoLabel(type) ? "ent__demo" : "ent__cta"} href={`#${LEAD_ID}`}>{t("common.request")}</a>
+              <a className={demoLabel(type) ? "ent__demo" : "ent__cta"} href={`#${LEAD_ID}`} data-track="enterprise_cta" data-track-cta="contact" data-track-place="hero">{t("common.request")}</a>
             </Reveal>
             {demoLabel(type) ? <Reveal as="p" index={5} className="entthero__note">{t("enterprise:demo.note")}</Reveal> : null}
           </div>

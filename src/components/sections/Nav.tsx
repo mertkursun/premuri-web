@@ -87,7 +87,7 @@ export default function Nav({ hasStory }: { hasStory: boolean }) {
           ) : null}
           <div className="nav__lang" role="group" aria-label={t("nav.language")}>
             {LANGS.map((lang) => (
-              <button key={lang} type="button" className="nav__langbtn" aria-pressed={lang === current} onClick={() => switchLang(lang)}>
+              <button key={lang} type="button" className="nav__langbtn" aria-pressed={lang === current} data-track={lang === current ? undefined : "language_switch"} data-track-language={lang} onClick={() => switchLang(lang)}>
                 {lang.toUpperCase()}
               </button>
             ))}

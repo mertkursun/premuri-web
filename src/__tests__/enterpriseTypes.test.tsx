@@ -17,9 +17,12 @@ import enHome from "../i18n/locales/en/home.json";
 import trGeneral from "../i18n/locales/tr/enterprise.json";
 import trTypes from "../i18n/locales/tr/enterpriseTypes.json";
 import trHome from "../i18n/locales/tr/home.json";
-import sitemap from "../../public/sitemap.xml?raw";
+import { buildSitemap } from "../seo/html";
 
 vi.mock("../config/demoReady", () => ({ DEMO_READY: { homeCare: true, careHome: false, nursingHome: false } }));
+
+/* The sitemap is written at build time from the list of public pages (scripts/prerender.mjs). */
+const sitemap = buildSitemap(() => "2027-01-01");
 
 type Tree = { [key: string]: Tree | string | string[] };
 const flat = (tree: Tree, prefix = ""): [string, string][] =>

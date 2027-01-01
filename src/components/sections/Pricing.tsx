@@ -43,7 +43,7 @@ export default function Pricing() {
           })}
         </div>
         <Reveal as="p" className="price__fine">{t("pricing.fine")}</Reveal>
-        <Reveal className="price__cta" index={1}><span className="price__magnet" data-magnetic><StoreBadge tone="light" /></span></Reveal>
+        <Reveal className="price__cta" index={1}><span className="price__magnet" data-magnetic><StoreBadge tone="light" place="pricing" /></span></Reveal>
       </div>
     </section>
   );

@@ -177,7 +177,7 @@ export default function Hub() {
             );
           })}
         </ul>
-        <div className="hub__badge"><StoreBadge tone="dark" /></div>
+        <div className="hub__badge"><StoreBadge tone="dark" place="hub" /></div>
         <OrgLine place="hub" />
         {footArea && isLive && !usesGate ? <HubOnward area={footArea} isOn={offer !== null} isReturning={back !== null} onPass={onPass} onOpen={() => start(footArea.id)} /> : null}
       </div>

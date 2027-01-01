@@ -9,12 +9,16 @@
     <meta name="p:domain_verify" content="c8cfa5a4d17a618ba0965c43bb80a6ca" />
     <link rel="canonical" href="https://premuri.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Premuri" />
     <meta property="og:title" content="Premuri · Kendine de sevdiklerine de tek uygulamadan bak" />
     <meta property="og:description" content="Kişisel sağlık, hasta bakımı, bebek bakımı, döngü ve gebelik takibi: beş alan, tek uygulama." />
     <meta property="og:url" content="https://premuri.app/" />
     <meta property="og:image" content="https://premuri.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -27,19 +31,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap"
     />
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "Premuri",
-        "operatingSystem": "iOS",
-        "applicationCategory": "HealthApplication",
-        "description": "Kişisel sağlık bakımı, hasta ve bebek bakım grupları, döngü ve gebelik takibi için tek uygulama.",
-        "url": "https://premuri.app/",
-        "inLanguage": ["tr", "en"],
-        "offers": { "@type": "Offer", "category": "Free with in-app purchases", "availability": "https://schema.org/PreOrder" }
-      }
-    </script>
+    <!-- Without JavaScript the static page text shows at once (see .prerender in src/styles/base.css). -->
+    <noscript><style>.prerender { animation: none; }</style></noscript>
   </head>
   <body>
     <div id="root"></div>

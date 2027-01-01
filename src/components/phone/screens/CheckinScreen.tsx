@@ -13,7 +13,7 @@ export default function CheckinScreen() {
     <AppShell space="care">
       <div className="a-head">
         <RoundButton icon={ChevronLeft} />
-        <h1 className="a-head__title">{t("checkin.title")}</h1>
+        <p className="a-head__title">{t("checkin.title")}</p>
       </div>
       <span className="t-lead">{t("checkin.sub")}</span>
       <span className="t-linkrow t-linkrow--split">{t("checkin.how")}<ChevronDown /></span>

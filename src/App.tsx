@@ -1,6 +1,8 @@
 import { useReducedMotion } from "motion/react";
-import { lazy, Suspense, useCallback, useLayoutEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { initAnalytics } from "./analytics/gtag";
+import ConsentBar from "./components/consent/ConsentBar";
 import WorldStage from "./components/hub/WorldStage";
 import { WorldContext } from "./components/hub/worldContext";
 import { HUB_ORDER } from "./components/hub/world";
@@ -16,6 +18,7 @@ import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { usePath, useRedirect, useScrollReset, useStory } from "./router/history";
+import { setNoIndex } from "./seo/head";
 import { consoleHostTarget, currentHost, isConsoleHost, withoutConsolePrefix } from "./console/routes/host";
 import { isConsolePath, panelRedirect } from "./console/routes/paths";
 
@@ -41,8 +44,13 @@ export default function App() {
     window.history.replaceState({}, "", `${panelTarget}${window.location.search}${window.location.hash}`);
     window.dispatchEvent(new PopStateEvent("popstate"));
   }, [panelTarget]);
+  /* The console is never a search result, on its own host or under /console (the site's pages set their own tags). */
+  const isConsole = isConsolePath(path);
+  useEffect(() => {
+    if (isConsole) setNoIndex(true);
+  }, [isConsole]);
   if (panelTarget || hostTarget) return null;
-  if (isConsolePath(path)) {
+  if (isConsole) {
     return (
       <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
         <ConsoleRoot />
@@ -66,6 +74,8 @@ function SiteApp({ path }: { path: string }) {
   useSmoothScroll();
   usePointerFx();
   useScrollReset(`${path} ${story ?? ""}`);
+  /* After the first page has set its title. Does nothing without a measurement ID or off the marketing host. */
+  useEffect(() => initAnalytics(), []);
   /* One live map behind the home page and its stories, mounted here so that opening and closing a story never remounts it. */
   const isReduced = useReducedMotion();
   const [hasWorldFailed, setHasWorldFailed] = useState(false);
@@ -79,6 +89,7 @@ function SiteApp({ path }: { path: string }) {
   return (
     <WorldContext value={world}>
       <a className="skip-link" href="#main">{t("nav.skip")}</a>
+      <ConsentBar />
       <Nav hasStory={story !== null} />
       {isLive ? <WorldStage story={story} isReady={isWorldReady} onReady={onWorldReady} onError={onWorldError} /> : null}
       <main id="main">

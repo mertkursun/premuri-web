@@ -91,3 +91,10 @@ Uygulama dallarında şu maddeler giderildi; **birleştirme ve yayın bekliyor**
 - Eczane bağlantılarında (Amazon/DocMorris) komisyon kullanılmıyor; sitede komisyon iddiası yok (yalnız GoMarketMe influencer programı).
 
 Birleştirme sonrası kontrol: migration'lar uygulandı mı, yeni build mağazada mı, rıza ekranı metni site ile uyumlu mu (özellikle "Groq saklamaz/eğitmez" cümlesi ve rıza geri alma yolu).
+
+## Güncelleme 2027-01-01 (sitede Google Analytics; hukuki inceleme bekliyor)
+Siteye (yalnız premuri.app ve www) rızaya bağlı Google Analytics 4 eklendi; ölçüm kimliği (`src/config/site.ts` › `GA_MEASUREMENT_ID`) girilene kadar kapalıdır. Yeni metin: `privacy › site-analytics` (TR ve EN). Yayından önce bakılacaklar:
+- Yeni bölümün hukuki incelemesi; özellikle yurt dışına aktarım (Google LLC, ABD) için KVKK m.9 dayanağı.
+- `privacy › providers` tablosuna ve `kvkk` metnine Google eklenmedi; gerekip gerekmediği kararı.
+- Metindeki "2 ay" saklama süresi Google Analytics'teki ayarla aynı olmalı (Yönetici › Veri saklama).
+- Ana sayfadaki "İzleme yok" kartı (`home › trust.track`) uygulamayı anlatıyor ama "uygulamada" demiyor; sitede analitik açılınca yanlış anlaşılabilir.

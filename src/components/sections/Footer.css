@@ -6,3 +6,5 @@
 .foot nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .foot__small { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.1); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.8125rem; color: var(--on-night-soft); }
 .foot__small p:first-child { max-width: 52em; }
+.foot__cookies { padding: 8px 0; border: 0; background: none; color: var(--on-night); text-align: start; }
+@media (hover: hover) { .foot__cookies:hover { text-decoration: underline; text-underline-offset: 4px; } }

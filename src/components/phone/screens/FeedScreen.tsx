@@ -21,7 +21,7 @@ export default function FeedScreen() {
     <AppShell space="care">
       <div className="a-head a-head--stack">
         <RoundButton icon={ChevronLeft} />
-        <h1 className="a-head__title">{t("feed.title")}</h1>
+        <p className="a-head__title">{t("feed.title")}</p>
         <RoundButton icon={AlarmClock} primary />
       </div>
       <div className="t-filters">

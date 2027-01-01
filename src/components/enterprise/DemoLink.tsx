@@ -17,10 +17,10 @@ export default function DemoLink({ variant, type }: DemoLinkProps) {
   const { t } = useTranslation("enterprise");
   const label = demoLabel(type);
   if (!label) return null;
-  if (variant !== "note") return <a className={variant === "primary" ? "ent__cta" : "ent__demo"} href={DEMO_ENTRY_PATH}>{t(`demo.${label}`)}</a>;
+  if (variant !== "note") return <a className={variant === "primary" ? "ent__cta" : "ent__demo"} href={DEMO_ENTRY_PATH} data-track="enterprise_cta" data-track-cta="demo" data-track-place={variant === "primary" ? "hero" : "lead"}>{t(`demo.${label}`)}</a>;
   return (
     <p className="ent__demonote">
-      <a href={DEMO_ENTRY_PATH}>{t(`demo.${label}`)}</a>
+      <a href={DEMO_ENTRY_PATH} data-track="enterprise_cta" data-track-cta="demo" data-track-place="console">{t(`demo.${label}`)}</a>
       <span>{t("demo.note")}</span>
     </p>
   );
