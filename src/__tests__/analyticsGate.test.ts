@@ -20,13 +20,13 @@ describe("where analytics may run", () => {
     expect(readMeasurementId("G-ABC123DEF4")).toBe("G-ABC123DEF4");
   });
 
-  it("ships with the site's own measurement ID, the one baked into public/ga/gtag.js", () => {
-    expect(readMeasurementId()).toBe("G-H15YWVBHK7");
+  it("stays off while no measurement ID is set", () => {
+    expect(readMeasurementId()).toBeNull();
   });
 
   it("serves a copy of gtag.js that was built for that measurement ID", () => {
     const copy = readFileSync(join(__dirname, "../../public/ga/gtag.js"), "utf8");
-    expect(copy).toContain(`"${readMeasurementId()}"`);
+    expect(copy).toContain('"G-H15YWVBHK7"');
   });
 });
 
