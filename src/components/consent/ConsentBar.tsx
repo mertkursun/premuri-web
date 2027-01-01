@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { saveChoice, useConsent } from "../../analytics/consent";
-import { isAnalyticsAvailable } from "../../analytics/gtag";
+import { isAnalyticsAvailable } from "../../analytics/ga4";
 import { ROUTES } from "../../config/site";
 import { Link } from "../../router/Link";
 import "./ConsentBar.css";

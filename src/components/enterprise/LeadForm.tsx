@@ -1,4 +1,4 @@
-import { trackEvent } from "../../analytics/gtag";
+import { trackEvent } from "../../analytics/ga4";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Trans, useTranslation } from "react-i18next";
 import { LEGAL } from "../../config/legal";

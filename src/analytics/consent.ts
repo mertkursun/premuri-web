@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * The visitor's answer to the analytics question. Kept in localStorage (not a cookie); without an answer nothing is loaded.
+ * The visitor's answer to the analytics question. Kept in localStorage (not a cookie); without an answer nothing is sent.
  * The bar can be opened again from the footer to change the answer.
  */
 export type ConsentChoice = "granted" | "denied";

@@ -1,7 +1,7 @@
 import { useReducedMotion } from "motion/react";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { initAnalytics } from "./analytics/gtag";
+import { initAnalytics } from "./analytics/ga4";
 import ConsentBar from "./components/consent/ConsentBar";
 import WorldStage from "./components/hub/WorldStage";
 import { WorldContext } from "./components/hub/worldContext";

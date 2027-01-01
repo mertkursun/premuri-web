@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { trackPageView } from "../analytics/gtag";
+import { trackPageView } from "../analytics/ga4";
 import { applyPageHead } from "../seo/head";
 
 /**

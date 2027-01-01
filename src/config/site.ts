@@ -9,10 +9,10 @@ export const GOOGLE_PLAY_URL = "";
 export const SITE_URL = "https://premuri.app";
 
 /**
- * Google Analytics 4 measurement ID of premuri.app ("G-XXXXXXXXXX"). Empty: nothing is loaded and no consent bar is shown.
+ * Google Analytics 4 measurement ID of premuri.app ("G-XXXXXXXXXX"). Empty: nothing is sent and no consent bar is shown.
  * Analytics runs only on the marketing host and only after the visitor accepts (see src/analytics).
  */
-export const GA_MEASUREMENT_ID = "";
+export const GA_MEASUREMENT_ID = "G-H15YWVBHK7";
 
 /**
  * Google Search Console verification token: only the `content` value of the "HTML tag" method. Empty: no tag is written.

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { reopenConsent } from "../../analytics/consent";
-import { isAnalyticsAvailable } from "../../analytics/gtag";
+import { isAnalyticsAvailable } from "../../analytics/ga4";
 import { ROUTES } from "../../config/site";
 import { Link } from "../../router/Link";
 import Logo from "../ui/Logo";
