@@ -1,7 +1,7 @@
 import { LEGAL } from "../config/legal";
 import { ROUTES, SITE_URL } from "../config/site";
 import { pageContent, sharedLabels, type Block, type PageContent } from "./content";
-import { absoluteUrl, hreflangLinks, PUBLIC_ROUTES, type PublicRoute } from "./routes";
+import { absoluteUrl, hreflangLinks, localizedPath, PUBLIC_ROUTES, type PageLang, type PublicRoute } from "./routes";
 
 /** The static HTML of one public page (head tags, structured data, readable body) and the sitemap. Build-time only. */
 const OG_LOCALE = { tr: "tr_TR", en: "en_US" } as const;
@@ -10,11 +10,11 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const escapeHtml = (text: string): string => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/** The legal texts' inline markup (`**bold**`, `[label](url)`) as HTML; everything else is escaped. */
-export function richToHtml(text: string): string {
+/** The legal texts' inline markup (`**bold**`, `[label](url)`) as HTML; everything else is escaped. Links to the site's own pages stay in the page's language. */
+export function richToHtml(text: string, lang: PageLang = "tr"): string {
   return escapeHtml(text)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/|mailto:)[^)\s]*)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(((?:\/|https:\/\/|mailto:)[^)\s]*)\)/g, (_whole, label: string, href: string) => `<a href="${href.startsWith("/") ? localizedPath(href, lang) : href}">${label}</a>`);
 }
 
 const plain = (text: string): string => text.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
@@ -25,16 +25,16 @@ interface Crumb {
 }
 
 function breadcrumb(route: PublicRoute, content: PageContent): Crumb[] {
-  const home: Crumb = { name: "Premuri", path: ROUTES.home };
+  const home: Crumb = { name: "Premuri", path: localizedPath(ROUTES.home, route.lang) };
   if (route.kind === "home") return [home];
   if (route.kind === "legal") return [home, { name: content.crumb, path: route.path }];
-  const entry: Crumb = { name: sharedLabels(route.lang).enterpriseCrumb, path: route.alternates[route.lang].split("/").slice(0, 2).join("/") };
+  const entry: Crumb = { name: sharedLabels(route.lang).enterpriseCrumb, path: localizedPath(ROUTES.enterprise, route.lang) };
   return route.isEntry ? [home, entry] : [home, entry, { name: content.crumb, path: route.path }];
 }
 
 /** schema.org graph of a page. No ratings and no prices: neither is on the page. */
 export function structuredData(route: PublicRoute, content: PageContent = pageContent(route)): Record<string, unknown> {
-  const url = absoluteUrl(route.path);
+  const url = absoluteUrl(route.canonical);
   const crumbs = breadcrumb(route, content);
   const graph: Record<string, unknown>[] = [
     { "@type": "Organization", "@id": ORGANIZATION_ID, name: "Premuri", legalName: LEGAL.company, url: `${SITE_URL}/`, logo: `${SITE_URL}/icon-512.png`, email: LEGAL.email },
@@ -77,13 +77,13 @@ export function headExtras(route: PublicRoute, verification: string): string {
   return [...token, ...links, `<script type="application/ld+json">${json}</script>`].map((line) => `    ${line}`).join("\n");
 }
 
-function blockHtml(block: Block): string {
+function blockHtml(block: Block, lang: PageLang): string {
   const heading = block.heading ? `<h2>${escapeHtml(block.heading)}</h2>` : "";
-  const paragraphs = (block.paragraphs ?? []).map((text) => `<p>${richToHtml(text)}</p>`).join("");
-  const list = block.list ? `<ul>${block.list.map((item) => `<li>${richToHtml(item)}</li>`).join("")}</ul>` : "";
+  const paragraphs = (block.paragraphs ?? []).map((text) => `<p>${richToHtml(text, lang)}</p>`).join("");
+  const list = block.list ? `<ul>${block.list.map((item) => `<li>${richToHtml(item, lang)}</li>`).join("")}</ul>` : "";
   const table = block.table
     ? `<table><thead><tr>${block.table.head.map((cell) => `<th scope="col">${escapeHtml(cell)}</th>`).join("")}</tr></thead><tbody>${block.table.rows
-        .map((row) => `<tr>${row.map((cell) => `<td>${richToHtml(cell)}</td>`).join("")}</tr>`)
+        .map((row) => `<tr>${row.map((cell) => `<td>${richToHtml(cell, lang)}</td>`).join("")}</tr>`)
         .join("")}</tbody></table>`
     : "";
   return `<section>${heading}${paragraphs}${list}${table}</section>`;
@@ -92,20 +92,21 @@ function blockHtml(block: Block): string {
 /** The page's text as plain HTML: what a crawler or a browser without JavaScript reads. The app replaces it when it starts. */
 export function bodyHtml(route: PublicRoute, content: PageContent = pageContent(route)): string {
   const { footer } = sharedLabels(route.lang);
-  const entry = route.lang === "en" ? ROUTES.enterprise : "/kurumsal";
-  const links: readonly (readonly [string, string])[] = [
-    [ROUTES.home, "Premuri"],
-    [entry, footer.enterprise],
-    [ROUTES.privacy, footer.privacy],
-    [ROUTES.terms, footer.terms],
-    [ROUTES.kvkk, footer.kvkk],
-    [ROUTES.support, footer.support],
-    [ROUTES.deleteAccount, footer.deleteAccount],
-  ];
+  const links = (
+    [
+      [ROUTES.home, "Premuri"],
+      [ROUTES.enterprise, footer.enterprise],
+      [ROUTES.privacy, footer.privacy],
+      [ROUTES.terms, footer.terms],
+      [ROUTES.kvkk, footer.kvkk],
+      [ROUTES.support, footer.support],
+      [ROUTES.deleteAccount, footer.deleteAccount],
+    ] as const
+  ).map(([path, label]) => [localizedPath(path, route.lang), label] as const);
   const eyebrow = content.eyebrow ? `<p>${escapeHtml(content.eyebrow)}</p>` : "";
-  const head = `<header>${eyebrow}<h1>${escapeHtml(content.h1)}</h1><p>${richToHtml(content.lead)}</p></header>`;
+  const head = `<header>${eyebrow}<h1>${escapeHtml(content.h1)}</h1><p>${richToHtml(content.lead, route.lang)}</p></header>`;
   const nav = `<nav aria-label="${escapeHtml(footer.label)}"><ul>${links.map(([href, label]) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join("")}</ul></nav>`;
-  return `<div class="prerender" lang="${route.lang}">${head}${content.blocks.map(blockHtml).join("")}${nav}</div>`;
+  return `<div class="prerender" lang="${route.lang}">${head}${content.blocks.map((block) => blockHtml(block, route.lang)).join("")}${nav}</div>`;
 }
 
 const setAttr = (html: string, tag: RegExp, value: string): string => {
@@ -117,7 +118,7 @@ const metaContent = (key: string): RegExp => new RegExp(`(<meta (?:name|property
 /** The built index.html rewritten for one public page. */
 export function renderPage(template: string, route: PublicRoute, verification = ""): string {
   const content = pageContent(route);
-  const url = absoluteUrl(route.path);
+  const url = absoluteUrl(route.canonical);
   const other = route.lang === "tr" ? "en" : "tr";
   const description = plain(content.description);
   const values: readonly (readonly [RegExp, string])[] = [
@@ -149,9 +150,9 @@ export function renderShell(template: string): string {
     .replace(/\s*<meta (?:name="description"|property="og:[a-z:_]+"|name="twitter:[a-z]+")[^>]*>/g, "");
 }
 
-/** sitemap.xml: every public page with its language alternates. `lastmod` gives the date a page last changed. */
+/** sitemap.xml: every public page in both languages with its alternates (not the addresses whose canonical is another page). `lastmod` gives the date a page last changed. */
 export function buildSitemap(lastmod: (route: PublicRoute) => string): string {
-  const urls = PUBLIC_ROUTES.map((route) => {
+  const urls = PUBLIC_ROUTES.filter((route) => route.isInSitemap).map((route) => {
     const alternates = hreflangLinks(route.alternates).map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}" />`);
     return [`  <url>`, `    <loc>${absoluteUrl(route.path)}</loc>`, `    <lastmod>${lastmod(route)}</lastmod>`, ...alternates, `    <priority>${route.priority.toFixed(1)}</priority>`, `  </url>`].join("\n");
   });

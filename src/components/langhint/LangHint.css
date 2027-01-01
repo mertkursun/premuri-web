@@ -1,0 +1,20 @@
+/* Sits under the header at the top of the page and scrolls away with it, so it neither covers the header nor moves
+   the page; it wraps on narrow phones. */
+.langhint {
+  position: absolute; inset-inline: 0; inset-block-start: calc(var(--nav-h) + 6px); z-index: 40;
+  width: fit-content; max-width: calc(100% - 24px); margin-inline: auto;
+  display: flex; align-items: center; gap: 4px; padding: 2px 4px 2px 16px;
+  border: 1px solid var(--glass-edge); border-radius: 20px;
+  background: var(--glass); color: var(--on-night);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+  font-size: 0.8125rem; line-height: 1.35;
+}
+.langhint__link { padding-block: 6px; color: var(--on-night); text-underline-offset: 3px; }
+.langhint__close {
+  flex: none; display: grid; place-items: center; width: 32px; height: 32px;
+  border: 0; border-radius: var(--radius-pill); background: none; color: var(--on-night-soft);
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+@media (hover: hover) { .langhint__close:hover { background: color-mix(in oklab, var(--on-night) 14%, transparent); color: var(--on-night); } }
+/* The kind selector of the pages for organisations starts right under the header: it moves down by the line's height. */
+html[data-langhint] .types { margin-top: calc(var(--nav-h) + 56px); }

@@ -38,16 +38,18 @@ describe("the page for organisations in the site", () => {
   });
 
   it.each(["tr", "en"] as const)("is linked from the footer in %s", async (lang) => {
+    /* The address decides the language, and a link stays in it: /kurumsal from a Turkish page, /enterprise from an English one. */
+    window.history.replaceState({}, "", lang === "en" ? "/en" : "/");
     await i18n.changeLanguage(lang);
     render(<Footer />);
-    expect(screen.getByRole("link", { name: NAMES[lang] }).getAttribute("href")).toBe("/enterprise");
+    expect(screen.getByRole("link", { name: NAMES[lang] }).getAttribute("href")).toBe(lang === "en" ? "/enterprise" : "/kurumsal");
   });
 
   it.each(["tr", "en"] as const)("is linked from the header on the hub in %s", async (lang) => {
-    window.history.replaceState({}, "", "/");
+    window.history.replaceState({}, "", lang === "en" ? "/en" : "/");
     await i18n.changeLanguage(lang);
     render(<Nav hasStory={false} />);
-    expect(screen.getByRole("link", { name: NAMES[lang] }).getAttribute("href")).toBe("/enterprise");
+    expect(screen.getByRole("link", { name: NAMES[lang] }).getAttribute("href")).toBe(lang === "en" ? "/enterprise" : "/kurumsal");
   });
 
   it("stays in the header beside the way out while a story is open", async () => {
@@ -61,7 +63,7 @@ describe("the page for organisations in the site", () => {
     window.history.replaceState({}, "", path);
     await i18n.changeLanguage("tr");
     render(<Nav hasStory={false} />);
-    expect(screen.getByRole("link", { name: trCommon.nav.personal }).getAttribute("href")).toBe("/");
+    expect(screen.getByRole("link", { name: trCommon.nav.personal }).getAttribute("href")).toBe(path === "/enterprise" ? "/en" : "/");
     expect(screen.queryByRole("link", { name: NAMES.tr })).toBeNull();
     expect(screen.queryByText("Harita")).toBeNull();
   });

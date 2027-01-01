@@ -1,10 +1,29 @@
 import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 import { jumpToTop } from "../hooks/useSmoothScroll";
+import i18n, { isSiteAddress } from "../i18n";
+import { langOfPath, type PageLang } from "../seo/routes";
 
 const listeners = new Set<() => void>();
 
 /* Every page is entered at its top or at its anchor (see useScrollReset), also by the back button; the browser's own restoring would fight that. */
 if (typeof window !== "undefined") window.history.scrollRestoration = "manual";
+
+/**
+ * On the site the address decides the language. It is set the moment the address changes, before anything draws again, so
+ * that no page is ever drawn (or reported) in the language of the address it was reached from.
+ */
+function syncLang(): void {
+  if (!isSiteAddress()) return;
+  const lang = langOfPath(window.location.pathname);
+  if (i18n.language !== lang) void i18n.changeLanguage(lang);
+}
+/* Registered before any page subscribes: Back and Forward change the language first. */
+if (typeof window !== "undefined") window.addEventListener("popstate", syncLang);
+
+const announce = (): void => {
+  syncLang();
+  listeners.forEach((listener) => listener());
+};
 
 function subscribe(listener: () => void): () => void {
   listeners.add(listener);
@@ -19,14 +38,18 @@ function subscribe(listener: () => void): () => void {
 
 const snapshot = (): string => window.location.pathname.replace(/\/+$/, "") || "/";
 
+/** The address as it is, with its language: `/en/privacy`. */
 export function usePath(): string {
   return useSyncExternalStore(subscribe, snapshot, () => "/");
 }
 
+/** The language the address is in (see src/seo/routes.ts). */
+export const useSiteLang = (): PageLang => langOfPath(usePath());
+
 export function navigate(to: string, state: Record<string, unknown> = {}): void {
   if (to === window.location.pathname + window.location.hash) return;
   window.history.pushState(state, "", to);
-  listeners.forEach((listener) => listener());
+  announce();
 }
 
 /**
@@ -70,7 +93,7 @@ export function useRedirect(from: readonly string[], to: string): void {
   useEffect(() => {
     if (!from.includes(path)) return;
     window.history.replaceState({}, "", to);
-    listeners.forEach((listener) => listener());
+    announce();
   }, [path, from, to]);
 }
 

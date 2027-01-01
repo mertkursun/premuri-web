@@ -7,7 +7,8 @@ import { typeOfPath } from "../../config/enterprise";
 import { ENTERPRISE_PATHS, ROUTES } from "../../config/site";
 import { LANGS, type Lang } from "../../i18n";
 import { Link } from "../../router/Link";
-import { closeStory, usePath } from "../../router/history";
+import { closeStory, navigate, usePath } from "../../router/history";
+import { counterpartPath, stripLang } from "../../seo/routes";
 import { exitMap, useExitLocked } from "../hub/mapExit";
 import Logo from "../ui/Logo";
 import "./Nav.css";
@@ -27,7 +28,8 @@ type ViewTransitionDocument = Document & { startViewTransition?: (update: () => 
 export default function Nav({ hasStory }: { hasStory: boolean }) {
   const { t, i18n } = useTranslation(["common", "areas"]);
   const current: Lang = i18n.language === "en" ? "en" : "tr";
-  const path = usePath();
+  const address = usePath();
+  const path = stripLang(address);
   const isHome = path === ROUTES.home;
   const orgPage = ENTERPRISE_PATHS.includes(path) || typeOfPath(path) !== null;
   const isReduced = useReducedMotion();
@@ -41,11 +43,16 @@ export default function Nav({ hasStory }: { hasStory: boolean }) {
   const hasExit = isHome && hasStory;
 
   /** Cross-fades the whole page when the language flips (View Transitions); plain swap elsewhere. */
-  const switchLang = (lang: Lang) => {
+  const switchLang = (event: MouseEvent<HTMLAnchorElement>, lang: Lang) => {
+    /* A real link: opening it in a new tab is left to the browser. */
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
     const doc = document as ViewTransitionDocument;
-    const swap = () => flushSync(() => void i18n.changeLanguage(lang));
-    if (isReduced || !doc.startViewTransition || lang === current) void i18n.changeLanguage(lang);
-    else doc.startViewTransition(swap);
+    if (lang === current) return;
+    /* The language follows the address: the switch leads to the same page (and the same story) at its address in the other language. */
+    const go = () => navigate(`${counterpartPath(window.location.pathname, lang)}${window.location.hash}`, (window.history.state ?? {}) as Record<string, unknown>);
+    if (isReduced || !doc.startViewTransition) go();
+    else doc.startViewTransition(() => flushSync(go));
   };
   /** On the home page the logo never navigates: it leaves an open story, otherwise it returns to the top. */
   const goTop = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -87,9 +94,18 @@ export default function Nav({ hasStory }: { hasStory: boolean }) {
           ) : null}
           <div className="nav__lang" role="group" aria-label={t("nav.language")}>
             {LANGS.map((lang) => (
-              <button key={lang} type="button" className="nav__langbtn" aria-pressed={lang === current} data-track={lang === current ? undefined : "language_switch"} data-track-language={lang} onClick={() => switchLang(lang)}>
+              <a
+                key={lang}
+                className="nav__langbtn"
+                href={counterpartPath(address, lang)}
+                hrefLang={lang}
+                aria-current={lang === current ? "true" : undefined}
+                data-track={lang === current ? undefined : "language_switch"}
+                data-track-language={lang}
+                onClick={(event) => switchLang(event, lang)}
+              >
                 {lang.toUpperCase()}
-              </button>
+              </a>
             ))}
           </div>
         </div>

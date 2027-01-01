@@ -128,13 +128,14 @@ describe("the demo per kind", () => {
 
 describe("the home page", () => {
   it("shows three kinds with a real screen, then the demo and the request", () => {
+    window.history.replaceState({}, "", "/");
     render(<OrgBlock />);
     for (const type of ENTERPRISE_TYPES) {
       const { more, cards } = trHome.org;
       expect(screen.getByRole("link", { name: `${more}${cards[type].moreFor}` }).getAttribute("href")).toBe(typePath(type, "tr"));
       expect(screen.getByAltText(cards[type].alt).getAttribute("loading")).toBe("lazy");
     }
-    expect(screen.getByRole("link", { name: "Teklif al" }).getAttribute("href")).toBe("/enterprise#lead");
+    expect(screen.getByRole("link", { name: "Teklif al" }).getAttribute("href")).toBe("/kurumsal#lead");
   });
 
   it("makes the request the filled button when the build has no demo", () => {
@@ -154,10 +155,11 @@ describe("the home page", () => {
 
   it.each([true, false])("draws the one line for organisations once (room in the hub: %s)", (hasRoom) => {
     isInHub = hasRoom;
+    window.history.replaceState({}, "", "/");
     const { container } = render(<><OrgLine place="hub" /><OrgLine place="under" /></>);
     expect(container.querySelectorAll(".orgline")).toHaveLength(1);
     expect(container.querySelector(".orglinewrap")?.getAttribute("data-place")).toBe(hasRoom ? "hub" : "under");
-    expect(screen.getByRole("link", { name: /Kurumlar için Premuri/ }).getAttribute("href")).toBe("/enterprise");
+    expect(screen.getByRole("link", { name: /Kurumlar için Premuri/ }).getAttribute("href")).toBe("/kurumsal");
   });
 });
 

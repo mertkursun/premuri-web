@@ -1,4 +1,4 @@
-import { absoluteUrl, findPublicRoute, hreflangLinks, normalizePath } from "./routes";
+import { absoluteUrl, findPublicRoute, hreflangLinks, langOfPath, normalizePath } from "./routes";
 
 /** Keeps the head of the document in step with the page the app shows (the static HTML of each page carries the same tags). */
 export interface PageHead {
@@ -38,14 +38,20 @@ function setAlternates(pathname: string): void {
   }
 }
 
+const OG_LOCALE = { tr: "tr_TR", en: "en_US" } as const;
+
 export function applyPageHead({ title, description, noindex = false }: PageHead): void {
   const path = normalizePath(window.location.pathname);
-  const url = absoluteUrl(path);
+  /* Where two addresses show the same page, the canonical address is the other one (see src/seo/routes.ts). */
+  const url = absoluteUrl(findPublicRoute(path)?.canonical ?? path);
+  const lang = langOfPath(path);
   document.title = title;
   setMeta("name", "description", description);
   setMeta("property", "og:title", title);
   setMeta("property", "og:description", description);
   setMeta("property", "og:url", url);
+  setMeta("property", "og:locale", OG_LOCALE[lang]);
+  setMeta("property", "og:locale:alternate", OG_LOCALE[lang === "tr" ? "en" : "tr"]);
   setMeta("name", "twitter:title", title);
   setMeta("name", "twitter:description", description);
   setCanonical(url);

@@ -134,6 +134,7 @@ describe("LeadForm", () => {
   });
 
   it("links the notice under the form to the KVKK notice and the privacy policy", () => {
+    window.history.replaceState({}, "", "/kurumsal");
     render(<LeadForm />);
     expect(screen.getByRole("link", { name: "KVKK Aydınlatma Metni" }).getAttribute("href")).toBe("/kvkk");
     expect(screen.getByRole("link", { name: "Gizlilik Politikası" }).getAttribute("href")).toBe("/privacy");

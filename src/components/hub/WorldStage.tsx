@@ -1,3 +1,4 @@
+import { stripLang } from "../../seo/routes";
 import { motion, transform, useAnimationFrame, useMotionValue, useTransform } from "motion/react";
 import { lazy, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -26,7 +27,7 @@ const DIAL_BLUR_PX = 7;
 const loadWorld = () => import("./WorldCanvas");
 const WorldCanvas = lazy(loadWorld);
 /* On the home page the map is the picture: its code (and three.js) is asked for as this module runs, not after the first paint. */
-if (window.location.pathname === "/" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) void loadWorld().catch(() => undefined);
+if (stripLang(window.location.pathname) === "/" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) void loadWorld().catch(() => undefined);
 /* Two stops per camera key (except the intro), so the sky only changes while the camera travels. */
 const SKY_STOPS = SKY_COLORS.flatMap((_, key) => (key === 0 ? [0] : [...holdRange(key)]));
 const SKY_VALUES = SKY_COLORS.flatMap((color, key) => (key === 0 ? [color] : [color, color]));

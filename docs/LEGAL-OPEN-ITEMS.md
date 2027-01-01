@@ -92,9 +92,14 @@ Uygulama dallarında şu maddeler giderildi; **birleştirme ve yayın bekliyor**
 
 Birleştirme sonrası kontrol: migration'lar uygulandı mı, yeni build mağazada mı, rıza ekranı metni site ile uyumlu mu (özellikle "Groq saklamaz/eğitmez" cümlesi ve rıza geri alma yolu).
 
-## Güncelleme 2027-01-01 (sitede Google Analytics; hukuki inceleme bekliyor)
-Siteye (yalnız premuri.app ve www) rızaya bağlı Google Analytics 4 eklendi; ölçüm kimliği (`src/config/site.ts` › `GA_MEASUREMENT_ID`) girilene kadar kapalıdır. Yeni metin: `privacy › site-analytics` (TR ve EN). Yayından önce bakılacaklar:
-- Yeni bölümün hukuki incelemesi; özellikle yurt dışına aktarım (Google LLC, ABD) için KVKK m.9 dayanağı.
-- `privacy › providers` tablosuna ve `kvkk` metnine Google eklenmedi; gerekip gerekmediği kararı.
-- Metindeki "2 ay" saklama süresi Google Analytics'teki ayarla aynı olmalı (Yönetici › Veri saklama).
-- Ana sayfadaki "İzleme yok" kartı (`home › trust.track`) uygulamayı anlatıyor ama "uygulamada" demiyor; sitede analitik açılınca yanlış anlaşılabilir.
+## Güncelleme 2027-01-01 (sitede Google Analytics; analitik metni avukat onaylı)
+Sitede (yalnız premuri.app ve www) rızaya bağlı Google Analytics 4 çalışıyor. Google'ın betiği kullanılmıyor; ölçümü site kendisi, yalnız seçtiği alanlarla gönderiyor (`src/analytics`). Metin: `privacy › site-analytics` (TR ve EN).
+
+Onaylandı (2027-01-01, site sahibinin bildirimiyle avukat onayı):
+- `privacy › site-analytics` bölümünün metni, yurt dışına aktarım (Google LLC, ABD) anlatımı dahil.
+
+Hâlâ açık:
+- `privacy › providers` tablosuna ve `kvkk` metnine Google eklenmedi; onay yalnız analitik bölümü için bildirildi, bu iki yerin gerekip gerekmediği ayrıca sorulmalı.
+- Metindeki "2 ay" saklama süresi Google Analytics'teki ayarla aynı olmalı (Yönetici › Veri saklama); ayar değişirse metin de değişir.
+- Ana sayfadaki "İzleme yok" kartı (`home › trust.track`) uygulamayı anlatıyor ama "uygulamada" demiyor; sitede analitik açıkken yanlış anlaşılabilir.
+- Analitik bölümü değişirse (gönderilen alanlar, çerezler, süreler) onay yenilenmelidir.

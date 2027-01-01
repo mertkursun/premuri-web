@@ -3,6 +3,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useSt
 import { useTranslation } from "react-i18next";
 import { initAnalytics } from "./analytics/ga4";
 import ConsentBar from "./components/consent/ConsentBar";
+import LangHint from "./components/langhint/LangHint";
 import WorldStage from "./components/hub/WorldStage";
 import { WorldContext } from "./components/hub/worldContext";
 import { HUB_ORDER } from "./components/hub/world";
@@ -19,6 +20,7 @@ import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { usePath, useRedirect, useScrollReset, useStory } from "./router/history";
 import { setNoIndex } from "./seo/head";
+import { pageKeyOf, stripLang } from "./seo/routes";
 import { consoleHostTarget, currentHost, isConsoleHost, withoutConsolePrefix } from "./console/routes/host";
 import { isConsolePath, panelRedirect } from "./console/routes/paths";
 
@@ -57,10 +59,12 @@ export default function App() {
       </Suspense>
     );
   }
-  return <SiteApp path={path} />;
+  return <SiteApp address={path} />;
 }
 
-function SiteApp({ path }: { path: string }) {
+function SiteApp({ address }: { address: string }) {
+  /* Pages are matched without the language prefix: `/en/privacy` is the privacy page, in English (see src/seo/routes.ts). */
+  const path = stripLang(address);
   const { t } = useTranslation();
   const isHome = path === ROUTES.home;
   /* The general address opens straight on the home-care page; the tabs there lead to the other kinds. */
@@ -73,7 +77,8 @@ function SiteApp({ path }: { path: string }) {
   useRedirect(RETIRED_PATHS, ROUTES.home);
   useSmoothScroll();
   usePointerFx();
-  useScrollReset(`${path} ${story ?? ""}`);
+  /* Keyed by the page, not the address: switching the language keeps the place on the page. */
+  useScrollReset(`${pageKeyOf(address)} ${story ?? ""}`);
   /* After the first page has set its title. Does nothing without a measurement ID or off the marketing host. */
   useEffect(() => initAnalytics(), []);
   /* One live map behind the home page and its stories, mounted here so that opening and closing a story never remounts it. */
@@ -91,6 +96,7 @@ function SiteApp({ path }: { path: string }) {
       <a className="skip-link" href="#main">{t("nav.skip")}</a>
       <ConsentBar />
       <Nav hasStory={story !== null} />
+      <LangHint />
       {isLive ? <WorldStage story={story} isReady={isWorldReady} onReady={onWorldReady} onError={onWorldError} /> : null}
       <main id="main">
         {isHome ? (

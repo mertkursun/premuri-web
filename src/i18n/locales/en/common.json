@@ -35,6 +35,18 @@
     "accept": "Accept",
     "reject": "Reject"
   },
+  "langHint": {
+    "en": {
+      "label": "Language",
+      "text": "This page is also available in English",
+      "dismiss": "Dismiss"
+    },
+    "tr": {
+      "label": "Dil",
+      "text": "Bu sayfanın Türkçesi de var",
+      "dismiss": "Kapat"
+    }
+  },
   "notFound": {
     "title": "This page isn't on the ring",
     "body": "The page you're looking for may have moved or never existed.",

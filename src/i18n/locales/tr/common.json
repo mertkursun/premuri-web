@@ -35,6 +35,18 @@
     "accept": "Kabul et",
     "reject": "Reddet"
   },
+  "langHint": {
+    "en": {
+      "label": "Language",
+      "text": "This page is also available in English",
+      "dismiss": "Dismiss"
+    },
+    "tr": {
+      "label": "Dil",
+      "text": "Bu sayfanın Türkçesi de var",
+      "dismiss": "Kapat"
+    }
+  },
   "notFound": {
     "title": "Bu sayfa halkada yok",
     "body": "Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.",

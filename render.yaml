@@ -86,6 +86,25 @@ services:
       - type: rewrite
         source: /delete-account
         destination: /delete-account/index.html
+      # The same pages in English live under /en (the pages for organisations keep /enterprise…).
+      - type: rewrite
+        source: /en
+        destination: /en/index.html
+      - type: rewrite
+        source: /en/privacy
+        destination: /en/privacy/index.html
+      - type: rewrite
+        source: /en/terms
+        destination: /en/terms/index.html
+      - type: rewrite
+        source: /en/kvkk
+        destination: /en/kvkk/index.html
+      - type: rewrite
+        source: /en/support
+        destination: /en/support/index.html
+      - type: rewrite
+        source: /en/delete-account
+        destination: /en/delete-account/index.html
       # Fallback: every other path that is not a file (the console, unknown addresses) serves the empty app shell, which
       # carries no page text and no canonical address. Render answers 200 there, so the app marks such pages noindex.
       - type: rewrite
