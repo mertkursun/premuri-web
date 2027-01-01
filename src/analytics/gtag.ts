@@ -12,7 +12,12 @@ declare global {
   }
 }
 
-const SCRIPT_URL = "https://www.googletagmanager.com/gtag/js";
+/**
+ * Google's own gtag.js for this measurement ID, served from this site (public/ga/gtag.js) so the page's
+ * `script-src 'self'` stays as strict as the console needs. Refresh the copy when the ID or Google's tag changes:
+ * `curl -o public/ga/gtag.js "https://www.googletagmanager.com/gtag/js?id=<ID>"`.
+ */
+const SCRIPT_URL = "/ga/gtag.js";
 /** Thirteen months, instead of Google's two years. */
 const COOKIE_SECONDS = 60 * 60 * 24 * 395;
 const DENIED = { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" } as const;
@@ -70,7 +75,7 @@ function start(id: string): void {
   });
   const script = document.createElement("script");
   script.async = true;
-  script.src = `${SCRIPT_URL}?id=${encodeURIComponent(id)}`;
+  script.src = SCRIPT_URL;
   document.head.appendChild(script);
 }
 

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { analyticsPath, isAnalyticsHost, isPrivatePath, readMeasurementId } from "../analytics/gate";
 import { PUBLIC_ROUTES } from "../seo/routes";
@@ -18,8 +20,13 @@ describe("where analytics may run", () => {
     expect(readMeasurementId("G-ABC123DEF4")).toBe("G-ABC123DEF4");
   });
 
-  it("stays off while no measurement ID is set", () => {
-    expect(readMeasurementId()).toBeNull();
+  it("ships with the site's own measurement ID, the one baked into public/ga/gtag.js", () => {
+    expect(readMeasurementId()).toBe("G-H15YWVBHK7");
+  });
+
+  it("serves a copy of gtag.js that was built for that measurement ID", () => {
+    const copy = readFileSync(join(__dirname, "../../public/ga/gtag.js"), "utf8");
+    expect(copy).toContain(`"${readMeasurementId()}"`);
   });
 });
 

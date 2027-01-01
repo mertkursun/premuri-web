@@ -17,7 +17,7 @@ describe("off the marketing host", () => {
     initAnalytics();
     saveChoice("granted");
     trackPageView();
-    expect(document.querySelector('script[src*="googletagmanager"]')).toBeNull();
+    expect(document.querySelector('script[src*="/ga/gtag.js"]')).toBeNull();
     expect(window.dataLayer).toBeUndefined();
   });
 

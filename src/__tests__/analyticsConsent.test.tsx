@@ -14,7 +14,7 @@ vi.mock("../config/site", async (original) => ({ ...(await original<typeof impor
 type Entry = unknown[];
 const entries = (): Entry[] => (window.dataLayer ?? []).map((args) => Array.from(args as ArrayLike<unknown>));
 const events = (name: string): Record<string, unknown>[] => entries().filter(([kind, event]) => kind === "event" && event === name).map((entry) => entry[2] as Record<string, unknown>);
-const scripts = (): HTMLScriptElement[] => [...document.querySelectorAll<HTMLScriptElement>('script[src*="googletagmanager"]')];
+const scripts = (): HTMLScriptElement[] => [...document.querySelectorAll<HTMLScriptElement>('script[src*="/ga/gtag.js"]')];
 const go = (address: string): void => window.history.replaceState({}, "", address);
 const flags = window as unknown as Record<string, unknown>;
 
@@ -61,7 +61,7 @@ describe("after the visitor accepts", () => {
     initAnalytics();
     saveChoice("granted");
     saveChoice("granted");
-    expect(scripts().map((script) => script.src)).toEqual([`https://www.googletagmanager.com/gtag/js?id=${ID}`]);
+    expect(scripts().map((script) => new URL(script.src).pathname)).toEqual(["/ga/gtag.js"]);
     const [first, second] = entries();
     expect(first).toEqual(["consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied" }]);
     expect(second).toEqual(["consent", "update", { analytics_storage: "granted" }]);
