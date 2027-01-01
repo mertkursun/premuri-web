@@ -18,7 +18,7 @@ export const GA_MEASUREMENT_ID = "";
  * Google Search Console verification token: only the `content` value of the "HTML tag" method. Empty: no tag is written.
  * The build writes it into the head of every public page (scripts/prerender.mjs).
  */
-export const GOOGLE_SITE_VERIFICATION = "";
+export const GOOGLE_SITE_VERIFICATION = "8GHrkVkNdA-nFO6GVha8qrWai8XJm4EsmzcZ9HNNTaM";
 
 export const APPLE_EULA_URL = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
