@@ -65,6 +65,8 @@ function start(id: string): void {
   gtag("consent", "default", DENIED);
   gtag("consent", "update", { analytics_storage: "granted" });
   gtag("js", new Date());
+  /* Set globally too: a self-hosted tag configures its own ID on load, and that first pass must not send a page view or the real address. */
+  gtag("set", { send_page_view: false, ...pageFields(analyticsPath(window.location.pathname) ?? "/") });
   gtag("config", id, {
     send_page_view: false,
     allow_google_signals: false,
@@ -75,7 +77,7 @@ function start(id: string): void {
   });
   const script = document.createElement("script");
   script.async = true;
-  script.src = SCRIPT_URL;
+  script.src = `${SCRIPT_URL}?id=${encodeURIComponent(id)}`;
   document.head.appendChild(script);
 }
 
